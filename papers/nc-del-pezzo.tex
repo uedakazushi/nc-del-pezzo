@@ -42,7 +42,7 @@
 \newcommand{\Perf}{\operatorname{Perf}}
 \newcommand{\rank}{\operatorname{rank}}
 \newcommand{\HH}{\operatorname{HH}}
-\newcommand{\Version}{0.25}
+\newcommand{\Version}{0.26}
 \title{次数1・2の非可換del Pezzo多様体\texorpdfstring{\\}{ }構造対象付き変形とモジュライの局所構造}
 \author{}
 \date{2026年11月29日\quad v\Version\quad 公表用研究稿}
@@ -107,7 +107,10 @@ rotation固定の $HH^2$ は幾何的接空間と一致し，余分な一次元�
 二次差が活性Hessianの $1/8$ となり，零でないことを示す。
 Fermat模型では全二次テンソルを決定し，一般古典点の全非零積分可能Poisson方向でも
 二次差が零でないことを得る。同時固定形式ファイバーは，次数1のFermat $n$-foldで
-各変数の平方を零とする長さ $2^n$ の環，次数2のFermat三様体で長さ35の環となる。
+各変数の平方を零とする長さ $2^n$ の環となる。
+次数2では全次元でPl\"ucker環を全座標の平方で割った環となり，
+$n=2,3,4,5$ の長さは $8,35,161,716$ である。
+グラフ単項式の消滅と有限対角群の指標によって，全高次項を制御する。
 次数1三様体の明示族では，nc-cubicの古典Torelli入力により，
 一般複素ファイバーで通常Ku自体がshadowのKuと同値でないことも従う。
 
@@ -130,8 +133,10 @@ Fermat点では二変数または三変数の各二乗を零とする環とな�
 残余圏を固定する全通常Artin Abel変形の有限行列正規形を与える。
 その反標準環の一次部分を正規形の接空間として表示し，全次数の有限乗法複体と
 生成元の二次補正，shadowを一つの線型方程式から回収する手順を与える。
-二次類の回収には古典生成元の正規化だけで足りることも示す。
-高次の復元式，零二次方向における四次以上の障害，
+二次類の回収には古典生成元の正規化だけで足り，四次類には二次までの非可換正規化が十分である。
+二次イデアル $(ab,b^2)$ を持つ偶写像の固定環を三型に分類し，
+短い零方向例では四次障害を一つの明示的スカラーへ帰着する。
+その値と非定数の同時固定曲線の存在，高次の一般復元式，
 高次元の一般係数公式と大域的な古典stackへの降下は残る。
 \end{abstract}
 \clearpage
@@ -530,8 +535,13 @@ $n\ge2$，$d=1,2$，$Y$ を滑らかな古典del Pezzo多様体とする。
  \C[[D_1,\ldots,D_n]]/(D_1^2,\ldots,D_n^2)
  \]
  となり，長さは $2^n$ である。
- 次数2のFermat三様体では，六つの $p_{ij}$ の平方と一つのPl\"ucker二次式で割った環となり，
- Hilbert級数は $1+6t+14t^2+14t^3$，長さは35である。
+ 次数2では $N=n+1$ として，全 $n\ge2$ で
+ \[
+ \C[[p_{ij}:1\le i<j\le N]]/(I_{2,N},p_{ij}^2)
+ \]
+ となる。$I_{2,N}$ はPl\"uckerイデアルである。
+ $n\ge3$ の極大イデアルの冪零指数は $n+1$，
+ $n=2,3,4,5$ の長さはそれぞれ $8,35,161,716$ である。
 \end{enumerate}
 これらの長さは標識付きの同時固定交わりのものであり，粗ファイバー長や
 Poisson比較の一般次数5・4とは異なる。
@@ -540,10 +550,20 @@ Poisson比較の一般次数5・4とは異なる。
 第\ref{sec:ku-multicyclic-discrepancy}節で，同変比較核，中央巡回半直交分解，
 相対filtered周期を用いて第一項を証明する。
 第二項は有限対角群の指標と二次差の代数性，射影Poisson錐の固有性による。
-第三項では指標または四次冪の包含とNakayamaの補題により，全ての高次項を制御する。
+第三項では有限対角群の指標とNakayamaの補題により，全ての高次項を制御する。
+次数2では平方零Pl\"ucker環のグラフ表示から，長さ四以上のサイクルと二つの三角形が消える。
+これにより古典Jacobian変形の全指標がその商環に現れないことを証明する。
 詳細は定理\ref{thm:ku-fermat-one-exact-intersection}，
-\ref{thm:ku-fermat-two-threefold-intersection}による。
+\ref{thm:ku-fermat-two-exact-all-dimensions}と命題\ref{prop:ku-fermat-two-small-hilbert}による。
 \end{proof}
+
+平方Pl\"ucker座標の像は，既知のsquared Grassmannianである。
+\cite[Definition~3.2, Proposition~3.3, Theorem~3.5]{DFRS2025SquaredGrassmannian}は
+その射影的な次数と定義イデアルを扱う。
+本稿の環は平方写像のアフィン錐上の頂点ファイバーであり，
+本稿ではこれを残余圏とshadowの全高次の同時固定環へ同定する。
+像の既存の記述からこのカテゴリー的同定を結論しているのではない。
+環自体の詳細な組合せ論と，本稿の適用の包括的な優先権は未確認である。
 
 次数1三様体の多重巡回族では，古典companionの二次類を $c\ne0$ とするとshadowの類は $-2c$ である。
 古典自己同型群は有限なので，両古典族は特殊ファイバーの標識を忘れても同型にならない。
@@ -685,8 +705,17 @@ $h$ 方向の同時解消を仮定していない。
  A=x^3u-21u^4,\qquad B=x^6/60-7x^3u^3+42u^6,\qquad D=\partial_x
 \]
 では，曲面は滑らかで $\delta_2(D,D)=\mathcal H_1(D)=0$ である。
-偶性に適合するPoisson座標の固定直線上での四次以上の差と，
-全高次で同時固定する非定数形式曲線の存在は未決定である。
+この例の二次イデアルは $(ab,b^2)$ である。
+第\ref{sec:ku-null-higher-normal-form}節では，この二次イデアルを持つ偶固定環を
+\[
+ \C[[a,b]]/(ab,b^2,a^{2s}),\qquad
+ \C[[a,b]]/(ab,b^2+a^{2r}),\qquad
+ \C[[a,b]]/(ab,b^2)
+\]
+の三型へ分類する。有限長はそれぞれ $2s+1,2r+2$（$r,s\ge2$）である。
+例の三次巡回対称性により，偶数の長さは $6k+2$ に限られる。
+補正方向を許した四次障害は一つのスカラーとなり，それが非零なら厳密な長さは五である。
+このスカラーの値と，全高次で同時固定する非定数形式曲線の存在は未決定である。
 候補直線全体の一般階数と零方向の例は，
 第\ref{sec:kuznetsov-hessian-counterexample}・\ref{sec:ku-d1-candidate-geometry}節に保持する。
 Hessian小行列式のJacobian商での研究には\cite{DimcaSticlaru2015}の既存の枠組みがあり，
@@ -1154,6 +1183,7 @@ $(-(n-1))[n]$ と長さ $n+5$（次数1），$n+3$（次数2）のcompact生成�
 \input{sections/kuznetsov_standard_relative}
 \input{sections/kuznetsov_shadow_obstruction}
 \input{sections/kuznetsov_multicyclic}
+\input{sections/kuznetsov_fermat_plucker}
 \input{sections/kuznetsov_cyclic_fibres}
 \input{sections/kuznetsov_intrinsic_period}
 \input{sections/kuznetsov_hessian_rigidity}
@@ -1168,6 +1198,7 @@ $(-(n-1))[n]$ と長さ $n+5$（次数1），$n+3$（次数2）のcompact生成�
 \input{sections/kuznetsov_shadow_extraction}
 \input{sections/kuznetsov_orbit_reduction}
 \input{sections/kuznetsov_shadow_polynomial_extension}
+\input{sections/kuznetsov_null_higher}
 \input{sections/shadow_top_inverse}
 \input{sections/degree_two_shadow_degree}
 \input{sections/degree_one_shadow_degree}
@@ -1222,8 +1253,9 @@ affine有限表示であることも与える。
 \end{enumerate}
 通常残余圏の全次元の形式・\'{e}tale局所復元は
 第\ref{sec:usual-ku-formal-companion}・\ref{sec:kuznetsov-standard-relative}節で得た。
-第\ref{sec:ku-multicyclic-discrepancy}節では，全次元の明示族で二次差を計算し，
-Fermat点での全二次テンソルと，次数1の全次元・次数2三様体の同時固定局所環を決定した。
+第\ref{sec:ku-multicyclic-discrepancy}・\ref{sec:ku-fermat-plucker-all}節では，
+全次元の明示族で二次差を計算し，Fermat点での全二次テンソルと，
+両次数・全次元の同時固定局所環を決定した。
 第\ref{sec:ku-shadow-polynomial-extension}節では，曲面の一般係数の二次差と
 判別式境界への多項式延長を決定した。
 次の目標は，Kuを固定した非可換方向の高次の差を例外blockとの貼合せに記述し，
@@ -1236,13 +1268,14 @@ Fermat点での全二次テンソルと，次数1の全次元・次数2三様体
 内在的同変周期は全古典点で変形を検出する。
 一般曲面では同時固定環の長さが3，4となる一方，Fermat曲面では4，8となる。
 系\ref{cor:ku-actual-degree-one-null-direction}の短い次数1の例では実際の二次差が消えるため，
-偶Poisson座標の固定直線の四次項が非零か，
-また高次補正を許せば同時固定形式曲線が存在するかを調べる。
-ここでは一般の対称化の三次異常があるので，二次jetの生成元不変性を
-無条件に高次へ延ばしてはならない。
-第\ref{sec:kuznetsov-orbit-compute}節の有限乗法複体と単元縮約を高次係数へ拡張し，
-必要な生成元の正規化を含めて計算することが具体的な着手方法である。
-高次元では次数2の $n\ge4$ のFermat同時固定環，一般係数の二次差，
+第\ref{sec:ku-null-higher-normal-form}節で求めた一つの四次障害を具体的に計算する。
+まずこの曲面の標識付きblow-downとPoisson三次式 $Q$ を回収し，
+第\ref{sec:kuznetsov-orbit-compute}節の有限乗法複体を $\bmod h^5$ へ拡張する。
+系\ref{cor:ku-fourth-shadow-generator-precision}に従い非可換生成元を二次まで正規化し，
+式\eqref{eq:ku-fourth-shadow-gauge-correction}で四次Jacobian類を回収して
+式\eqref{eq:ku-short-null-fourth-functional}の汎関数を適用する。
+この値が零の場合には，枝の補正を含めた六次障害へ進む。
+高次元では一般係数の二次差，Fermat固定環の一般Hilbert級数，
 大域古典stackへの降下と比較核の貼合せが残る。
 
 \begingroup

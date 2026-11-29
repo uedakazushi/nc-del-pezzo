@@ -1,6 +1,6 @@
 # 文献・依存関係・新規性の範囲
 
-2026-11-29（JST） / v0.25。完全な書誌は [references.bib](../references.bib)。以下は使用する一次資料の具体的な箇所、現行論文での適用とその限界を示す。外部論文のPDFは収録しない。
+2026-11-29（JST） / v0.26。完全な書誌は [references.bib](../references.bib)。以下は使用する一次資料の具体的な箇所、現行論文での適用とその限界を示す。外部論文のPDFは収録しない。
 
 ## 1. 他研究からの数学的入力
 
@@ -31,7 +31,7 @@
 
 ### nc-cubic（残余圏の認識・次数1三様体との実比較）
 
-固定入力は [commit eae13561a7c92c367ba6aa3983e743ea1e2b8cdf](https://github.com/uedakazushi/nc-cubic/tree/eae13561a7c92c367ba6aa3983e743ea1e2b8cdf)、主原稿v95。上の `nc-cubic-threefold` とは別研究である。本研究との直接の接点は、滑らかな次数1 del Pezzo三様体 `Y=V(s²+w³+wB₄(v)+B₆(v))⊂P(1,1,1,2,3)` の通常例外対の残余圏であり、本稿のn=3、d=1に一致する。
+固定入力は [commit eae13561a7c92c367ba6aa3983e743ea1e2b8cdf](https://github.com/uedakazushi/nc-cubic/tree/eae13561a7c92c367ba6aa3983e743ea1e2b8cdf)、主原稿v95。2026-11-29にmainのREADMEも再確認し、現行表示がv95であることを照合した。上の `nc-cubic-threefold` とは別研究である。本研究との直接の接点は、滑らかな次数1 del Pezzo三様体 `Y=V(s²+w³+wB₄(v)+B₆(v))⊂P(1,1,1,2,3)` の通常例外対の残余圏であり、本稿のn=3、d=1に一致する。
 
 | 固定ソースと定理ラベル | 確認した内容 | 本研究への使用範囲・不足する入力 |
 |---|---|---|
@@ -101,7 +101,7 @@ Plücker座標環の正規性・Cohen–Macaulay性にはSvanes (1973) とDe Con
 
 ### Kuznetsov成分：曲面の変形、局所幾何化、古典Torelli
 
-以下の一次本文と適用条件を確認した。曲面の基本入力は2026-11-20〜21、AKO・相対周期の再確認、WahlおよびDolgachevの弱del Pezzoの入力は2026-11-29に確認した。主証明はkuznetsov_surface.tex、kuznetsov_relative.tex、kuznetsov_shadow_obstruction.tex、kuznetsov_cyclic_fibres.tex、kuznetsov_intrinsic_period.tex。全次元の多重巡回二次差とFermatの厳密環はkuznetsov_multicyclic.tex。Ku固定の全Artin正規形はkuznetsov_gluing_normal_form.tex、一般一節点での延長判定はkuznetsov_nodal_extension.tex・kuznetsov_degree_one_nodal_extension.tex、実際の多項式延長と全曲面のHessian公式はkuznetsov_shadow_polynomial_extension.texに置く。共変式の分類と零方向の幾何はkuznetsov_hessian_rigidity.tex、kuznetsov_hessian_counterexample.tex、kuznetsov_degree_one_candidate_geometry.tex、有理数上の実orbit較正はkuznetsov_orbit_reduction.texを参照する。有限Poisson群の周期による検出限界はkuznetsov_poisson_symmetry_obstruction.texに記す。
+以下の一次本文と適用条件を確認した。曲面の基本入力は2026-11-20〜21、AKO・相対周期の再確認、WahlおよびDolgachevの弱del Pezzoの入力は2026-11-29に確認した。主証明はkuznetsov_surface.tex、kuznetsov_relative.tex、kuznetsov_shadow_obstruction.tex、kuznetsov_cyclic_fibres.tex、kuznetsov_intrinsic_period.tex。全次元の多重巡回二次差と次数1のFermat厳密環はkuznetsov_multicyclic.tex、次数2の全次元厳密環はkuznetsov_fermat_plucker.tex。Ku固定の全Artin正規形はkuznetsov_gluing_normal_form.tex、一般一節点での延長判定はkuznetsov_nodal_extension.tex・kuznetsov_degree_one_nodal_extension.tex、実際の多項式延長と全曲面のHessian公式はkuznetsov_shadow_polynomial_extension.texに置く。共変式の分類と零方向の幾何はkuznetsov_hessian_rigidity.tex、kuznetsov_hessian_counterexample.tex、kuznetsov_degree_one_candidate_geometry.tex、有理数上の実orbit較正はkuznetsov_orbit_reduction.texを参照する。有限Poisson群の周期による検出限界はkuznetsov_poisson_symmetry_obstruction.texに記す。
 
 | 一次資料と参照箇所 | この研究で使う内容と限界 |
 |---|---|
@@ -161,7 +161,7 @@ Wahlの局所同時解消を使う `rem:ku-nodal-root-lattice-obstruction` は�
 
 `kuznetsov_gluing_poisson_scale.tex` ではAKO Theorem 2.5・§2.3の三頂点を標準Beilinson列へmutationし、右加群積の初commutatorと射影化からμ=C+h Hess(Q)のPoisson方向が6Qであることを証明する。Abel Hochschild比較にはLowen–Van den BerghのTheorem 4.1.3・Theorem 6.1・Corollaries 7.7.2, 7.8.2の自然性を用いる。一次資料の対象箇所を2026-11-29に確認した。1/6の規格化は一次方向のものとして明示し、shadowの高次座標へ拡張しない。
 
-`kuznetsov_shadow_extraction.tex` の核計算は、本稿の既存中心商正規形を入力とする初等的な線型代数である。`lem:symmetrization-identity-lift-second-jet` は、Jordan積のassociatorが二重commutatorであることから、hで恒等へ還元する生成元変更と完全対称化がmod h³で可換することを証明する。従って `prop:ku-shadow-classical-normalization-suffices` により、古典生成元とPoisson方向を正規化すれば任意の非可換liftから二次差を回収できる。高次の非可換生成元を全て正規化する必要はないが、古典還元で非線型な変更を未処理にした場合や三次以上のjetへ、この可換性を拡張しない。PBW検査例は本稿の `thm:explicit-finite-pbw-casimir` の既知中心式の特殊化であり、δ₂=−[f₂−v(f₁)/2]には一次座標変更f₁=vFの補正を含める。
+`kuznetsov_shadow_extraction.tex` の核計算は、本稿の既存中心商正規形を入力とする初等的な線型代数である。`lem:symmetrization-identity-lift-second-jet` は、Jordan積のassociatorが二重commutatorであることから、hで恒等へ還元する生成元変更と完全対称化がmod h³で可換することを証明する。従って `prop:ku-shadow-classical-normalization-suffices` により、古典生成元とPoisson方向を正規化すれば任意の非可換liftから二次差を回収できる。高次の非可換生成元を全て正規化する必要はないが、古典還元で非線型な変更を未処理にした場合には適用しない。一般r+2精度補題により、mod h⁵の比較では生成元のmod h³での一致が十分となる。古典還元だけの一致で高次jetまで一致すると仮定してはいけない。PBW検査例は本稿の `thm:explicit-finite-pbw-casimir` の既知中心式の特殊化であり、δ₂=−[f₂−v(f₁)/2]には一次座標変更f₁=vFの補正を含める。
 
 **有理数上の実orbit較正と独立証明書。** `kuznetsov_orbit_reduction.tex` の `prop:ku-orbit-rational-hessian-calibration` は、d1のmoment配置 `p_i=[1:i:i³]`（i=1,…,8）、`Q=v₀²v₂−v₁³`、`μ=C+(h/6)Hess(Q)` について、関係次数6までの実orbit積と22×23の対称化核を有理数上で計算する。f₁=vF、δ₂−H₁=wFの全係数恒等式、Jacobian階数15、δ₂=H₁≠0、[R₁]≠0と、D=∂xを識別する一次交換子を確認した。この一例と多項式分類から `cor:ku-degree-one-extension-forces-hessian` がs=0を強制する。一般公式を有限個の例だけから推測していない。
 
@@ -169,7 +169,21 @@ Wahlの局所同時解消を使う `rem:ku-nodal-root-lattice-obstruction` は�
 
 有限体F_1000003の旧seed1729・先頭7点／8点の各一例は `μ=C+h Hess(Q)`（幾何方向6Q）であり、新しいmoment配置・scale1/6の較正とは区別する。旧有限体計算も全鎖検査と独立行消去でδ₂=Hess/8、d1の[R₁]≠0を確認した計算的観察として保持する。境界checkerはPython 3とSymPy 1.14.0を使用するため、計算資産全体を標準ライブラリのみとは記載しない。
 
-**本稿の範囲と未解決点。** 曲面の二次有限決定性は少数変数の偶写像とArtin完全交叉から証明し、高次元の厳密環には上記の追加指標・Plücker計算を用いる。内在的対合、曲線の周期微分、固定点公式、反射的加群、同時解消の一般原理は上記の既知結果である。多重巡回全nのHess/8とFermat全tensor、d1全n・d2三様体の厳密環、固定nc-cubic入力を使う三様体の無標識Ku不一致、両次数の一般節点DVR判定と極消滅、全曲面のHessian公式、d1の判別式因子と根格子障害、古典正規化のみからの二次jet回収は本文で証明する。残る課題は、高次のgluingからshadowへの係数変換、実際の零二次方向での高次障害、d2・n≥4の厳密なFermat同時固定環、高次元の一般係数公式、stack降下と境界全体である。偶Poisson座標の直線p=hπでは四次が次の候補となるが、補正p=hπ+h²π₂+…を許せば混合二次からh³も生じ得る。既存の非可換曲面・周期・変形理論との包括的な優先権調査は未了である。
+**本稿の範囲と未解決点。** 曲面の二次有限決定性は少数変数の偶写像とArtin完全交叉から証明し、高次元の厳密環には上記の追加指標・Plücker計算を用いる。内在的対合、曲線の周期微分、固定点公式、反射的加群、同時解消の一般原理は上記の既知結果である。多重巡回全nのHess/8とFermat全tensor、両次数・全nのFermat厳密環、固定nc-cubic入力を使う三様体の無標識Ku不一致、両次数の一般節点DVR判定と極消滅、全曲面のHessian公式、d1の判別式因子と根格子障害、古典正規化のみからの二次jet回収は本文で証明する。残る課題は、高次のgluingからshadowへの係数変換、実際の零二次方向での高次障害、次数2のFermat固定環の一般Hilbert級数、高次元の一般係数公式、stack降下と境界全体である。偶Poisson座標の直線p=hπでは四次が次の候補となるが、補正p=hπ+h²π₂+…を許せば混合二次からh³も生じ得る。既存の非可換曲面・周期・変形理論との包括的な優先権調査は未了である。
+
+### 平方Grassmann写像と次数2の全次元Fermat固定環
+
+Devriendt–Friedman–Reinke–Sturmfels, *The two lives of the Grassmannian*, Acta Universitatis Sapientiae, Mathematica **17**, article 8 (2025), DOI [10.1007/s44426-025-00007-x](https://link.springer.com/article/10.1007/s44426-025-00007-x), [arXiv:2401.03684](https://arxiv.org/abs/2401.03684)。2026-11-29に刊行版の一次本文を確認した。**刊行版** Definition 3.2 は座標ごとの平方写像の像である squared Grassmannian を定義し、Proposition 3.3 はその次数と、証明中で射影平方写像の一般次数 `2^(N−1)` を与える。Theorem 3.5 は rank 2 の場合の素イデアルを、対称零対角行列 `(q_ij)` の4×4小行列式で記述する。arXiv v2では命題3.2・定理3.4であり、番号を混同しない。
+
+本稿の `C_N=C[p]/I_(2,N)`、`A_N=C_N/(p_ij²)` は、有限なアフィン平方写像 `Spec C_N→Spec C[p_ij²]` の頂点ファイバーである。この像の名称・定義方程式・一般次数は上記の既存研究に帰属する。本稿の `thm:ku-fermat-two-exact-all-dimensions` は、全nの標識付きKu/shadow同時固定環が、高次項を含めてこのA_Nに同型となることを証明する。証明には平方零Plücker環のサイクル・二三角形消滅、全Jacobian指標の不在、既存の自然なPoisson錐比較、Nakayamaを使う。像の既知の定理だけからカテゴリー的同定を推論していない。
+
+`prop:ku-fermat-two-small-hilbert` の n=4,5 の長さ161,716は、全次数の関係行列を有理数で正確に消去した結果である。n≥3の最高非零次数nと冪零指数n+1は一般の証明を持つ。アフィン平方写像の一般次数は尺度の二つの平方根を含め `2^N` となるため、N=4,5,6の頂点長35,161,716はそれぞれ一般次数16,32,64より大きく、これらでは頂点で非平坦となる。これはPoisson比較射の次数4とは異なる。環の組合せ論自体の先行研究調査と一般Hilbert級数、カテゴリー的適用の包括的な優先権確認は未完了である。
+
+### 二次零方向の形式分類と四次障害
+
+`kuznetsov_null_higher.tex` の三型正規形は、二次イデアル `(ab,b²)` を持つ偶形式写像の局所可換代数の議論であり、一般の分類としての新規性を主張しない。奇な形式Morse正規化と一変数級数の消去で証明し、既存の特異点分類表へ未確認の帰属をしていない。短い曲面の二次階数2・μ3指標次元(3,2,3)・四次商の汎関数 `Λ=2c_(x²u⁴)−210c_(x⁵u)+21c_(yx²u²)` は本稿の直接計算である。
+
+`kuznetsov_shadow_extraction.tex` の一般r+2精度補題は、Jordan積の結合子が二重交換子となる恒等式から証明する。四次核の回収には生成元を二次まで非可換正規化すれば足り、可換方程式の逐次exp補正を含めて `−Λ(G₄)` を抽出する。これは実四次値を評価した結果ではない。同じ二次テンソル・偶性・μ3・滑らかなretractionを持つ長さ5/8/無限長の形式模型があるので、これらの入力だけで実際の全高次消滅は決まらない。実曲面の標識付きblow-downとQ、真の高次乗法または内在的周期の高次jetが次に必要である。
 
 ### 逆被覆の分岐とモノドロミー
 
@@ -384,7 +398,7 @@ BWB消滅で規格化中心のtorsorを自明化する。局所中心が存在�
 
 通常Kuの全次元復元については上記の近接するTorelli・変形研究との比較を先に行う。その他の優先する比較・調査は次の六点である。
 
-1. **Kuznetsov成分の高次復元と既存模型の比較。** 曲面の一般Hessian公式、極消滅、s=0を入力に、実際の零二次方向での高次障害を調べる。shadow固定の偶Poisson座標の直線上の四次差と、補正方向を許す高次持上げ問題を区別する。高次元ではd2・n≥4のFermat環と一般係数公式、相対比較核の大域貼合せ・stack降下を扱う。一般延長に使うAKOの任意distinct点の例外列、弱del Pezzoの反標準環、実orbitの有理較正を、既存の非可換吹上げ・marked quiver・周期研究と比較する。全nの多重巡回二次差、Fermatの厳密環、nc-cubicの古典Torelliからの無標識不一致も含め、包括的な優先権を調べる。
+1. **Kuznetsov成分の高次復元と既存模型の比較。** 曲面の一般Hessian公式、極消滅、s=0を入力に、実際の零二次方向での高次障害を調べる。shadow固定の偶Poisson座標の直線上の四次差と、補正方向を許す高次持上げ問題を区別する。高次元ではFermat固定環の一般Hilbert級数と一般係数公式、相対比較核の大域貼合せ・stack降下を扱う。一般延長に使うAKOの任意distinct点の例外列、弱del Pezzoの反標準環、実orbitの有理較正を、既存の非可換吹上げ・marked quiver・周期研究と比較する。全nの多重巡回二次差、Fermatの厳密環、nc-cubicの古典Torelliからの無標識不一致も含め、包括的な優先権を調べる。
 2. **全方向中心構成の比較と明示化。** 同じambient上の全方向中心と有限中心商、同じ族のArtin完成を既存の形式中心持上げ・filtered楕円代数・全Abel変形理論と比較する。追加の主開条件の明示、中心元の選択の違い、既知の公式との関係を調べる。
 3. **全方向有限族と既存理論の比較。** 全topの退化曲線、強・積Noether性の零方向への降下、同じ族の相対tails・Serre・smooth proper開近傍を、既存のTHCR・filtered変形・圏の変形理論と比較する。Keelerのmultiple divisors論文の本文と正確な仮定を確認し、体上・相対基底上の適用範囲を整理する。同じ有限族の全Artin普遍性と、全O同値による有限型atlasを区別する。
 4. **滑らかな開集合の明示。** 得られた有限部分対角解消とHom複体から、具体的な係数の非消滅条件を計算する。開近傍の存在証明と、その判別式の明示は異なる状態である。

@@ -1,0 +1,262 @@
+% !TeX root = ../nc-del-pezzo.tex
+\section{次数2のFermat模型の全次元同時固定環}
+\label{sec:ku-fermat-plucker-all}
+
+次数2のFermat模型の二次差は，Pl\"ucker座標の平方によって与えられる。
+本節では平方のイデアルを法としたグラフ単項式を調べ，
+有限対角群の指標によって全ての高次項を制御する。
+以下の環の表示と消滅は全次元での証明であり，
+末尾のHilbert級数の有限計算をその根拠にはしない。
+
+\subsection{平方を零としたPl\"ucker環}
+
+$N\ge3$ とし，添字を $1,\ldots,N$ とする。
+\[
+ C_N=\C[p_{ij}:1\le i<j\le N]/I_{2,N},\qquad
+ J_N=(p_{ij}^2)\subset C_N,\qquad A_N=C_N/J_N
+\]
+と置く。ここで $I_{2,N}$ は
+\[
+ p_{ij}p_{k\ell}-p_{ik}p_{j\ell}+p_{i\ell}p_{jk}
+ \qquad(i<j<k<\ell)
+\]
+で生成されるPl\"uckerイデアルである。
+添字の順序を変える式では $p_{ji}=-p_{ij}$，$p_{ii}=0$ とする。
+通常次数は $\deg p_{ij}=1$，多重次数は $e_i+e_j$ である。
+平方を含まない単項式を，辺 $ij$ を持つ単純グラフと同一視する。
+その多重次数は各頂点の次数である。
+
+\begin{lemma}[サイクルと三角形の消滅]
+\label{lem:ku-plucker-square-cycles}
+$A_N$ では次が成り立つ。
+\begin{enumerate}
+ \item 長さ $\ell\ge4$ の単純サイクルの辺の積は零である。
+ \item 三角形の辺の積に，その三角形の頂点に接続する辺を掛けると零となる。
+ \item 互いに頂点を共有しない二つの三角形の辺の積も零である。
+\end{enumerate}
+従って，非零であり得るグラフ単項式は，森，または一つの孤立三角形と森の
+非交和に限られる。この記述は必要条件であり，これらの単項式の線型独立性を
+主張するものではない。
+\end{lemma}
+\begin{proof}
+サイクルの連続する四頂点を $a,b,c,d$ とする。
+Pl\"ucker関係を $p_{bc}$ と残りの辺の積に掛けると，
+\[
+ p_{ab}p_{bc}p_{cd}
+   \equiv p_{ac}p_{bc}p_{bd}
+   =-p_{ac}p_{cb}p_{bd}\pmod{J_N}
+\]
+となる。省いた項は $p_{bc}^2$ を含む。
+従ってサイクルの隣接する二頂点を交換すると符号が変わり，
+サイクルの全頂点の置換について交代的となる。
+
+ここで $C_N$ を，二次元ベクトル $v_i=(s_i,t_i)$ の括弧
+$p_{ij}=s_it_j-s_jt_i$ が生成する部分環として表示する。
+この表示の核がPl\"uckerイデアルであることは，Grassmann多様体の標準的な
+座標環表示である。
+サイクルの積は各 $v_i$ について次数2なので，その完全交代化は
+\[
+ \bigwedge^{\ell}\bigl(\operatorname{Sym}^2(\C^2)^*\bigr)
+\]
+に属する。$\dim\operatorname{Sym}^2(\C^2)=3$ より，$\ell\ge4$ なら
+この交代化は既に $C_N$ 内で零である。
+一方，$A_N$ では交代化は元のサイクルの $\ell!$ 倍に等しい。
+標数零なのでサイクル自体が零となる。
+
+三角形に接続する辺については，添字を置き換えて
+\[
+ p_{12}p_{13}p_{23}p_{14}
+ =p_{12}p_{13}(p_{13}p_{24}-p_{12}p_{34})=0
+ \quad\text{in }A_N
+\]
+と書けばよい。三角形自身の辺をもう一度掛けた場合は平方零から従う。
+
+最後に $T_{ijk}=p_{ij}p_{jk}p_{ki}$ と置くと，$C_N$ で
+\begin{equation}\label{eq:ku-plucker-two-triangles}
+ 2T_{123}T_{456}
+   =\det\bigl(p_{ij}^2\bigr)_{i=1,2,3;\,j=4,5,6}
+\end{equation}
+が成り立つ。
+これは $w_i=(s_i^2,s_it_i,t_i^2)$ と
+\[
+ B=\begin{pmatrix}0&0&1\\0&-2&0\\1&0&0\end{pmatrix}
+\]
+に対して $w_iBw_j^{\mathrm T}=p_{ij}^2$，$\det B=2$，
+$\det(w_1,w_2,w_3)=-T_{123}$ を用いた行列式の恒等式である。
+右辺は $J_N$ に入るから，二つの三角形の積も零である。
+
+一般の単純グラフがサイクルを持つ場合，長さ4以上なら第一項を使う。
+残る三角形が他の辺へ接続すれば第二項で零となるため，三角形は孤立していなければならない。
+二つ以上の三角形は第三項で除かれ，残る成分は森となる。
+\end{proof}
+
+\begin{corollary}[頂点次数と冪零次数]
+\label{cor:ku-plucker-square-valence}
+$A_N$ の非定数グラフ単項式について，各頂点の次数が零または2以上であるなら，
+非零であり得るのは一つの三角形の単項式だけである。
+また $N\ge4$ では
+\[
+ (A_N)_k=0\quad(k\ge N),\qquad (A_N)_{N-1}\ne0.
+\]
+従って正次数イデアル $\mathfrak m_{A_N}$ の冪零指数は正確に $N$ である。
+$N=3$ ではPl\"ucker関係がなく，
+$A_3=\C[p_{12},p_{13},p_{23}]/(p_{12}^2,p_{13}^2,p_{23}^2)$ なので，
+冪零指数は4である。
+\end{corollary}
+\begin{proof}
+辺を持つ森は次数1の頂点を持つから，第一の主張は前補題から従う。
+森の辺数は高々 $N-1$ である。
+孤立三角形と残る $N-3\ge1$ 頂点上の森でも，辺数は高々
+$3+(N-3)-1=N-1$ となる。
+これで次数 $N$ 以上の消滅を得る。
+
+星状単項式 $p_{12}p_{13}\cdots p_{1N}$ は零ではない。
+実際，多項式環上のこの単項式の係数を取る線型汎関数は，
+平方の倍数でもPl\"ucker関係の倍数でも零となる。
+後者の各項は頂点を共有しない二辺を含むのに対し，星の全ての辺は頂点1を共有するためである。
+従ってこの汎関数は $A_N$ に降下し，星状単項式で1となる。
+\end{proof}
+
+\begin{lemma}[Jacobian指標の消滅]
+\label{lem:ku-plucker-square-jacobian-characters}
+$G=\mu_4^N$ を $p_{ij}\mapsto\zeta_i\zeta_jp_{ij}$ により $A_N$ に作用させる。
+$0\le a_i\le2$，$\sum_i a_i=4$ に対して，
+指標 $\chi_a(\zeta)=\prod_i\zeta_i^{-a_i}$ の固有部分は零である。
+\end{lemma}
+\begin{proof}
+グラフ単項式の頂点次数を $d_i$ とすると，指定した指標を持つ条件は
+$d_i\equiv-a_i\pmod4$ である。
+頂点次数1なら $a_i=3$ が必要なので，そのような頂点は存在しない。
+前系より，非定数で非零となり得るのは一つの三角形だけである。
+しかし三角形の三頂点では $a_i=2$，他では $a_i=0$ が必要となり，
+$\sum_i a_i=6$ となって矛盾する。
+定数単項式も，$\sum_i a_i=4$ と $a_i\le2$ から指定指標を持たない。
+単項式が $A_N$ を張るので，固有部分全体が零となる。
+\end{proof}
+
+\subsection{全高次項を含む同時固定環}
+
+\begin{theorem}[次数2のFermat模型の全次元厳密環]
+\label{thm:ku-fermat-two-exact-all-dimensions}
+全ての $n\ge2$ について，$N=n+1$ と置き，
+\[
+ Y_{n,2}:\quad z^2/2+\sum_{i=1}^{N}x_i^4=0
+\]
+とする。shadowと通常Kuznetsov成分の両方を自明な変形に保つ標識付き形式ファイバーは，
+非標準的な同変形式座標の下で
+\begin{equation}\label{eq:ku-fermat-two-exact-all-dimensions}
+ \mathfrak F_{Y_{n,2}}
+  \simeq\operatorname{Spf}
+  \frac{\C[[p_{ij}:1\le i<j\le N]]}
+       {\bigl(I_{2,N},\ p_{ij}^2\ (i<j)\bigr)}
+\end{equation}
+となる。
+これは二次接錐だけでなく，定義イデアルの全高次項を含む同定である。
+$n\ge3$ ではこの局所環の極大イデアルの冪零指数は $n+1$，
+最高非零通常次数は $n$ である。$n=2$ の冪零指数は4である。
+\end{theorem}
+\begin{proof}
+命題\ref{prop:poisson-shadow-formal-comparison}の自然性により，
+shadow固定ファイバーはPl\"ucker錐の原点での形式完成であり，
+\[
+ R=\C[[p_{ij}]]/I_{2,N},\qquad J=(p_{ij}^2)\subset R
+\]
+と書ける。$G=\mu_4^N$ の作用 $x_i\mapsto\zeta_i x_i$，$z\mapsto z$ に対し，
+交換子 $[x_i,x_j]=p_{ij}z$ は $p_{ij}\mapsto\zeta_i\zeta_jp_{ij}$ と変換する。
+ここでのPoisson錐との同定は自己同型について自然であり，
+特異な錐を接空間だけから線型化しているのではない。
+
+古典変形の形式円板の接空間は
+\[
+ H^1(Y_{n,2},T_{Y_{n,2}})
+   =\bigl(\C[x_1,\ldots,x_N]/(x_1^3,\ldots,x_N^3)\bigr)_4.
+\]
+有限群で平均して余接基底を持ち上げることにより，
+各Jacobian標準単項式 $x^a$ に対応する同変形式座標を選べる。
+方程式の作用は $F\mapsto F(\zeta_1^{-1}x_1,\ldots,\zeta_N^{-1}x_N,z)$ なので，
+その係数座標の指標は $\chi_a=\prod_i\zeta_i^{-a_i}$ である。
+通常Kuの古典companionの自然性により，
+shadow固定ファイバーからこの円板への射の成分 $f_a\in R$ もこの指標を持つ。
+これは特殊ファイバーの標識を保持した形式関手についての主張である。
+
+$R/J=A_N$ はArtin環であり，前補題から $\chi_a$ 成分が零となる。
+従って全ての $f_a$ が $J$ に入る。
+定理\ref{thm:ku-fermat-general-quadratic}の二次式により，
+$x_i^2x_j^2$ に対応する成分は
+\[
+ f_{ij}=18p_{ij}^2+\text{次数3以上の項}
+\]
+である。$J$ は次数2の斉次元で生成されるので，
+既に $J$ に入るこの残差は $\mathfrak m_RJ$ に入る。
+またPl\"ucker関係の二次項には平方がないので，
+$p_{ij}^2$ は $J/\mathfrak m_RJ$ の基底となる。
+Nakayamaの補題により，これらの $f_{ij}$ が $J$ を生成する。
+他の成分も $J$ に入るため，同時固定ファイバーの定義イデアルは正確に $J$ である。
+冪零指数は系\ref{cor:ku-plucker-square-valence}から従う。
+\end{proof}
+
+\begin{remark}
+対角群の非忠実な部分はこの議論に影響しない。
+例えば全 $\zeta_i=-1$ は重み付き射影空間上恒等であり，
+源と終域の上記指標でも恒等となる。
+全 $\zeta_i=\sqrt{-1}$ は被覆対合と同じ作用を与え，源では $P\mapsto-P$，
+終域では恒等である。
+従って既存の偶性とも両立する。
+また，この環は標識付き同時固定ファイバーであり，
+粗モジュライのファイバー長やPoisson比較の一般次数4を与えるものではない。
+\end{remark}
+
+\subsection{低次元のHilbert級数の厳密計算}
+
+平方零環の次数 $k$ の基底は $\binom N2$ 本の辺の $k$ 元部分集合である。
+各Pl\"ucker関係に全ての $(k-2)$ 辺の単項式を掛け，平方を持つ項を零にすると，
+商 $A_N$ の次数 $k$ の全ての線型関係を得る。
+同じ頂点次数ごとに行列を分け，有理数の厳密な行消去を行う。
+この方法では未列挙の高次関係を仮定せず，定義イデアルの当該次数成分を全て列挙している。
+
+\begin{proposition}[Fermat四様体の長さ161と次の例]
+\label{prop:ku-fermat-two-small-hilbert}
+次数2のFermat模型について，厳密な同時固定環のHilbert級数と長さは次の通りである。
+\[
+\begin{array}{c|c|r}
+ n & H_{A_{n+1}}(t) & \operatorname{length} A_{n+1}\\ \hline
+ 2 & 1+3t+3t^2+t^3 & 8\\
+ 3 & 1+6t+14t^2+14t^3 & 35\\
+ 4 & 1+10t+40t^2+75t^3+35t^4 & 161\\
+ 5 & 1+15t+90t^2+265t^3+294t^4+51t^5 & 716
+\end{array}
+\]
+\end{proposition}
+\begin{proof}
+$n=2$ は三変数平方零環，$n=3$ は
+定理\ref{thm:ku-fermat-two-threefold-intersection}の計算である。
+$N=5,6$ では，上記の全関係行列の有理数上の階数計算による。
+再現用の独立した有限スクリプトはPython標準ライブラリの
+\texttt{Fraction} のみを使い，浮動小数点も有限体への還元も用いない。
+次数 $N$ 以上の消滅は一般のグラフ補題によるため，有限個の次数を計算すれば足りる。
+この有限計算は一般定理の証明とは独立している。
+\end{proof}
+
+\begin{remark}[平方Grassmann写像の頂点ファイバー]
+\label{rem:ku-fermat-squared-grassmannian}
+$S_N=\C[p_{ij}^2]\subset C_N$ とすると，各 $p_{ij}$ が $S_N$ 上整であるため
+$\operatorname{Spec}C_N\to\operatorname{Spec}S_N$ は有限射であり，
+$A_N$ はその頂点でのスキーム論的ファイバーである。
+$\operatorname{Proj}S_N$ は，平方を次数一と数えたsquared Grassmannianである。
+その定義と，対称な零対角行列 $(q_{ij})$ の $4\times4$ 小行列式による像の記述は
+\cite[Definition~3.2, Theorem~3.5]{DFRS2025SquaredGrassmannian}による既知の結果である。
+
+同文献Proposition~3.3の証明によれば，射影的な平方写像の一般次数は $2^{N-1}$ である。
+非零の一般的な錐点の上では，各射影逆像の尺度に二つの平方根があるので，
+アフィン錐上の有限射の一般次数は $2^N$ となる。
+$N=4,5,6$ の頂点ファイバーの長さ $35,161,716$ は，
+対応する一般次数 $16,32,64$ より大きい。
+従ってこの三つの場合，平方写像は頂点で平坦でない。
+これは平方Grassmann写像についての主張であり，Poisson比較射の次数4とは別である。
+
+既知の像の記述は，定理\ref{thm:ku-fermat-two-exact-all-dimensions}の
+全高次のカテゴリー的同定の代わりにはならない。
+平方零Pl\"ucker環の一般Hilbert級数，および本稿の適用の包括的な優先権は未確認である。
+\end{remark}
+
+% Exact finite verifier: computations/verify_kuznetsov_fermat_plucker.py.

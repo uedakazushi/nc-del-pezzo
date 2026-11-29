@@ -1,0 +1,483 @@
+% !TeX root = ../nc-del-pezzo.tex
+\section{二次零方向の高次固定環と四次障害}
+\label{sec:ku-null-higher-normal-form}
+
+本節では，二次差が零となる一本のPoisson方向の近傍を，
+形式可換代数として調べる。
+以下の正規形は実際の四次差を計算したという主張ではない。
+二次差と有限群の作用が分かれば，残る計算が何を判定し，
+非定数の形式固定曲線と非被約な固定環とをどう区別すべきかが決まる。
+一般の形式代数の分類について新規性は主張しない。
+
+\subsection{偶写像の共通零環の完全な正規形}
+
+$W$ を有限次元複素ベクトル空間とし，
+\[
+ \eta:\operatorname{Spf}\C[[a,b]]\longrightarrow\widehat W_0,
+ \qquad \eta(-a,-b)=\eta(a,b),\qquad \eta(0)=0
+\]
+を形式写像とする。二次部分が
+\begin{equation}\label{eq:ku-null-quadratic-model}
+ \eta_2(a,b)=ab\,U+b^2V,
+ \qquad U,V\in W\text{ は一次独立}
+\end{equation}
+であると仮定する。
+同値に，成分の二次部分の張るイデアルは $(ab,b^2)$ である。
+$I_\eta=(\ell(\eta):\ell\in W^*)$，
+$A_\eta=\C[[a,b]]/I_\eta$ と置く。
+二次の共通零方向は $L=\C\partial_a$ のみである。
+
+\begin{lemma}[一変数へ帰着する表示]
+\label{lem:ku-null-branch-presentation}
+線型部分が恒等の奇形式座標変換と，イデアルの生成元の変更により，
+\begin{equation}\label{eq:ku-null-branch-presentation}
+ A_\eta\simeq
+ \frac{\C[[a,b]]}
+ {(ab,\ b^2+A(a),\ C_1(a),\ldots,C_q(a))},
+ \qquad A,C_j\in a^4\C[[a^2]]
+\end{equation}
+とできる。ここで奇とは $(-a,-b)$ と可換することを意味する。
+この表示において，ベクトル空間として
+\begin{equation}\label{eq:ku-null-vector-space-presentation}
+ A_\eta\simeq
+ \frac{\C[[a]]}{(aA(a),C_1(a),\ldots,C_q(a))}
+ \ \oplus\ \C b
+\end{equation}
+であり，$ab=0$，$b^2=-A(a)$ である。
+\end{lemma}
+
+\begin{proof}
+定数係数の線型結合により，成分の生成元を
+\[
+ f=ab+O((a,b)^4),\qquad
+ g=b^2+O((a,b)^4),\qquad h_j=O((a,b)^4)
+\]
+と選べる。全て偶である。
+$f$ の次数 $2k$ の誤差は $a v_{2k-1}+b u_{2k-1}$ と書けるので，
+次数 $2k-1$ の奇な座標補正で消せる。
+$k=2,3,\ldots$ と帰納し，極大イデアル進位相で合成すると，
+線型部分が恒等の奇形式自己同型により $f=ab$ を得る。
+これはこの場合に必要な形式Morse補題の直接証明でもある。
+
+$(ab)$ を法として各成分を簡約すると，混合単項式は消え，
+\[
+ g=A(a)+b^2u(b^2),\qquad
+ h_j=C_j(a)+b^4v_j(b^2),
+ \quad u(0)=1,\quad A,C_j\in a^4\C[[a^2]]
+\]
+となる。$b'=b\sqrt{u(b^2)}$ という奇座標変換は $(ab)$ を保ち，
+$g=b'^2+A(a)$ とする。
+$A(a)$ は $a$ で割れるので，
+\[
+ b'^4=b'^2g-b'^2A(a)\in(ab',g).
+\]
+従って $h_j$ の純 $b'$ 項は除ける。$b'$ を $b$ と書けば
+式\eqref{eq:ku-null-branch-presentation}を得る。
+
+$ag$ から $aA(a)=0$ を得る。
+全単項式は純 $a$ の級数と $b$ の定数倍へ簡約される。
+逆に式\eqref{eq:ku-null-vector-space-presentation}の右辺で
+$ab=0$，$b^2=-A(a)$ と定めれば積は結合的であり，表示した全関係を満たす。
+例えば $a b^2=-aA(a)=0$ で，$b^3=-bA(a)=0$ である。
+これにより余分な線型関係がないことも分かる。
+\end{proof}
+
+\begin{theorem}[二次イデアルが $(ab,b^2)$ の偶固定環]
+\label{thm:ku-null-even-normal-forms}
+上の仮定の下で，$A_\eta$ は次のいずれか一つと同型である。
+\begin{align}
+ A_s&=\C[[a,b]]/(ab,b^2,a^{2s}),
+       &&s\ge2,\qquad \operatorname{length}A_s=2s+1;
+       \label{eq:ku-null-odd-length}\\
+ B_r&=\C[[a,b]]/(ab,b^2+a^{2r}),
+       &&r\ge2,\qquad \operatorname{length}B_r=2r+2;
+       \label{eq:ku-null-even-length}\\
+ A_\infty&=\C[[a,b]]/(ab,b^2).
+       &&\label{eq:ku-null-infinite-length}
+\end{align}
+有限長の場合のHilbert関数は，$A_s$ で
+$(1,2,\underbrace{1,\ldots,1}_{2s-2})$，$B_r$ で
+$(1,2,\underbrace{1,\ldots,1}_{2r-1})$ である。
+$A_s$ のsocleは二次元，$B_r$ は完全交叉でsocleが一次元である。
+
+非定数の形式曲線が共通零スキームに入ることと，
+$A_\eta\simeq A_\infty$ は同値である。
+この場合，被約部分は唯一の滑らかな形式曲線であるが，
+固定環自体には原点に支持を持つ長さ一の冪零成分が残る。
+\end{theorem}
+
+\begin{proof}
+前補題で $A=0$ なら $r=\infty$，そうでなければ
+$\operatorname{ord}_a A=2r$ と置く。
+全ての $C_j$ が零なら $s=\infty$，そうでなければ
+$\min_j\operatorname{ord}_a C_j=2s$ と置く。
+$r,s$ の有限な値は二以上である。
+
+$s<\infty$ かつ $s\le r$ なら $(C_j)=(a^{2s})$ であり，$A\in(a^{2s})$ なので，
+表示は $A_s$ となる。
+$r<s$ なら $A=a^{2r}u(a^2)$，$u(0)\ne0$ であり，
+$ag$ によって $a^{2r+1}=0$ となるため，全ての $C_j$ は冗長である。
+$u$ の $2r$ 乗根を選ぶ奇座標変換により $A=a^{2r}$ とでき，$B_r$ を得る。
+$r=s=\infty$ なら $A_\infty$ である。
+
+式\eqref{eq:ku-null-vector-space-presentation}は，有限長の場合の基底を
+\[
+ 1,a,\ldots,a^{2s-1},b\quad(A_s),\qquad
+ 1,a,\ldots,a^{2r},b\quad(B_r)
+\]
+として与える。$B_r$ では $b^2=-a^{2r}$ であることに注意すると，
+長さ，Hilbert関数，socleの記述が従う。
+$B_r$ の二つの式は有限余次元を持つ正則列でもある。
+
+非定数の形式曲線があるとする。
+整域 $\C[[h]]$ では $ab=0$ から $a=0$ または $b=0$ である。
+$a=0$ なら $b^2=0$ から曲線は定数となる。
+従って $b=0$ かつ $a(h)\ne0$ であり，
+$A(a(h))=C_j(a(h))=0$ が必要である。
+非零の一変数級数への代入は単射なので，$A=C_j=0$ でなければならない。
+逆は明らかである。
+この場合 $\sqrt{I_\eta}=(b)$ であり，
+\[
+ 0\longrightarrow\C b\longrightarrow A_\infty
+   \longrightarrow\C[[a]]\longrightarrow0,
+ \qquad (a,b)b=0
+\]
+となる。従って被約曲線の滑らかさと，固定環の非被約性は別の主張である。
+\end{proof}
+
+\subsection{四次障害と座標の選択}
+
+$\eta=\eta_2+\eta_4+O((a,b)^6)$ と書き，
+$M=\C U\subset W$ と置く。
+これは二次形式の偏極による
+$L\otimes(\C^2/L)\to W$ の像である。
+
+\begin{proposition}[補正を許した四次障害]
+\label{prop:ku-null-fourth-obstruction}
+\begin{equation}\label{eq:ku-null-fourth-obstruction}
+ \mathfrak o_4(\eta,L)
+   =[\eta_4|_L]\in
+     \operatorname{Hom}(\operatorname{Sym}^4L,W/M)
+\end{equation}
+は，偶性に適合するsource座標とtarget座標の変更に対して自然である。
+線型部分を固定する変更では不変である。
+
+接方向が $\partial_a$ の共通固定曲線を $\bmod h^5$ まで持ち上げられるための
+必要十分条件は $\mathfrak o_4=0$ である。
+さらに $W_2=\operatorname{im}\eta_2=\C U+\C V$ とすると，
+\begin{enumerate}
+\item $\eta_4|_L$ の $W/W_2$ における像が非零なら，$A_\eta\simeq A_2$，長さは五である。
+\item $\mathfrak o_4\ne0$ で，上の $W/W_2$ における像が零なら，
+      $A_\eta\simeq B_2$，長さは六である。
+\item $\mathfrak o_4=0$ なら，有限長であれば長さは七以上である。
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+線型部分が恒等の奇source変更の最初の項を $p\mapsto p+\psi_3(p)$ とする。
+四次項の変化は $d\eta_2(\psi_3)$ であり，$L$ 上では $M$ に値を持つ。
+target座標変更の二次以上の項は $\eta_2$ の二次以上の積であり，
+$\eta_2|_L=0$ のため四次の制限へ寄与しない。
+線型部分を変える場合は $L,M,W$ の対応する線型同型で移される。
+これで式\eqref{eq:ku-null-fourth-obstruction}の自然性を得る。
+
+曲線のパラメータを取り直して $a=h$ とする。
+$b=b_2h^2+b_3h^3+\cdots$ を代入すると，三次項は $b_2U$ なので $b_2=0$ が必要である。
+四次項は
+\[
+                 \eta_4(1,0)+b_3U
+\]
+となる。従ってこれを消せることと $\mathfrak o_4=0$ は同値である。
+特に，固定直線 $b=0$ 上の四次ベクトルそのものの消滅は，
+補正 $b_3$ を許した条件より強い。
+
+前補題の正規化では，混合成分の四次係数を消す座標補正だけが
+$\eta_4(1,0)$ を $U$ の倍数だけ変える。
+従って $W/W_2$ への非零な像は，いずれかの $C_j$ の $a^4$ 係数の非消滅に等しい。
+これは $s=2$ を与える。
+像が零で $\mathfrak o_4\ne0$ なら，$A$ の $a^4$ 係数だけが非零であり，
+$r=2<s$ となる。両方零なら $r,s\ge3$ である。
+前定理を適用すれば三つの結論を得る。
+\end{proof}
+
+\subsection{三次巡回対称性による制約}
+
+さらに $\mu_3$ の生成元 $\tau$ と $\zeta^3=1$，$\zeta\ne1$ を取り，
+\[
+ \tau(a,b)=(\zeta a,b),\qquad
+ \eta(\zeta a,b)=\tau\eta(a,b)
+\]
+とする。targetを $W=W_1\oplus W_\zeta\oplus W_{\zeta^2}$ と分解する。
+式\eqref{eq:ku-null-quadratic-model}より $U\in W_\zeta$，$V\in W_1$ である。
+
+\begin{proposition}[三次巡回同変な枝と残る一変数方程式]
+\label{prop:ku-null-cyclic-branch}
+$\ell_0\in W_\zeta^*$ を $\ell_0(U)=1$ となるように選び，
+$f=\ell_0(\eta)$ とする。このとき $a\mid f$ であり，
+\[
+               b'=f/a=b+O((a,b)^3)
+\]
+は奇かつ $\mu_3$-同変な座標である。
+元の座標における $b'=0$ の枝は一意で，
+\begin{equation}\label{eq:ku-null-cyclic-branch}
+                         b=a^3\psi(a^6)
+\end{equation}
+という形を持つ。
+
+前補題の表示は全て同変に選べ，
+\begin{equation}\label{eq:ku-null-cyclic-coefficients}
+ \begin{split}
+ A(a)&\in a^6\C[[a^6]],\\
+ C_j(a)&\in
+ \begin{cases}
+ a^6\C[[a^6]]&\text{target指標 }1,\\
+ a^4\C[[a^6]]&\text{target指標 }\zeta,\\
+ a^8\C[[a^6]]&\text{target指標 }\zeta^2.
+ \end{cases}
+ \end{split}
+\end{equation}
+従って有限長の場合の可能性は
+\[
+ A_s\quad(s\ge2),\qquad B_{3k}\quad(k\ge1)
+\]
+に限られる。特に偶数の長さは $6k+2$ であり，六ではない。
+\end{proposition}
+
+\begin{proof}
+$f$ の全単項式の $a$ 指数は $1\bmod3$ なので，$a$ で割れる。
+$f/a$ は $\tau$-不変で奇であり，線型部分は $b$ である。
+形式逆関数定理から表示した座標変更を得る。
+$b'=0$ の一意な枝を $b=\varphi(a)$ と書くと，
+$\varphi(-a)=-\varphi(a)$ と $\varphi(\zeta a)=\varphi(a)$ を満たすので，元の $b$ 座標は
+$a^3\C[[a^6]]$ に属する。
+
+$g$ を指標一の成分で選び，前補題と同様に $(ab')$ を法として簡約する。
+純 $a$ 項は指標一かつ偶なので $a^6\C[[a^6]]$ に属する。
+$b'$ の単元平方根による規格化も同変である。
+他の指標の純 $a$ 項は，偶性と指数の合同条件から
+式\eqref{eq:ku-null-cyclic-coefficients}の形になる。
+指標 $\zeta^2$ で許される $a^2$ 項は，二次の核の仮定により零である。
+
+有限長の第二の場合では $\operatorname{ord}_a A=6k$ なので，
+前定理の $r$ は $3k$ である。
+単元の根は $\C[[a^6]]$ 内で選べるので，最終正規形への座標変換も同変にできる。
+\end{proof}
+
+\begin{corollary}[短い零方向例に適用する判定]
+\label{cor:ku-short-null-cyclic-normal-forms}
+上の状況で $\dim W_1=3$，$\dim W_\zeta=2$，
+$\dim W_{\zeta^2}=3$ とする。
+四次障害は一次元空間
+\[
+       (W_\zeta/\C U)\otimes(L^*)^{\otimes4}
+\]
+に値を持つ。この一つのスカラーが非零なら，共通固定環は正確に
+\begin{equation}\label{eq:ku-null-length-five}
+                \C[[a,b]]/(ab,b^2,a^4)
+\end{equation}
+であり，長さは五，Hilbert関数は $(1,2,1,1)$ である。
+スカラーが零なら，長さ五・六は起こらず，
+六次以降の方程式による判定が必要である。
+
+正規化した枝上の残る方程式は，一つの
+$a^4v(a^6)$，三つの $a^6w_j(a^6)$，
+三つの $a^8z_j(a^6)$ として書ける。
+ここで三つの指標一成分の一つが $A(a)$ である。
+\end{corollary}
+
+\begin{proof}
+四次の純 $a$ 項は $W_\zeta$ に入り，$W_1$ の $V$ 方向には入らない。
+従って四次障害非零なら，命題\ref{prop:ku-null-fourth-obstruction}の第一の場合に限られる。
+成分数は，$W_\zeta$ の二成分のうち一つを $f$ に用い，
+残りを枝へ制限したものである。
+\end{proof}
+
+\begin{remark}[四次が消えた後の六次判定]
+\label{rem:ku-null-sixth-obstruction}
+四次障害が零の場合，$\eta_4(1,0)=cU$ と書ける。
+$T_{31}=[a^3b]\eta_4$，$T_6=[a^6]\eta_6$ と置くと，
+枝の最初の補正は $b=-ca^3+O(a^9)$ であり，枝上の六次ベクトルは
+\begin{equation}\label{eq:ku-null-sixth-obstruction}
+                    T_6-cT_{31}+c^2V\in W_1
+\end{equation}
+となる。これは単なる直線上の $T_6$ とは異なる。
+このベクトルの $W_1/\C V$ への像が非零なら長さは七，
+$\C V$ の非零元なら長さは八である。
+全て零なら，有限長であれば長さは九以上である。
+これらは式\eqref{eq:ku-null-cyclic-coefficients}における最初の係数と
+定理\ref{thm:ku-null-even-normal-forms}から従う。
+\end{remark}
+
+\subsection{短い曲面への適用と未決定の高次情報}
+
+系\ref{cor:ku-actual-degree-one-null-direction}の短い曲面
+\[
+ F=z^2/2+y^3/3+A(x,u)y+B(x,u),\quad
+ A=x^3u-21u^4,\quad B=x^6/60-7x^3u^3+42u^6
+\]
+を固定する。
+この曲面は $x\mapsto\zeta x$ を保つ。
+係数のtransportを $F'(x,u,y,z)=F(\zeta^{-1}x,u,y,z)$ とする規約では，
+Poisson方向 $a\partial_x+b\partial_u$ は $(a,b)\mapsto(\zeta a,b)$ と変わる。
+反標準二次差のtarget $W=H^1(X,T_X)$ は，既存の十二行四列表現
+\[
+ W=\frac{y\operatorname{Sym}^4\langle x,u\rangle
+                  \oplus\operatorname{Sym}^6\langle x,u\rangle}
+ {\{v(A)y+v(B):v\in\mathfrak{gl}_2\}}
+\]
+である。次の命題は，全係数Hessian公式をこの一点で正確に簡約したものである。
+
+\begin{proposition}[短い零方向の二次階数と指標]
+\label{prop:ku-short-null-quadratic-rank}
+上の曲面で $D=a\partial_x+b\partial_u$ とすると，
+\[
+ \delta_{2,X}(D,D)=ab\,U+b^2V
+\]
+であり，$U,V$ は一次独立である。
+従って二次イデアルは $(ab,b^2)$，二次写像の核は $\C(\partial_x)^2$ である。
+指標分解は
+\[
+ \dim W_1=3,\qquad \dim W_\zeta=2,\qquad
+ \dim W_{\zeta^2}=3,\qquad U\in W_\zeta,\quad V\in W_1
+\]
+となる。$W_\zeta$ の代表元を
+$c_1x^2u^4+c_2x^5u+c_3yx^2u^2$ と書くと，
+\begin{equation}\label{eq:ku-short-null-fourth-functional}
+                    \Lambda=2c_1-210c_2+21c_3
+\end{equation}
+はJacobian商へ降り，その核は $\C U$ である。
+\end{proposition}
+
+\begin{proof}
+定理\ref{thm:ku-surface-hessian-formula}を偏極すると，代表元は
+\begin{align*}
+ U&=\frac{189}{2}u^4x^2-\frac{63}{2}u^2x^2y-\frac94ux^5,\\
+ V&=-2205u^6+315u^4y+84u^3x^3
+                -\frac{21}{2}ux^3y-\frac18x^6.
+\end{align*}
+$a^2$ の係数は $xF_u/8$ なのでJacobian商で零である。
+指標 $\zeta$ の唯一のJacobian関係は
+\[
+ uF_x=3x^2u^2y+\frac1{10}x^5u-21x^2u^4
+\]
+であり，
+\[
+ U+\frac{21}{2}uF_x=-\frac65(x^5u+105x^2u^4)\ne0
+                     \quad\text{in }W_\zeta.
+\]
+最後の非消滅は，右辺が $y$ を含まず非零である一方，
+$uF_x$ の $yx^2u^2$ 係数が非零であることから従う。
+指標一では，行を $(x^6,yu^4,yx^3u)$，
+列を $(xF_x,uF_u,V)$ とする小行列が
+\[
+ \begin{pmatrix}
+  1/10&0&-1/8\\
+  0&-84&315\\
+  3&1&-21/2
+ \end{pmatrix}
+ \quad\text{であり，行列式は }\frac{126}{5}\ne0
+\]
+となる。従って $V$ も非零である。
+異なる指標に属することから $U,V$ は一次独立となる。
+
+分子の指標 $1,\zeta,\zeta^2$ の次元は $(5,3,4)$ である。
+対角導分二つは指標一で独立であり，二つの非零な関係
+$uF_x,xF_u$ はそれぞれ指標 $\zeta,\zeta^2$ に属する。
+従って関係行列は階数四で，商の次元は $(3,2,3)$ となる。
+式\eqref{eq:ku-short-null-fourth-functional}は $uF_x$ と $U$ の双方を消し，
+分子上で非零である。$W_\zeta$ は二次元なので，その核はちょうど $\C U$ である。
+\end{proof}
+
+有限群 $\langle\tau,\sigma\rangle$ に関してsourceとtargetの形式パラメータを平均化すれば，
+命題\ref{prop:surface-ku-parity}の偶性と上の三次巡回作用を同時に線型化できる。
+従って前命題と系\ref{cor:ku-short-null-cyclic-normal-forms}を実際の比較写像へ適用できる。
+その四次障害は $\Lambda(\eta_4(1,0))$ という一つのスカラーである。
+その値が非零なら式\eqref{eq:ku-null-length-five}の厳密な長さ五を得るが，
+本節ではこのスカラー自体を計算していない。
+
+\begin{proposition}[既存の形式構造だけでは全高次消滅は従わない]
+\label{prop:ku-null-symmetry-insufficiency}
+式\eqref{eq:ku-null-quadratic-model}，偶性，上記の $\mu_3$ 作用，
+および古典基底への滑らかな形式retractionという条件は，
+長さ五，長さ八，非定数の形式固定曲線のいずれとも両立する。
+従って，これらの条件だけから短い例の全高次消滅を導くことはできない。
+\end{proposition}
+
+\begin{proof}
+$E\in W_\zeta\setminus\C U$ を選ぶ。
+次の三つの形式写像を考える：
+\[
+ \eta^{(5)}=abU+b^2V+a^4E,\qquad
+ \eta^{(8)}=abU+(b^2+a^6)V,\qquad
+ \eta^{(\infty)}=abU+b^2V.
+\]
+全て同じ二次部分を持ち，偶かつ $\mu_3$-同変である。
+固定環はそれぞれ $A_2$，$B_3$，$A_\infty$ となる。
+さらに形式空間 $\widehat W_0\times\operatorname{Spf}\C[[a,b]]$ 上で
+\[
+ \operatorname{sh}(t,a,b)=t,\qquad
+ \rho(t,a,b)=t+\eta^{(j)}(a,b)
+\]
+と定めれば，両射は零切断上で恒等で，同じ微分を持ち，形式的に滑らかである。
+この構成は，現在用いている形式構造からの論理的帰結の限界を示すものである。
+これら三つの模型が実際の非可換del Pezzo圏として全て実現すると主張してはいない。
+\end{proof}
+
+内在的Bertini周期の形式局所Torelliは，得られた古典companionの差を検出する。
+しかし，それ自体はこの四次スカラーや枝上の六次以降の係数を計算しない。
+従って実際の短い例については，正規化した高次の乗法・shadow，または
+内在的周期の高次jetのいずれかを追加して，まず四次障害を決める必要がある。
+
+\subsection{実際のKu固定族からの四次障害の抽出}
+
+式\eqref{eq:ku-short-null-fourth-functional}の $\Lambda$ を全 $J_{F,6}$ 上へ延長するには，
+代表元を $z=0,y^2=-A$ で簡約し，同じ三単項式の係数を取ればよい。
+他の指標のJacobian関係はこの抽出に寄与しない。
+
+真のKu固定族のshadowを三次まで自明化できたとき，
+式\eqref{eq:ku-fourth-shadow-gauge-correction}の代表元を $\mathcal G_4$ とすると，
+補正を許した同時固定曲線の四次障害は
+\begin{equation}\label{eq:ku-short-null-extract-fourth-obstruction}
+                         -\Lambda(\mathcal G_4)
+\end{equation}
+で与えられる。負号は $\delta=\rho_{\mathrm{Ku}}-\operatorname{sh}$ の規約による。
+この値を計算する前提は，真のshadowとの上記の精度比較，
+および $f_1,g_2,g_3$ のJacobian自明性である。
+
+このスカラーがKu固定座標の選び方に依存しない理由も説明できる。
+shadowを古典座標 $t$ とし，偶Poisson座標 $p$ で
+$\rho=t+\delta_2(t;p,p)+\delta_4(t;p)+O(p^6)$ と書く。
+Ku固定arc上でshadowを三次まで自明化した後は $t=O(h^4)$ なので，
+$t$ に対する二次項の係数変化は四次項へ寄与しない。
+一次方向を $\pi=\partial_x$ とするarcの二次係数の $\partial_u$ 成分は，
+三次で現れる $U$ が非零であることから零でなければならない。
+一次方向に平行な二次補正は $\delta_2(\pi,\pi)=0$ により寄与しない。
+三次の方向補正が四次項へ与える差は $\C U$ に入り，$\Lambda$ が消す。
+従って式\eqref{eq:ku-short-null-extract-fourth-obstruction}は，
+shadow固定の直線における四次値を $\C U$ で割った障害と一致する。
+gluing座標の直線とshadow固定Poisson座標の直線そのものを同一視してはいない。
+
+\begin{remark}[実係数を得るために残る入力]
+本節と第\ref{subsec:ku-fourth-shadow-extraction}節は四次障害を一つの線型汎関数へ還元し，
+必要な生成元の精度と可換座標補正式を与える。実際の $\mathcal G_4$，従って
+式\eqref{eq:ku-short-null-extract-fourth-obstruction}の値はまだ計算していない。
+
+既存AKO checkerの反復縮約は $\C[h]/(h^5)$ に拡張できるが，
+この特定曲面の標識付きblow-downと $Q$ の明示が最初の入力である。
+一般の有理点配置から得た較正曲面を，この零方向曲面の代用にはできない。
+重み付き表示から $(-1)$-曲線を求める一つの有限手順は，
+$y=q_2(x,u)$，$z=q_3(x,u)$ を代入して七つの係数方程式を解くことである。
+その中から相互に交わらない八本を選び，三次式の平面表示と
+Poisson方向 $Q$ の尺度を回収する必要がある。
+
+一次方向が $Q$ のKu固定形式rayに対しては
+\[
+ P(h)=\Psi^{-1}(hQ/6)
+       =\frac h6Q-\frac{h^3}{1296}\det\operatorname{Hess}(Q)+O(h^5)
+\]
+を入力する。四次には $C+(h/6)\operatorname{Hess}(Q)$ だけでは足りない。
+低重みの交換子関係を三次まで比較して非可換生成元を二次まで正規化し，
+関係次数六までの積を四次まで得れば，本節の式が適用できる。
+三次類が非零なら，先に入力arcの二次補正を解く。
+これらの入力・正規化・四次核の計算は，今回のスカラー汎関数の検算には含めない。
+\end{remark}

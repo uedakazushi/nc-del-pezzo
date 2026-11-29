@@ -237,3 +237,116 @@ Hessian sliceの係数をそのままPoisson方向と同一視してはいけな
 入力する中心式は定理\ref{thm:explicit-finite-pbw-casimir}の
 式\eqref{eq:finite-casimir-explicit}の特殊化である。
 これらの検査例を，一般Ku固定族のshadow計算の完了とは扱わない。
+
+\subsection{四次shadowの回収に必要な精度と座標補正}
+\label{subsec:ku-fourth-shadow-extraction}
+
+二次差が零となる方向の次の障害を調べるには，
+対称化核の四次jetと，その前に行う非可換生成元の正規化を区別する必要がある。
+次の精度補題により，四次jetのために生成元の四次補正まで一意に決める必要はない。
+
+\begin{lemma}[生成元の一致精度と対称化の比較]
+\label{lem:ku-symmetrization-precision-shift}
+$r\ge1$，$R=\C[h]/(h^{r+2})$ とし，$B$ を $R$-代数，
+$B/hB$ を可換とする。元 $X_1,\ldots,X_N$ と可換多項式 $f_i,g_i$ に対し
+\[
+ Y_i=X_i+h^r\operatorname{Sym}_X(f_i)
+                  +h^{r+1}\operatorname{Sym}_X(g_i),\qquad
+ \phi_i=x_i+h^r f_i+h^{r+1}g_i
+\]
+と置く。このとき任意の $P\in R[x_1,\ldots,x_N]$ に対して
+\[
+ \operatorname{Sym}_Y(P)=\operatorname{Sym}_X(P\circ\phi)
+ \quad\text{in }B
+\]
+である。重みを保つ代入についても同じ主張が成り立つ。
+\end{lemma}
+\begin{proof}
+$[B,B]\subset hB$ より，Jordan積の結合子
+\[
+ (a\circ b)\circ c-a\circ(b\circ c)
+                =\tfrac14[b,[a,c]]
+\]
+は $h^2B$ に入る。従って，一つの多項式を一因子として外側を完全対称化する操作と，
+内部の全単語を一度に完全対称化する操作の差は $h^2B$ に入る。
+$h^r f_i$ を一つ含む項では，この差は $h^{r+2}B=0$ となる。
+$h^{r+1}g_i$ の項でも同様である。
+
+$r\ge2$ なら補正を二つ以上含む項は $h^{2r}B\subset h^{r+2}B$ に入り零となる。
+$r=1$ では補正を二つ含む項に $h^2$ が掛かるので，
+可換特殊ファイバーでの代入公式だけで両辺が一致する。
+補正を三つ以上含む項はこの場合も零である。
+補正のない項は同じ語の平均であり，これで全項を比較した。
+\end{proof}
+
+\begin{corollary}[四次に必要な非可換正規化は二次まで]
+\label{cor:ku-fourth-shadow-generator-precision}
+$R=\C[h]/(h^5)$ とし，反標準環の生成元 $Y_i$ が，
+真の中心商正規形の生成元 $X_i$ と $h^3B$ を法として一致すると仮定する。
+このとき $Y_i$ の $h^3,h^4$ 係数は任意に選んでよく，
+完全対称化核が定める可換超曲面変形は，実際のshadowと
+特殊ファイバーで恒等な座標変更・方程式の単元倍のもとで同型である。
+\end{corollary}
+\begin{proof}
+生成元の重みは関係次数より小さいため，その次数では対称化は古典点で同型であり，
+有限自由性により $R$ 上でも同型である。
+従って $Y_i-X_i$ は前補題の $r=3$ の形に表せる。
+重み $e$ の対称化核が階数一であることを用い，
+命題\ref{prop:ku-shadow-classical-normalization-suffices}と同じ議論を適用する。
+\end{proof}
+
+この系は，古典還元だけが正規化された任意の生成元に適用する主張ではない。
+$h,h^2$ 係数の非可換正規化は依然として必要である。
+特に交換子関係の先頭に $h$ が掛かる場合，生成元の $h^2$ 補正の認識には
+通常 $h^3$ 係数までの交換子の比較が必要になる。
+
+\begin{lemma}[可換な四次jetの逐次自明化]
+\label{lem:ku-higher-shadow-jet-trivialization}
+$F$ を正の変数重みに関する重み $e$ の斉次方程式とし，真のshadow，または前系でそれと比較された核を
+\[
+ F_h=F+hf_1+h^2f_2+h^3f_3+h^4f_4\pmod{h^5}
+\]
+と書く。重み零の多項式導分 $v_1$ を $v_1F=f_1$ となるように選び，
+\[
+ \begin{split}
+ g_2&=f_2-\tfrac12v_1(f_1),\\
+ g_3&=f_3-v_1(f_2)+\tfrac13v_1^2(f_1)
+ \end{split}
+\]
+と置く。さらに $g_2,g_3$ がJacobian像に属すると仮定し，
+$v_2F=g_2$，$v_3F=g_3$ を満たす重み零の導分を選ぶ。
+三次まで自明化した後の四次変形類は
+\begin{equation}\label{eq:ku-fourth-shadow-gauge-correction}
+ \left[
+ f_4-v_1(f_3)+\tfrac12v_1^2(f_2)-\tfrac18v_1^3(f_1)
+                        -\tfrac12v_2(g_2)
+ \right]\in J_{F,e}
+\end{equation}
+である。$v_3$ はこの四次係数に寄与しない。
+\end{lemma}
+\begin{proof}
+まず $\exp(-hv_1)$ を方程式へ作用させる。
+一次項は零，二次・三次項はそれぞれ $g_2,g_3$ となり，四次項は
+\[
+ G_4=f_4-v_1(f_3)+\tfrac12v_1^2(f_2)-\tfrac18v_1^3(f_1)
+\]
+である。ここでは $v_1F=f_1$ を使い，
+$-v_1^3(f_1)/6+v_1^4F/24=-v_1^3(f_1)/8$ とまとめた。
+次に $\exp(-h^2v_2)$ を作用させると，二次項は零となり，
+四次項は
+\[
+ G_4-v_2(g_2)+\tfrac12v_2^2F=G_4-\tfrac12v_2(g_2)
+\]
+となる。一次項が既に零なので，$\exp(-h^3v_3)$ による三次項の消去は
+四次項を変えない。最後の四次座標変更による差はJacobian像であり，表示した類を得る。
+
+方程式の単元倍も許してよい。重み付きEuler導分
+$E=\sum_i w_i x_i\partial_{x_i}$ は $E(F)=eF$ を満たす。
+従って各段階のスカラー倍 $cF$ は $(c/e)E$ の像として吸収できる。
+この議論は方程式の単元規格化も含む。低次自明化の選択の独立性は次のように分かる。
+正重みを保つ多項式座標変換と方程式のスカラー倍は有限型代数群をなし，
+$F$ の安定化群は標数零で滑らかである。
+二つの三次自明化の合成は $\bmod h^4$ でこの安定化群の点なので，
+それを $\bmod h^5$ へ持ち上げて取り除けば，残る相違は四次の座標補正と単元倍である。
+その差はJacobian像に入る。従って最初の四次類は低次自明化の選択で変わらない。
+\end{proof}

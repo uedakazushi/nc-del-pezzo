@@ -7,6 +7,8 @@ verify:
 	python3 computations/verify_surface_kuznetsov.py
 	python3 computations/verify_kuznetsov_quadratic_symmetry.py
 	python3 computations/verify_kuznetsov_multicyclic.py
+	python3 computations/verify_kuznetsov_fermat_plucker.py
+	python3 computations/verify_kuznetsov_null_obstruction.py
 	python3 computations/verify_degree_one_period_quadratic.py
 	python3 computations/verify_degree_one_period_fibres.py
 	python3 computations/verify_degree_two_period.py

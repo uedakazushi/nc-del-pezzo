@@ -11,8 +11,9 @@
 実際の $\delta_2$ との同定には，命題\ref{prop:ku-d1-polynomial-classification}の
 多項式延長仮定が引き続き必要である。
 候補の一般階数は $s$ によらず最大である一方，
-$s\ne-7/8$ の全ての値で滑らかな曲面上の零方向を構成できる。
-例外値 $s=-7/8$ については，本節では零方向の存在も不存在も結論しない。
+\emph{全ての} $s$ に対して滑らかな曲面上の零方向を構成できる。
+以下の二つの有理係数族に，$s=-7/8$ に対する
+$\mathbb Q(\sqrt5)$ 上の明示例を加えることで，全ての値を覆う。
 
 \subsection{補正係数によらない一般階数}
 
@@ -183,11 +184,114 @@ $V(A_t)=0$ かつ $V(B_t)$ がその六次式に等しい必要がある。
 前命題で $t=7$，従って $s=0$ とすればよい。
 \end{proof}
 
-\subsection{一つの値を除く全ての補正係数}
+\subsection{残る係数 $s=-7/8$ の滑らかな零方向}
 
-\begin{theorem}[ほぼ全ての候補に対する滑らかな零方向]
+\begin{proposition}[二次体上の滑らかな零方向]
+\label{prop:ku-d1-exceptional-smooth-null}
+$K=\mathbb Q(r)$，$50000r^2+500r+1=0$ と置く。
+すなわち $r=(-5\pm\sqrt5)/1000$ である。
+\begin{equation}\label{eq:ku-d1-exceptional-null-model}
+ \begin{split}
+ A={}&r x^4+\left(6r+\frac2{125}\right)x^2u^2
+                 -\frac{3r}{5}u^4,\\
+ B={}&\left(\frac{2r}{5}+\frac1{1250}\right)x^5u
+      +\left(\frac{4r}{5}+\frac1{375}\right)x^3u^3
+      -\left(\frac{198r}{125}+\frac{27}{6250}\right)xu^5,\\
+ X_r&:\quad z^2/2+y^3/3+Ay+B=0
+ \end{split}
+\end{equation}
+とする。$K$ のどちらの複素埋込みに対しても $X_r$ は滑らかな次数1 del Pezzo曲面であり，
+非零のPoisson方向 $D=\partial_x$ に対して
+\[
+                  T_{-7/8,X_r}(D)=0,
+                  \qquad \mathcal R_{1,X_r}(D)\ne0
+\]
+となる。従ってこの同じ曲面と方向で $T_{s,X_r}(D)=0$ となるのは
+$s=-7/8$ の場合に限る。
+\end{proposition}
+\begin{proof}
+$V=u\partial_x+x\partial_u$ と置く。
+$50000r^2+500r+1=0$ を使った係数比較により
+\begin{equation}\label{eq:ku-d1-exceptional-null-syzygy}
+                 2B_{xx}=V(A),\qquad
+                 -30AA_{xx}+20A_x^2=V(B)
+\end{equation}
+となる。$y^2=-A$ による簡約後の $8T_{-7/8}(\partial_x)$ は
+\[
+                  2yB_{xx}-30AA_{xx}+20A_x^2
+                    =yV(A)+V(B)=V(f)
+\]
+なので，式\eqref{eq:ku-d1-reduced-jacobian}の商で零である。
+
+滑らかさを有限体の証明書で確認する。
+$\Delta(x)=4A(x,1)^3+9B(x,1)^2$ とする。
+係数は $\mathbb Z[1/2,1/3,1/5,r]$ に属し，
+$\mathbb F_{11}$ への $r\mapsto1$ という還元が定まる。
+実際，$50000+500+1$ は11で割り切れる。
+この還元により
+\[
+ \begin{split}
+ \overline A&=x^4+x^2-5,\\
+ \overline B&=4x^5+4x^3+3x,\\
+ \overline\Delta&=4x^{12}+2x^{10}-2x^8+2x^6+5x^4-4x^2-5
+ \end{split}
+\]
+となる。次の多項式は $\mathbb F_{11}[x]$ で
+$U\overline\Delta+W\overline\Delta'=1$ を満たす：
+\begin{equation}\label{eq:ku-d1-exceptional-null-bezout}
+ \begin{split}
+ U={}&5x^{10}+2x^8-4x^6+x^4+3x^2+2,\\
+ W={}&-5x^{11}+4x^9+4x^7+5x^5+5x^3+4x.
+ \end{split}
+\end{equation}
+最高次係数4も非零なので，$\Delta$ の次数は12であり，
+$\operatorname{Res}_x(\Delta,\Delta')$ は $K$ で非零である。
+従って $\Delta$ は $K$ 上平方因子を持たず，
+非零のresultantはどちらの複素埋込みでも非零のままである。
+
+$u=1$ 上の特異点では $z=0$ と $f=f_y=f_x=0$ が必要であり，
+これらから $\Delta=\Delta'=0$ が従うので矛盾する。
+$u=0$ における斉次判別式の値は
+\[
+             4A(x,0)^3+9B(x,0)^2
+             =4r^3x^{12}
+             =\frac{400r+1}{1250000}x^{12}
+\]
+であり，$x\ne0$ なら非零である。
+ここでは $r\ne0$ とその二次方程式を使った。
+従って無限遠にも特異点はない。
+$x=u=0$ では $f_y=y^2$ と $F_z=z$ が同時に零になるのは錐の原点だけであり，
+$X_r$ は重み付き射影空間の二つの特異点も避ける。
+これで両埋込みにおける滑らかさが従い，重み付き随伴公式により
+$-K_{X_r}=\OO_{X_r}(1)$，$K_{X_r}^2=1$ である。
+
+最後に $\mathcal R_1$ の非消滅を示す。
+その純六次代表元は
+\begin{equation}\label{eq:ku-d1-exceptional-hidden-covariant}
+ 4AA_{xx}-3A_x^2
+ =-\frac{u^2}{15625}
+ \bigl((5500r+15)x^4-(15000r+38)x^2u^2-(3300r+9)u^4\bigr).
+\end{equation}
+これは $r$ が無理数なので非零である。
+$a=6r+2/125$，$c=-3r/5$ と書く。
+線型場 $W\mapsto W(A)$ の，場の基底
+$x\partial_x,u\partial_x,x\partial_u,u\partial_u$ と
+係数 $x^4,x^3u,xu^3,u^4$ に対する小行列式は
+\[
+        64rc(4rc-a^2)
+        =-\frac{24(4000r+11)}{244140625}\ne0
+\]
+である。よって $W(A)=0$ なら $W=0$ となる。
+式\eqref{eq:ku-d1-reduced-jacobian}より，非零の純六次式
+\eqref{eq:ku-d1-exceptional-hidden-covariant}はJacobian商で消えない。
+$T_s=T_{-7/8}+(s+7/8)\mathcal R_1$ から最後の主張も従う。
+\end{proof}
+
+\subsection{全ての補正係数に対する零方向}
+
+\begin{theorem}[全ての候補に対する滑らかな零方向]
 \label{thm:ku-d1-candidate-smooth-null}
-任意の $s\in\C\setminus\{-7/8\}$ に対して，
+任意の $s\in\C$ に対して，
 滑らかな次数1 del Pezzo曲面 $X$ と非零の $D\in H^0(X,-K_X)$ が存在し，
 \[
                              T_{s,X}(D)=0
@@ -256,22 +360,28 @@ $U\overline P+W\overline P'=1$ の証明書は
 $u=0$ での唯一の候補は $y=z=0,x\ne0$ だが，
 そこで $F_u=-x^5/20\ne0$ となる。
 従って三つの曲面も滑らかであり，全ての $s\ne-7/8$ を覆う。
+残る $s=-7/8$ は命題\ref{prop:ku-d1-exceptional-smooth-null}で得られる。
 \end{proof}
 
-\begin{remark}[残る値と実際の二次差]
+\begin{remark}[全候補の零方向と実際の二次差]
 \label{rem:ku-d1-exceptional-coefficient-scope}
-本節の二つの零方向族は $s=-7/8$ で特異になる。
-この事実だけから，$T_{-7/8}$ が全滑らか点で全非零方向に非零であるとは言えない。
-また，その性質は実際の $\delta_2$ についても未証明であり，
-既存の結果はFermatを含む稠密開上の非消滅である。
-仮に多項式延長と全滑らか点・全非零方向の非消滅を両方証明できれば，
-前定理により係数は $s=-7/8$ に限られる。
-これは二つの追加仮定を置いた帰結であり，現時点での係数決定ではない。
+全ての候補に滑らかな零方向があるため，
+全滑らか点・全非零方向での非消滅を満たす定数 $s$ は存在しない。
+従って実際の $\delta_2$ が共変多項式へ延長するなら，
+どこかの滑らかな次数1曲面には非零の二次零方向が存在する。
+逆に実際の $\delta_2$ について全滑らか点・全非零方向での非消滅が成立するなら，
+その普遍Jacobian加群への多項式延長は存在しない。
+いずれも条件付きの含意であり，実際の係数や延長の存在を決定したものではない。
+Fermatを含む稠密開上の既存の非消滅とは矛盾しない。
+また二次零方向だけから，高次まで続くKu・shadow同時固定変形の存在は従わない。
 
 系\ref{cor:ku-d1-short-hessian-null}の短い曲面で実際の内在的周期を二次まで計算すれば，
 多項式延長の下では $\delta_2(\partial_x,\partial_x)=s\mathcal R_1(\partial_x)$
 の係数を一回の計算で判別できる。
 候補の一般階数と零方向の証明書は
 \path{computations/verify_degree_one_candidate_geometry.py}で再現する。
+$s=-7/8$ の二次体演算・B\'ezout証明書・Jacobian非消滅の検証は，独立した
+\path{computations/verify_degree_one_exceptional_null.py}で再現する。
 これは非可換乗法や実際の周期を計算するコードではない。
+本節の候補の幾何に関する優先権の包括的確認は未了である。
 \end{remark}

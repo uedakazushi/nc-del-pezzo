@@ -1,6 +1,6 @@
 # 再現手順と検証範囲
 
-2026-11-21（JST） / v0.21
+2026-11-29（JST） / v0.22
 
 ## 組版
 
@@ -37,6 +37,10 @@ python3 computations/verify_degree_one_hessian_counterexample.py
 python3 computations/verify_degree_two_nodal_extension.py
 python3 computations/verify_degree_one_candidate_geometry.py
 python3 computations/verify_kuznetsov_gluing_normal_form.py
+python3 computations/verify_degree_one_exceptional_null.py
+python3 computations/verify_kuznetsov_gluing_poisson_scale.py
+python3 computations/verify_kuznetsov_orbit_compute.py --full
+python3 computations/extract_shadow_jet.py --self-check
 python3 computations/verify_formal_geometry.py
 python3 computations/verify_finite_families.py
 python3 computations/verify_cubic_top.py
@@ -83,27 +87,26 @@ Python 3の標準ライブラリのみを使用する。`n=2,...,8` と両次数
 
 ## 検証の状態
 
-現行v0.21では、Ku固定の全通常Artin Abel変形の有限行列正規形、有限Poisson群の構造と補正方向の奇数周期による不検出、d2の普遍Jacobian加群の反射性・一般節点での延長判定・単純極の曖昧さ、d1の全候補の一般階数3・s≠−7/8の滑らかな零方向を本文へ記述し、内部で独立に論理点検した。一般節点判定は実際の極消滅の証明ではなく、d1の実際の一般階数3・一般交わり長さ3は多項式延長の仮定付きである。AKOの既知模型と条件付きheart、Lowen–Van den Berghの自然HH比較、Baranovsky・Tabuada–Van den Berghの固定点公式、Sheridan・Tuの接続比較、Poonen–Stoll arXiv v1とStacks 0AVBの適用条件を確認した。形式証明器・外部査読・包括的新規性確認は実施していない。
+現行v0.22では、反標準一次部分B₁≅T_PZ_p・全次数の有限乗法複体、幾何学的Poisson方向の係数6、生成元の二次補正、正規形生成元からのshadow回収と二次座標補正、d1のs=−7/8の滑らかな零方向を本文へ統合した。これらの新しい証明は内部で独立に点検した。相対解消と体上の絶対大域次元、Aᵉ双対とR双対、右加群積とword順序の違いを確認した。AKOの三頂点・tail、Lowen–Van den Berghの自然比較、Kellerの逆双対化・逆Serre・tensor構成は一次資料で照合した。
 
-新しい有限証明書3本はPython 3標準ライブラリのみで実行する。
+新しい4本と必要な既存依存を実行し、次の範囲で成功した。再現資産はPython 3標準ライブラリだけを使用する。
 
-- `verify_degree_two_nodal_extension.py`：節点証人のJacobian小行列式1024、Hessian評価4、C(F_N+t x₂⁴)=40960(21t−1)、I₃=(39t+7)/6、零weightの有限候補と冪零Jordan型の核を厳密検算する。
-- `verify_degree_one_candidate_geometry.py`：二つの族の普遍syzygy、短い族の剰余とresultant、三つの例外値に対する法11Bézout、既存の長い例との一致、一般階数3の小行列式8100を厳密検算する。
-- `verify_kuznetsov_gluing_normal_form.py`：9変数の普遍行列式、三次Eulerの10基底、27×18 gauge微分の階数17、Hessian補空間を加えた階数27、規格化Jacobianの行列式−181398528、一般7・8点配置の評価階数、tail左右核のh² jetを検算する。
+| 計算 | 実行・確認した内容 |
+|---|---|
+| `verify_degree_one_exceptional_null.py` | Q(r), 50000r²+500r+1=0上の二つのsyzygy、無限遠判別式、法11Bézout、GL₂微分の小行列式、R₁非零性。両複素埋め込みの滑らかさは本文のresultantの議論を用いる |
+| `verify_kuznetsov_gluing_poisson_scale.py` | 三次形式10基底×3mutation関係、3chart×10基底のLaurent恒等式、方向Q/6、核・余核の係数6。有理数上の一次恒等式 |
+| `verify_kuznetsov_orbit_compute.py --full` | Q[h]/h³上のB₁全cocycle・全d²と、d2の9個・d1の4個の全順序積の閉性。F_1000003[h]/h³上のC₂全d²、特殊ファイバーのH⁰次元7・4、他cohomology消滅、古典乗法階数6・3、一次交換子階数1・0と選択方向の一次中心性 |
+| `extract_shadow_jet.py --self-check` | 既知PBW中心商二例の22×23／21×22の対称化行列から、中心記号のh²までを厳密回収。h依存の標的基底変更にも不変 |
+| `verify_degree_one_candidate_geometry.py` | 既存二族の普遍syzygy、平滑性除外値、補完3例、一般階数3の小行列式8100。全s定理は新しい二次体の例と組み合わせる |
+| `verify_finite_families.py` | 回収ベンチマークの依存となる全係数PBW overlapとCasimir中心式、両重み・停止性を有理係数多項式環で再検算 |
 
-これら3本は最終統合後にも再実行し、全て成功した。d1のsyzygy・平滑性例外・補完3点の判別式とBézoutについては別のSymPyによる独立点検も成功した。実際の反標準乗法・NC周期・δ₂の一般値を計算したという主張ではない。既存helpersをimportするため関連コードを同じcomputations/に保つ。
+orbitの後半の有限体計算を標数零の二次乗法係数の出力へ読み替えない。一般Ku固定族の関係次数4・6の乗法と生成元の正規化、実際のδ₂の全係数公式・多項式延長・d1の係数sは未完である。二次の零方向から高次の同時固定変形の存在も結論しない。新しい全s定理が実際のδ₂の零方向を与えるのは、多項式延長を仮定した場合である。
 
-既存の候補計算2本 `verify_degree_two_hessian_rigidity.py`、`verify_degree_one_hessian_counterexample.py` は新コードからimportされ、その証明書も再実行された。Klein階数6、Fermat階数3、catalecticant、d1の長い有理例・共変式分類の検証を保持する。再現資産自体にSymPy依存はない。
+orbit checkerは `verify_kuznetsov_gluing_normal_form.py`、点配置の `verify_surface_kuznetsov.py` などの既存helpersをimportする。配置の一般位置、普遍行列式・slice階数・tail jetの関連証明書もこの実行で再検算される。shadow抽出CLIは、三つのN×(N+1)行列をキー `matrices`、z²列の0始まり番号を `z2_column` とするJSONを受け取り、z²係数1/2の核の三つの係数列を返す。一般の入力行列を自動で生成する機能とは区別する。
 
-既存の同変古典復元・中央巡回分解・相対周期・Fermat全tensor・一般全枝分離の証明点検と計算成功の状態は維持する。今回、上流の全構成を再検証したとは扱わない。
+**組版の確認状態：** 現行ソースの全体組版と新規頁の画像確認を実施中。現在の環境ではLuaLaTeX format・和文依存の整備が必要だったため、前版292頁の成功記録を今回の成功と扱わない。完了した検証結果でこの段落を置き換える。VS Code UI・SyncTeXクリック・形式証明器・人間の通読・外部査読・包括的新規性調査は今回実施していない。
 
-周期・対称性に関する既存計算4本はPython 3標準ライブラリの整数・有理数演算で再現する。`verify_kuznetsov_quadratic_symmetry.py` は自然なPoisson線型化、有限群指標、二次テンソルの不変直線を検算する。`verify_degree_one_period_quadratic.py` は全α,β係数について、point四次式・I,J・特殊ファイバーの標識を保つMöbius変換・shadowのdepression・二次Hessian差を検算する。`verify_degree_one_period_fibres.py` はh=1の全point不変式のk²=−αへの降下と、五次逆方程式上のj非定数性をQ上のgcdおよび法101のEuclid証明書で確認する。`verify_degree_two_period.py` は二次jet、shadow固定例のjのh²係数94640、四次逆方程式上のj非定数性をQ上と法101で確認する。計算に使う既存の多項式演算をimportするため、関連ファイルを同じcomputations/に保つ。
-
-これらは多項式・有理式と有限群表現の厳密検算であり、Morita同値・周期比較・古典Torelliを機械的に証明するものではない。五次・四次の特殊化証明書は関数体上の非降下を証明するためのもので、その特定の有限hで全対象がsmooth proper開に入るとは主張しない。一般ファイバーの全残余圏の分離には、内在的な楕円固定曲線と非対角積の整性を用いた本文の証明を別に使う。
-
-現行v0.21は `latexmk -g -norc -r .latexmkrc papers/nc-del-pezzo.tex` により292頁へ組版できた。使用環境はLuaHBTeX 1.18.0、LaTeX2e 2024-11-01、latexmk 4.86、luatexja 20250208.0とHaranoAji。PDFとSyncTeXはbuild/へ生成された。51個のTeXソース・594ラベル・60文献を静的検査し、重複ラベル・参照切れ・未定義文献キーはなかった。最終ログに未解決参照・引用、Overfull/Underfull box、欠落文字はなく、BibTeXの警告もない。和文italicの既存Font Infoは未定義参照とは区別する。
-
-PDFの1・2・14–16・235–239・244–254・288–292頁、計26頁を画像化して実見した。新定理・証明・行列・長い係数式・有限体証明書・引用の表示を確認した。全292頁の目視確認ではない。TeXのformat・font map・和文依存を整備した環境を用い、repo内にバイナリ依存を収録しない。VS Code UIの操作・SyncTeXクリックは未実行である。
+既存の同変古典復元、周期・Torelli、Fermat全tensor、一般全枝分離、一般節点延長判定の証明と計算資産は保持する。上流の全構成を今回再検証したとは扱わない。
 
 既存の証明点検の対象は `finite_normalization_boundary.tex` であり、一般有限正規化・最大有限locus・粗零切断の逆像、次数1の正則不変量とmonic五次模型・零切断上の五枚・形式分裂、次数2のtrace不変量・接線素因子・符号二次体からの欠落分岐点を内部で独立に点検した。接線因子から古典係数空間への優勢性と、余接加群の支持の有限像によって全零切断へ結論を延ばす段階も確認した。正規化と粗射の基底変更を無条件に交換できない反例を含める。最高活性二係数商の形式模型1+3は研究ノートで証明し、全モジュライへの移送は未証明と区別した。Stacksの正規化・Zariski主定理・DVR特殊化・Hensel持上げの一次本文と、固定PoissonDPの全商表示・一般自己同型群を照合した。
 

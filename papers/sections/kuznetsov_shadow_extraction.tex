@@ -1,0 +1,151 @@
+% !TeX root = ../nc-del-pezzo.tex
+\subsection{有限乗法表からのshadowの回収}
+\label{subsec:ku-finite-shadow-extraction}
+
+前節までの有限代数の計算と，既存のshadowを結ぶ最後の操作を明示する。
+以下の命題は，反標準環の乗法が与えられた後の線型代数を扱う。
+一般のKu固定族についてその乗法を次数4または6まで実行した，という主張ではない。
+
+\begin{proposition}[shadowを回収する単一の線型方程式]
+\label{prop:ku-shadow-single-kernel}
+$R$ を局所Artin $\C$-代数とし，
+$B=\bigoplus_{m\geq0}\Hom(F_0,S^{-m}[2m]F_0)$ を
+本稿の標識付きAbel変形の反標準環とする。
+古典ファイバーは滑らかな次数 $d=1,2$ のdel Pezzo曲面とする。
+生成元は本稿の中心商正規形へ移したものとし，それぞれの重みを
+\[
+ (1,1,2,3)\quad(d=1),\qquad (1,1,1,2)\quad(d=2)
+\]
+とする。最後の生成元を $z$ と書き，
+$e=6$ または $4$ と置く。
+重み $e$ の可換単項式を，対応する全ての語の平均によって $B_e$ へ送る
+写像を $\sigma_e$ とすると，
+\[
+\begin{array}{c|c|c|c}
+ d&e&\text{定義域の階数}&\rank_R B_e\\ \hline
+ 1&6&23&22\\
+ 2&4&22&21
+\end{array}
+\]
+であり，$\ker\sigma_e$ は階数1の直和因子である。
+その $z^2$ 係数を $1/2$ とする唯一の生成元が
+本稿の $F^{\mathrm{sh}}$ に等しい。
+従って，正規形生成元と内部次数 $e$ 以下の乗法表だけでshadowを回収できる。
+\end{proposition}
+\begin{proof}
+古典点での反標準環は，表示した重みの多項式環を
+$z^2/2+f$ で割ったものである。
+重み $e$ の単項式は，次数1の場合
+$16+6+1=23$ 個，次数2の場合 $15+6+1=22$ 個である。
+$z^2$ 以外の単項式は古典環の次数 $e$ の基底を与える。
+反標準環の各次数部分は第\ref{sec:relative-serre-artin}節の相対Serre公式，
+定理\ref{thm:artin-saturation-acm}および古典点のコホモロジー消滅により
+有限自由であり，任意Artin基底変更と可換する。
+その階数は $1+dm(m+1)/2$ である。
+
+$z^2$ 列を除いた $\sigma_e$ の正方部分行列は古典点で可逆である。
+従って $R$ 上でも可逆で，$\sigma_e$ は全射，核は階数1の直和因子となる。
+中心商正規形のambientを $A$，中心関係を $\Omega$ と書くと，
+次数 $e$ では
+\[
+ 0\longrightarrow R\Omega\longrightarrow A_e\longrightarrow B_e
+ \longrightarrow0
+\]
+である。
+ambientの完全対称化はこの次数で同型であり，
+$F^{\mathrm{sh}}=\operatorname{Sym}^{-1}\Omega$ の $z^2$ 係数は $1/2$ である。
+従って上で構成した唯一の核ベクトルに一致する。
+各対称化列は重み $e$ 以下の積だけから計算できる。
+\end{proof}
+
+\begin{remark}[生成元の正規化は省略できない]
+\label{rem:ku-shadow-normalized-generators}
+任意の生成元の持上げでも，前証明の階数と核ベクトルの一意性は成り立つ。
+しかし非線型の生成元変更に対して完全対称化が可換するとは限らないため，
+その核を直ちに既存の $F^{\mathrm{sh}}$ と呼んではいけない。
+本命題のshadowとの同定には，中心商正規形との比較を入力として使う。
+補題\ref{lem:all-graded-isom-weighted-linear}による正規形間の
+重み付き線型変更には対称化が可換する。
+有限代数からの任意のliftを使う計算では，
+この正規化の確認も計算証明書に含める必要がある。
+\end{remark}
+
+\begin{corollary}[二次までの回収に必要な三つの線型方程式]
+\label{cor:ku-shadow-kernel-jet}
+$R=\C[h]/(h^3)$ とする。
+$\sigma_e$ の行列を，$z^2$ 列を最後に並べて
+\[
+ M(h)=(A(h)\mid b(h)),\qquad
+ A(h)=A_0+hA_1+h^2A_2,\quad
+ b(h)=b_0+hb_1+h^2b_2
+\]
+と書く。
+$F^{\mathrm{sh}}$ の $z^2$ 以外の係数列を
+$a_0+ha_1+h^2a_2$ とすると，
+\begin{align}
+ A_0a_0&=-b_0/2,\label{eq:ku-shadow-jet-zero}\\
+ A_0a_1&=-A_1a_0-b_1/2,\label{eq:ku-shadow-jet-one}\\
+ A_0a_2&=-A_2a_0-A_1a_1-b_2/2.\label{eq:ku-shadow-jet-two}
+\end{align}
+従って同じ古典行列 $A_0$ に対する三回の厳密な線型方程式で十分である。
+全関係イデアルのGr\"obner基底や，全次数の反標準環は必要ない。
+\end{corollary}
+\begin{proof}
+$A(h)a(h)+b(h)/2=0$ の各係数を比較する。
+前命題により $A_0$ は可逆である。
+\end{proof}
+
+\begin{proposition}[Ku固定rayからの二次差の符号と座標補正]
+\label{prop:ku-shadow-jet-discrepancy}
+幾何学的Poisson方向 $\pi$ を一次方向とするKu固定rayを取り，
+正規化後に回収した式を
+\[
+ F_h=F+hf_1+h^2f_2\pmod{h^3}
+\]
+とする。
+重み0の多項式導分 $v$ を $f_1=v(F)$ となるように選べる。
+このとき，本稿の $\delta_2=\rho_{\rm Ku}-\operatorname{sh}$ の規約では
+\begin{equation}\label{eq:ku-shadow-extraction-discrepancy}
+ \delta_{2,X}(\pi,\pi)
+   =-\left[f_2-\frac12v(f_1)\right]\in
+       J_{F,e}.
+\end{equation}
+ここで $J_{F,e}$ は重み $e$ のJacobian商であり，変数は
+次数1で $(x,u,y,z)$，次数2で $(x_0,x_1,x_2,z)$ とする。
+右辺は $v$ の選択によらない。
+特に $f_1=0$ となる可換座標を既に取っていれば $-[f_2]$ である。
+\end{proposition}
+\begin{proof}
+Ku固定rayでは $\rho_{\rm Ku}$ は定数である。
+$\rho_{\rm Ku}$ とshadowの一次微分は一致するので，
+$f_1$ は重み $e$ のJacobianイデアルに入る。
+従って表示した重み0の導分 $v$ が存在する。
+方程式のスカラー倍も，Euler導分を用いてこの表示へ吸収できる。
+
+可換重み付き多項式環の自己同型 $\exp(-hv)$ を適用すると，
+\[
+ \exp(-hv)F_h
+ =F+h(f_1-vF)
+   +h^2\left(f_2-vf_1+\frac12v^2F\right)
+ =F+h^2\left(f_2-\frac12vf_1\right).
+\]
+これはshadowの可換方程式に対する座標変更であり，
+非可換生成元への非線型置換を対称化と交換したものではない。
+Ku側は定数なので，$\rho_{\rm Ku}-\operatorname{sh}$ の二次類はその負である。
+
+別の選択を $v+w$，$wF=0$ とすると，
+$w(f_1)=w(vF)=[w,v](F)$ はJacobianイデアルに入る。
+従って右辺の類は変わらない。
+\end{proof}
+
+この回収法は両次数で内部次数4・6までの有限計算に帰着するが，
+正規形生成元の選択と，その次数までのorbit乗法がなお必要である。
+一方向の式は幾何学的Poisson方向を固定して使う。
+Hessian sliceの係数をそのままPoisson方向と同一視してはいけない。
+全二次テンソルは，基底方向と二つの基底方向の和で計算してpolarizeすればよく，
+次数1で三ray，次数2で六rayがあれば足りる。
+計算資産 \texttt{extract\_shadow\_jet.py} は与えられた三つの行列から核を回収し，
+独立な二つのPBW中心商の乗法表で式を検査する。
+入力する中心式は定理\ref{thm:explicit-finite-pbw-casimir}の
+式\eqref{eq:finite-casimir-explicit}の特殊化である。
+これらの検査例を，一般Ku固定族のshadow計算の完了とは扱わない。

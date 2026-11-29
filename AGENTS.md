@@ -1,10 +1,10 @@
 # 研究作業指示 — 次数1・2の非可換del Pezzo多様体
 
-2026-11-21（JST） / v0.21
+2026-11-29（JST） / v0.22
 
 ## 入口と対象
 
-研究全体の入口は [research-hub](https://github.com/uedakazushi/research-hub)。該当項目を確認し、本repoでは最初に `00_research_plan.md`、続いて `research/research_notes.md` と主原稿 `papers/nc-del-pezzo.tex`、`docs/reproduction.md` を読む。GitHub `uedakazushi/nc-del-pezzo` のmainを正本とする。
+本共同研究の入口は [research-hub-okawa](https://github.com/uedakazushi/research-hub-okawa)。該当項目を確認し、本repoでは最初に `00_research_plan.md`、続いて `research/research_notes.md` と主原稿 `papers/nc-del-pezzo.tex`、`docs/reproduction.md` を読む。GitHub `uedakazushi/nc-del-pezzo` のmainを正本とする。
 
 中心目標は、次数1・2の非可換del Pezzo n-foldを一般の n≥2 で扱い、構造対象Oだけを標識したモジュライ、Poissonモジュライとの比較、既約成分の構造を研究することである。基本偏極・豊富列・通常の次数付き表示は存在条件と選択データを区別し、射には全てのO保存完全Abel同値を入れる。
 
@@ -26,7 +26,15 @@
 
 12. 曲面のKuznetsov成分は `Ku=O^perp`。既知のHochschild公式、通常Artin同値類関手の古典的復元、étale局所幾何化、Torelli入力による粗射を区別する。巡回族で非零二次差Hess/8を証明し、`rho_Ku≠sh` と一般5・4点の残余圏の全相異を得た。Kuとshadowの同時固定交わりの二次有限決定性は標識付き形式変形についての主張で、Fermatの長さ4・8を粗ファイバー長や一般次数と混同しない。内在的対合の同変周期は全古典点で変形を検出するが、一般NC表示からの周期の二次計算は未了。一般の全係数・全方向Hessian公式は未証明。多項式延長を仮定すればd2はHess/8、d1はH₁+sR₁に限るが、延長とsは未証明。d1候補の滑らかな零方向を実際のδ₂の零方向と扱わない。同変周期は係数基底に対するrelative HP、Hodge filtration、Gauss–Manin接続と特殊ファイバーの標識を全て保持する。単なるj計算や任意の反標準楕円切断をKu不変量の証明に代えない。スカラー2自己同型、古典stackへの大域的持上げ、Morita同値の大域的貼合せを自動的に除かない。n≥3の長い例外blockに曲面の結論を輸入しない。
 
-13. Ku固定ファイバーのAKO行列正規形は、選択したblow-down・体積形式と標識の下で全通常Artin Abel変形を分類するが、その三次座標Qと既存Poisson shadowの高次座標を同一視しない。有限代数から反標準環の乗法を抽出する計算は未了。d2の普遍Jacobian加群の反射性により延長は一般節点DVRの正則性と同値だが、実際の極消滅は未証明。単純極の上界だけでHessian公式を結論しない。d1候補の全sでの一般階数3とs≠−7/8の滑らかな零方向は候補の結果で、実際の一般交わり長さ3は多項式延長の仮定付き。s=−7/8の全方向非消滅は未決定。有限の幾何学的Poisson群の奇数周期によるR₁方向の不検出と、内在的Bertini周期の検出を区別する。
+13. Ku固定ファイバーのAKO行列正規形は、選択したblow-down・体積形式と標識の下で全通常Artin Abel変形を分類する。μ=C+h Hess(Q)の幾何学的Poisson接方向は6Qであり、通常の方向Qにはμ=C+(h/6)Hess(Q) mod h³を用いる。一次の規格化を高次Poisson shadow座標との一致に拡張しない。反標準一次部分B₁≅T_PZ_p、生成元のh²補正、全次数の有限tensor複体と積を証明した。相対解消と体上の大域次元3を区別し、逆双対化はAの包絡環に関する双対を使う。右加群のorbit積と進行順wordの連結は逆順になる。次数2cocycleの有理数上の検算と、有限体上の全複体・一次交換子の検算を区別する。
+
+14. 正規形生成元の乗法表からshadowを回収する22×23／21×22行列の核と三段のjet方程式は証明済みであるが、一般Ku固定族の次数4・6までの積と中心商正規形への生成元の移送は未完。任意liftの対称化核を既存shadowと同一視しない。d2の多項式延長は一般節点DVRの正則性と同値だが、極消滅は未証明。d1候補H₁+sR₁には全sで滑らかな零方向があり、s=−7/8もQ(√5)上の例で補完した。実際のδ₂の係数sと多項式延長は未決定。延長があれば実際のδ₂にも零方向が存在するが、二次の消滅を高次の同時固定変形の存在と扱わない。有限Poisson群の奇数周期によるR₁方向の不検出と、内在的Bertini周期の検出を区別する。
+
+## 共同研究の運用
+
+大川新之介・植田一石の共同研究として、READMEの冒頭に共同研究者と共有hubへの参照を保つ。これは個々の論文の著者確定とは別であり、著者欄は合意まで空欄にする。共有範囲・権限・著者・謝辞・公表・投稿・外部配布をAIが決定しない。通常の計画改善・証明検討・保存は委任範囲で進める。共同研究者は各自のアカウントと認証を使う。
+
+共同研究者間の共有が認められた資料を用い、未共有の会話・個人情報・個人評価を取り込まない。共同研究の未公表情報を個人hub・個人Library・外部公開先へ自動転記しない。共有用の概要の正本は共同研究hub、数学的内容は本repoのmainである。個人hubの更新を共同研究者への作業義務にしない。開始時・保存直前に最新mainと並行変更を確認し、同じ箇所の競合や大きな再編はbranch/PRで調整する。
 
 ## 現行研究一式と保存許可
 
@@ -34,16 +42,16 @@
 
 主原稿は必ず本文を持つ `papers/nc-del-pezzo.tex` とし、日本語LuaLaTeXで書く。分割稿は `papers/sections/`。独立論文には内容を表す名前を付け、役割をREADMEと方針に記載する。著者欄は空欄にする。
 
-通常コミットとmainへのpushは承諾を求めず実行する。15〜30分を目安に区切りのよいところで保存し、remote SHAと内容を照合する。他の作業者の変更を保持する。force push、履歴改変、GitHub Actionsの追加・起動は行わない。PDF・ZIP・中間物・キャッシュはGitで追跡しない。GitHub保存後はLibraryへの定常的二重保存を行わず、pushできない場合の緊急保存または明示的な依頼に限る。既存Libraryファイルを無断で削除しない。
+通常コミットとmainへのpushは承諾を求めず実行する。15〜30分を目安に区切りのよいところで保存し、remote SHAと内容を照合する。他の作業者の変更を保持する。force push、履歴改変、GitHub Actionsの追加・起動は行わない。PDF・ZIP・中間物・キャッシュはGitで追跡しない。GitHub保存後はLibraryへの定常的二重保存を行わず、pushできない場合の緊急保存は両者が認めた非公開保存先に限り、利用できない場合は未保存範囲を報告する。既存Libraryファイルを無断で削除しない。
 
 ## 組版と検証
 
-research-hubの `papers/paper-template.tex`、`papers/README.md`、`.latexmkrc`、`.vscode/settings.json`、`.vscode/extensions.json` を参考にする。ルートの `latexmk` または `make pdf` で `build/nc-del-pezzo.pdf` と同じ場所のSyncTeXを生成する。主稿改名時はinput・文献・分割ソースのroot指定・README・方針・設定を揃える。
+research-hub-okawaの `papers/paper-template.tex`、`papers/README.md`、`.latexmkrc`、`.vscode/settings.json`、`.vscode/extensions.json` を参考にする。ルートの `latexmk` または `make pdf` で `build/nc-del-pezzo.pdf` と同じ場所のSyncTeXを生成する。主稿改名時はinput・文献・分割ソースのroot指定・README・方針・設定を揃える。
 
 保存前に必要ファイル・ローカル参照・TeXの参照と引用・必要範囲の計算・組版を確認する。VS Code UI操作とCLIのレシピ相当実行は区別する。未実施・失敗・依存環境の制約を `docs/reproduction.md` に正確に記す。
 
-## research-hubの更新義務
+## research-hub-okawaの更新義務
 
-研究の区切りには、まず本repoの原稿・ノート・方針・READMEを整理して保存し、その結果に基づいてhubの該当項目を更新する。主要到達点、確実性、未解決の核心、次の一手、依存関係、正本・再開先、実際の資料確認日を反映する。詳細todo・証明・履歴はhubに重複させない。実質的変更がなければ日付だけを更新しない。
+研究の区切りには、まず本repoの原稿・ノート・方針・READMEを整理して保存し、その結果に基づいて [research-hub-okawa](https://github.com/uedakazushi/research-hub-okawa) の該当項目を更新する。主要到達点、確実性、未解決の核心、次の一手、依存関係、正本・再開先、実際の資料確認日を反映する。詳細todo・証明・履歴はhubに重複させない。実質的変更がなければ日付だけを更新しない。
 
 保存直前にhubの最新内容を読み、他研究と並行変更を保持して通常コミットでmainへ反映する。本repoの保存とhub更新の成否を別々に確認する。hubを更新できなくても研究成果を保存し、未反映項目と理由を報告する。

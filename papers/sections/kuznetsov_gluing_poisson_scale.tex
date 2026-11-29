@@ -1,0 +1,191 @@
+% !TeX root = ../nc-del-pezzo.tex
+\subsection{Gluing座標と幾何学的Poisson方向の規格化}
+\label{subsec:ku-gluing-poisson-scale}
+
+第\ref{sec:kuznetsov-gluing-normal-form}節の三次形式の座標は，
+そのまま通常の反標準切断としてのPoisson方向ではない。
+本項ではmutationと積の順序を固定して，その一次の係数を求める。
+結果は既存模型の規格化計算であり，新しい量子化定理とは扱わない。
+
+体積形式を $e_0\wedge e_1\wedge e_2$ に規格化し，
+$W=\Lambda^2V\simeq V^*$ を
+$w\mapsto(v\mapsto\operatorname{vol}(w\wedge v))$ で同定する。
+$x_0,x_1,x_2$ は双対座標とする。
+これにより $\mu_0(v,u)=C(v)u$ の符号は
+式\eqref{eq:ku-gluing-hessian-slice}と一致する。
+積は本稿の右加群section環の規約
+$ab=\mathsf H^{\deg b}(a)\circ b$ とする。
+従って二つの連続した矢の積では，後に合成する矢を左に書く。
+
+平面上の反標準切断 $Q\in\Sym^3V^*$ に対応する幾何学的bivectorを
+$\pi_Q$ と書き，$x_0\ne0$ の座標 $s=x_1/x_0$，$t=x_2/x_0$ では
+\begin{equation}\label{eq:ku-gluing-geometric-bivector}
+ \pi_Q=Q(1,s,t)\,\partial_s\wedge\partial_t
+\end{equation}
+と規格化する。
+この規約は体積形式による $\wedge^2T_{\PP^2}\simeq\OO_{\PP^2}(3)$ の同定である。
+$R=\C[\varepsilon]/(\varepsilon^2)$ と置く。
+
+\begin{proposition}[一次Poisson方向の係数]
+\label{prop:ku-gluing-poisson-six}
+$\mu_\varepsilon(v,u)=(C(v)+\varepsilon\operatorname{Hess}(Q)(v))u$
+で定まる三頂点の変形について，幾何学的Poisson方向は $6\pi_Q$ である。
+より正確には，この三頂点模型を
+$(\OO,\OO(1),\OO(2))$ の持上げへmutationすると，
+巡回する $(a,b,c)=(0,1,2),(1,2,0),(2,0,1)$ に対する二次関係は
+\begin{equation}\label{eq:ku-gluing-mutated-relations}
+ [x_b,x_c]
+   =2\varepsilon\operatorname{sym}(\partial_{x_a}Q)
+\end{equation}
+となる。ここで $[x,y]=xy-yx$，
+$\operatorname{sym}(x_ix_j)=(x_ix_j+x_jx_i)/2$ である。
+右辺は $\varepsilon$ を含むので，対称化の相違はこのArtin基底では残らない。
+
+$Q\in L_p$ の場合，Ku固定の標識付きAbel変形へ戻したPoisson接方向も，
+blow-downにより $Q$ を $H^0(X,-K_X)$ と同定した規約で $6Q$ である。
+反対環を用いて積の順序を逆転すると，この符号は反転する。
+\end{proposition}
+
+\begin{proof}
+三頂点の既知の例外列と積の表示には
+\cite[Theorem~2.5, \S2.3]{AKO2006}を用いる。
+$F_1$ を $F_2$ の右へ移し，shiftを付けないcone
+\[
+ G=\operatorname{Cone}
+   \bigl(F_1\longrightarrow V^*\otimes_R F_2\bigr)
+\]
+を取る。特殊ファイバーの写像はEuler列の単射
+$T_{\PP^2}(-1)\to V^*\otimes\OO_{\PP^2}(1)$ であり，
+その余核は $\OO_{\PP^2}(2)$ である。
+従って $(F_0,F_2,G)$ は標準列の持上げとなる。
+相対Homをこの三角へ適用すると
+\[
+ \Hom(F_0,F_2)=W_R,\qquad
+ \Hom(F_2,G)=V_R^*,\qquad
+ \Hom(F_0,G)=\operatorname{coker}\iota_\varepsilon,
+\]
+ここで
+\[
+ \iota_\varepsilon:U_R\longrightarrow V_R^*\otimes_R W_R,
+ \qquad
+ u\longmapsto\sum_c x_c\otimes\mu_\varepsilon(e_c,u)
+\]
+である。
+$\iota_0$ は単射であり余核は6次元なので，
+Artin基底上でも $\iota_\varepsilon$ は直和因子への単射である。
+従って二次積の核は正確に $\operatorname{im}\iota_\varepsilon$ である。
+
+$T_{abc}=\partial_{x_a}\partial_{x_b}\partial_{x_c}Q$ と書く。
+$T$ は完全対称であり，$\operatorname{Hess}(Q)_{ab}(v)=\sum_cT_{abc}v_c$。
+例えば $u=e_0$ に対して
+\[
+ \iota_\varepsilon(e_0)
+ =x_2\otimes x_1-x_1\otimes x_2
+   +\varepsilon\sum_{a,c}T_{a0c}\,x_c\otimes x_a.
+\]
+合成順序を保って通常の積へ移すと，これは
+$-[x_1,x_2]+2\varepsilon\operatorname{sym}(\partial_{x_0}Q)$ である。
+他の二つも巡回して同じ符号を与える。
+これで式\eqref{eq:ku-gluing-mutated-relations}を得る。
+元の三頂点の積を単に双対化するだけでは，このmutationの符号を固定できない。
+
+次に三次元affine空間上の二重導分を
+\[
+ \beta_Q=(\partial_{x_0}Q)\partial_{x_1}\wedge\partial_{x_2}
+       +(\partial_{x_1}Q)\partial_{x_2}\wedge\partial_{x_0}
+       +(\partial_{x_2}Q)\partial_{x_0}\wedge\partial_{x_1}
+\]
+と置く。多項式環上の積
+\[
+ f\star g=fg+\varepsilon\beta_Q(f,g)
+\]
+は $\varepsilon^2=0$ の下で結合的である。
+実際，二重導分のHochschild微分は零である。
+この積は式\eqref{eq:ku-gluing-mutated-relations}を満たす。
+逆にその関係で任意の語を順序付き単項式へ書き直せる。
+各次数の順序付き単項式から上の自由なstar代数への写像は，
+特殊ファイバーで恒等であるから同型である。
+従って関係付き代数そのものがこの平坦な一次変形である。
+その次数0--2のBeilinson積は，既に求めたmutation後の三頂点の積に一致する。
+特殊ファイバーの標識も恒等なので，これは同じHochschild一次類を表す。
+
+初commutatorは
+\[
+ \frac{f\star g-g\star f}{\varepsilon}\bmod\varepsilon
+   =2\beta_Q(f,g)
+\]
+である。
+HKRを $\pi\mapsto((f,g)\mapsto\pi(df,dg)/2)$ と規格化すれば，
+積の一次項 $\beta_Q$ のHochschild類はbivector $2\beta_Q$ に対応する。
+積の一次項そのものと初commutatorを同一視しない。
+
+$\beta_Q$ は次数0なので，このstar積を $x_0$ の局所化へ延ばし，
+次数0部分へ制限できる。
+Leibniz則とEuler公式により
+\begin{align*}
+ 2\beta_Q(x_1/x_0,x_2/x_0)
+ &=2\frac{x_0\partial_{x_0}Q+x_1\partial_{x_1}Q
+               +x_2\partial_{x_2}Q}{x_0^3}\\
+ &=6\frac{Q}{x_0^3}=6Q(1,s,t).
+\end{align*}
+従って式\eqref{eq:ku-gluing-geometric-bivector}の規約では $6\pi_Q$ である。
+ここで係数2は初commutatorから，係数3は射影化のEuler公式から生じる。
+
+最後にblow-upを考える。
+可換特殊ファイバーでは三頂点部分は
+$\pi^*\Perf(\PP^2)$ であり，そのHochschild制限は
+blow-up点の補集合上で恒等関手の制限と一致する。
+Abel変形から有限tilting代数への自然なHochschild比較と，
+開被覆による幾何学的Hochschild群との比較
+\cite[Theorems~3.1, 4.1.3, 6.1;
+Corollaries~7.7.2, 7.8.2]{LowenVdBHochschild}
+により，そこで計算した初commutatorは元のAbel変形のPoisson成分の制限である。
+$Q(p_i)=0$ の条件はこのbivectorがblow-upへ正則に持ち上がる条件である。
+例えば局所的に $y=u,z=uv$ とすると，
+$f(y,z)\partial_y\wedge\partial_z$ の持上げは
+$(f(u,uv)/u)\partial_u\wedge\partial_v$ であり，$f(0,0)=0$ なら正則である。
+稠密開部分上での一致から，$X$ 上のPoisson接方向は $6Q$ と決まる。
+\end{proof}
+
+\begin{corollary}[幾何学的方向に合わせた有限行列入力]
+\label{cor:ku-gluing-normalized-poisson-input}
+通常の反標準切断 $Q\in L_p$ を一次Poisson方向とするKu固定形式曲線は，
+第\ref{sec:kuznetsov-gluing-normal-form}節の座標で
+\[
+ P(h)=\Psi^{-1}(hQ/6)
+ =\frac h6Q-\frac{h^3}{1296}\mathcal H(Q)+O(h^5)
+\]
+と選べる。このとき $\det\mu_{P(h)}(v)=hQ(v)$ が全形式次数で成り立つ。
+特に $\C[h]/(h^3)$ 上では
+\[
+ \mu_h(v,u)
+  =\bigl(C(v)+(h/6)\operatorname{Hess}(Q)(v)\bigr)u
+\]
+を計算入力にすればよい。
+これは一次方向の規格化であり，その曲線の高次Poisson座標と
+既存shadow座標の一致を意味しない。
+\end{corollary}
+
+\begin{proof}
+命題\ref{prop:ku-gluing-poisson-six}と
+系\ref{cor:ku-gluing-formal-ray}を $Q/6$ に適用する。
+$\mathcal H$ は係数に関して三次なので
+$\mathcal H(Q/6)=\mathcal H(Q)/216$ である。
+\end{proof}
+
+\begin{remark}[核・余核から読む切断の同じ係数]
+\label{rem:ku-gluing-section-six}
+特殊ファイバーでは $\ker C(v)=\C v$ であり，
+$\operatorname{coker}C(v)$ は $v^{\mathsf T}:W\to\C$ で読める。
+従って $\operatorname{Hess}(Q)(v)|_{\ker C(v)}$ が誘導する通常の三次切断は
+\[
+ v^{\mathsf T}\operatorname{Hess}(Q)(v)v=6Q(v)
+\]
+である。
+核から余核への写像を反標準切断の具体的表示に用いる場合にも，
+標準切断 $Q$ に合わせる初期基底はこの写像の $1/6$ 倍となる。
+この初期基底の係数と形式曲線のパラメータの係数をそれぞれ追跡し，
+二次差の係数を無規格化の行列計算から直接読み取らない。
+重み付き超曲面の係数表示へ移るには，さらにblow-downの反標準切断と
+その表示の基本生成元との対応が必要である。
+\end{remark}

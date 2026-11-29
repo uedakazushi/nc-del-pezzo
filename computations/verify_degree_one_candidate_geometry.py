@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Exact geometry certificates for the calibrated degree-one candidates.
 
-2026-11-21 / v0.21. Standard library only.
+2026-11-29 / v0.22. Standard library only.
 This concerns T_s=H_1+s R_1, not the unidentified categorical discrepancy.
 The small polynomial routines are reused from the existing Hessian certificate;
 importing that file also rechecks its certificates.
@@ -166,5 +166,6 @@ matrix = [[column.get(e, Q(0)) for column in columns]
           for e in [(4, 0, 0), (2, 2, 0), (0, 4, 0)]]
 assert determinant(matrix) == 8100
 print("PASS: A=0, B=x^6+x^3*u^3+u^6 has candidate rank 3 for every s")
-print("Scope: all s != -7/8 have a smooth candidate null direction;")
-print("       s=-7/8 and the actual categorical discrepancy remain undecided.")
+print("Scope: this certificate covers all s != -7/8.")
+print("       The value s=-7/8 is covered by verify_degree_one_exceptional_null.py.")
+print("       The actual categorical discrepancy remains undetermined.")

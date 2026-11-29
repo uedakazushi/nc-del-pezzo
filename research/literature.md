@@ -1,6 +1,6 @@
 # 文献・依存関係・新規性の範囲
 
-2026-11-21（JST） / v0.21。完全な書誌は [references.bib](../references.bib)。以下は使用する一次資料の具体的な箇所、現行論文での適用とその限界を示す。外部論文のPDFは収録しない。
+2026-11-29（JST） / v0.22。完全な書誌は [references.bib](../references.bib)。以下は使用する一次資料の具体的な箇所、現行論文での適用とその限界を示す。外部論文のPDFは収録しない。
 
 ## 1. 他研究からの数学的入力
 
@@ -89,7 +89,7 @@ LRZの低次数HS積は**可換**重み付き多項式環上のgraded matrix fac
 
 **Ku固定のArtin正規形とAKOの範囲。** 三頂点とtailの有限代数はAKOの既知の模型である。本稿の [kuznetsov_gluing_normal_form.tex](../papers/sections/kuznetsov_gluing_normal_form.tex) は、可換交代積の近傍でU・Wの基底を変更し、積を `C(v)+Hess(P)(v)` に一意に規格化する。行列式条件は `Ψ(P)(p_i)=0`、`Ψ(P)=P+det Hess(P)/6` であり、Ψの形式逆によって三次形式の線型空間 `L_p=H⁰(X,−K_X)` と同一視される。持ち上げた強例外列・固定corner・Abel変形のHochschild比較・形式逆写像定理を用い、これがKuを固定する**全ての通常Artin Abel変形の標識付き同値類**を表すことを証明した。次元は次数1で2、次数2で3である。
 
-AKOの条件付きheartの議論からこの全称性を引用してはいない。本稿では既に存在するAbel変形の形式ファイバーから積への写像を構成し、その形式同型の逆によって全Artin商上の存在を得る。有限パラメータ全体でのAbel heart、未切断の高次群oid、大域的な粗ファイバー表示はこの結論に含まない。gluing座標から規格化した中心超曲面表示への積・係数変換は未計算であり、Ψの式を実際のshadowやδ₂の式と同一視しない。
+AKOの条件付きheartの議論からこの全称性を引用してはいない。本稿では既に存在するAbel変形の形式ファイバーから積への写像を構成し、その形式同型の逆によって全Artin商上の存在を得る。有限パラメータ全体でのAbel heart、未切断の高次群oid、大域的な粗ファイバー表示はこの結論に含まない。gluing座標から反標準一次部分への移行と全次数の有限tensor複体を構成したが、中心商正規形への生成元の移送と関係次数4・6までの計算は未完である。Ψの式を実際のshadowやδ₂の式と同一視しない。
 
 **一般一節点での延長判定。** [kuznetsov_nodal_extension.tex](../papers/sections/kuznetsov_nodal_extension.tex) では、普遍四次式の無限小安定化群のJordan型を調べ、Jacobian加群Mの非局所自由locusの余次元が少なくとも6であることを示す。長さ1の自由分解と深さ評価から無捩れ性・S₂を得て、反射的加群の高さ1交叉表示（[Stacks Tag 0AVB](https://stacks.math.columbia.edu/tag/0AVB)）を適用する。その結果、判別式を反転したMの切断の多項式延長は、既約判別式の一般点における一つのDVR格子への所属と同値になる。Poonen–Stollの入力は、その点を一節点として表し、横断平滑化の判別式付値を1と同定する部分である。
 
@@ -100,6 +100,12 @@ AKOの条件付きheartの議論からこの全称性を引用してはいない
 次数1では `R_D=4A D²A−3(DA)²=(ℓ_D²/3) det Hess(A)` に沿う古典族 `F+tR_D=0` が、元の全ての有限Poisson群について同じ幾何作用とEを保つ。この族は各群の奇数同変周期には見えないが、`[R_D]≠0` なら内在的Bertini周期には局所Torelliにより見える。Bertini作用はPoisson方向に−1で作用し、ここで許した群には属さない。この結論は同変圏自体・全ての高次近傍・実際のNC二次差の不変性を述べない。
 
 次数2のHessian共変候補の非消滅には、Eisenbud–Ulrich, *Duality and socle generators for residual intersections*, J. Reine Angew. Math. 756 (2019), 183–226, Appendix A, Theorem A.5（[著者稿](https://www.math.purdue.edu/~bulrich/papers/Duality-and-Socle-180119.pdf) Theorem 8.5）のArtin完全交叉のJacobian socle定理を使う。これは候補の性質であり、実際のδ₂との一般同定ではない。
+
+**反標準乗法の有限複体と一次の規格化。** [Keller, *Deformed Calabi–Yau completions*](https://webusers.imj-prg.fr/~bernhard.keller/publ/KellerDeformedCYCompletionsAuthor.pdf), J. reine angew. Math. 654 (2011), 125–180, DOI 10.1515/CRELLE.2011.031、arXiv:0908.3499の§3.3（inverse dualizing complex）、Lemma 3.4（体上のinverse Serre）、§4.1（tensor dg代数）を確認した。これらは既知の一般原理であり、本稿はAKO型の最小Koszul bimodule解消を明示し、Artin係数上でAᵉ双対・有限R射影性・評価写像を用いて相対版を証明する。deformed Calabi–Yau性は用いず、変形パラメータを任意に選べるという主張もしない。B₁≅T_PZ_pと明示的な二次補正、有限乗法複体は `kuznetsov_orbit_compute.tex` に置く。一般的な反標準環やtensor dg代数の新構成とは主張しない。
+
+`kuznetsov_gluing_poisson_scale.tex` ではAKO Theorem 2.5・§2.3の三頂点を標準Beilinson列へmutationし、右加群積の初commutatorと射影化からμ=C+h Hess(Q)のPoisson方向が6Qであることを証明する。Abel Hochschild比較にはLowen–Van den BerghのTheorem 4.1.3・Theorem 6.1・Corollaries 7.7.2, 7.8.2の自然性を用いる。一次資料の対象箇所を2026-11-29に確認した。1/6の規格化は一次方向のものとして明示し、shadowの高次座標へ拡張しない。
+
+`kuznetsov_shadow_extraction.tex` の核計算は本稿の既存中心商正規形を入力とする初等的な線型代数である。正規形の生成元であることは省略できない仮定であり、任意liftに対する完全対称化の自然性を新たに主張しない。PBW検査例は本稿の `thm:explicit-finite-pbw-casimir` の既知中心式を特殊化したもの。二次差には一次座標変更の補正を含める。
 
 **本稿の範囲と未解決点。** 二次有限決定性は少数変数の偶写像とArtin完全交叉の初等的な帰結として証明し、既存のδ₂へ適用する。内在的対合、曲線の周期微分、固定点公式、反射的加群の一般原理は上記の既知結果である。d2の多項式延長を仮定した剛性と一般節点DVR判定、単純極の曖昧さ、d1のH₁+sR₁分類と滑らかな零方向、有限Poisson群による検出限界、Ku固定の全Artin有限行列正規形は本文で証明する。実際のδ₂の全係数公式、一般節点での極消滅、d1の定数sの値、gluing模型からshadowへの係数変換、これらの組合せの包括的な優先権は未確認である。
 

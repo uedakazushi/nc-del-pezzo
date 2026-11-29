@@ -42,10 +42,10 @@
 \newcommand{\Perf}{\operatorname{Perf}}
 \newcommand{\rank}{\operatorname{rank}}
 \newcommand{\HH}{\operatorname{HH}}
-\newcommand{\Version}{0.21}
+\newcommand{\Version}{0.22}
 \title{次数1・2の非可換del Pezzo多様体\texorpdfstring{\\}{ }構造対象付き変形とモジュライの局所構造}
 \author{}
-\date{2026年11月21日\quad v\Version\quad 公表用研究稿}
+\date{2026年11月29日\quad v\Version\quad 公表用研究稿}
 \hypersetup{pdftitle={次数1・2の非可換del Pezzo多様体：構造対象付き変形とモジュライの局所構造},pdfauthor={}}
 \begin{document}
 \maketitle
@@ -106,10 +106,13 @@ shadowとの二次差が活性Hessian行列式の $1/8$ のJacobian類となる�
 Fermat点では二変数または三変数の各二乗を零とする環となり，長さは4，8である。
 また内在的なGeiser・Bertini対合の同変周期による，全古典点での形式的局所Torelliを得る。
 一般Hessian公式については，次数2の多項式延長を一般節点での正則性へ帰着し，
-次数1の候補直線の一般階数と滑らかな零方向を記述する。
+次数1の候補直線の一般階数と，全ての候補に対する滑らかな零方向を記述する。
 有限の幾何学的Poisson対称性の奇数周期では見えない補正方向を示す一方，
 残余圏を固定する全通常Artin Abel変形の有限行列正規形を与える。
-その反標準環の乗法計算と，実際の二次差の一般式は未完了である。
+その反標準環の一次部分を正規形の接空間として表示し，全次数の有限乗法複体と
+生成元の二次補正，shadowを一つの線型方程式から回収する手順を与える。
+一般のKu固定族に対する関係次数までの乗法・生成元の正規化と，
+実際の二次差の一般式は未完了である。
 \end{abstract}
 \clearpage
 \tableofcontents
@@ -522,14 +525,15 @@ $\delta_2=[q^{\mathsf T}\operatorname{adj}(\operatorname{Hess}F)q]/8$ が強制�
 $\delta_2=\mathcal H_1+s\mathcal R_1$ の定数 $s$ が残る。
 この全ての候補の一般階数は3であるから，延長を仮定すれば
 残余圏とshadowの同時固定交わりの一般長さは3となる。
-さらに $s\ne-7/8$ の各候補に滑らかな零方向を構成する。
+さらに全ての $s\in\C$ の候補に滑らかな零方向を構成する。
 例えば
 \[
  A=x^3u-21u^4,\qquad B=x^6/60-7x^3u^3+42u^6,\qquad D=\partial_x
 \]
 では，曲面は滑らかで $\mathcal H_1(D)=0$，$\mathcal R_1(D)\ne0$ である。
-$s=-7/8$ の全方向非消滅は未証明であり，
-これらの候補の零方向を実際の $\delta_2$ の零方向とは同定していない。
+残る係数 $s=-7/8$ には $\mathbb Q(\sqrt5)$ 上の滑らかな例を与える。
+従って実際の $\delta_2$ が多項式延長を持つなら，ある滑らかな次数1曲面上で
+非零方向の二次差が消える。ただし特定の例における実際の消滅には，なお係数の決定が必要である。
 完全な証明は第\ref{sec:kuznetsov-hessian-counterexample}・
 \ref{sec:ku-d1-candidate-geometry}節に置く。
 Hessian小行列式のJacobian商での研究には\cite{DimcaSticlaru2015}の既存の枠組みがあり，
@@ -567,8 +571,23 @@ $\Psi$ によって $p_i$ を通る三次形式の形式空間と同型になる
 本稿では27次元テンソル空間の17次元軌道と10次元Hessian補空間，
 および自然なAbel Hochschild比較を使って，非被約Artin基底上の全称性を示す。
 同文献の反標準heartの議論には存在条件があり，無条件の復元定理としては引用しない。
-この有限代数から反標準環の乗法と既存shadowを取り出す計算は残っており，
-行列正規形の三次座標を高次までPoisson座標と同一視しない。
+さらに，この代数の四項Koszul解消を双対化し，反標準軌道環を有限複体で計算する。
+逆双対化複体・逆Serre関手・tensor dg代数の一般原理は
+\cite[\S3.3, Lemma~3.4, \S4.1]{KellerCYCompletions2011}に依拠する。
+本稿ではArtin係数上の相対解消を明示し，反標準一次部分を
+$B_1\simeq T_PZ_p=(d\Psi_P)^{-1}L_p$ と同定する
+（定理\ref{thm:ku-orbit-degree-one-tangent}）。
+mutationと初commutatorの計算により，通常の幾何学的Poisson方向 $Q$ に対する入力は
+$P=\Psi^{-1}(hQ/6)$ となる。生成元の二次補正もこの規格化で明示する。
+有限計算では次数1の全生成元と次数2への全順序積の閉性を有理数上で検算し，
+次数2の全複体と一次交換子には明記した有限体上の検算を加える。
+
+正規形の生成元を得た後は，shadowの回収には
+次数1で $22\times23$，次数2で $21\times22$ の対称化行列の核があれば十分である。
+二次jetは古典行列に対する三回の線型方程式で求まる
+（命題\ref{prop:ku-shadow-single-kernel}・系\ref{cor:ku-shadow-kernel-jet}）。
+一般のKu固定族では，関係次数4・6までの積と中心商正規形への生成元の移送が残る。
+行列正規形の三次座標を高次までPoisson shadowの座標と同一視しない。
 
 \subsection{有限正規化と零切断に向かう分枝}
 一般次数が1でないことと，可換点での形式同型の関係を，有限正規化によって記述する。
@@ -965,6 +984,9 @@ $(-(n-1))[n]$ と長さ $n+5$（次数1），$n+3$（次数2）のcompact生成�
 \input{sections/kuznetsov_degree_one_candidate_geometry}
 \input{sections/kuznetsov_poisson_symmetry_obstruction}
 \input{sections/kuznetsov_gluing_normal_form}
+\input{sections/kuznetsov_gluing_poisson_scale}
+\input{sections/kuznetsov_orbit_compute}
+\input{sections/kuznetsov_shadow_extraction}
 \input{sections/shadow_top_inverse}
 \input{sections/degree_two_shadow_degree}
 \input{sections/degree_one_shadow_degree}
@@ -1023,7 +1045,11 @@ affine有限表示であることも与える。
 巡回族の非零な二次差と，一般Poissonファイバーの残余圏の相互非同値性を得た。
 同時固定条件の交わりは二次差により完全に決まり，内在的同変周期は全古典点で変形を検出する。
 次の核心は，定理\ref{thm:ku-gluing-formal-universality}のKu固定有限代数から
-反標準環の低次数乗法とshadowを抽出することである。
+反標準環の乗法を関係次数4・6まで実行し，生成元を中心商正規形へ移すことである。
+一次部分・生成元の二次補正・全次数の有限複体と積は
+第\ref{sec:kuznetsov-orbit-compute}節で与えた。
+正規化後は，第\ref{subsec:ku-finite-shadow-extraction}項の単一の核計算でshadowを回収し，
+一次座標変更の二次補正を含めて $\delta_2$ を読み取れる。
 内在的周期またはHochschild--Serre積の直接計算も並行する。
 有限の幾何学的Poisson群の奇数周期は補正方向を検出できないため，
 群を増やす方法だけで次数1の係数を決定することはできない。
@@ -1032,7 +1058,8 @@ affine有限表示であることも与える。
 次数1では候補の一般階数3と，延長を仮定した一般交わり長さ3を得た。
 定数 $s$ と延長は未決定で，系\ref{cor:ku-d1-short-hessian-null}の短い例が
 実際の二次差を計算するための検査点となる。
-$s=-7/8$ の全方向非消滅，高次復元射全体の明示式も残る。
+全ての候補に滑らかな零方向があることは定理\ref{thm:ku-d1-candidate-smooth-null}で得たが，
+実際の式との同定と高次復元射全体の明示式は残る。
 高次元の通常の例外blockに対する同じ幾何化は別課題である。
 
 \begingroup

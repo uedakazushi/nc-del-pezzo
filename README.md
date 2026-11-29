@@ -1,6 +1,8 @@
 # 次数1・2の非可換del Pezzo n-fold
 
-**2026-11-21（JST） / v0.21 — 現行研究一式**
+**大川新之介・植田一石の共同研究。** 研究プロジェクトの共同性を示すもので、論文の著者確定とは区別する。共有用の入口は [research-hub-okawa](https://github.com/uedakazushi/research-hub-okawa)。
+
+**2026-11-29（JST） / v0.22 — 現行研究一式**
 
 最初に [研究方針](00_research_plan.md) を読む。対象は一般の `n ≥ 2`、次数 `d=1,2`。構造対象 **Oだけを標識**し、射には全てのO保存完全Abel同値を採用する。GitHub mainが正本である。
 
@@ -36,13 +38,17 @@ Fermatでは自己同型群の指標から全二次テンソルを決定した�
 | 次数 | 証明した分類・障害 | 残る入力 |
 |---|---|---|
 | 2 | 普遍Jacobian加群は反射的。実際のδ₂の多項式延長は一般の一節点四次曲線における正則性と同値で、それが成立すれば `δ₂=[qᵗ adj(Hess F₄)q]/8`。単純極まで許すと巡回族の値を保つ補正が残る | 一般節点DVRでの実際のδ₂の極消滅 |
-| 1 | 多項式延長の下では `δ₂=H₁+sR₁`。全sについて候補の一般階数は3、従って延長を仮定すれば実際の同時固定交わりの一般長さは3。s≠−7/8の全てに滑らかな零方向の例を構成 | 多項式延長と定数s。s=−7/8の全方向非消滅も未証明 |
+| 1 | 多項式延長の下では `δ₂=H₁+sR₁`。全sについて候補の一般階数は3、従って延長を仮定すれば実際の同時固定交わりの一般長さは3。全てのsに滑らかな零方向の例を構成。s=−7/8はQ(√5)上の厳密な例で補完 | 多項式延長と定数s。延長が成立すれば実際のδ₂にも滑らかな零方向が存在 |
 
 次数1の短い検査例は `A=x³u−21u⁴`、`B=x⁶/60−7x³u³+42u⁶`、`D=∂x` であり、滑らかな曲面上で `H₁(D)=0`、`R₁(D)≠0` となる。ただし、この候補の零方向を実際のδ₂の零方向とはまだ同定していない。
 
 **有限の幾何学的Poisson対称性による奇数周期には、明確な検出限界がある。** 滑らかな反標準零因子Eを持つ有限Poisson群Gは、中心巡回群KとE[d]の部分群Hによる拡大となる。EとG作用を固定する族では、残余圏の奇数同変周期はH¹(E)の |K|−1 個のコピーで一定である。次数1の古典変形 `F+tR₁(D)=0` はこの周期では検出できず、非零の変形類なら内在的Bertini周期は検出する。群の取り方を増やすだけでは残存係数sは決まらない。
 
-**Kuを固定する全ての標識付き通常Artin変形には、3×3行列による形式正規形を与えた。** 固定blow-down点p_iと三次形式Pについて `μ_P(v)=C(v)+Hess(P)(v)`、`Ψ(P)=P+det Hess(P)/6` とすると、Ku固定ファイバーは `Ψ(P)(p_i)=0` の原点での完成であり、Ψによってp_iを通る三次形式の形式空間と同型になる。Auroux–Katzarkov–Orlovの既知の有限代数模型を非被約Artin基底へ移し、テンソルsliceとAbel Hochschild比較から全称性を証明した。反標準heartを任意の有限代数に仮定していない。この代数から反標準環の積と既存shadowを抽出する計算は未了であり、現在の優先課題である。
+**Kuを固定する全ての標識付き通常Artin変形には、3×3行列による形式正規形を与えた。** 固定blow-down点p_iと三次形式Pについて `μ_P(v)=C(v)+Hess(P)(v)`、`Ψ(P)=P+det Hess(P)/6` とすると、Ku固定ファイバーは `Ψ(P)(p_i)=0` の原点での完成であり、Ψによってp_iを通る三次形式の形式空間と同型になる。Auroux–Katzarkov–Orlovの既知の有限代数模型を非被約Artin基底へ移し、テンソルsliceとAbel Hochschild比較から全称性を証明した。反標準heartを任意の有限代数に仮定していない。この代数の四項Koszul解消から、全次数の反標準乗法を計算する有限複体を構成した。一次部分は `B₁≅T_P Z_p=(dΨ_P)⁻¹L_p` であり、生成元の二次補正を明示する。通常のPoisson方向Qに対応する行列入力は `μ=C+(h/6)Hess(Q) mod h³` である。次数2への全順序積の閉性を有理数上で検算し、次数2複体の階数・一次交換子は明記した有限体上で確認した。
+
+**shadowの回収は有限な線型代数に帰着する。** 中心商正規形に移した生成元の乗法表があれば、次数1の22×23行列・次数2の21×22行列の核から対称化中心を一意に回収できる。二次jetには同じ古典行列を用いる三回の線型方程式で十分である。実際に既知のPBW中心商二例で回収を確認した。一般Ku固定族の計算では、次数4・6までの乗法と、任意liftから正規形生成元への移送が残る。生成元の補正・既知例の回収を、実際の一般δ₂の決定とは扱わない。
+
+有限計算の証明は [Poisson方向の規格化](papers/sections/kuznetsov_gluing_poisson_scale.tex)、[反標準生成元と有限乗法複体](papers/sections/kuznetsov_orbit_compute.tex)、[shadowの回収](papers/sections/kuznetsov_shadow_extraction.tex) に置く。
 
 一般の全係数・全Poisson方向に対するHessian公式、高次復元式、古典モジュライstackへの大域的な射、全近傽での一つのMorita同値、n≥3の長い例外blockの幾何化は未解決である。
 
@@ -145,4 +151,4 @@ Veronese環の有限表示は右Noether性とaugmentationの有限syzygyから�
 
 ## 研究間の関係
 
-[poisson-del-pezzo](https://github.com/uedakazushi/poisson-del-pezzo) の相対Jacobi錐・Poisson商スタックを入力とし、[nc-cubic-threefold](https://github.com/uedakazushi/nc-cubic-threefold) のO-marked Abel圏の枠組みを重み付きの次数1・2へ展開する。研究全体の入口は [research-hub](https://github.com/uedakazushi/research-hub)。
+[poisson-del-pezzo](https://github.com/uedakazushi/poisson-del-pezzo) の相対Jacobi錐・Poisson商スタックを入力とし、[nc-cubic-threefold](https://github.com/uedakazushi/nc-cubic-threefold) のO-marked Abel圏の枠組みを重み付きの次数1・2へ展開する。本共同研究の入口は [research-hub-okawa](https://github.com/uedakazushi/research-hub-okawa)。

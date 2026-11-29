@@ -1,0 +1,290 @@
+% !TeX root = ../nc-del-pezzo.tex
+\section{固定残余圏模型の反標準生成元と有限乗法複体}
+\label{sec:kuznetsov-orbit-compute}
+
+本節も $n=2$, $r=9-d\in\{7,8\}$ とする。
+第\ref{sec:kuznetsov-gluing-normal-form}節の有限代数から，
+反標準環の各次数と積を計算する有限複体を与える。
+特に一次部分を正規形空間の接空間と同定し，生成元の二次補正を明示する。
+ここでいう二次補正は\emph{生成元の補正}であり，
+中心超曲面の方程式や実際のshadow差 $\delta_2$ の計算完了ではない。
+
+\subsection{四項の相対Koszul解消}
+
+局所Artin $\C$-代数 $R$ と $P\in\widehat Z_{p,0}(R)$ を固定し，
+$A=A_{\mu_P,p}$ と書く。頂点は $0,1,2,i$（$1\le i\le r$ のtail）である。
+以下の記号では $u:0\to1$, $v:1\to2$, $z_i:2\to i$ が矢であり，
+$vu$ は $u$ の後に $v$ を合成する積とする。
+\[
+ \mathcal R=\ker(\mu:V_R\otimes U_R\longrightarrow W_R),\qquad
+ K_i=\ker\mu(p_i),\qquad D_i=\operatorname{coker}\mu(p_i).
+\]
+これらの階数はそれぞれ $6,1,1$ である。
+特に $p_i\otimes K_i\subset\mathcal R$ である。
+
+\begin{proposition}[有限代数のKoszul解消]
+\label{prop:ku-orbit-koszul}
+$A$ は矢 $U,V,z_i$ と二次関係
+\[
+ \mathcal R\subset V\otimes U,\qquad z_i p_i=0
+\]
+で表示される。三次syzygyは各tailの
+$z_i\otimes p_i\otimes K_i$ 一つだけであり，より高いsyzygyはない。
+頂点環を $E=\bigoplus R e_a$ とし，
+\[
+ \mathcal K_0=E,\quad
+ \mathcal K_1=U\oplus V\oplus\bigoplus_iRz_i,\quad
+ \mathcal K_2=\mathcal R\oplus\bigoplus_iR(z_ip_i),\quad
+ \mathcal K_3=\bigoplus_i z_i\otimes p_i\otimes K_i
+\]
+と置くと，$A\otimes_E\mathcal K_\bullet\otimes_E A$ は
+有限射影な相対bimodule解消となる。
+\end{proposition}
+
+\begin{proof}
+$0\to2$ の経路空間は $(V\otimes U)/\mathcal R=W$ である。
+$1\to i$ の経路空間は $V/Rp_i$，$0\to i$ は
+$W/\mu(p_i)U=D_i$ となり，第\ref{sec:kuznetsov-gluing-normal-form}節の全cornerを再現する。
+三次関係の重なりは
+\[
+ (z_i\otimes\mathcal R)\cap(Rz_i\otimes Rp_i\otimes U)
+   =z_i\otimes p_i\otimes K_i
+\]
+である。長さ四の経路は存在しない。
+
+完全性は各頂点に $R$ を置いた標準加群 $S_a$ の解消で直接確認できる。
+これらの特殊ファイバーが頂点simpleである。
+右射影加群を $P_a=e_aA$ とすると，$S_0=P_0$ であり，
+$S_1$ の解消は $P_0\otimes U\to P_1$，
+$S_2$ の解消は $P_0\otimes\mathcal R\to P_1\otimes V\to P_2$ である。
+tailの解消は
+\[
+ 0\longrightarrow P_0\otimes K_i
+ \longrightarrow P_1
+ \xrightarrow{\ p_i\ }P_2
+ \xrightarrow{\ z_i\ }P_i
+ \longrightarrow S_i\longrightarrow0.
+\]
+その $0$-cornerの完全性は
+$0\to K_i\to U\xrightarrow{\mu(p_i)}W\to D_i\to0$，
+$1$-cornerは $0\to Rp_i\to V\to V/Rp_i\to0$ に一致する。
+全ての像・核は $R$ 上の直和因子なので，これらは相対的にも完全である。
+
+Koszul bimodule複体の微分は左端の矢を外す項と
+$(-1)^j$ 倍した右端の矢を外す項の和である。
+各 $S_a$ とのテンソル後に上の完全な線型解消を得る。
+矢イデアルの有限filtrationと上の相対分裂を用いれば，
+元のbimodule複体の増大写像の錐も完全となる。
+各項は有限個の $Ae_a\otimes_R e_bA$ の直和なので相対射影である。
+\end{proof}
+
+\subsection{反標準一次部分と正規形の接空間}
+
+$F_0$ に対応する射影を $P_0=e_0A$ とする。
+相対逆双対化bimoduleを
+\[
+ \Theta_A=\operatorname{RHom}_{A\otimes_R A^{\mathrm{op}}}
+                 (A,A\otimes_R A^{\mathrm{op}}),\qquad
+ \mathcal T=\Theta_A[2]
+\]
+と書く。右辺には左右を交換した外側のbimodule作用を入れる。
+この定義と体上の逆Serreの原理は
+\cite[\S3.3, Lemma~3.4, \S4.1]{KellerCYCompletions2011}にある。
+本稿で必要なArtin係数版は，命題\ref{prop:ku-orbit-koszul}の有限射影解消を
+$A\otimes_R A^{\mathrm{op}}$ に関して双対化し，
+各項の有限 $R$-射影性を用いて確認する。
+実際，各項について有限射影加群のHom--tensor随伴を適用すると，
+$D_RA=\Hom_R(A,R)$ による相対Serre双対と，
+$\Theta_A$ との間の評価・余評価写像が得られる。
+それらの錐は $R$ 上perfectで，特殊ファイバーでは体上の逆Serre双対により零となる。
+derived Nakayamaにより錐は元のArtin基底上でも零なので，
+$-\otimes_A^{\mathrm L}\Theta_A$ が相対Serre関手の左右逆となる。
+したがって $-\otimes_A\mathcal T$ が $S^{-1}[2]$ を表示する。
+以下では上の解消の双対を用いるため，導来テンソルは通常の複体のテンソルで計算できる。
+
+\begin{theorem}[反標準一次部分の接空間表示]
+\label{thm:ku-orbit-degree-one-tangent}
+$B_m=\Hom(F_0,S^{-m}[2m]F_0)$ と置く。
+$B_1$ は次の四項複体の次数零コホモロジーである。
+\begin{equation}\label{eq:ku-orbit-degree-one-complex}
+ R\xrightarrow{\ c\mapsto cI\ }
+ \End_R(U_R)\xrightarrow{\ d^{-1}\ }
+ \Hom_R(\mathcal R,W_R)\xrightarrow{\ d^0\ }
+ \bigoplus_i\Hom_R(K_i,D_i).
+\end{equation}
+項の次数は $-2,-1,0,1$，階数は $1,9,18,r$ であり，
+微分は
+\[
+ d^{-1}(a)(\rho)=\mu((1\otimes a)\rho),\qquad
+ d^0(f)_i(k)=\pi_i f(p_i\otimes k)
+\]
+で与えられる。ここで $\pi_i:W\to D_i$ は商写像である。
+この複体は次数零以外で完全であり，$B_1$ は階数 $10-r=d+1$ の自由加群である。
+選択済みのHessian sliceにより，自然な同型
+\begin{equation}\label{eq:ku-orbit-tangent-identification}
+ B_1\simeq T_PZ_p=(d\Psi_P)^{-1}(L_p\otimes R)
+\end{equation}
+を得る。接ベクトル $\dot P$ に対応するcocycleは
+$\operatorname{Hess}(\dot P)|_{\mathcal R}$ である。
+\end{theorem}
+
+\begin{proof}
+双対Koszul解消の $e_0$-cornerを取る。
+$e_0A$ には $0$ への非定数経路がないので，元のKoszul tensorの始点が
+$0$ である項だけが残る。その終点 $a$ に対して
+$\Hom_R(\mathcal K_j(0,a),e_aAe_0)$ を得る。
+これは順に式\eqref{eq:ku-orbit-degree-one-complex}の四項であり，
+Koszul微分の双対が表示した二写像を与える。
+$d^{-1}(I)=0$ と $d^0d^{-1}=0$ は，それぞれ
+$\mu(\mathcal R)=0$ と $\pi_i\mu(p_i)=0$ からも直接分かる。
+
+任意の積の一次変化 $\dot\mu$ を $\mathcal R$ に制限すると $f$ を得る。
+$\dot\mu$ のうち $W$ の基底変更によるものは制限が零であり，
+$U$ の基底変更によるものは $d^{-1}$ の像となる。
+二次小行列式が単元であるため，$\operatorname{adj}\mu(p_i)$ は
+局所的に単元倍の $k_i\ell_i^{\mathsf T}$ と書ける。
+従って行列式条件の微分は
+\[
+ d(\det)_{\mu(p_i)}\bigl(\dot\mu(p_i)\bigr)=0
+ \quad\Longleftrightarrow\quad
+ \pi_i\dot\mu(p_i)K_i=0.
+\]
+右辺は $d^0(f)=0$ そのものである。
+補題\ref{lem:ku-gluing-tensor-slice}の形式同型を微分すれば，
+このkernel modulo基底変更が $T_PZ_p$ であることが分かる。
+
+特殊ファイバーでは $d^{-1}$ の核はスカラー，階数は $8$ である。
+対称Hessian方向に対する $d^0$ は，核と余核をそれぞれ $p_i$ と
+$p_i^{\mathsf T}$ で読むと $6\dot P(p_i)$ であり，全射である。
+各々の最大階数小行列式がArtin基底上で単元になるので，
+完全性と階数 $18-8-r=10-r$ が従う。
+\end{proof}
+
+\begin{corollary}[生成元の二次jet]
+\label{cor:ku-orbit-generator-second-jet}
+$Q,Q_j\in L_p$ とし，gluing座標のray $P=\Psi^{-1}(hQ)$ を用いる。
+$R=\C[h]/(h^3)$ では，古典的な三次形式 $Q_j$ へ規格化した
+$B_1$ のcocycleは
+\begin{equation}\label{eq:ku-orbit-corrected-generators}
+ f_j=\left.\frac16\operatorname{Hess}
+ \left(Q_j-\frac{h^2}{6}\,D\mathcal H_Q[Q_j]\right)
+ \right|_{\ker\mu_h},\qquad
+ \mathcal H(Q)=\det\operatorname{Hess}(Q)
+\end{equation}
+と取れる。
+幾何的Poisson方向を $q$ として
+$P=\Psi^{-1}(hq/6)$ を用いる場合，括弧内の補正は
+$-h^2D\mathcal H_q[Q_j]/216$ となる。
+\end{corollary}
+
+\begin{proof}
+$\mathcal H$ は三次共変式なので
+$d\Psi_P=1+\frac16D\mathcal H_P
+=1+\frac{h^2}{6}D\mathcal H_Q\pmod {h^3}$ である。
+この逆を $Q_j$ に作用させて前定理を適用する。
+外側の $1/6$ は
+$v^{\mathsf T}\operatorname{Hess}(Q_j)(v)v=6Q_j(v)$ による。
+これは注意\ref{rem:ku-gluing-section-six}の核から余核への同定と一致する。
+命題\ref{prop:ku-gluing-poisson-six}に従って $Q$ を $q/6$ に替えると，
+$D\mathcal H_{q/6}=D\mathcal H_q/36$ となるため最後の係数を得る。
+\end{proof}
+
+\subsection{全次数の有限複体と積}
+
+\begin{proposition}[反標準軌道環の有限計算]
+\label{prop:ku-orbit-finite-products}
+各 $m\ge0$ について有限自由複体
+\[
+ \mathcal C_m=e_0\mathcal T^{\otimes_A m}e_0
+\]
+から $B_m=H^0(\mathcal C_m)$ を得る。
+次数零以外のコホモロジーは零であり，
+\[
+ \operatorname{rank}_R B_m=1+\frac d2m(m+1).
+\]
+本稿の右加群規約 $ab=H^j(a)\circ b$（$H=S^{-1}[2]$，$\deg b=j$）の積は
+\[
+ H^0(\mathcal C_i)\otimes_R H^0(\mathcal C_j)
+ \longrightarrow H^0(\mathcal C_{i+j}),\qquad
+ [x]\otimes[y]\longmapsto[x\otimes_A y]
+\]
+で計算される。したがって，cocycleを得た後に比較関手やSerre関手を
+もう一度構成する必要はない。
+\end{proposition}
+
+\begin{proof}
+$P_0$ は射影なので
+$\operatorname{RHom}_A(P_0,P_0\otimes_A\mathcal T^{\otimes m})
+=e_0\mathcal T^{\otimes m}e_0$ である。
+前述の相対逆Serreの同定から第一の主張が従う。
+テンソル複体のLeibniz則により，cocycleのテンソルはcocycleであり，
+片方をboundaryだけ変えると結果もboundaryだけ変わる。
+$P_0$ の生成元の像を用いて射を記述すれば，
+$H^j(a)\circ b$ の像は正確に $x\otimes_A y$ である。
+
+全Artin Abel復元の定理\ref{thm:ku-gluing-formal-universality}を用いると，
+特殊ファイバーの対象は $\OO_X(-mK_X)$ である。
+del PezzoのKodaira消滅とRiemann--Rochから，そのHom複体は次数零に集中し，
+次元は $1+dm(m+1)/2$ となる。
+$\mathcal C_m$ は有限自由複体なので，特殊ファイバーの非零小行列式を用いて
+可縮直和因子を順に消去できる。
+これによりArtin基底上でも同じ階数の自由加群だけが次数零に残る。
+\end{proof}
+
+実装のために，$\mathcal R$ の基底を
+$\rho_a=\sum_{v,u}r^a_{vu}v u$ とし，
+$p_i\otimes k_i=\sum_a c_{ia}\rho_a$ と書く。
+$\mathcal T$ の生成元は，頂点loop $t_b$（次数 $-2$），
+逆矢 $u^*,v^*,z_i^*$（次数 $-1$），
+逆関係 $\rho_a^*:2\to0,\ \tau_i:i\to1$（次数 $0$），
+逆syzygy $\sigma_i:i\to0$（次数 $1$）である。
+双対基底の符号をそろえると，微分は
+\begin{align*}
+ d(u^*)&=\sum_{a,v}r^a_{vu}\rho_a^*v,&
+ d(v^*)&=\sum_{a,u}r^a_{vu}u\rho_a^*+\sum_i p_{iv}\tau_i z_i,\\
+ d(z_i^*)&=p_i\tau_i,&
+ d(\rho_a^*)&=\sum_i c_{ia}\sigma_i z_i,\\
+ d(\tau_i)&=-k_i\sigma_i,&d(\sigma_i)&=0,\\
+ d(t_b)&=\sum_{a:b\to c}a^*a-\sum_{a:c\to b}aa^*.
+\end{align*}
+全ての式は合成可能な経路である。
+$d^2=0$ は $\rho_a=0$, $z_ip_i=0$ と
+$p_i k_i=\sum_a c_{ia}\rho_a$ から直接確認できる。
+これらの微分をKoszul符号付きでテンソルに延長すれば，全 $\mathcal C_m$ が定まる。
+実装で矢を通過順にwordとして記録した場合，数学的テンソル積との対応は順序を逆転する。
+次数零cocycleの積では追加符号はなく，$ab$ は $b$ のwordの後に $a$ のwordを置く。
+
+$m=2$ の各項の階数は次のとおりである。
+\[
+\begin{array}{c|rrrrrrr}
+\text{cochain次数}&-4&-3&-2&-1&0&1&2\\\hline
+\operatorname{rank}\mathcal C_2&
+1&27&216&486+21r&324+54r+r^2&36r+2r^2&r^2
+\end{array}
+\]
+これは逆Koszul生成元を二つ選び，その間を結ぶ $A$ のcornerの階数を掛けて数えたものである。
+交代和は $28-3r=1+3d$ となる。
+特に，有限代数の体上の大域次元はこの模型では三である。
+本計算は $\mathcal T$ の四項を保持する。
+$H^0(\mathcal T)$ だけの通常のtensor代数へ置き換えるには，
+さらにコホモロジー消滅とtensor比較の証明が必要である。
+
+\begin{remark}[実行した検算の範囲]
+\label{rem:ku-orbit-computation-scope}
+\texttt{computations/verify\_kuznetsov\_orbit\_compute.py} は，
+既存の有理一般位置配置の7点・8点と，各 $L_p$ の基底から最初の $Q$ を選ぶ。
+$\mathbb Q[h]/(h^3)$ 上で式\eqref{eq:ku-orbit-corrected-generators}の全cocycle，
+$\mathcal C_1$ の全 $d^2=0$，および次数2の全順序積の閉性を厳密検算した。
+積は $d=2$ で9個，$d=1$ で4個である。
+
+さらに $\mathbf F_{1000003}[h]/(h^3)$ 上で $\mathcal C_2$ の全 $d^2=0$ を検査した。
+特殊ファイバーの微分階数は $r=7$ で
+$(1,26,190,443,301,49)$，$r=8$ で
+$(1,26,190,464,352,64)$ であり，$H^0$ の次元はそれぞれ7，4であった。
+古典的な $B_1B_1$ の像の階数は6，3であり，
+一次交換子の像の階数は1，0，選択した $Q$ と各一次生成元との一次交換子は零であった。
+後半は明記した有限体上の計算であり，標数零の二次乗法係数の出力や
+一般のshadow公式を意味しない。
+中心超曲面への生成元の規格化，次数4・6までの乗法，
+中心関係の完全対称化は引き続き必要である。
+\end{remark}

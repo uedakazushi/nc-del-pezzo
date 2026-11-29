@@ -1,8 +1,8 @@
 # 研究方針：次数1・2の非可換del Pezzo n-fold
 
-**2026-11-21（JST） / v0.21。再開時に最初に読む。**
+**2026-11-29（JST） / v0.22。再開時に最初に読む。**
 
-正本は [uedakazushi/nc-del-pezzo](https://github.com/uedakazushi/nc-del-pezzo) のmain。研究全体の入口は [research-hub](https://github.com/uedakazushi/research-hub)。続いて [研究ノート](research/research_notes.md)、[主原稿](papers/nc-del-pezzo.tex)、[再現手順](docs/reproduction.md) を読む。
+正本は [uedakazushi/nc-del-pezzo](https://github.com/uedakazushi/nc-del-pezzo) のmain。本共同研究の入口は [research-hub-okawa](https://github.com/uedakazushi/research-hub-okawa)。続いて [研究ノート](research/research_notes.md)、[主原稿](papers/nc-del-pezzo.tex)、[再現手順](docs/reproduction.md) を読む。
 
 ## A. 研究一般の原則と保存許可
 
@@ -14,8 +14,12 @@
 6. **研究再開。** 現行の一式から目標・到達点・核心・次の着手方法を理解できるようにする。必要な知識を会話だけに残さず、記法・ファイル名・参照・主張の状態を整合させる。
 7. **現行一式の軽量化。** 方針・ノート・論文と必要なソース、文献、コード、入力、証明書、再現手順だけを保持する。旧版ZIP、旧稿、バックアップ、ログ、編集記録、入れ子ZIP、キャッシュ、中間生成物は追跡しない。数学的内容と検証可能性は維持する。Library段階のbundleには組版済みPDFも含める。
 8. **保存許可と管理段階。** GitHub管理前は区切りごとに自己完結した現行bundleを承諾不要でLibraryへ保存する。ユーザーが本repoを指定した現段階では `main` が正本であり、通常コミットとmainへのpushを承諾不要で行う。15〜30分を目安に区切り、並行変更を保持する。force pushとGitHub Actionsの追加・起動は行わない。Libraryへの定常的な二重保存・ZIP作成は不要で、push失敗時の緊急保存か明示的依頼に限る。既存Libraryファイルは明示的指示なしに削除しない。
-9. **原稿配置と再現可能性。** 主原稿は `papers/nc-del-pezzo.tex`。research-hubの `papers/paper-template.tex`、`papers/README.md` とlatexmk・VS Code設定を参考にし、LuaLaTeX・latexmk・LaTeX WorkshopでPDFとSyncTeXを `build/` に生成する。改名時はinput・文献・root指定と全案内を更新する。日付・版、生成、証明点検、計算、組版、GitHub反映、緊急Library保存は別々の確認状態とする。
-10. **hub更新義務。** 区切りには本repoの原稿・ノート・方針・READMEを先に保存し、続いてhubの該当項目へ到達点、確実性、障害、次の一手、依存、正本・再開先、実際の資料確認日を反映する。最新hubと並行変更を確認し、詳細todo・証明・履歴を重複させない。実質的変化なしの日付更新は不要。成果保存とhub更新の成否を別々に確認し、失敗時は未反映項目と理由を報告する。
+9. **原稿配置と再現可能性。** 主原稿は `papers/nc-del-pezzo.tex`。research-hub-okawaの `papers/paper-template.tex`、`papers/README.md` とlatexmk・VS Code設定を参考にし、LuaLaTeX・latexmk・LaTeX WorkshopでPDFとSyncTeXを `build/` に生成する。改名時はinput・文献・root指定と全案内を更新する。日付・版、生成、証明点検、計算、組版、GitHub反映、緊急Library保存は別々の確認状態とする。
+10. **hub更新義務。** 区切りには本repoの原稿・ノート・方針・READMEを先に保存し、続いてresearch-hub-okawaの該当項目へ到達点、確実性、障害、次の一手、依存、正本・再開先、実際の資料確認日を反映する。最新hubと並行変更を確認し、詳細todo・証明・履歴を重複させない。実質的変化なしの日付更新は不要。成果保存とhub更新の成否を別々に確認し、失敗時は未反映項目と理由を報告する。
+
+### A.1. 共同研究での適用
+
+本研究は大川新之介・植田一石の共同研究として運用する。共有用の概要はresearch-hub-okawa、数学的内容は本repoのmainを正本とする。個人の研究・会話・私的評価を共有資料へ移さず、共同研究の未公表情報を個人hubや個人Library、外部公開先へ自動転記しない。GitHub以前またはpush失敗時の保存先も両者が認めた共有範囲内に限る。通常の研究・保存は進めるが、大幅な目標変更、公開範囲・権限、著者・謝辞・公表・投稿は両者の合意を要する。論文著者欄は未確定のまま空欄とし、AI点検・人間による確認・外部査読を分ける。個人hubの更新を共同研究者への義務にせず、適用される共有用AGENTS.mdに従って対象repo→共同研究hubの順に保存する。
 
 ## B. この研究の目標と定義
 
@@ -45,9 +49,9 @@ Uの全幾何学的点で全Abel Artin変形を同じ族が実現する。Abel H
 
 保存性と一般ファイバーの比較は上記の範囲で解決した。さらに、全方向で二次差が非零となる古典開集合では、Kuとshadowを同時に固定する標識付き形式変形の交わりは二次イデアルだけで完全に決まる。Fermat点の局所環は二変数・三変数の各二乗を零とする環で、長さは4・8。二次差の階数による全ての可能なHilbert関数も決定した。全滑らかな古典点で、Serre関手から認識する対合の同変周期は通常Morita変形を検出し、次数2で6次元形式円板の同型、次数1で8次元から10次元への閉埋込みを与える。
 
-現在の核心は、明示的なKu固定有限代数から反標準環の積とshadowを二次まで取り出すこと、および次数2の一般節点DVRで極を消すことである。固定blow-down点に対するAKO三頂点模型を全通常Artin変形の形式正規形へ強め、μ=C+Hess(P)、Ψ(P)=P+det Hess(P)/6、Ψ(P)(p_i)=0を得た。これによりKu固定変形の計算入力自体は全称的に確定したが、既存中心超曲面への係数変換は未計算である。
+現在の核心は、明示的なKu固定有限代数から反標準環の積とshadowを二次まで取り出すこと、および次数2の一般節点DVRで極を消すことである。固定blow-down点に対するAKO三頂点模型を全通常Artin変形の形式正規形へ強め、μ=C+Hess(P)、Ψ(P)=P+det Hess(P)/6、Ψ(P)(p_i)=0を得た。その四項Koszul解消をAの包絡環に関して双対化し、全次数の有限乗法複体を構成した。一次部分はB₁≅T_PZ_pであり、生成元の二次補正を明示した。通常のPoisson方向Qに対する入力はμ=C+(h/6)Hess(Q) mod h³である。正規形生成元からshadowを回収する核計算も確定したが、一般Ku固定族の次数4・6の積と正規形への係数変換は未実行である。
 
-次数2の普遍Jacobian加群は反射的であるため、多項式延長は一般の一節点四次曲線に沿う正則性だけで判定できる。滑らか部分での自然性と巡回族の値は、単純極を許す補正でも保たれるので、実際の極消滅が必要である。次数1の候補H₁+sR₁は全sで一般階数3となり、延長を仮定すれば実際の同時固定交わりの一般長さ3を得る。s≠−7/8の各候補には滑らかな零方向があり、s=0については短い有理係数例を得た。実際の係数s、延長、s=−7/8の全方向非消滅は未解決である。
+次数2の普遍Jacobian加群は反射的であるため、多項式延長は一般の一節点四次曲線に沿う正則性だけで判定できる。滑らか部分での自然性と巡回族の値は、単純極を許す補正でも保たれるので、実際の極消滅が必要である。次数1の候補H₁+sR₁は全sで一般階数3となり、延長を仮定すれば実際の同時固定交わりの一般長さ3を得る。全てのsの候補に滑らかな零方向がある。s=0には短い有理係数例、s=−7/8にはQ(√5)上の例と厳密な平滑性・R₁非消滅証明書を与えた。従って多項式延長が成立すれば実際のδ₂にもある滑らかな曲面上で零方向が存在する。実際の係数sと延長は未解決であり、特定の候補例でのδ₂消滅はまだ同定していない。
 
 方針上の障害として、滑らかなPoisson零因子を固定する古典変形F+tR₁(D)は、全ての有限の幾何学的Poisson群の奇数filtered flat周期に見えないことを証明した。非零変形類は内在的Bertini周期なら検出できる。従って有限Poisson群を増やす周期計算から、内在的周期・反標準環・HS積を直接計算する方向へ重点を置く。元の保存性と一般全枝分離は解決済みであり、一般二次差・高次復元と境界・全成分の課題を保持する。包括的な優先権は未確認である。
 
@@ -70,9 +74,12 @@ Uの全幾何学的点で全Abel Artin変形を同じ族が実現する。Abel H
 | d1のHessian候補に滑らかな零方向の例、d2の候補は一般階数6 | 候補だけの証明済み結果。d1はJacobian syzygyと法11Bézoutによる滑らかさ、d2はKlein四次式での厳密階数。実際のδ₂の値・一般階数は未確定 | `prop:ku-d1-hessian-null-direction`, `prop:ku-hessian-klein-rank` |
 | d2の多項式延長は一般節点での正則性と同値 | 普遍Jacobian加群のrank-drop余次元≥6と反射性を証明。実際のδ₂の極消滅は未証明。単純極の曖昧さも明示 | `thm:ku-degree-two-nodal-extension-criterion`、`prop:ku-simple-pole-ambiguity` |
 | d1候補H₁+sR₁は全sで一般階数3 | 係数に共通のA=0の証人で証明。多項式延長の下で実際の同時固定交わりの一般長さ3 | `prop:ku-d1-candidate-generic-rank`、`cor:ku-d1-conditional-generic-intersection` |
-| d1候補にはs≠−7/8の全てで滑らかな零方向がある | 普遍syzygy、短い族の完全な平滑性判定、例外3点の法11証明書。s=−7/8は未決定 | `thm:ku-d1-candidate-smooth-null` |
+| d1候補には全sで滑らかな零方向がある | 二つの普遍族とs=−7/8のQ(√5)上の例。syzygy・法11Bézout・R₁非消滅を厳密に証明。延長があれば実際のδ₂にも零方向が存在 | `thm:ku-d1-candidate-smooth-null`、`prop:ku-d1-exceptional-smooth-null` |
 | 有限の幾何学的Poisson群の奇数周期はR₁方向を検出しない | Poisson零因子が滑らか。代数曲線上の滑らかな射影族の形式完成について相対固定点比較を証明。内在的Bertini周期とは区別 | `prop:ku-finite-poisson-group`、`thm:ku-poisson-period-blindness` |
-| Ku固定の全通常Artin Abel変形は3×3行列の形式正規形を持つ | blow-down・体積形式・特殊ファイバー標識を選ぶ。AKO模型、tensor slice、自然なHH²比較による形式同型。反標準環の積は未計算 | `thm:ku-gluing-formal-universality` |
+| Ku固定の全通常Artin Abel変形は3×3行列の形式正規形を持つ | blow-down・体積形式・特殊ファイバー標識を選ぶ。AKO模型、tensor slice、自然なHH²比較による形式同型。shadowの高次座標との一致は未主張 | `thm:ku-gluing-formal-universality` |
+| gluing三次形式Qは幾何学的Poisson方向6Qを表す | 右加群積・体積形式を固定し、mutationの関係と射影chartの初commutatorから証明。方向Qにはμ=C+(h/6)Hess(Q) | `prop:ku-gluing-poisson-six` |
+| 反標準一次部分はB₁≅T_PZ_p、全次数の積は有限tensor複体で計算できる | 相対Koszul解消と逆Serreの証明。生成元のh²補正を明示。全一般係数の乗法表の出力とは区別 | `thm:ku-orbit-degree-one-tangent`、`cor:ku-orbit-generator-second-jet`、`prop:ku-orbit-finite-products` |
+| 正規形生成元の有限乗法表からshadowを単一の核として回収 | d1は22×23、d2は21×22。二次jetと一次座標変更の補正式を証明。一般Ku固定族の生成元正規化と高次数積は未完 | `prop:ku-shadow-single-kernel`、`cor:ku-shadow-kernel-jet`、`prop:ku-shadow-jet-discrepancy` |
 | 既存shadowはKuznetsov成分を一般には保存しない | 非零二次差から粗射の不一致、等化子の閉性と古典Torelliを使用 | `cor:ku-shadow-nonpreservation` |
 | 一般Poissonファイバーの5・4個の残余圏は全て相互に非同値 | 楕円固定曲線の内在性・j非降下の厳密証明書・全非対角積の整性とS₅・S₄の二重推移性 | `thm:ku-generic-poisson-fibres-separated` |
 | framed全Abel Artin形式環は、d1で滑らかな形式円板、d2で通常の形式円板×Plücker錐の完備化 | 証明を記述し、一次比較定理の適用条件を点検。通常の局所Artin環全体 | `thm:abel-formal-ring` |
@@ -163,9 +170,13 @@ Uの全幾何学的点で全Abel Artin変形を同じ族が実現する。Abel H
 
 両次数の一般次数5・4と一般モノドロミーS₅・S₄は、全lower、規格化中心torsor、全同値商を経た結果である。有限族のCasimir係数に余分な分枝があっても全同値群oidで同一視される。次数1のy正規化と全座標商の比較も完了し、係数次数だけからの推測ではない。自由語中心証明書、逆式、S₃同変性、Sylvester判別式と有限体Bézout証明書を再現資産として保持する。
 
-0. **優先：Ku固定正規形の反標準環と一般節点での極消滅。** `thm:ku-gluing-formal-universality` の有限代数について、Q(p_i)=0の三次形式を選び、mod h³の積 `μ=C+h Hess(Q)` と明示的tailから `⊕Hom(F₀,S^(−m)[2m]F₀)` の低次数乗法を計算する。これを本稿の中心超曲面へ規格化し、完全対称化したshadowを取り出す。gluing座標Qを高次までPoisson shadowの座標と同一視しない。次数1の最小の検査例は `A=x³u−21u⁴, B=x⁶/60−7x³u³+42u⁶, D=∂x`（`cor:ku-d1-short-hessian-null`）で、H₁(D)=0、R₁(D)≠0。内在的Bertini周期またはHS積の二次計算も並行する。有限の幾何学的Poisson群の奇数周期はR₁方向を検出できないので、この方法だけによるsの決定は目標にしない。
+0. **優先：Ku固定正規形の反標準環を関係次数まで計算する。** `thm:ku-orbit-degree-one-tangent` と `cor:ku-orbit-generator-second-jet` の一次生成元、`prop:ku-orbit-finite-products` のtensor複体を入口とする。通常のPoisson方向Qには `P=Ψ⁻¹(hQ/6)`、`μ=C+(h/6)Hess(Q) mod h³` を使う。既存checkerは次数2への全順序積の閉性を有理数上で確認済みである。次は小複体への縮約を保ちながらB₂の積を商基底へ射影し、次数2で新しい重み2生成元、次数1で重み2・3生成元を選び、次数4・6まで進める。右加群の積とコードの経路wordの連結順は逆であることを保持する。
 
-   次数2では `thm:ku-degree-two-nodal-extension-criterion` の一般節点DVRに絞り、`F_t=t x₂⁴+x₂²q₂+x₂q₃+q₄` と節点位置の二変数による横断chart上で実際のδ₂が極を持たないことを示す。単純極の上界だけでは不足する。次数1の多項式延長も別に必要であり、一般階数3・一般交わり長さ3はその仮定付き帰結として扱う。s=−7/8の特殊性は未解決で、全候補に対する非消滅の結論を先取りしない。HS積では次数2の3次関係、次数1の重み4・5の関係が目標で、PBW対称化の乗法互換性は仮定しない。
+   生成元は本稿の中心商正規形へ移し、その比較も証明書に含める。任意liftをそのまま完全対称化して既存shadowと呼ばない。正規化後は `prop:ku-shadow-single-kernel` の22×23／21×22行列を作り、`extract_shadow_jet.py` に渡す。同じ古典行列で三回解き、F+hf₁+h²f₂、f₁=vFから `δ₂=−[f₂−v(f₁)/2]` を得る。全tensorは次数1で三ray、次数2で六rayをpolarizeして求める。既知PBW二例による回収検算と一般Ku固定族の計算は区別する。
+
+   次数1では `A=x³u−21u⁴, B=x⁶/60−7x³u³+42u⁶, D=∂x`（`cor:ku-d1-short-hessian-null`）がH₁=0、R₁≠0の検査点である。s=−7/8にも滑らかな零方向を構成できたので、全曲面上の非消滅を仮定して係数sを選ぶ方針は採らない。多項式延長とsの同定が残る。内在的Bertini周期・HS積の直接計算も比較対象とするが、有限の幾何学的Poisson群の奇数周期だけではR₁方向を検出できない。
+
+   次数2では `thm:ku-degree-two-nodal-extension-criterion` の一般節点DVRに絞り、`F_t=t x₂⁴+x₂²q₂+x₂q₃+q₄` と節点位置の二変数による横断chart上で実際のδ₂が極を持たないことを示す。単純極の上界では不十分である。次数1の一般階数3・一般交わり長さ3は多項式延長の仮定付きであり、HS積とPBW対称化の乗法互換性も仮定しない。
 
 1. **具体的な開像と境界全体。** 有限正規化Zと最大有限locus N\ν(B)、次数1の全零切断上の欠落四枚、次数2の各零点上の欠落分岐点は得た。次は正規化上で中心分母・smooth proper開・Casimir Jacobianの消滅条件を比較し、選んだ構成近傍M^ncの像とB全体を同定する。次数1の明示的monic五次式と正則I,J,αを具体的な着手点とする。境界自身の形式完備化を四つの形式近傍と同一視せず、係数判別式だけで全境界を決めない。
 2. **次数2の零切断上の局所模型。** 接線因子Hに沿う符号分岐は証明済みだが、高余次元の零切断上の分岐指数、全ファイバーの長さ、欠落点の個数、正規化の平坦性は未決定である。最高活性逆写像の1+3型を出発点に、全lower係数の復元行列と全座標商を含む整閉包・付値を計算する。最高活性部分の模型を全モジュライの局所模型とするには追加の証明が必要である。
@@ -191,5 +202,5 @@ Uの全幾何学的点で全Abel Artin変形を同じ族が実現する。Abel H
 - `verify_degree_two_gorenstein_curve.py` と `verify_degree_one_integral_curve.py` は全独立係数のpoint行列・blowup・分母を払ったshiftと関係式を厳密検算する。d2の非被約ribbon、d1の尖点を除外しない。σ⁴・σ⁶の非自明性だけは明示したmod h²の検査である。強・積Noether性、相対CY・tails・smoothnessは論文の証明により、これらの計算だけから推論しない。
 - 両shadow計算は中心の自由語証明書と逆有理式に加え、Sylvester判別式・有限体Bézout証明書を厳密検算する。次数1はdepressionとh尺度変更、次数2はnormalizer商S₃、全係数同変性、Lie行列式と符号二次体の反不変式も確認する。全モジュライの次数5・4とモノドロミーには、論文の中心torsor・共通開・全同値群oid・単純分岐の証明を別に用いる。
 - 曲面の周期・対称性の4本は `verify_kuznetsov_quadratic_symmetry.py`、`verify_degree_one_period_quadratic.py`、`verify_degree_one_period_fibres.py`、`verify_degree_two_period.py`。有限群指標、二次jetとmarked座標変換、五次・四次ファイバー上のj非降下を標準ライブラリの有理数演算で検算する。候補の新しい2本 `verify_degree_two_hessian_rigidity.py`、`verify_degree_one_hessian_counterexample.py` はKlein階数6、catalecticant、d1の厳密syzygy・平方因子不存在・共変式分類を検算する。本文の同変周期・内在的固定曲線・Torelliの証明や実際のδ₂の一般式を計算で代替しない。
-- 新しい有限証明書は `verify_degree_two_nodal_extension.py`、`verify_degree_one_candidate_geometry.py`、`verify_kuznetsov_gluing_normal_form.py`。一般の圏論的主張や実際のδ₂の延長・係数決定を機械的に証明するものではない。
+- 新しい有限証明書は `verify_degree_one_exceptional_null.py`、`verify_kuznetsov_gluing_poisson_scale.py`、`verify_kuznetsov_orbit_compute.py --full`、`extract_shadow_jet.py --self-check`。既存の候補族・gluing正規形のcheckerと合わせて使う。orbitの次数2全複体の階数・一次交換子はF_1000003上、それ以外の新しい恒等式とcocycle閉性は有理数または明記した二次体上で確認する。一般の圏論的主張や実際のδ₂の延長・係数決定を機械的に証明するものではない。
 - 組版・PDF確認の実施状況と環境は [再現手順](docs/reproduction.md)。生成・証明点検・計算・組版・GitHub反映・hub更新はそれぞれ確認する。

@@ -308,6 +308,141 @@ $\C V$ の非零元なら長さは八である。
 定理\ref{thm:ku-null-even-normal-forms}から従う。
 \end{remark}
 
+\subsection{四次巡回対称性を持つ三軌道}
+
+次の制約は，短い例の三次巡回作用とは異なる。
+位数四の自己同型がBertini対合の平方根となる三曲面では，
+四次障害は三つのスカラーに帰着するが，対称性だけではその実値は定まらない。
+
+\begin{proposition}[四次巡回同変な固定環]
+\label{prop:ku-null-mu-four-normal-forms}
+式\eqref{eq:ku-null-quadratic-model}に加え，
+\[
+ \sigma(a,b)=(ia,-ib),\qquad
+ \eta(ia,-ib)=\sigma\eta(a,b),\qquad
+ W=W_+\oplus W_-,
+\]
+を仮定する。ここで $\sigma$ の $W_\pm$ 上の作用は $\pm1$ であり，
+$U\in W_+$，$V\in W_-$ である。
+線型部分が恒等の $\mu_4$-同変な座標変更により，
+補題\ref{lem:ku-null-branch-presentation}の表示を
+\begin{equation}\label{eq:ku-null-mu-four-coefficients}
+ \begin{split}
+ A(a)&\in a^6\C[[a^4]],\\
+ C_j^+(a)&\in a^4\C[[a^4]],\qquad
+ C_j^-(a)\in a^6\C[[a^4]]
+ \end{split}
+\end{equation}
+となるように選べる。
+従って有限長の場合の可能性は
+\[
+ A_s\quad(s\ge2),\qquad B_{2k+1}\quad(k\ge1)
+\]
+に限られる。特に偶数長は $4k+4$，すなわち八以上の四の倍数である。
+
+四次障害は
+\[
+ (W_+/\C U)\otimes(L^*)^{\otimes4}
+\]
+に属し，$W/W_2$ への自然な写像はこの空間上で単射である。
+従って四次障害が非零なら固定環は $A_2$，長さ五である。
+四次障害が零なら，有限長であれば長さは七以上であり，長さ六は起こらない。
+\end{proposition}
+\begin{proof}
+$W_+$ の線型汎関数で $U$ を一に送るものを選び，
+対応する成分を $f=ab+O((a,b)^4)$ とする。
+$f$ は $\sigma$-不変である。
+補題\ref{lem:ku-null-branch-presentation}の帰納的なMorse座標変更は同変にできる。
+実際，次数 $2m$ の不変誤差の各単項式を $av+bu$ に分ける際，
+$v$ は指標 $-i$，$u$ は指標 $i$ を持つように選べる。
+従って各段の座標補正は $\sigma$ と可換し，極限でも $f=ab$ となる。
+
+$V$ を一に送る $W_-$ の成分を $g$ とする。
+$(ab)$ を法とした純 $a$ 項と純 $b$ 項の指標は $-1$ なので，
+\[
+ g=A(a)+b^2v(b^4),\qquad
+ A(a)\in a^6\C[[a^4]],\quad v(0)=1
+\]
+となる。純 $a^2$ 項は二次零方向の仮定により現れない。
+$b'=b\sqrt{v(b^4)}$ は同変であり，$g=b'^2+A(a)$ とできる。
+他の成分の純 $b'$ 項は $(ab',g)$ で消せる。
+実際，$b'^4=b'^2g-b'^2A(a)$ であり，後項は $(ab')$ に入る。
+消去を各指標ごとに行えば，残る純 $a$ 項は
+式\eqref{eq:ku-null-mu-four-coefficients}の通りとなる。
+
+定理\ref{thm:ku-null-even-normal-forms}の偶数長の場合には
+$\operatorname{ord}_a A=4k+2$，$k\ge1$ なので $r=2k+1$ となる。
+単元の根も $\C[[a^4]]$ 内で選べるため，最終正規形まで同変性を保てる。
+最後に，純 $a^4$ 項は $W_+$ に入り，
+$W_2=\C U\oplus\C V$ の第二項は $W_-$ にある。
+従って $(W_+/\C U)\to W/W_2$ は単射であり，
+命題\ref{prop:ku-null-fourth-obstruction}を適用できる。
+\end{proof}
+
+\begin{corollary}[trace零の三曲面における三つの四次成分]
+\label{cor:ku-null-mu-four-three-orbits}
+命題\ref{prop:ku-null-Kzero-nine-orbits}の $p=c=0,v=1$ の三軌道を考える。
+$q=t$ は
+\[
+ 3t^3+944t^2+143600t+4400000=0
+\]
+の根であり，曲面の係数は
+\begin{align*}
+ A={}&x^4-2(t+400)x^2u^2+(t^2+688t+35200)u^4,\\
+ B={}&-40x^5u+\left(96t+\frac{35200}{3}\right)x^3u^3
+       -\frac{344t^2+77312t+5964800}{5}xu^5
+\end{align*}
+である。
+$\sigma(x,u,y,z)=(ix,-iu,y,z)$ は位数四の自己同型を定め，
+Poisson sourceに $(a,b)\mapsto(ia,-ib)$ と作用する。
+$W=H^1(X,T_X)$ の指標分解は
+\[
+ \dim W_+=\dim W_-=4,\qquad U\in W_+,\quad V\in W_-
+\]
+であり，前命題を適用できる。
+従って四次障害空間は三次元である。
+二次像全体で割った四次束のファイバーは，$\mu_4$ の $+,-$ 指標を
+それぞれ三次元ずつ持つ。
+\end{corollary}
+\begin{proof}
+係数再帰\eqref{eq:ku-null-weighted-elimination}へ $p=c=0,q=t,v=1$ を代入すると，
+表示した $A,B$ を得る。
+その単項式から $F(ix,-iu,y,z)=F(x,u,y,z)$ が従う。
+係数transportを $F'(x,u)=F(-ix,iu)$ とする既存の規約では，
+Poisson方向は $(a,b)\mapsto(ia,-ib)$ となる。
+
+$y\operatorname{Sym}^4\langle x,u\rangle\oplus
+\operatorname{Sym}^6\langle x,u\rangle$ の両指標の次元は六である。
+Jacobian関係 $xF_x,uF_u$ は正指標，$uF_x,xF_u$ は負指標に入り，
+それぞれ二本が独立である。
+混合二次列 $U$ は正指標，二乗列 $V$ は負指標に入り，
+各々を対応する二本のJacobian列に加えた階数は三である。
+これらは $\mathbb Q[t]/(3t^3+944t^2+143600t+4400000)$ 上で，
+二次・三次minorが最小多項式と互いに素であることから直接検算できる。
+再現コード
+\path{computations/verify_kuznetsov_null_symmetry.py}
+はそのminorを再生成し，三つの根すべてで独立性を確かめる。
+従って商の両次元は四で，$U,V$ は非零である。
+有限群に関して形式座標を平均化すれば，実際の比較写像にも前命題を適用できる。
+$L$ の指標は $i$ なので $(L^*)^{\otimes4}$ の作用は自明であり，
+$W/(\C U+\C V)$ の両指標の次元は三となる。
+\end{proof}
+
+\begin{remark}[対称性による制約と実四次計算の区別]
+\label{rem:ku-null-mu-four-undetermined}
+上の三曲面における三つの四次値は未計算である。
+例えば $E_+\in W_+\setminus\C U$ を選ぶと，
+\[
+ abU+b^2V+a^4E_+,\qquad
+ abU+(b^2+a^6)V,\qquad
+ abU+b^2V
+\]
+は全て同じ二次部分と $\mu_4$-同変性を持ち，固定環の長さはそれぞれ五，八，無限となる。
+これらを実際の非可換曲面として実現したとは主張しない。
+さらに命題\ref{prop:ku-fourth-short-calibration-ambiguity}により，
+短い例の実四次値を較正した後にも，この三点で非零となる多項式共変式の曖昧さが残る。
+\end{remark}
+
 \subsection{短い曲面への適用と未決定の高次情報}
 
 系\ref{cor:ku-actual-degree-one-null-direction}の短い曲面
@@ -491,11 +626,64 @@ depressedな重み付き方程式の変形と同じ共変則を持つ。
 \(\Lambda\) はJacobian像と \(U\) を消す。
 \end{proof}
 
+\begin{proposition}[短い例の較正にも見えない四次共変式]
+\label{prop:ku-fourth-short-calibration-ambiguity}
+$A=\sum_{j=0}^4a_jx^ju^{4-j}$ に対し
+\[
+ I(A)=12a_0a_4-3a_1a_3+a_2^2,\qquad
+ C_4^I(A,D)=y\bigl(2A D^4A-2(DA)(D^3A)+(D^2A)^2\bigr)
+\]
+と置く。この共変式は係数に多項式的，$D$ に斉次四次であり，
+前命題の $C_4$ と同じ共変則を持つ。さらに恒等式
+\begin{equation}\label{eq:ku-fourth-invariant-ambiguity}
+ C_4^I(A,D)=4I(A)y\ell_D^4,
+ \qquad \ell_D=d_xu-d_ux
+\end{equation}
+が成り立つ。
+従って純四乗 $A=\alpha\ell^4$ の全巡回族と，
+短い例 $A=x^3u-21u^4$ の全方向において $C_4^I=0$ である。
+また反標準曲線 $\ell_D=0$ の方程式を保つ。
+
+一方，系\ref{cor:ku-null-mu-four-three-orbits}の三曲面では
+\[
+ C_4^I(A,\partial_x)=64(t^2+716t+66400)yu^4
+\]
+となり，三点すべてで $W_+/\C U$ に非零の像を持つ。
+同商における $C_4$ と $C_4^I$ の二つの像は一次独立である。
+特に，二次Hessian公式，全巡回族での四次値，
+および短い例の実四次値を指定しても，一般の四次共変式は一意には定まらない。
+\end{proposition}
+\begin{proof}
+三つの項は全て $A$ に二次，$D$ に四次，$y$ に一次なので，
+前命題の座標変換の下で各々が同じ因子 $\eta^2$ を受ける。
+式\eqref{eq:ku-fourth-invariant-ambiguity}は $A$ の五係数と $d_x,d_u$ に関する
+多項式恒等式であり，展開して係数比較すれば得られる。
+例えば $D=\partial_x$ では $x$ を含む全項が相殺し，
+残りは $4(12a_0a_4-3a_1a_3+a_2^2)yu^4$ となる。
+純四乗と短い例では $I(A)=0$ である。
+
+三曲面へ代入すると $I(A)=16(t^2+716t+66400)$ となる。
+正指標の六行において，Jacobian二列，混合列 $U$，$C_4^I$ の四列に対するminorは
+$3t^3+944t^2+143600t+4400000$ と互いに素である。
+$C_4$ も含む五列について同じ性質を持つ五次minorがあるため，
+商における二つの像は一次独立となる。
+上記checkerは一般方向の多項式恒等式と両minorを有理数上で再生成する。
+$V$ は負指標なので，これらの非零性と独立性は $W/W_2$ でも保たれる。
+
+任意の候補に定数倍 $cC_4^I$ を加えても，
+三次までのjet，共変性，多項式正則性，全巡回族と短い例での値は変わらず，
+固定反標準曲線の式も変わらない。
+しかし上記三点の四次障害は変わるので，指定したデータだけでは一意性を結論できない。
+これは実際のcompanionが任意の係数 $c$ を実現するという主張ではない。
+\end{proof}
+
 特に，同じ三次までのjetを持つ二つの候補の四次差に \(cC_4\) を加えても，
 二次Hessian公式，係数の多項式正則性，共変性，全巡回族での値，
 固定反標準曲線から得る有限Poisson同変周期は変わらない。
 一方，短い例の四次障害は \(-756c\) だけ変わる。
 従ってこれらの条件だけでは実際の四次スカラーを強制できない。
+さらに $C_4^I$ は短い例で零なので，そのスカラーの実計算を追加しても
+一般係数での四次比較にはなお独立な圏論的入力が必要である。
 これは候補を区別するために実際の四次圏論的入力が必要だという主張であり，
 全ての \(c\) を実際のcompanionが実現するという主張ではない。
 
@@ -534,7 +722,7 @@ shadow固定の直線における四次値を $\C U$ で割った障害と一致
 gluing座標の直線とshadow固定Poisson座標の直線そのものを同一視してはいない。
 
 \begin{remark}[有限計算への適用と残る一般問題]
-本節は四次障害を一つの線型汎関数へ還元し，
+本節は短い例の四次障害を一つの線型汎関数へ還元し，
 必要な生成元の精度と可換座標補正式を与える。
 短い例については第\ref{sec:ku-short-blowdown-input}節が
 標識付きblow-down，三次式 $Q$ とPoisson尺度を構成し，

@@ -45,7 +45,7 @@ $p=1$ とした $\mathbb Q[q,v,c]$ において
 \begin{proof}
 これは実際の二次tensorから入力を再構成して行う，有理数体上の厳密な計算補題である。
 検証用プログラム
-\texttt{computations/verify\_kuznetsov\_null\_rank.py} は
+\path{computations/verify_kuznetsov_null_rank.py} は
 既存の係数再帰から $M$ を作り，二つの行列式の $C^2$ による整除と重みをSymPyで確認する。
 その後，$p=1$ の四つの多項式の原始整数倍を
 Singular~4.4.1\cite{Singular2025}の次数逆辞書式順序の環 $\mathbb Q[q,v,c]$ に渡し，
@@ -148,6 +148,101 @@ $\mathcal Z\simeq\mathrm{GL}_2\times^H\mathcal N$ である。
 滑らかな十二次元空間内の五次元局所完全交叉なので，余次元は七である。
 \end{proof}
 
+\subsection{実際の粗モジュライ曲線と唯一の節点}
+\label{subsec:ku-null-coarse-curve}
+
+\begin{lemma}[二次零incidenceの特異軌道]
+\label{lem:ku-null-only-singular-orbit}
+滑らかな曲面の二次零incidence $\mathcal N$ の特異点は，短い例 $P$ の
+$H$-軌道にちょうど一致する。
+従って $\mathcal T$ の特異点も同じ曲面の $\mathrm{GL}_2$-軌道に一致する。
+\end{lemma}
+\begin{proof}
+$r\ne0$ では $r=1,s=0$ とし，式\eqref{eq:ku-null-weighted-elimination}の
+二式 $E=G=0$ を用いる。$p\ne0$ では重み付き作用により $p=1$ とできる。
+この三変数chartで
+\[
+ J=(E,G)+I_2\!\left(\frac{\partial(E,G)}{\partial(q,v,c)}\right),
+ \qquad C=(c+4v)^2+1600v^3
+\]
+と置くと，有理数係数多項式環内で
+\begin{equation}\label{eq:ku-null-coarse-jacobian-certificate}
+                              C\in J
+\end{equation}
+となる。\path{verify_kuznetsov_null_coarse.py} は元の再帰式から二式を生成し，
+Singularで $C$ の $J$ の標準基底による剰余が零であることと，
+$J:C^\infty=(1)$ の飽和指数が一であることを確認する。
+滑らかな曲面では $C\ne0$ なので，Jacobian判定によりこのchartは滑らかである。
+
+$p=0,c\ne0$ では系\ref{cor:ku-null-trace-zero-c-nonzero}の二軌道だけがある。
+追加の有理代表 $t=23/29760$，$(p,q,v,c)=(0,188t,-t,t)$ では，
+$d(E,G)$ の $(q,c)$ 二列の小行列式は
+\[
+                  -\frac{125386397983}{8904811127040000000}\ne0
+\]
+である。短い例の横断sliceは既に通常二重点と分かっている。
+
+$p=c=0$ では $v\ne0$ であり，$v=1$ とすれば
+$P_3(q)=3q^3+944q^2+143600q+4400000=0$ の三点である。
+$d(E,G)$ の $(p,q)$ 二列の小行列式は
+\[
+ \frac{256}{75}(8q^2-15096q-584000)(9q^2+1888q+143600)
+\]
+となり，これは $P_3$ と互いに素である。
+最後に $r=0$ の二軌道では，元の十二式の十六変数に関するJacobianが
+いずれも階数十二である。
+この最後の確認は \path{verify_kuznetsov_null_boundary.py} に含まれ，
+他の三つの有理数計算は上記のcoarse checkerが検証する。
+これで全軌道を尽くした。$\mathcal Z\simeq\mathrm{GL}_2\times^H\mathcal N$
+と $\mathcal Z\simeq\mathcal T$ により，後半も従う。
+\end{proof}
+
+\begin{theorem}[閉なアフィン粗曲線と唯一の節点]
+\label{thm:ku-null-coarse-nodal-curve}
+二次零方向を持つ滑らかな次数一曲面の全同型を射とするスタックは
+\[
+ \mathfrak C_{\mathrm{null}}=[\mathcal T/\mathrm{GL}_2]
+                           \simeq[\mathcal N/H]
+\]
+である。これは古典del Pezzoスタックの閉部分スタックで，
+有限対角を持つ分離的Deligne--Mumfordスタックである。
+その粗モジュライ空間 $C_{\mathrm{null}}$ は，古典アフィン粗空間
+$M_{2,1}$ 内の閉な幾何学的に整なアフィン曲線である。
+$C_{\mathrm{null}}$ の特異点は短い例の点 $o$ 一つだけであり，通常二重点である。
+既存の有理座標によるその完備局所環は
+\[
+                         \mathbb Q[[U,W]]/(W^2+222U^2)
+\]
+という $\mathbb Q$-模型を持つ。
+\end{theorem}
+\begin{proof}
+系\ref{cor:ku-null-direction-closed-immersion}により，零方向は任意の基底上で
+曲面から一意に復元される。従って方向を標識しても自己同型を減らさず，
+表示した全同型の商スタックを得る。
+古典商表示と有限対角は固定した\cite[定理8.8，9.2]{PoissonDP}を用いる。
+具体的に $A=\Gamma(\mathcal S,\mathcal O)$，$I=I_{\mathcal T}\subset A$ とすると，
+$\mathcal S$ は判別式主開でアフィンであり，$I$ は $\mathrm{GL}_2$-不変である。
+標数零の還元群の不変部分を取る関手は完全なので
+\[
+ (A/I)^{\mathrm{GL}_2}
+     =A^{\mathrm{GL}_2}/(I\cap A^{\mathrm{GL}_2})
+\]
+となる。従って
+$C_{\mathrm{null}}=\operatorname{Spec}(A/I)^{\mathrm{GL}_2}$ は $M_{2,1}$ に閉埋込みする。
+この既知の不変イデアルの性質は\cite[Remark~4.11，Lemma~4.14]{Alper2013}にも明記されている。
+全軌道は閉じ，stabilizerは有限なので，この商は幾何学的同型類を分類する実際の粗空間である。
+整性は $\mathcal T$ の幾何学的整性から，次元一は $\dim\mathcal T=5$ と
+$\dim\mathrm{GL}_2=4$ から従う。
+
+前補題により $o$ 以外のスタックは滑らかな一次元スタックである。
+その粗完備局所環は，Luna sliceによって一変数正則完備局所環の有限群不変環となる。
+標数零では有限群作用を線型化でき，有効群の位数を $e$ とすると
+この不変環は $\mathbb C[[t^e]]$ である。従って粗空間も滑らかである。
+$o$ では系\ref{cor:ku-null-incidence-quotient-node}の $\mu_6$ 商が
+表示した通常二重点を与える。零方向の一意性により，これに加わる
+方向を動かす自己同型は存在しない。
+\end{proof}
+
 \subsection{重み付き商の七次平面模型}
 \label{subsec:ku-null-septic}
 
@@ -181,7 +276,7 @@ c=h(q,v)=-4vJ(q,v)/D(q,v)
 を得る．$D,J$ は式\eqref{eq:null-kummer-h}で定める四次式である．
 この式を $E,G$ に代入した分子は $R(1,q,v)$ で割り切れ，
 $D$ および $(h+4v)^2+1600v^3$ はその関数体で非零である．
-これらの恒等式は \texttt{verify\_kuznetsov\_null\_curve.py} が確認する．
+これらの恒等式は \path{verify_kuznetsov_null_curve.py} が確認する．
 従って，この主成分と元のsliceは稠密開で互いに復元される．
 第\ref{sec:ku-null-global}節の整性と補集合の有限軌道性により，これが全体の不変関数体である．
 
@@ -251,7 +346,7 @@ T_3\theta+\alpha_3K_2+\beta_2T_3=0,\qquad
 
 \begin{proof}
 係数恒等式と次の有限個の有理数体上の計算は，
-\texttt{verify\_kuznetsov\_null\_curve.py} で再現できる．
+\path{verify_kuznetsov_null_curve.py} で再現できる．
 まず $a=1$ 上で
 \[
 (R,R_q,R_v)=(K_2,T_3),\qquad
@@ -325,6 +420,196 @@ K_2\{a^2,aq,av,q^2,qv,v^2\},\qquad T_3\{a,q,v\}.
 $a=1$ 上では，これらに $dq/R_v$ を掛けたものが正則微分の基底となる．
 
 \end{remark}
+
+\begin{corollary}[実際の節点の二原像と射影完備化]
+\label{cor:ku-null-coarse-compactification}
+$C_{\mathrm{null}}$ の正規化は $\widetilde\Gamma$ の非空開集合である。
+唯一の節点 $o$ の二つの幾何学的原像は，平面七次模型上で
+\[
+ P_\pm=[0:t_\pm:1],\qquad
+ t_\pm=\frac{-3540\pm360\sqrt{-222}}{77}
+\]
+と表される滑らかな二点である。
+$\widetilde\Gamma$ でこの二点だけを同一視すると，
+$C_{\mathrm{null}}$ を開部分として含む一節点の射影整曲線
+$\overline C_{\mathrm{null}}$ を得る。その算術種数は十であり，
+正規化の幾何種数は九である。
+正規化導手の引戻しは $\mathcal O_{\widetilde\Gamma}(-P_+-P_-)$ である。
+\end{corollary}
+\begin{proof}
+不変関数体の同定と滑らかな射影曲線の一意性により，
+$C_{\mathrm{null}}$ の正規化は $\widetilde\Gamma$ の開集合となる。
+短い点の $c=1$ sliceでは $p=O((q,v)^2)$ であり，二つの接線は
+\[
+                77q^2+7080qv+536400v^2=0
+\]
+で与えられる。従って $[a:q:v]=[p^2:q:v]$ の両分枝の極限は
+$[0:t_\pm:1]$ となる。この二次式と $K_2(0,q,1)$ は互いに素なので，
+二点は七次模型の滑らかな点であり，正規化上にも一意に持ち上がる。
+
+有限閉部分 $\{P_+,P_-\}$ を一点へ写すpushoutにより完備化を構成できる
+\cite[Tag~0E25]{StacksProject}。
+局所環は二つの滑らかな枝の定数項を一致させた部分環なので通常二重点である。
+この構成は既存の唯一の節点をそのまま保ち，他では正規化と同じである。
+従って元の粗曲線はその開部分となる。
+有限な点の貼合せはproper曲線をproper曲線へ移し，
+正の次数の線束は両点のfiberを同一視して降下できるので，得た曲線は射影的である。
+正規化射を $\nu$ とすると
+\[
+ 0\longrightarrow\mathcal O_{\overline C_{\mathrm{null}}}
+ \longrightarrow\nu_*\mathcal O_{\widetilde\Gamma}
+ \xrightarrow{\,P_+-P_-\,}\mathbb C_o\longrightarrow0
+\]
+である\cite[Tag~0C1H，Example~53.15.2]{StacksProject}。
+従って算術種数は $9+1=10$ となり，導手は二枝でともに一次消滅する。
+この貼合せの二点は，後述する弱三次曲面模型の節点の二原像とは異なる。
+除くべき点は次の命題で明示する。
+\end{proof}
+
+\subsection{粗曲線から除く十三点の明示}
+\label{subsec:ku-null-thirteen-punctures}
+
+以下では $a=1$ のchartを用い，$c$ は $p=1$ に規格化したsyzygy係数である。
+命題\ref{prop:null-explicit-normalization}の $\theta$ に対し
+\begin{equation}\label{eq:ku-null-regular-c-coordinate}
+\begin{split}
+ c={}&f_2(q,v)+\frac{\theta}{14515200},\\
+ f_2(q,v)={}&\frac{17q^2}{420}+\frac{15742qv}{315}
+ +\frac{692597q}{483840}-\frac{61760v^2}{63}
+ -\frac{2386229v}{36288}-\frac{708917}{580608}
+\end{split}
+\end{equation}
+と置く。これは先の有理式 $c=-4vJ/D$ を正規化環内で正則に表示したものである。
+
+\begin{proposition}[正規化の開集合と十三点の境界]
+\label{prop:ku-null-thirteen-punctures}
+$\widetilde\Gamma$ の $a\ne0$ 部分は，式
+\eqref{eq:ku-null-regular-c-coordinate}によって
+\[
+ \operatorname{Spec}\mathbb Q[q,v,c]/((E|_{p=1},G|_{p=1}):C^\infty),
+ \qquad C=(c+4v)^2+1600v^3
+\]
+と同型である。$C=0$ はこの滑らかなアフィン曲線上の次数二十三の有効因子で，
+その幾何学的支持は十五点からなる。その全てを
+\[
+                 v=-t^2,\qquad c=4t^2+40t^3
+\]
+と次の表の $q$ の方程式で指定できる。
+\begin{center}
+\small
+\begin{tabular}{c|l|c}
+\toprule
+$t$ & $q$ の方程式 & 幾何学的点数\\
+\midrule
+$0$ & $(q-2)(4q-3)(16q-5)=0$ & $3$\\
+$1/4$ & $4q-35=0$ & $1$\\
+$-1/4$ & $4q-15=0$ & $1$\\
+$-1/8$ & $16q-5=0$ & $1$\\
+$-1/10$ & $q=0$ & $1$\\
+$-1/11$ & $121q+10=0$ & $1$\\
+$-1/12$ & $(144q+19)(139968q^3-1052352q^2+616320q+28075)=0$ & $4$\\
+$1/22$ & $121q-80=0$ & $1$\\
+$-3/32$ & $256q+15=0$ & $1$\\
+$1/80$ & $64q-9=0$ & $1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+この十五点から
+\begin{equation}\label{eq:ku-null-retained-rzero-points}
+ (q,v,c)=\left(\frac5{16},0,0\right),\qquad
+ \left(\frac9{64},-\frac1{6400},\frac9{12800}\right)
+\end{equation}
+を除いた十三点の被約集合を $\mathcal B$ とする。
+実際の粗曲線の正規化は
+\[
+                     \widetilde C_{\mathrm{null}}
+                            =\widetilde\Gamma\setminus\mathcal B
+\]
+である。粗曲線自身は，この開曲線の二点 $P_+,P_-$ だけを
+短い例の節点へ同一視した曲線である。
+従って $\overline C_{\mathrm{null}}\setminus C_{\mathrm{null}}$ も
+相異なる十三点からなる。
+\end{proposition}
+\begin{proof}
+まず有理関数の同一性は，$a=1$ での多項式恒等式
+\[
+ \left(f_2K_2+\frac{\gamma_1T_3}{14515200}\right)D+4vJK_2
+                                                  \equiv0\pmod R
+\]
+から従う。正規化の三式に
+$\theta=14515200(c-f_2)$ を代入して得るイデアルを $N$ とする。
+この代入は $\mathbb Q[q,v]$ 上の可逆な変数変更なので，
+$N$ は既に証明したアフィン正規化を定義する。
+元の二式から再生成した有理数上のイデアル計算により
+\begin{equation}\label{eq:ku-null-open-curve-certificates}
+ \begin{aligned}
+ N&=(E|_{p=1},G|_{p=1}):C^\infty,
+            &&\text{飽和指数 }1,\\
+ \dim_{\mathbb Q}\mathbb Q[q,v,c]/(N,C)&=23
+ \end{aligned}
+\end{equation}
+を得る。これらと上の恒等式は
+\path{verify_kuznetsov_null_open_curve.py}が検査する。
+
+支持の計数を因数分解ソフトの出力だけに依存させないため，次も検査する。
+イデアル $(N,C)$ は多項式
+\[
+ \begin{split}
+ v^3(16v+1)(64v+1)(100v+1)(121v+1)^2(144v+1)^2\\
+ {}
+ \cdot(484v+1)(1024v+9)^3(6400v+1)
+ \end{split}
+\]
+を含む。従って $v$ は表示した九つの値のいずれかである。
+$C=0$ から $v=-t^2,c=4t^2+40t^3$ と書け，可能な $t$ は
+$0,\pm1/4,\pm1/8,\pm1/10,\pm1/11,\pm1/12,\pm1/22,\pm3/32,\pm1/80$
+に限られる。各値を正規化の三式へ代入し，$q$ に関する最大公約数を取ると
+表の多項式または単元を得る。全ての非定数多項式は分離的であり，次数の和は十五である。
+各点で正規化のJacobianの階数が二であることも，有理数体または表示した
+分離的多項式による有限剰余環上の小行列式で確認する。
+特に次数二十三という因子の長さと，支持の十五点を区別する。
+独立な整合性として，無限遠での $C$ の極位数は
+$6,4,4,3,3,3$ であり，和は二十三となる。
+$[0:-188:1]$ で最高項が消えないことには
+$23c^2+29760v^3=0$ を用い，残る極位数は $c$ の既知の極因子から従う。
+
+次に，$r=1,s=0,p=1$ の族の曲面は $C\ne0$ なら全て滑らかであることを確かめる。
+$u=1$ で $F_0=y^3/3+A(x,1)y+B(x,1)$ と置くと，曲面の特異点は
+$z=0$，$F_0=(F_0)_x=(F_0)_y=0$ を満たす。
+同じcheckerは五変数有理数多項式環で
+\begin{equation}\label{eq:ku-null-all-smooth-on-copen}
+ (E|_{p=1},G|_{p=1},F_0,(F_0)_x,(F_0)_y):C^\infty=(1)
+\end{equation}
+を飽和指数十一で検査する。従ってこのchartに特異点はない。
+$u=0$ 上で $F=F_y=F_z=0$ となることは $C=0$ を強制し，
+反標準基点では $F_y,F_z$ の少なくとも一方が非零である。
+これで $C\ne0$ の全点が滑らかな曲面を与える。
+$p=0$ の $C\ne0$ 部分は既に分類した五軌道であり，全て滑らかである。
+
+最後に座標chartを粗空間と照合する。一般のsyzygy行列について
+\[
+ p_{\mathrm{inv}}=\operatorname{tr}V,\quad
+ q_{\mathrm{inv}}=-\det V,\quad
+ v_{\mathrm{inv}}=a_4,\quad c_{\mathrm{inv}}=ra_3-4sa_4
+\]
+を取る。$M=\left(\begin{smallmatrix}\alpha&\beta\\0&\delta\end{smallmatrix}\right)\in H$
+による作用の重みはそれぞれ $\alpha^2,\alpha^4,\alpha^4,\alpha^6$ である。
+従ってtrace非零上の
+$q_{\mathrm{inv}}/p_{\mathrm{inv}}^2$，$v_{\mathrm{inv}}/p_{\mathrm{inv}}^2$，
+$c_{\mathrm{inv}}/p_{\mathrm{inv}}^3$ は $r=0$ にも正則に延びる。
+この正則射はtrace非零の滑らかな粗曲線から上の正規アフィン曲線への双有理射であり，
+従って開埋込みである。$r\ne0$ ではその像はちょうど $C\ne0$ である。
+$r=0$ の二軌道 $\lambda=-5,-9$ でこれらの不変量を評価すると
+式\eqref{eq:ku-null-retained-rzero-points}の二点を得る。
+この二点の $r=1$ 模型は特異だが，曲面の同型類自体は滑らかな
+$r=0$ 模型で表されるため，境界から取り除いてはいけない。
+
+無限遠の六点は，短い点の二原像 $P_\pm$，
+$[0:-188:1]$ のtrace零半単純型，および $P_3=0$ の三つのtrace零軌道に対応する。
+全て実際の滑らかな曲面のモジュライに含まれる。
+従って除くべき点は表の十五点中の十三点にちょうど一致する。
+唯一の非正規点が既知の節点であることと合わせて，最後の二つの表示を得る。
+\end{proof}
 
 \subsection{弱三次曲面上の模型}
 \label{subsec:ku-null-weak-cubic}
@@ -504,7 +789,7 @@ Riemann--Hurwitz 公式\cite[Tag~0C1B]{StacksProject}より
 $c=1$ 規格化による三重被覆の種数である。
 この二つを同一視してはいけない。
 上記の割切り、互いに素性、微分値は
-\texttt{verify\_kuznetsov\_null\_cover.py} の有理数上の厳密計算で確認できる。
+\path{verify_kuznetsov_null_cover.py} の有理数上の厳密計算で確認できる。
 同スクリプトは基底曲線の種数九を入力として使用し、その証明を代替しない。
 \end{remark}
 
@@ -530,6 +815,108 @@ $c=1$ 規格化による三重被覆の種数である。
 系\ref{cor:ku-null-direction-closed-immersion}により方向は曲面から一意に決まり，
 曲面の幾何学的同型類についての結論を得る．
 \end{proof}
+
+\begin{proposition}[四次障害束の安定化群と粗零因子]
+\label{prop:ku-null-quartic-descent-weights}
+$\mathfrak C_{\mathrm{null}}$ 上の四次障害の値束を
+\[
+ \mathcal F=(\mathcal L^*)^{\otimes4}\otimes
+                    (\mathcal W/\operatorname{im}Q)
+\]
+とする。この階数六の束は，粗曲線 $C_{\mathrm{null}}$ 上のベクトル束へは降下しない。
+短い点と $p=c=0$ の三軌道を除けば降下する。
+短い点の有効安定化群 $\mu_3$ がPoisson零方向に作用する指標を $\chi$ とすると，そのfiberは
+\[
+                   1\oplus\chi^{\oplus3}\oplus(\chi^2)^{\oplus2}
+\]
+である。$p=c=0$ の三軌道の有効安定化群は $\mu_2$ であり，fiberは
+$1^{\oplus3}\oplus\mathrm{sgn}^{\oplus3}$ である。
+一方，四次切断 $\overline{o}_4$ の零閉部分スタックは粗曲線上の
+有限な閉部分スキームを定め，これは $o$ を含まない有効Cartier因子である。
+その次数と各点の位数はここでは決定しない。
+\end{proposition}
+\begin{proof}
+全自己同型は一意な零方向を保つ。$r=1,s=0$ のsliceで残る群は
+$M=\operatorname{diag}(\alpha,\alpha^3)$ であり，
+$(p,q,v,c)$ の作用は $(\alpha^2p,\alpha^4q,\alpha^4v,\alpha^6c)$ である。
+この式と全軌道の分類から，安定化群は一般に $\mu_2$，
+短い点で $\mu_6$，$p=c=0$ の三軌道で $\mu_4$ となり，これ以外は $\mu_2$ である。
+$r=0$ の二軌道も命題\ref{prop:ku-null-rzero-two-orbits}により $\mu_2$ である。
+共通の $\mu_2$ はBertini対合であり，$\mathcal L$ に $-1$，
+$\mathcal W$ に $1$ として作用するため $\mathcal F$ に自明に作用する。
+
+短い点ではPoisson座標に $(a,b)\mapsto(\zeta a,b)$ が作用し，
+$\mathcal W$ の指標 $1,\chi,\chi^2$ の重複度は $3,2,3$ である。
+二次像は指標 $\chi$ の混合項と指標 $1$ の $b^2$ 項からなる。
+$\mathcal L^{-4}$ の指標 $\chi^2$ を掛けると，表示した重複度 $1,3,2$ を得る。
+三つの $\mu_4$ 点では $(a,b)\mapsto(ia,-ib)$ であり，
+$\mathcal W$ の $\pm1$ 固有空間は各四次元，二次像は各一次元である。
+$\mathcal L^{-4}$ は自明なので，商では各三次元となる。
+これらはそれぞれ既存の短い例の指標計算と
+命題\ref{prop:ku-null-mu-four-normal-forms}の計算である。
+よって\cite[Theorem~10.3]{Alper2013}の束の降下判定により結論する。
+
+ここで全体のcompanionを古典スタックへ降下する必要はない。
+全Artin比較により，標識付きétale chartの重なりでは，零切断上の古典標識を保つ
+形式同一視が得られる。その四次jetに命題\ref{prop:ku-quartic-algebraic-section}の
+座標変更不変性を適用すると，二次像で割った切断の遷移は
+$\mathcal L^{-4}\otimes(\mathcal W/\operatorname{im}Q)$ の線型遷移だけとなる。
+従って四次切断と，その係数が生成するイデアル層 $\mathcal I_4$ は貼り合わさる。
+局所的な有限群商 $\operatorname{Spec}R\to\operatorname{Spec}R^G$ では，
+粗零スキームのイデアルは $\mathcal I_4\cap R^G$ であり，
+\[
+ (R/\mathcal I_4)^G=R^G/(\mathcal I_4\cap R^G)
+\]
+となる。従って束自身の降下を仮定せず，零閉部分スタックの粗スキームが定まる。
+その支持は前系により有限であり，短い点の四次非零値により $o$ を避ける。
+定理\ref{thm:ku-null-coarse-nodal-curve}により残る点の粗局所環は離散付値環なので，
+このイデアルは各点で非零の主イデアルであり，有効Cartier因子を定める。
+\end{proof}
+
+\begin{remark}[正規化上で保持すべき同変格子]
+\label{rem:ku-null-quartic-equivariant-lattice}
+短い節点の正規化の各枝では，stackの局所座標を $t$，粗座標を $u=t^3$ と選べる。
+Poisson座標を $(a,b)\mapsto(\zeta a,b)$ とする既存の規約では，
+係数transportは $F(x,u,y,z)\mapsto F(\zeta^{-1}x,u,y,z)$ なので，
+$(q,v)$ と各枝の $t$ には $\zeta^2$ が作用する。
+従って四次切断の正則な同変成分は
+\[
+ f_0(u),\qquad t^2 f_1(u),\ t^2 f_2(u),\ t^2 f_3(u),\qquad
+                    t f_4(u),\ t f_5(u)
+\]
+と書く。枝の指標を逆に選ぶ場合も，fiberの指標を同時に逆にする。短い点では最初の成分が非零であり，例外因子はこの点へ達しない。
+三つの $\mu_4$ 点の有効作用は $t\mapsto-t$ であり，$u=t^2$ とすると
+三つの成分が $f_j(u)$，残る三つが $t g_j(u)$ となる。
+これらの $t,t^2$ の因子を落として有理ベクトルを評価すると，零点を誤判定し得る。
+
+より一般に，位数 $e$ の有効巡回群が一変数 $t$ に忠実に作用し，
+切断の成分が生成する局所イデアルが $(t^m)$ である場合，
+粗零イデアルは
+\[
+                    (t^m)\cap\mathbb C[[t^e]]
+                    =(u^{\lceil m/e\rceil})
+\]
+である。従ってstack上の消滅位数と粗因子の位数は同一ではない。
+
+粗射を $\pi$ とし，複素数上で節点を分裂させて
+$A=\mathbb C[[u,v]]/(uv)$，
+$B=\mathbb C[[u]]\oplus\mathbb C[[v]]$ と置くと，さらに
+\[
+                 \widehat{\pi_*\mathcal F}_o\simeq A\oplus B^{\oplus5}
+\]
+となる。実際，stack側の二枝の座標を $s,t$ とすると，有限群の平均によって
+fiberの指標基底を同変な自由基底へ持ち上げられる。
+自明指標の不変加群は $A$ であり，非自明指標の不変加群は，
+適当な $r=1$ または $2$ について
+$s^r\mathbb C[[s^3]]\oplus t^r\mathbb C[[t^3]]$ となるので $B$ と同型である。
+従ってこの粗pushforwardは一般階数六でも，節点のfiber次元は十一であり，
+ここで局所自由ではない。三つの滑らかな $\mu_4$ 点ではpushforwardは自由階数六だが，
+その引戻しから $\mathcal F$ への評価射は反不変の三成分に $t$ を掛ける。
+この場合にも，pushforwardのfiberで単に六成分を評価する操作を零点判定に代用しない。
+
+現在の課題は，この同変格子を保った実四次計算によって
+零因子の支持と位数を決定することである。
+\end{remark}
 
 種数九の正規化，導手，正則微分の基底は，$\overline{o}_4$ を曲線上の有理的な
 束の切断として計算するための有限な入力となる．

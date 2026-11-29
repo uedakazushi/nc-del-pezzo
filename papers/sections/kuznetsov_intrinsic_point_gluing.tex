@@ -387,11 +387,166 @@ wedgeの内部次数2，contractionの内部次数 \(-2\) と合わせて全て�
 二項のcurve解消と二つのKoszul解消を組み合わせた有限自由解消を持つ。
 上の式は \(F\) による零ホモトピーを使うその周期化である。
 
-ただし，この行列因子化をそのまま貼合せ対象 \(N_p\) と呼ばない。
-Orlov比較に使う内部次数窓，点層から \(I_p\) へのmutation，
-さらに \(T=S_{\mathcal K}^{-1}[2]\) を適用する規約を合わせる必要がある。
-式\eqref{eq:ku-point-section-module}はこれらを計算するための有限入力であり，
-その比較，貼合せ圏の逆Serre軌道積，規格化した四次障害の計算は別の段階である。
+以下で，この行列因子化の内部次数を固定し，貼合せ対象を同定する。
+必要な内部シフトは \((2)\) であり，シフトを省いた行列を
+\(N_p\) と同一視してはならない。
+
+\subsection{Orlov窓と点入力の内部シフト}
+
+\begin{proposition}[貼合せ対象の明示的なgraded行列因子化]
+\label{prop:ku-point-mf-window}
+\(\mathsf A=P/(F)\) とし，補題\ref{lem:weighted-window-rotation-general}の窓同値を
+\[
+ \Psi:\mathcal K\longrightarrow D_{\mathrm{sg}}^{\mathrm{gr}}(\mathsf A),
+ \qquad \Psi(E)=qR\Gamma_{\ge0}(E)
+\]
+とする。内部シフトは \(M(s)_m=M_{m+s}\)，
+cohomological shiftは \([j]\) と書く。
+式\eqref{eq:ku-point-mf-differential}の全微分を \(d\) とし，
+その偶奇成分を \(d_{01},d_{10}\) とする。
+標準次数零表示
+\[
+ \mathcal D_p=
+ \bigl(W(-3)\xrightarrow{\ d_{10}\ }W,
+       \ W\xrightarrow{\ d_{01}\ }W(3)\bigr)
+\]
+を採り，行列因子化から特異圏への関手は
+\(\mathcal D_p\mapsto q\operatorname{coker}(d_{10})\) とする。
+この規約の下で
+\begin{equation}\label{eq:ku-point-mf-shifts}
+ \begin{split}
+ q\operatorname{coker}(d_{10})&\simeq q(M_p)(-1)[-1],\\
+ \Psi(I_p)&\simeq q(M_p)[-1],\\
+ \Psi(N_p)&\simeq q(M_p)(1)[-1]
+                   \simeq q\operatorname{coker}(d_{10})(2).
+ \end{split}
+\end{equation}
+従って \(\mathcal D_p(2)\) が貼合せ対象 \(N_p\) の明示的な模型である。
+
+これらの表示は点の形式パラメータの基底変更と両立する。
+また，\(A(x,u),B(x,u)\) を任意の四次・六次形式に替え，
+\(c^2=144+12A(a,b)-2B(a,b)\)，\(c\equiv12\) とすれば，
+同じ主張が任意の滑らかな次数1曲面の基点完成に成立する。
+\end{proposition}
+\begin{proof}
+まず点加群と行列因子化のシフトを直接決める。
+式\eqref{eq:ku-point-mf-differential}の基底を
+\((\epsilon,J,v)\)，\(\epsilon\in\{0,1\}\)，
+\(J\subset\{1,2\}\)，\(v\in\{0,1\}\) と添字付ける。
+そこでの内部次数とparityはそれぞれ
+\(2|J|+v\)，\(\epsilon+|J|\bmod2\) である。
+元の有限自由解消におけるhomological次数を
+\[
+                       i=3-\epsilon-|J|
+\]
+と置く。微分 \(d\) のうち \(C_+\) と
+\(g_1\varepsilon_1+g_2\varepsilon_2\) の項を \(\partial\)，
+残る \(C_-/2\) と \(f_1\iota_1+f_2\iota_2\) の項を \(s\) とする。
+符号はいずれも元の \(\epsilon_C\) を保つ。
+\(\partial\) は \(i\) を一つ下げ，\(s\) は一つ上げ，
+\[
+                 \partial^2=s^2=0,
+ \qquad       \partial s+s\partial=F\operatorname{id}
+\]
+を満たす。
+
+各基底の実際の生成次数を \(2|J|+v+3i-4\) とすれば，
+\(\partial\) は内部次数零，\(s\) は内部次数6となる。
+このとき有限複体の項は
+\begin{equation}\label{eq:ku-point-finite-free-resolution}
+ \begin{aligned}
+ E_0&=V,&
+ E_1&=V(-1)^{\oplus2}\oplus V(-3),\\
+ E_2&=V(-2)\oplus V(-4)^{\oplus2},&
+ E_3&=V(-5).
+ \end{aligned}
+\end{equation}
+\(C_+\) は \(R[y,z]\)-加群 \(R[t]\) の二項自由解消である。
+その後に課す \(x-at,u-bt\) は \(R[t,x,u]\) の正則列なので，
+\((E_\bullet,\partial)\) は \(M_p\) の \(P\)-自由解消である。
+生成次数は独立にHilbert級数でも確認でき，分子は
+\[
+ (1+t)\{1-(2t+t^3)+(t^2+2t^4)-t^5\}
+       =(1+t)(1-t)^2(1-t^3)
+\]
+となる。\(P\) の分母で割ると \(H_{M_p}(t)=1/(1-t)\) を得る。
+
+\(s^2=0\) であるため，この零ホモトピーのShamash周期化には
+さらに高いホモトピーを加える必要がない
+\cite[Construction~4.1.3, Proposition~4.1.4]{EisenbudPeeva2016}。
+\(\mathsf A\)-自由解消の第 \(i\) 項は
+\[
+ G_i=\bigoplus_{j\ge0}E_{i-2j}(-6j)\otimes_P\mathsf A
+\]
+で，微分は \(\partial+s\) から得られる。
+ここで \(s\) は \(j\) を一つ下げる。
+この複体の完全性も次のように確認できる。
+\(F\) は \(P\) 上の非零因子であるから，
+\(E_\bullet\otimes_P\mathsf A\) のhomologyは
+\(H_0=M_p\)，\(H_1=M_p(-6)\) だけである。
+周期化の添字 \(j\) によるfiltrationのspectral sequenceでは，
+\(s\) が各隣接二列のこの二つのhomologyを同型で結ぶ。
+この同型は \(\partial s+s\partial=F\) から得られる
+\(\operatorname{Tor}_1^P(M_p,\mathsf A)\simeq M_p(-6)\) の境界同型である。
+従って全ての正homological次数が消え，\(H_0=M_p\) が残る。
+各全次数で有限個の列しか現れないので収束の問題はない。
+
+式\eqref{eq:ku-point-finite-free-resolution}から
+\[
+                  G_3=W(-5)\otimes_P\mathsf A,
+ \qquad           G_4=W(-8)\otimes_P\mathsf A
+\]
+となる。元のparityはhomological次数と逆なので，
+\(G_4\to G_3\) は \(d_{10}(-5)\) である。
+従って \(\Omega_{\mathsf A}^3M_p\simeq\operatorname{coker}(d_{10})(-5)\) であり，
+特異圏における \(q(\Omega_{\mathsf A}^3M_p)=q(M_p)[-3]\) と
+\([2]=(6)\) を使うと
+\[
+ q\operatorname{coker}(d_{10})
+       =q(M_p)(5)[-3]=q(M_p)(-1)[-1]
+\]
+を得る。これで最初の等式と内部次数規約が固定された。
+
+次に，\(I_p\to\OO_X\to\OO_p\) に
+\(R\Gamma_{\ge0}\) を施す。
+\(R\Gamma_{\ge0}(\OO_X)=\mathsf A\)，
+\(R\Gamma_{\ge0}(\OO_p)=M_p\)，\(q(\mathsf A)=0\) なので
+\(\Psi(I_p)=q(M_p)[-1]\) となる。
+補題\ref{lem:weighted-window-rotation-general}の
+\(\Psi T=(1)\Psi\) と \(N_p=T(I_p)\) を合わせれば
+残りの等式を得る。
+
+この議論で用いた解消，零ホモトピー，点層の評価三角は全て
+パラメータに関して定義され，基底変更と両立する。
+形式基底では，固定した古典的dg窓同値を係数拡大して使うのであり，
+任意の非正則Artin環に対する別のOrlov定理を仮定してはいない。
+最後に，行列恒等式と生成次数の計算で使ったのは
+\(\deg A=4\)，\(\deg B=6\) および点の方程式だけである。
+従って同じ証明が全係数で成立する。
+\end{proof}
+
+この命題で窓，\(I_p\) へのmutation，反標準rotationの規約は固定された。
+\path{verify_kuznetsov_point_input.py}が行列恒等式を，
+\path{verify_kuznetsov_point_window.py}が有限解消の生成次数，
+平方零ホモトピー，Hilbert級数と周期化の第8項までの微分を厳密に検査する。
+これらの計算と，上の自由解消の完全性・窓同定の証明を区別する。
+いずれも貼合せ圏の逆Serre軌道積や四次障害の実計算を代替しない。
+
+基点では内部シフトを別の短い計算でも確認できる。
+\(\mathsf A/(x,u)=\mathbb Q[t^2,t^3]\) は正則列の商なので
+\(\mathsf A\)-perfectであり，
+\[
+ 0\longrightarrow\mathsf A/(x,u)\longrightarrow M_{p_0}
+                  \longrightarrow\mathbb Q(-1)\longrightarrow0
+\]
+から \(q(M_{p_0})=q\mathbb Q(-1)\) を得る。
+一方，\(R\Gamma_{\ge0}(\omega_X)\) の正次数の部分は
+perfectな \(\mathsf A(-1)\)，残る次数零のcohomologyは
+\(\mathbb Q[-2]\) である。
+\(N_0=\mathsf L_{\OO}(\omega_X)[1]\) を使うと
+\(\Psi(N_0)=q\mathbb Q[-1]\) となる。
+これは式\eqref{eq:ku-point-mf-shifts}の
+\(\Psi(N_{p_0})=q(M_{p_0})(1)[-1]\) と一致する。
 
 \subsection{軌道積の計算へ移す際の残る入力}
 
@@ -412,7 +567,8 @@ Orlov比較に使う内部次数窓，点層から \(I_p\) へのmutation，
 Čechの各項は一般には有限次元ではないので，
 単にpairwiseなExtへ置き換えて通常の積だけを残すことは正当でない。
 有限perfectな縮約と，それが保つ合成の証明が必要である。
-本節はその有限入力を幾何学的に特定したものであり，
+本節はその有限入力を幾何学的に特定し，命題\ref{prop:ku-point-mf-window}で
+行列因子化の内部シフトまで同定したものである。
 新模型からの \(m\le6\) の軌道積，二次までのNC生成元正規化，
 四次障害の抽出は未実行である。
 短い例の実際の四次非消滅は，第\ref{sec:ku-short-fourth-computation}節で別のAKO入力から証明する。

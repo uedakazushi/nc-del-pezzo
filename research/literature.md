@@ -1,6 +1,6 @@
 # 文献・依存関係・新規性の範囲
 
-2026-11-30（JST） / v0.30。完全な書誌は [references.bib](../references.bib)。以下は使用する一次資料の具体的な箇所、現行論文での適用とその限界を示す。外部論文のPDFは収録しない。
+2026-11-30（JST） / v0.31。完全な書誌は [references.bib](../references.bib)。以下は使用する一次資料の具体的な箇所、現行論文での適用とその限界を示す。外部論文のPDFは収録しない。
 
 ## 1. 他研究からの数学的入力
 
@@ -195,6 +195,14 @@ Devriendt–Friedman–Reinke–Sturmfels, *The two lives of the Grassmannian*, 
 一般の可換環論は [Stacks Tag 00SC, Lemma 10.135.4](https://stacks.math.columbia.edu/tag/00SC)（余次元個の生成元による局所完全交叉判定）、[00SB, Lemma 10.135.3](https://stacks.math.columbia.edu/tag/00SB)（局所完全交叉⇒Cohen–Macaulay）、[031R, Lemma 10.157.3](https://stacks.math.columbia.edu/tag/031R)（R₀とS₁による被約性）を一次資料で確認した。適用は滑らかな係数開内の有限型QQ代数と、その代数閉体への基底変更である。
 
 有限体の既約性証明書はFrobenius剰余とBézout恒等式からなる。`x^(q^n)−x` の因子次数による判定は本文にも短い証明を置き、[FLINT公式文書のRabin判定](https://flintlib.org/doc/algorithms/polynomials/irreducibility.html)と照合した。これは一般アルゴリズムであり、本稿固有なのは法71の具体的多項式と、互いに素な部分次数17・10を使う絶対既約性への帰結である。
+
+### 実粗零曲線・束の降下・点加群の周期化
+
+- Alper, *Good moduli spaces for Artin stacks*, Ann. Inst. Fourier 63 (2013), no. 6, 2349–2402, DOI [10.5802/aif.2833](https://doi.org/10.5802/aif.2833)。[著者本文](https://maths-people.anu.edu.au/~alperj/papers/gms.pdf)のRemark 4.11・Lemma 4.14は不変idealによる閉部分のgood moduliを、Theorem 10.3は束の降下と閉点stabilizerの自明作用の同値を与える。本研究では全null方向の閉埋込みと古典affinecoarseを組み合わせて実粗曲線を構成し、四次値束の非自明指標を計算する。これらの一般降下原理を新規結果としない。
+- Stacks [Tag 0E25](https://stacks.math.columbia.edu/tag/0E25) は閉部分の有限貼合せ、[Tag 0C1H](https://stacks.math.columbia.edu/tag/0C1H) は通常節点と正規化の構造。種数9正規化の二点を同一視し、算術種数10の完備化と導手を得るために使う。弱三次曲面上の別の節点模型と同一視しない。
+- Eisenbud–Peeva, *Minimal Free Resolutions over Complete Intersections*, LNM 2152, Springer, 2016, DOI [10.1007/978-3-319-26437-0](https://doi.org/10.1007/978-3-319-26437-0)。[著者本文](https://pi.math.cornell.edu/~irena/papers/ci.pdf) Construction 4.1.3・Proposition 4.1.4、印刷pp.36–37を確認。正則列上の有限自由解消と高次ホモトピーからShamash自由解消を得る既知結果である。本研究では平方零のホモトピーを明示し、実際の生成次数から点MFの内部シフト(2)を決定する。既存Orlov窓の規約、基点での独立確認と区別して示す。
+
+2026-11-30に上記一次本文・出版社書誌を確認。13点境界、安定化群指標、追加四次共変式とMFシフトの具体的な計算の包括的新規性・優先権は未確認である。実NC四次値の追加計算は含まない。
 
 ### 整な種数1曲線のAbel対応と点模型
 

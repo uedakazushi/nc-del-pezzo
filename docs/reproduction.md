@@ -1,6 +1,6 @@
 # 再現手順と検証範囲
 
-2026-11-30（JST） / v0.30
+2026-11-30（JST） / v0.31
 
 ## 組版
 
@@ -22,7 +22,7 @@ latexmk -norc -r .latexmkrc papers/nc-del-pezzo.tex
 
 ## 有限計算
 
-Python 3を使う。既存の多くのcheckerと `verify_kuznetsov_multicyclic.py`、`verify_kuznetsov_fermat_plucker.py`、`verify_kuznetsov_null_obstruction.py` は標準ライブラリだけで動く。`verify_degree_one_nodal_extension.py` と `verify_kuznetsov_null_node.py`、`verify_kuznetsov_null_global.py`、`verify_kuznetsov_null_boundary.py` はSymPy 1.14.0を使う。実orbitの有理数計算 `verify_kuznetsov_orbit_shadow.py --rational` はpython-flint 0.9.0を使う。保存証明書の独立checkerは標準ライブラリのみ。Python依存は `computations/requirements.txt` に固定する。二次零曲線・Kummer被覆のcheckerもSymPy 1.14.0を使う。全rank2のcheckerは加えてSingular 4.4.1（elim.libを含む通常インストール）を要し、`--singular PATH` または環境変数 `SINGULAR` で実行ファイルを指定できる。Singularはpip依存ではない。
+Python 3を使う。既存の多くのcheckerと `verify_kuznetsov_multicyclic.py`、`verify_kuznetsov_fermat_plucker.py`、`verify_kuznetsov_null_obstruction.py` は標準ライブラリだけで動く。`verify_degree_one_nodal_extension.py` と `verify_kuznetsov_null_node.py`、`verify_kuznetsov_null_global.py`、`verify_kuznetsov_null_boundary.py` はSymPy 1.14.0を使う。実orbitの有理数計算 `verify_kuznetsov_orbit_shadow.py --rational` はpython-flint 0.9.0を使う。保存証明書の独立checkerは標準ライブラリのみ。Python依存は `computations/requirements.txt` に固定する。二次零曲線・Kummer被覆のcheckerもSymPy 1.14.0を使う。全rank2・粗曲線・開曲線境界のcheckerは加えてSingular 4.4.1（elim.libを含む通常インストール）を要し、`--singular PATH` または環境変数 `SINGULAR` で実行ファイルを指定できる。Singularはpip依存ではない。
 
 ```bash
 python3 -m pip install -r computations/requirements.txt
@@ -44,6 +44,10 @@ python3 computations/verify_kuznetsov_null_boundary.py
 python3 computations/verify_kuznetsov_null_curve.py
 python3 computations/verify_kuznetsov_null_cover.py
 python3 computations/verify_kuznetsov_null_rank.py --singular Singular
+python3 computations/verify_kuznetsov_null_coarse.py --singular Singular
+python3 computations/verify_kuznetsov_null_open_curve.py --singular Singular
+python3 computations/verify_kuznetsov_null_symmetry.py
+python3 computations/verify_kuznetsov_point_window.py
 python3 computations/verify_degree_one_period_quadratic.py
 python3 computations/verify_degree_one_period_fibres.py
 python3 computations/verify_degree_two_period.py
@@ -71,6 +75,16 @@ python3 computations/verify_poisson_shadow.py
 python3 computations/verify_degree_one_shadow_top.py
 python3 computations/verify_degree_two_shadow_top.py
 ```
+
+### 実粗曲線・境界・四次対称性・MFの窓
+
+`verify_kuznetsov_null_coarse.py` はp=1のJacobian idealにCが含まれること、QQ上の飽和指数1、残るtrace零軌道の非零minor、節点の二原像とμ3指標・同変格子を検査する。quotientの存在と唯一の節点の論理は本文に置く。
+
+`verify_kuznetsov_null_open_curve.py` は `c=f₂(q,v)+θ/14515200`、明示正規化と `(E,G):C^∞` の一致（指数1）、C零因子の次数23と支持15点、残すr=0二点を検査する。全r=1,p=1,C≠0族の曲面の滑らかさは `(E,G,F,F_x,F_y):C^∞=(1)` をQQ上の指数11で確認する。最後の五変数飽和は数分を要する。`--emit-singular PATH` で小さい再生成入力を保存でき、巨大な展開済みBézout係数は追跡しない。13点は実粗曲線の境界であり、四次零因子の点数ではない。
+
+`verify_kuznetsov_null_symmetry.py` はμ4三点をQQ[t]/P₃で同時に扱い、Wの±各4次元、二次像の各1次元、四次障害の3次元と、C₄,C₄ᴵの商像の独立性を単元minorで確認する。C₄ᴵ=4I(A)yℓ_D⁴は全係数・全方向の恒等式を検査する。実NC四次値は計算しない。
+
+`verify_kuznetsov_point_window.py` は既存の8×8点MF入力を読み、有限P解消の生成次数、平方零ホモトピー、augmentation、Hilbert級数、ShamashのG₃/G₄と第8項までの微分をQQで検査する。Orlov窓同値とN_pへのシフト(2)の証明は本文に置く。pairwise Extやこの有限解消だけで実orbit積を計算したとはしない。
 
 ### 二次零incidenceの大域構造
 
@@ -161,7 +175,9 @@ python3 computations/verify_kuznetsov_orbit_shadow.py --r 7 --configuration lega
 
 ## 検証の状態
 
-**v0.30で実行・点検した範囲。** `verify_kuznetsov_null_curve.py`、`verify_kuznetsov_null_cover.py`、`verify_kuznetsov_null_rank.py` の三checkerをcanonicalファイル上で実行し全てPASS。正規化checkerの全Jacobian idealの照合は省略していない。rank計算はSingular 4.4.1のQQ上で飽和指数7まで確認した。独立担当はJacobian idealとKummer因子を別に確認し、行列正規化の高さ2・Cohen–Macaulay性・錐の正規性、導手の完全列、弱三次曲面の一節点模型、方向忘却のscheme論的閉埋込み、長さ5の有限例外を点検した。予備的な独立Singular種数計算も9/40を返すが、証明は本文の通常二重点・明示的正規化・Riemann–Hurwitzに置く。
+**v0.31で実行・点検した範囲。** 新しい粗曲線・開曲線境界・μ4対称性・MF窓の四checkerをcanonicalファイル上で実行し、全てPASS。粗曲線と主成分の飽和指数1、曲面特異点idealの飽和指数11をQQ上で確認した。粗曲線・MFシフト・同変正規形と共変式は別担当が独立点検し、短い点の基底指標とfiber指標の規約を本文とコードで一致させた。実NC四次orbitの追加計算、形式証明器、人間の通読、包括的新規性確認は未実施。
+
+種数9/40・全二次rank2の既存三checkerの成功結果を保持する。行列正規化の高さ2・CM性・錐の正規性、導手、弱三次曲面模型、方向忘却の閉埋込み、有限例外の証明を保持し、その全再実行・原稿全体の再監査は行っていない。
 
 相対長さ5には、現行原稿の四次切断と短い例の非零証明書を入力として使う。新しい曲面でのNC四次orbit計算は実行していない。上流全構成の一括再検証、形式証明器、人間の通読、外部査読、包括的新規性調査は未実施である。以下は現行の再現資産が保持する入力と既存の確認範囲であり、全てを今回再実行したという意味ではない。
 
@@ -206,9 +222,11 @@ orbitの有限体計算を標数零の二次乗法係数の出力へ読み替え
 
 orbit checkerは `verify_kuznetsov_gluing_normal_form.py`、点配置の `verify_surface_kuznetsov.py` などの既存helpersをimportする。配置の一般位置、普遍行列式・slice階数・tail jetの関連証明書もこの実行で再検算される。shadow抽出CLIは、三つのN×(N+1)行列をキー `matrices`、z²列の0始まり番号を `z2_column` とするJSONを受け取り、z²係数1/2の核の三つの係数列を返す。一般の入力行列を自動で生成する機能とは区別する。
 
-**組版の確認状態：** v0.30をLuaLaTeX・latexmkで全体組版し、402頁のPDFと同じ出力先のSyncTeXを生成した。第60節の355–363頁全9頁を画像で確認し、長い係数式・行列・正規化・完全交叉・被覆・有限性と基底種数の表示に重なりや欠けはない。68個のTeXソース、892個のlabel、全参照・引用、80件の文献項目を静的に照合し、重複label・文献キー、未解決参照・引用、欠落inputはない。Markdownのローカルリンク71件も全て解決する。最終組版ログのTeXエラー・Overfull・Underfull・欠落文字・未解決参照と引用は0件。既存の非致命的警告6件（和文倍率、addjfontfeature、RSFSのサイズ代替、旧式のrm、分数記法overとサイズ要約）は保持し、組版環境の設定を変更していない。VS Code UIでのSyncTeX操作は今回未実行。
+**組版の確認状態：** v0.31をLuaLaTeX・latexmkで全体組版し、413頁のPDFと同じ出力先のSyncTeXを生成した。表題・摘要の1–2頁、MF窓の304–308頁、μ4正規形・追加共変式の330–336頁、実粗曲線・正規化・13点境界・四次降下の362–374頁、計27頁をPNGで個別に表示して点検した。数式・表・本文の重なり、欠け、文字化け、余白逸脱は見つからなかった。最後に注意55.14の適用範囲を「短い例」へ明記し、336頁を再描画して確認した。他の確認26頁は最終PDFとの画素単位の一致も照合した。
 
-生成したPDFは2,972,668 bytes、SHA-256 `2539209e1599061ab1b140873334e2a415a1449993c0c994ed61a5821c104110`。表題・摘要・導入・先行研究比較、特異反標準曲線の点模型、零incidenceと相対四次障害の新節全体、今後の課題、文献を含む19頁（1・2・20・23・299〜301・338〜347・380・381頁）の画像を担当別に個別表示して点検し、切れ・重なり・余白逸脱・文字化けは見つからなかった。最終説明追加前に確認した2・20・299〜301頁は、最終PDFの再描画と画素単位の完全一致も照合した。全386頁の画像通読ではない。VS Code UI・SyncTeXクリック・形式証明器・人間の通読・外部査読・包括的新規性調査は今回実施していない。
+68個のTeXソース、914個のlabel、全参照・引用、82件の文献項目を静的に照合し、重複label・文献キー、未解決参照・引用、欠落inputはない。Markdownのローカルリンク71件も全て解決する。最終組版ログのTeXエラー・Overfull・Underfull・欠落文字・未解決参照と引用は0件。既存の非致命的警告6件（和文倍率、addjfontfeature、RSFSのサイズ代替、旧式のrm、分数記法overとサイズ要約）は保持し、組版環境の設定を変更していない。
+
+生成したPDFは3,135,185 bytes、SHA-256 `a4addc73e4c9164f0fa7cd8048978103abac5067b84f584e936a4ba1bc46af01`。413頁全体の画像通読ではない。VS Code UI・SyncTeXクリック・形式証明器・人間の通読・外部査読・包括的新規性調査は今回実施していない。
 
 既存の同変古典復元、周期・Torelli、Fermat全tensor、一般全枝分離、一般節点延長判定の証明と計算資産は保持する。上流の全構成を今回再検証したとは扱わない。
 

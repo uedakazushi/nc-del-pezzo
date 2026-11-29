@@ -268,7 +268,7 @@ $\langle P,Q\rangle$ である。
 \texttt{--r 8 --configuration moment --rational}，
 \texttt{--no-chain-check --output build/ku-d1.json}
 を用いる。保存した証明書は
-\texttt{computations/certificates/ku\_degree\_one\_shadow\_qq.json}，
+\path{computations/certificates/ku_degree_one_shadow_qq.json}，
 別実装の検算は
 \texttt{computations/verify\_kuznetsov\_shadow\_certificate.py} に置く。
 点配置，$L_p$ の基底，$Q/6$ の尺度，生成元の補正，
@@ -297,6 +297,8 @@ Poisson方向の尺度に読み替えていない。
  B=\sum_{i=1}^6b_i u^i x^{6-i},
 \]
 であり，係数は次の通りである。
+\begingroup
+\renewcommand{\arraystretch}{1.8}
 \[
 \begin{array}{c|c|c}
  i&a_i&b_i\\\hline
@@ -308,6 +310,7 @@ Poisson方向の尺度に読み替えていない。
  6&0&-\dfrac{24603145630798159417}{47203663573659156480000}
 \end{array}
 \]
+\endgroup
 計算した完全対称化行列 $M(h)$ は $22\times23$ で，
 $z^2$ 列を除いた零次部分行列が可逆である。
 その $z^2$ 係数 $1/2$ の核を $F_h=F+hf_1+h^2f_2$ とすると，

@@ -1,6 +1,6 @@
 # 文献・依存関係・新規性の範囲
 
-2026-11-29（JST） / v0.26。完全な書誌は [references.bib](../references.bib)。以下は使用する一次資料の具体的な箇所、現行論文での適用とその限界を示す。外部論文のPDFは収録しない。
+2026-11-29（JST） / v0.27。完全な書誌は [references.bib](../references.bib)。以下は使用する一次資料の具体的な箇所、現行論文での適用とその限界を示す。外部論文のPDFは収録しない。
 
 ## 1. 他研究からの数学的入力
 
@@ -67,6 +67,7 @@
 
 ## 3. 反標準認識と曲面の先行研究
 
+- Rains, *The birational geometry of noncommutative surfaces*, [arXiv:1907.11301v1](https://arxiv.org/abs/1907.11301v1), 2019。2026-11-29に一次本文のTheorem 4.30とRemarks 1–3（印刷頁60–62）、§6を確認した。非可換平面・非可換Hirzebruch曲面の反復blow-upについて、古典曲面X′、反標準曲線E、q∈Pic⁰(E)、Oの右直交の同値κを構成し、貼合せを `RHom_X(M,O)=RHom_X′(κM,q)` で記述する。Remark 2には可換点の対象 `Cone(O→ω[2])[−1]` もある。曲面の古典companionと貼合せの構図を新規の発見とは扱わない。Remark 3の任意形式変形への言及は示唆であり、全Artin普遍性の証明としては使わない。§6の既知族の基底変更と、任意のAbel変形がその族に入るという全称性は区別する。本稿の比較対象は全Abel Artin変形、全nの通常block、指定shadowとの差である。次数1の点の理想層による内在的模型の包括的新規性は未確認。
 - Mori–Ueyama, *A categorical characterization of quantum projective spaces*, [arXiv:1708.00167v4](https://arxiv.org/abs/1708.00167v4)。Definitions 2.1(5), 2.5, 3.4、Theorem 2.6(2)、Remark 3.5、§1.2を確認。豊富対からのsection環復元とcanonical bimoduleを使う。AS-GorensteinのパラメータだけではNakayama捻りを消せない。
 - [Stacks Project, Tag 0FY3, Lemma 57.3.5](https://stacks.math.columbia.edu/tag/0FY3)：双対構造を持つSerre関手のYoneda一意性。これ自体はAbel同値の全認識を述べる定理ではない。
 - Hong–Xu, *Poisson cohomology of del Pezzo surfaces*, J. Algebra 336 (2011), 378–390、[arXiv:1001.1082v2](https://arxiv.org/abs/1001.1082v2)、Theorem 3.9。5≤r≤8点の吹上げでdim H²_π=r+2、高次は消滅。次数1・2の曲面の10・9という接空間次元を新規結果と扱わない。

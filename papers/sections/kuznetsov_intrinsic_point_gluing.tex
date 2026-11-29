@@ -1,0 +1,346 @@
+% !TeX root = ../nc-del-pezzo.tex
+\section{次数1曲面の基点完成による内在的貼合せ模型}
+\label{sec:ku-intrinsic-point-gluing}
+
+本節は滑らかな次数1 del Pezzo曲面 \(X\) を固定する。
+\(L=\omega_X^{-1}\)，\(\mathcal K=\OO_X^\perp\subset D^b(X)\) とし，
+\(j:\mathcal K\hookrightarrow D^b(X)\) を包含とする。
+反標準pencil \(|L|\) の唯一の基点を \(p_0\) と書く。
+以下の模型は，固定した \(\mathcal K\) と一つの例外対象との貼合せを，
+\(X\) 上の点の変形として表示する。
+一般のdg貼合せ，Serre関手の射影公式，理想層の点モジュライは既知の入力である。
+Rains \cite[Theorem~4.30, Remarks~1--3]{RainsBirational2019} は，
+反標準曲線 \(E\) と \(q\in\operatorname{Pic}^0(E)\) を用いる貼合せ模型，
+および可換点の対象 \(\operatorname{Cone}(\operatorname{tr})[-1]\) を既に与えている。
+ここでの \(p\mapsto N_p\) という表示と本研究への適用の包括的新規性は未確認である。
+
+\subsection{導来evaluationと貼合せ対象}
+
+\begin{lemma}[反標準rotationと右随伴]
+\label{lem:ku-point-gluing-rotation}
+\(\mathsf L_{\OO}\) を例外対象 \(\OO_X\) に沿う左mutationとする。
+\(\mathcal K\) 上では
+\[
+ T:=\mathsf L_{\OO}(-\otimes L)|_{\mathcal K}
+       \simeq S_{\mathcal K}^{-1}[2].
+\]
+また，Serre traceの非零類を
+\(\operatorname{tr}:\OO_X\to\omega_X[2]\) と書けば，
+\[
+ j^!\OO_X\simeq
+ N_0:=\operatorname{Cone}
+       \bigl(\OO_X\xrightarrow{\operatorname{tr}}\omega_X[2]\bigr)[-1].
+\]
+\end{lemma}
+\begin{proof}
+\(D^b(X)=\langle\mathcal K,\OO_X\rangle\) であり，
+\(j^*=\mathsf L_{\OO}\) である。
+許容部分圏の逆Serre関手の公式
+\(S_{\mathcal K}^{-1}=j^*S_X^{-1}j\) と
+\(S_X^{-1}=(-\otimes L)[-2]\) を使えば第一の式を得る。
+一方，Serre双対性から
+\(\mathcal K={}^{\perp}\omega_X\) でもある。
+右mutationによる右射影は
+\[
+ j^!M=
+ \operatorname{Cone}\bigl(
+ M\longrightarrow
+ \operatorname{RHom}_X(M,\omega_X)^*\otimes\omega_X
+ \bigr)[-1].
+\]
+\(\operatorname{RHom}(\OO_X,\omega_X)=\C[-2]\) を代入する。
+traceの非零スカラーの選択は表示の同型を変えるだけである。
+\end{proof}
+
+\begin{proposition}[点の理想層による貼合せ族]
+\label{prop:ku-intrinsic-point-gluing}
+\(p\in X\) に対し
+\[
+ N_p:=T(I_p)=\mathsf L_{\OO}(I_p\otimes L)\in\mathcal K
+\]
+と置く。理想層 \(I_\Delta\) を用いれば，これは基底変更と両立する
+\(X\) 上のperfect対象の族となる。次が成り立つ。
+\begin{enumerate}
+\item \(N_{p_0}\simeq N_0=j^!\OO_X\) である。
+\item \(p\ne p_0\) を通る反標準曲線 \(E_p\) が滑らかなら，
+      \(i_p:E_p\hookrightarrow X\) に対して
+      \[
+       N_p\simeq (i_p)_*\OO_{E_p}(p_0-p).
+      \]
+\item \(\operatorname{Ext}^i_{\mathcal K}(N_p,N_p)=0\) for \(i<0\) および \(i=2\)，
+      \(\operatorname{End}_{\mathcal K}(N_p)=\C\)，
+      \[
+       \operatorname{Ext}^1_{\mathcal K}(N_p,N_p)
+                         \simeq T_pX .
+      \]
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+点の理想層は
+\(R\Gamma(X,I_p)=0\) を満たすので \(\mathcal K\) に属する。
+\(X\) は滑らかであり，\(I_\Delta\) は \(X\times X\) 上perfectである。
+相対tensor，proper pushforward，導来evaluationのconeで定義するmutationは
+perfect性と基底変更を保つ。従って \(N_p\) は上記の族を定める。
+
+基点では，反標準pencilの二切断のKoszul列を \(L\) で捻ると
+\[
+ 0\longrightarrow\omega_X\longrightarrow\OO_X^{\oplus2}
+                   \longrightarrow I_{p_0}\otimes L\longrightarrow0
+\]
+を得る。\(\mathsf L_{\OO}\) を適用して中項を消せば
+\[
+ N_{p_0}\simeq\mathsf L_{\OO}(\omega_X)[1]
+  \simeq\operatorname{Cone}\bigl(\OO_X[-2]\to\omega_X\bigr)[1]
+  \simeq N_0.
+\]
+ここでは \(H^0(I_{p_0}L)=\C^2\) だけでなく
+\(H^1(I_{p_0}L)=\C\) も含む\emph{全導来evaluation}を使っている。
+\(\OO_X^{\oplus2}\to I_{p_0}L\) の通常のcokernelだけでは \(N_0\) を得ない。
+
+\(p\ne p_0\) では，評価
+\(H^0(L)\to L|_p\) は全射で，その核は一次元である。
+従って \(H^{>0}(I_pL)=0\) であり，その非零切断の零因子は一意な \(E_p\) となる。
+切断のexact列は
+\[
+ 0\longrightarrow\OO_X\longrightarrow I_pL
+       \longrightarrow(i_p)_*\bigl(L|_{E_p}(-p)\bigr)\longrightarrow0.
+\]
+反標準pencilのもう一つの切断を \(E_p\) へ制限すると
+\(L|_{E_p}\simeq\OO_{E_p}(p_0)\) である。これが第二の式を与える。
+
+\(T\) は \(\mathcal K\) の自己同値で，包含 \(j\) は充満だから，
+自己Extは \(I_p\) の自己Extに一致する。
+点の理想層の自己変形の接空間は
+\(T_p\operatorname{Hilb}^1(X)=T_pX\) である。
+\(\mathcal Hom(I_p,I_p)=\OO_X\) とSerre双対性から
+\[
+ \operatorname{Ext}^2(I_p,I_p)
+       \simeq\operatorname{Hom}(I_p,I_p\otimes\omega_X)^*
+       =H^0(\omega_X)^*=0.
+\]
+\(\operatorname{End}(I_p)=H^0(\OO_X)=\C\) であり，
+負次数のExtも零なので残りが従う。
+\end{proof}
+
+\subsection{標識付き形式変形}
+
+\begin{theorem}[基点完成による貼合せ対象の全形式変形]
+\label{thm:ku-point-gluing-formal}
+特殊ファイバーとの同型を指定した，固定圏
+\(\mathcal K_R=\mathcal K\otimes_\C R\) 内の \(N_0\) のperfect変形を考える。
+通常の同型類関手は自然に
+\[
+             \operatorname{Def}_{\mathcal K,N_0}
+                           \simeq\widehat X_{p_0}
+\]
+と同定される。普遍族は命題\ref{prop:ku-intrinsic-point-gluing}の \(N_p\) である。
+
+これは対象のスカラー自己同型を消した圏そのものの同値という意味ではない。
+局所Artin \(R\) 上，特殊ファイバーの標識を保つ各対象の自己同型は
+\(1+\mathfrak m_R\) である。
+変形群oidは，この普遍族によって中立化されるスカラーgerbeを保つ。
+\end{theorem}
+\begin{proof}
+命題\ref{prop:ku-intrinsic-point-gluing}により障害空間
+\(\operatorname{Ext}^2(N_0,N_0)\) は零で，普遍点族のKodaira--Spencer写像は
+\[
+       T_{p_0}X\xrightarrow{\sim}
+                 \operatorname{Ext}^1(N_0,N_0)
+\]
+である。小拡大上の持上げのtorsorを帰納的に比較すると，
+全ての局所Artin基底で同型類の全単射となる。
+この帰納法では，自己同型の持上げを次のように制御する。
+任意の持上げ \(N_R\) の相対自己Hom複体における単位 \(R\to
+\operatorname{RHom}(N_R,N_R)\) のconeは，特殊ファイバーで次数1にだけ
+二次元のcohomologyを持つ。perfectな複体のNakayamaにより，
+そのconeは階数2の自由加群の次数1への移動である。
+従って \(\operatorname{End}(N_R)=R\) で，
+標識を保つ自己同型はちょうど \(1+\mathfrak m_R\) となる。
+スカラーによる共役は \(\operatorname{Ext}^1\) に自明に作用し，
+単元はArtin小拡大に沿って全て持ち上がる。
+従って対象の持上げのtorsorに余分な同一視は生じない。
+ここでは非正則Artin基底上の階数一層の二重双対化や
+determinantによる逆構成を用いていない。
+\end{proof}
+
+\begin{corollary}[Ku固定ファイバーの内在的入力]
+\label{cor:ku-point-gluing-fibre}
+固定した \(\mathcal K\) と \(\Perf(R)\) の三角dg貼合せで，
+新しい例外対象を \(e\)，貼合せを
+\[
+ \operatorname{RHom}(K,e)
+               =\operatorname{RHom}_{\mathcal K_R}(K,N_p),
+ \qquad
+ \operatorname{RHom}(e,K)=0
+\]
+とする。\(p=p_0\) では，\(e=\OO_X\) として \(D^b(X)\) を回復する。
+残余圏を定数圏へ同定する標識を固定したこの貼合せの形式変形は，
+同型類の意味で \(\widehat X_{p_0}\) により尽くされる。
+本稿の全Artin Abel--dg比較および
+定理\ref{thm:ku-gluing-formal-universality}と合わせると，
+この完成は通常のKu固定Abel変形の形式ファイバーの別の入力模型になる。
+\end{corollary}
+\begin{proof}
+飽和圏のperfectな片側貼合せ加群は対象 \(N\in\mathcal K_R\) で表される。
+可換点の加群は \(\operatorname{RHom}_X(-,\OO_X)|_{\mathcal K}\) なので，
+右随伴により \(N_0=j^!\OO_X\) である。
+従って固定した二つの部分圏の貼合せの変形は \(N_0\) の変形に一致し，
+前定理を適用できる。
+Abel変形への最後の比較では本稿の全Artin比較を用いる。
+Rainsの一階比較だけからその結論を読み取ってはいない。
+\end{proof}
+
+\subsection{短い零方向例の有理数形式chart}
+
+短い曲面を
+\[
+ F=\frac{z^2}{2}+\frac{y^3}{3}+A(x,u)y+B(x,u),\qquad
+ A=x^3u-21u^4,\quad
+ B=\frac{x^6}{60}-7x^3u^3+42u^6
+\]
+とする。基点を \(p_0=[0:0:-6:12]\) と表示する。
+\(R=\mathbb Q[[a,b]]\) 上で
+\begin{equation}\label{eq:ku-point-gluing-short-chart}
+ p(a,b)=[a:b:-6:c(a,b)],\qquad
+ c^2=144+12A(a,b)-2B(a,b),\quad c\equiv12\pmod{(a,b)}
+\end{equation}
+と置けば，これは \(p_0\) における形式chartである。
+平方根は定数項12を持つ唯一の形式級数で，全係数は有理数である。
+最初の項は
+\[
+ c=12+\frac12A(a,b)-\frac1{12}B(a,b)
+                          -\frac1{96}A(a,b)^2+O((a,b)^{10}).
+\]
+ここでは \(A,B\) の通常次数が4,6である。
+
+\(\mu_3\) の \(x\mapsto\zeta x\) は
+\((a,b)\mapsto(\zeta a,b)\) と作用する。
+Bertini対合 \(z\mapsto-z\) の後，重み付き射影スカラー \(-1\) を使って
+\(z\equiv12,\ y=-6\) のchartへ戻すと
+\((a,b)\mapsto(-a,-b)\) となる。
+従って既存の巡回指標と偶性はこの内在的模型にも現れる。
+ただし \(a,b\) と本稿の規格化したPoisson接座標の比例定数，
+および高次の座標変換はまだ計算していない。
+このchartの四次係数を，そのまま規格化済みの四次障害と呼ばない。
+
+\subsection{点層の切断加群に対する八行八列の行列因子化}
+\label{sec:ku-point-gluing-mf-input}
+
+式\eqref{eq:ku-point-gluing-short-chart}の \(R=\mathbb Q[[a,b]]\) 上で，
+\(P=R[x,u,y,z]\)，\(\deg(x,u,y,z)=(1,1,2,3)\) とする。
+点 \(p(a,b)\) の非負次数の切断加群は
+\begin{equation}\label{eq:ku-point-section-module}
+ M_p=R[t],\quad \deg t=1,\qquad
+ x\mapsto at,\quad u\mapsto bt,\quad y\mapsto-6t^2,\quad z\mapsto ct^3
+\end{equation}
+である。ここで \(c=c(a,b)\) は前節の単元である。
+この加群は \(1,t\) で生成され，\(F\) により消される。
+特に \(p_0\) でも次数1の切断 \(t\) を落としてはならない。
+斉次座標環の単なる商 \(P/(F,x,u)\) はこの次数1成分を持たず，
+そのまま同じ内部次数窓の入力とみなしてはならない。
+
+\begin{lemma}[点入力の明示的行列因子化]
+\label{lem:ku-point-explicit-mf}
+\(V=P\oplus P(-1)\) 上の内部次数1の行列
+\[
+ T_0=\begin{pmatrix}0&-y/6\\1&0\end{pmatrix},
+ \qquad T_0^2=-\frac y6 I_2
+\]
+を用い，
+\[
+ g_1=xI_2-aT_0,\qquad g_2=uI_2-bT_0,\qquad
+ C_\pm=zI_2\pm\frac{cy}{6}T_0
+\]
+と置く。さらに，多項式のdivided differenceにより
+\[
+ \begin{split}
+ f_1&=\frac{F(x,u,y,z)I_2-F(aT_0,uI_2,y,z)}{xI_2-aT_0},\\
+ f_2&=\frac{F(aT_0,uI_2,y,z)-F(aT_0,bT_0,y,z)}{uI_2-bT_0}
+ \end{split}
+\]
+と書く。分数は逆行列を意味せず，
+\((X^m-Y^m)/(X-Y)=\sum_{k=0}^{m-1}X^{m-1-k}Y^k\)
+という多項式を表す。
+これらの行列は全て可換な \(P[T_0]\) に属し，
+\[
+ \frac12C_+C_-+g_1f_1+g_2f_2=F I_2
+\]
+を満たす。
+
+基底parityを持つ \(V\oplus V\) 上で
+\[
+ d_C=\begin{pmatrix}0&C_-/2\\C_+&0\end{pmatrix},
+ \qquad \epsilon_C=\begin{pmatrix}I_2&0\\0&-I_2\end{pmatrix}
+\]
+とし，外積因子 \(\Lambda^\bullet\langle e_1,e_2\rangle\) の
+\(e_i\) の内部次数を2とする。wedgeとcontractionをそれぞれ
+\(\varepsilon_i,\iota_i\) と書くと
+\begin{equation}\label{eq:ku-point-mf-differential}
+ d=d_C\otimes1+
+       \epsilon_C\otimes
+       (g_1\varepsilon_1+g_2\varepsilon_2+f_1\iota_1+f_2\iota_2)
+\end{equation}
+は内部次数3で \(d^2=F I_{16}\) を満たす。
+偶奇それぞれの階数は8で，基底の内部次数は
+\[
+                0,\ 1,\ 2,\ 3,\ 2,\ 3,\ 4,\ 5
+\]
+である。従ってこれは \(F\) のgraded行列因子化である。
+通常の次数0の矢の規約では，偶加群を
+\(W=V\oplus V(-2)^{\oplus2}\oplus V(-4)\)，
+奇加群を \(W(-3)\) として書ける。
+\end{lemma}
+\begin{proof}
+\(T_0^4=y^2I_2/36\)，\(T_0^6=-y^3I_2/216\) と
+\(c^2=144+12A(a,b)-2B(a,b)\) から
+\[
+ F(aT_0,bT_0,y,z)=
+     \left(\frac{z^2}{2}+\frac{c^2y^3}{432}\right)I_2
+                         =\frac12C_+C_-.
+\]
+divided differenceの二項を加えると第一の恒等式を得る。
+\(d_C\epsilon_C+\epsilon_Cd_C=0\)，
+\(\varepsilon_i\iota_j+\iota_j\varepsilon_i=\delta_{ij}\)
+および行列係数の可換性から
+\(d^2=(C_+C_-/2+g_1f_1+g_2f_2)\otimes1=F I_{16}\) となる。
+\(g_i\) の内部次数は1，\(f_i\) は5なので，
+wedgeの内部次数2，contractionの内部次数 \(-2\) と合わせて全て次数3となる。
+\end{proof}
+
+この因子化は点入力の有限な代数表示を与える。
+実際，\(\operatorname{coker}C_+\) は \(R[y,z]\) 加群として
+\(y=-6t^2,\ z=ct^3\) を持つ \(R[t]\) であり，
+さらに \(g_1,g_2\) を課すと式\eqref{eq:ku-point-section-module}になる。
+中間の \(R[t,x,u]\) 上で \(x-at,u-bt\) は正則列なので，
+二項のcurve解消と二つのKoszul解消を組み合わせた有限自由解消を持つ。
+上の式は \(F\) による零ホモトピーを使うその周期化である。
+
+ただし，この行列因子化をそのまま貼合せ対象 \(N_p\) と呼ばない。
+Orlov比較に使う内部次数窓，点層から \(I_p\) へのmutation，
+さらに \(T=S_{\mathcal K}^{-1}[2]\) を適用する規約を合わせる必要がある。
+式\eqref{eq:ku-point-section-module}はこれらを計算するための有限入力であり，
+その比較，貼合せ圏の逆Serre軌道積，規格化した四次障害の計算は別の段階である。
+
+\subsection{軌道積の計算へ移す際の残る入力}
+
+新しい例外対象 \(e\) の反標準軌道環は
+\[
+ \bigoplus_{m\ge0}
+ \operatorname{Hom}\bigl(e,S_{\mathcal C_p}^{-m}[2m]e\bigr)
+\]
+である。\(I_\Delta\)，tensor \(L\)，導来evaluationの三つから
+\(N_p\) のperfect kernelを直接作れるため，
+この模型のために八点のblow-downを先に求める必要はない。
+しかし，\(N_p\) の自己Extのベクトル空間だけでは上の積を回収できない。
+固定圏 \(\mathcal K\) のdgまたは \(A_\infty\) 模型と，
+\(N_p\) の加群構造，双対化，合成を保持する必要がある。
+
+具体的には，既存の有限生成窓の \(\OO_X(j)\) を \(\mathsf L_{\OO}\) で射影し，
+\(I_\Delta\) の評価kernelとともにČechまたはgraded行列因子化で表す方法がある。
+Čechの各項は一般には有限次元ではないので，
+単にpairwiseなExtへ置き換えて通常の積だけを残すことは正当でない。
+有限perfectな縮約と，それが保つ合成の証明が必要である。
+本節はその有限入力を幾何学的に特定したものであり，
+新模型からの \(m\le6\) の軌道積，二次までのNC生成元正規化，
+四次障害の抽出は未実行である。
+短い例の実際の四次非消滅は，第\ref{sec:ku-short-fourth-computation}節で別のAKO入力から証明する。

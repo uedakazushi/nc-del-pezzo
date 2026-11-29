@@ -1,6 +1,6 @@
 # 再現手順と検証範囲
 
-2026-11-29（JST） / v0.26
+2026-11-29（JST） / v0.27
 
 ## 組版
 
@@ -72,7 +72,23 @@ python3 computations/verify_degree_two_shadow_top.py
 
 `verify_kuznetsov_null_obstruction.py` は短い次数1の零方向例について、Jacobian階数4、二次tensor階数2、μ₃指標別次元(3,2,3)、混合像を消す汎関数Λと非零小行列式126/5を検査する。さらに導分の可換性を仮定せず、順序付き指数作用による四次gauge補正式を自由な導分語で照合する。Jordan結合子と、r=1,…,4のHeisenberg模型の最初の対称化誤差 `h^(r+2)z²/6` も厳密に確認する。一般精度補題・偶固定環の三型分類・μ₃同変分類は本文の証明であり、有限例だけによる検証ではない。
 
-**実際の四次障害Λの値は未計算である。** このcheckerは実Ku固定族の四次orbit積・四次対称化核を生成せず、短い例のblow-down配置も与えない。既存orbit CLIはmod h³までであり、四次のためには特定曲面と方向の標識付き入力、`P=Ψ⁻¹(hQ/6)`、二次までの非可換生成元正規化、四次の乗法・核を別に構成する必要がある。構造checkerの成功から、長さ五や全高次の固定曲線の存在を結論しない。
+**短い例の実四次障害は非零である。** 幾何入力、全orbit、二次NC正規化、保存五段核の独立検算、標数0への持上げを区別する。次のコマンドは幾何入力と保存係数証明書を短時間で検査する。
+
+```bash
+python3 computations/verify_kuznetsov_short_blowdown.py computations/certificates/ku_short_blowdown_p123001.json
+python3 computations/verify_kuznetsov_normal_form.py
+python3 computations/verify_kuznetsov_short_fourth.py
+python3 computations/verify_kuznetsov_point_input.py
+```
+
+幾何と五段核の独立checkerは標準ライブラリのみ、正規化小行列式と点入力MFはSymPyを使う。全orbitの再生成は次の通り。関係次数6まで全鎖検査を有効にし、今回のcanonical再実行は約166秒だった。
+
+```bash
+python3 computations/verify_kuznetsov_orbit_higher.py --input computations/certificates/ku_short_blowdown_p123001.json --prime 123001 --normalize-h2 --output build/ku_short_degree_one_fourth_p123001.json
+python3 computations/verify_kuznetsov_short_fourth.py build/ku_short_degree_one_fourth_p123001.json
+```
+
+出力は法123001の厳密な五段jetであり、有理数上の四次係数そのものではない。独立checkerは110本の核恒等式、古典rank22、Jacobian rank15、三回の指数gauge、ΛのJacobian像・混合U上の消滅を別実装で検査し、`Λ(G₄)=92235`、`−Λ(G₄)=30766`を得る。近似正規化と真のshadowの比較、固定Q曲面へのHensel持上げ、三次のp倍補正は本文の証明による。点入力MFの検査はd²=F·I₁₆、内部次数、R[t]への増大写像と共変式C₄を検査し、Orlov窓・点模型からのorbit積は実行しない。
 
 ### 実際のKu固定模型の有理数計算
 
@@ -127,9 +143,12 @@ python3 computations/verify_kuznetsov_orbit_shadow.py --r 7 --configuration lega
 
 ## 検証の状態
 
+短い例の幾何入力証明書は9,813 bytes、SHA-256 `be2980a59ef6c5a277f475447c371817fd64a0e3fe5dd5c58aaaefc6b2794b0d`。現行の五段核証明書は56,993 bytes、SHA-256 `e7a43670a258e63ca93ee5f31d5a956636fb1e1ef1216d51c5000d274c301f7a`。生成時の経過秒数は保存データから除いたため、数学的係数の比較は実行時間に依存しない。正規化・JacobianのQQ小行列式、三次補正を含む標数0移送、長さ5への帰結は複数のAI担当で独立に点検した。形式証明器・人間の通読・外部査読による確認ではない。
+
+
 次数2 Fermatの全nの厳密な同時固定環、サイクルの交代化、三角形の積の恒等式、Jacobian指標の消滅、sourceの自然なPoisson錐同定、targetの同変形式座標、Nakayamaによる全高次項の決定を独立AI監査した。N≥4の冪零指数NとN=3の例外指数4、非零となり得るグラフ型による張り方と基底の独立性の区別も点検した。零二次方向では偶固定環の三型、長さ・socle・非定数形式曲線の判定、μ₃同変な枝、四次・六次障害の座標補正を独立AI監査した。四次shadowのr+2精度補題、逐次gauge補正、v₃の不寄与、Ku固定arcからの商障害、Ψ逆のh³係数も点検した。これは形式証明器や外部査読による検証ではない。
 
-上の新checker二本をcanonicalファイルから標準Pythonで再実行し、全項目PASSとなった。一般証明の監査、有限の厳密計算、実際の四次係数Λの評価は別の状態であり、最後の評価は未実施である。既存checker全体の一括再実行は行っていない。
+上の構造checkerの成功を保持し、新しい幾何入力・五段核・正規化小行列式・点入力MFのcheckerをcanonicalファイルから全て再実行して成功した。さらに実orbitの全鎖検査を有効にして入力から再生成し、独立checkerで同じ四次非零値を再確認した。既存checker全体の一括再実行は行っていない。
 
 曲面の全係数Hessian公式について、一般一節点を支配する3点共線配置、AKOの任意distinct点に対する強例外列、弱del Pezzoの反標準消滅、相対有向bar解消とperfect cornerの自由性、古典unit正規化、Poisson格子の同定、Jacobian像の飽和性とDVR付値の降下を独立AI点検した。任意の拡大体に既存普遍性を暗黙に適用せず、関係次数までの有限個の操作を有限型近傍へ広げ、滑らかな複素閉点での比較と二次差の代数性を使う。弱特殊ファイバーのAbel heartやshadowの同時解消は仮定しない。AKO Theorem 2.5（著者版p.7）とDolgachevオンライン稿 CAG.21.pdf §8.3、Lemma 8.3.1・(8.13)・反標準模型（本文p.419,425）を一次本文で確認した。
 
@@ -159,13 +178,13 @@ python3 computations/verify_kuznetsov_orbit_shadow.py --r 7 --configuration lega
 | `verify_degree_one_candidate_geometry.py` | 既存二族の普遍syzygy、平滑性除外値、補完3例、一般階数3の小行列式8100。全s定理は新しい二次体の例と組み合わせる |
 | `verify_finite_families.py` | 回収ベンチマークの依存となる全係数PBW overlapとCasimir中心式、両重み・停止性を有理係数多項式環で再検算 |
 
-orbitの有限体計算を標数零の二次乗法係数の出力へ読み替えない。曲面の全係数公式・多項式延長・d1のs=0は上記の一般証明と有理較正によって決定した。二次の零方向から高次の同時固定変形の存在は結論しない。高次元の一般係数公式は未決定である。
+orbitの有限体計算を標数零の二次乗法係数の出力へ読み替えない。曲面の全係数公式・多項式延長・d1のs=0は上記の一般証明と有理較正によって決定した。短い零方向の四次非消滅は別の実計算と持上げで証明した。二次の零方向だけから高次の同時固定変形の存在は結論しない。高次元の一般係数公式は未決定である。
 
 orbit checkerは `verify_kuznetsov_gluing_normal_form.py`、点配置の `verify_surface_kuznetsov.py` などの既存helpersをimportする。配置の一般位置、普遍行列式・slice階数・tail jetの関連証明書もこの実行で再検算される。shadow抽出CLIは、三つのN×(N+1)行列をキー `matrices`、z²列の0始まり番号を `z2_column` とするJSONを受け取り、z²係数1/2の核の三つの係数列を返す。一般の入力行列を自動で生成する機能とは区別する。
 
-**組版の確認状態：** v0.26をLuaHBTeX 1.18.0・latexmk 4.86で全体組版し、361頁のPDFと同じ出力先のSyncTeXを生成した。62個のTeXソース、789個のlabel、525種類の参照キー、76件のBibTeX項目と76種類の引用キーを静的に照合し、重複label・文献キー、未解決参照・引用、欠落inputはない。Markdownのローカルリンク55件も全て解決する。最終組版ログではOverfull・Underfull・欠落文字・重複PDF destination・BibTeX警告はいずれも0件である。非致命的な警告見出しは6件で、和文倍率、addjfontfeature、数式フォントの指定サイズとサイズ代替、旧式の `\rm`、分数記法 `\over` に関する既存の警告である。
+**組版の確認状態：** v0.27をLuaHBTeX 1.18.0・latexmk 4.86で全体組版し、376頁のPDFと同じ出力先のSyncTeXを生成した。65個のTeXソース、825個のlabel、547種類の参照キー（頁参照を含む）、77件のBibTeX項目と77種類の引用キーを静的に照合し、重複label・文献キー、未解決参照・引用、欠落inputはない。Markdownのローカルリンク61件も全て解決する。最終組版ログではOverfull・Underfull・欠落文字・重複PDF destination・BibTeX警告はいずれも0件である。非致命的な警告見出しは6件で、和文倍率、addjfontfeature、数式フォントの指定サイズとサイズ代替、旧式の `\rm`、分数記法 `\over` に関する既存の警告である。
 
-今回生成したPDFは2,819,205 bytes、SHA-256 `9b9b9ff5ae77581cc4da6f841b566dea225019d0637bffe791f415456dce3a60`。主定理の概要、Fermat全次元固定環、四次抽出の精度・gauge、零二次方向の三型分類・μ₃作用・四次障害、今後の課題、新しい参考文献を含む20頁（1・2・17・252〜256・304〜306・316〜322・356・357頁）の画像を個別に点検し、切れ・重なり・余白逸脱・文字化けは見つからなかった。最終の局所記号修正後に322頁を再表示し、他の19頁は再生成画像のハッシュ一致を照合した。全361頁の画像通読ではない。既存節の統合時の画像点検結果は保持するが、全稿の視覚監査とはしない。VS Code UI・SyncTeXクリック・形式証明器・人間の通読・外部査読・包括的新規性調査は今回実施していない。
+今回生成したPDFは2,912,666 bytes、SHA-256 `2d2e96eb1129832b515b6c533e72c52b418e30287436cbeac4aba79748cd6691`。摘要・主定理の概要・先行研究比較、内在的点模型と行列因子化、四次共変式、幾何入力と標数零への持上げ、実四次非消滅と長さ五、今後の課題、参考文献を含む24頁（1・2・19・22・298〜303・327〜337・370〜372頁）の画像を担当別に個別表示して点検し、切れ・重なり・余白逸脱・文字化けは見つからなかった。332・333頁は別担当でも再確認した。全376頁の画像通読ではない。既存節の統合時の画像点検結果は保持するが、全稿の視覚監査とはしない。VS Code UI・SyncTeXクリック・形式証明器・人間の通読・外部査読・包括的新規性調査は今回実施していない。
 
 既存の同変古典復元、周期・Torelli、Fermat全tensor、一般全枝分離、一般節点延長判定の証明と計算資産は保持する。上流の全構成を今回再検証したとは扱わない。
 

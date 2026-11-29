@@ -1,0 +1,258 @@
+% !TeX root = ../nc-del-pezzo.tex
+\section{短い零方向の四次障害と長さ五の固定環}
+\label{sec:ku-short-fourth-computation}
+
+前節の標識付き入力を用いて，二次差が消える短い例の次の障害を計算する。
+結論は固定曲面への持上げを含む計算援用の標数零の定理である。
+具体的な四次計算の包括的な優先権確認は未了とする。
+
+\begin{theorem}[二次零方向の四次非消滅と厳密長さ五]
+\label{thm:ku-short-null-length-five}
+滑らかな複素曲面
+\[
+ X:\quad \frac{z^2}{2}+\frac{y^3}{3}
+ +(x^3u-21u^4)y+\frac{x^6}{60}-7x^3u^3+42u^6=0
+\]
+の方向 $D=\partial_x$ では二次差が零となるが，
+補正を許した四次障害 $\mathfrak o_4$ は非零である。
+特殊ファイバーを標識した $\rho_{\rm Ku}$ と $\operatorname{sh}$ の
+同時固定形式スキームの完備局所環は
+\begin{equation}\label{eq:ku-short-exact-length-five-ring}
+       \C[[a,b]]/(ab,b^2,a^4)
+\end{equation}
+と同型である。
+長さは五，Hilbert関数は $(1,2,1,1)$，socleは二次元であり，
+非定数の形式固定曲線は存在しない。
+これは標識付き形式交わりの主張であり，粗ファイバーの長さの主張ではない。
+\end{theorem}
+
+証明は，正規形を有限交換子で認識する次の補題，
+式\eqref{eq:ku-short-fourth-residue}の有限計算，および
+補題\ref{lem:ku-short-unit-fourth-specialization}を組み合わせ，節末で完結する。
+
+% Canonical-ready fragment: Japanese LuaLaTeX; the root manuscript supplies macros.
+\subsection{二次の非可換正規化を有限交換子から証明する}
+\label{subsec:ku-d1-second-order-normalization}
+
+次数1の生成元を $(u,x,y,z)$，重みを $(1,1,2,3)$ とする。
+非零の一次Poisson方向を $\partial_x$ に規格化した中心商のambient関係は
+式\eqref{eq:simultaneous-degree-one-relations}の特殊化
+\begin{equation}\label{eq:ku-d1-normal-form-commutators}
+ \begin{gathered}
+ [u,x]=[u,y]=[u,z]=0,\qquad [x,y]=hz,\\
+ [z,x]=h(y^2+A(u,x)),\qquad
+ [y,z]=h\bigl(\operatorname{Sym}(A_x(u,x)y)+B_x(u,x)\bigr)
+ \end{gathered}
+\end{equation}
+である。ここで $A,B$ はそれぞれ重み4，6のbinary形式で，係数は基底環に属する。
+$B$ の $u^6$ 係数は交換子に現れないので，以下の線型系からは除き，
+重み6の完全対称化核から別に回収する。
+右加群のorbit積は，射影複体の進行順の連結を反転した積である。
+この順序で式\eqref{eq:ku-d1-normal-form-commutators}の符号を固定する。
+
+\begin{lemma}[正規形の無限小自由度]
+\label{lem:ku-d1-normal-form-infinitesimal-kernel}
+標数零の体上で
+\[
+ F=z^2/2+y^3/3+A(u,x)y+B(u,x)
+\]
+を固定する。各生成元にその重みの多項式 $f_u,f_x,f_y,f_z$ を加え，
+同時に $A,B$ の係数を変えることによる
+式\eqref{eq:ku-d1-normal-form-commutators}の古典Poisson線型化を考える。
+生成元の未知数は $2+2+4+7=15$ 個，係数の未知数は $5+6=11$ 個である。
+六つの交換子の重みは $2,3,4,3,4,5$ なので，条件は56行26列の行列となる。
+この行列の核は正確に次の三次元空間である：
+\begin{equation}\label{eq:ku-d1-normal-form-infinitesimal-kernel}
+ \begin{aligned}
+ &f_u=a u,\quad f_x=c x+d u,\quad f_y=2c y,\quad f_z=3c z,\\
+ &\dot A=4cA-a uA_u-(cx+du)A_x,\\
+ &\dot B=6cB-a uB_u-(cx+du)B_x\pmod{\C u^6}.
+ \end{aligned}
+\end{equation}
+特に行列の階数は23である。この主張は $A,B$ の一般性を仮定しない。
+\end{lemma}
+\begin{proof}
+古典Poisson括弧は
+\[
+ \{u,-\}=0,\qquad\{x,y\}=z,\qquad
+ \{z,x\}=y^2+A,\qquad\{y,z\}=A_xy+B_x
+\]
+である。$f_u=a u+b x$ と書くと，$\{u,y\}=0$ の線型化から $bz=0$ なので $b=0$ である。
+$f_x=cx+du$，$f_y=e y+q_2(u,x)$ と書く。
+$[x,y]=hz$ の線型化は
+\[
+ f_z=(c+e)z
+\]
+を強制し，$f_z$ に入り得るbinary三次式と $y$ にbinary一次式を掛けた項を全て除く。
+$[z,x]=h(y^2+A)$ の線型化を $y$ の次数で比較すると，
+$y^2$ 係数から $e=2c$，$y$ 係数から $q_2=0$ を得る。
+残るbinary四次部分は表示した $\dot A$ を与える。
+最後の交換子の $y$ 係数はこの式の $x$ 微分により自動的に一致し，
+定数部分は
+\[
+ (\dot B)_x=5cB_x-a uB_{xu}-(cx+du)B_{xx}
+\]
+となる。その積分が表示した $\dot B$ であり，不定項は $\C u^6$ だけである。
+全ての計算の重みは6未満なので，中心商の重み6の関係式による追加の同一視はない。
+三つの生成元補正は独立であるため，核と階数の主張が従う。
+さらに自由度 $a,c,d$ の列を除き，この証明で使った23個の係数方程式を選ぶと，
+消去の対角係数の積は符号を除いて $2^3\cdot1\cdot2\cdot3\cdot4\cdot5\cdot6=5760$ である。
+従ってこの核の記述と像の飽和性は，係数の一般性なしに $\mathbb Z[1/30]$ 上でも成り立つ。
+\end{proof}
+
+この核は単なる形式的な無限小自由度ではない。
+実際，次の滑らかな三次元群が全次数で正規形を保つ：
+\begin{equation}\label{eq:ku-d1-normal-form-triangular-group}
+ u'=a u,\qquad x'=b x+c u,\qquad
+ y'=b^2y,\qquad z'=b^3z,\qquad a,b\in\mathbb G_m.
+\end{equation}
+係数の変換は
+\[
+ A'(u',x')=b^4A\left(\frac{u'}a,
+               \frac{x'-cu'/a}{b}\right),\qquad
+ B'(u',x')=b^6B\left(\frac{u'}a,
+               \frac{x'-cu'/a}{b}\right)
+\]
+である。中央元 $u$ の非零尺度，$x$ の尺度と $u$ 方向への平行移動が残る。
+これらは $h$ を変えず，$D'=(b^2/b^3)MD=\partial_x$ なのでPoisson方向の規格化も保つ。
+中央元の尺度まで固定すれば，その一自由度をさらに除けるが，以下の比較には必要ない。
+
+\begin{proposition}[三次までの交換子による二次生成元の証明書]
+\label{prop:ku-d1-second-order-normalization-certificate}
+標数零の体 $k$ 上で，次数1の反標準環の $R=k[h]/(h^5)$ 上の変形を考え，
+古典還元が上の標準形である生成元 $Y_u,Y_x,Y_y,Y_z$ を選ぶ。
+一次Poisson方向は $\partial_x$ とする。
+ある係数 $A(h),B(h)$ に対し，六つの関係
+\eqref{eq:ku-d1-normal-form-commutators}が $h^4$ を法として成立すると仮定する。
+このとき，同じ古典還元を持つ真の中心商正規形の生成元 $X_i$ を
+\[
+                         X_i\equiv Y_i\pmod{h^3}
+\]
+となるように選べる。従って $Y_i$ から得る重み6の完全対称化核は，
+特殊ファイバーで恒等な可換座標変換と方程式の単元倍の下で，
+実際のshadowを $h^5$ まで与える。
+\end{proposition}
+\begin{proof}
+定理\ref{thm:simultaneous-central-all-artin}の全Artin表示と，
+反標準環の飽和性による復元から，まず一つの真の正規形を取る。
+非零の一次方向は $\partial_x$ なので，その方向ベクトルを $h$ で除したものはprimitiveである。
+基底環上の線型変更により方向を正確に $h\partial_x$ とし，
+古典生成元の標識も合わせられる。
+
+生成元の重みは関係次数6より小さいから，完全対称化はその次数で基底を与える。
+従って $Y-X$ の最初の相違が $h^r$ にあれば，その係数は重みを保つ可換多項式として一意に書ける。
+$r=1$ では二つの交換子関係の $h^2$ 係数を比較する。
+その差は前補題の線型化の核なので，
+群\eqref{eq:ku-d1-normal-form-triangular-group}の恒等に還元する元によって，
+真の正規形を真の正規形のまま変更し，生成元の一次の差を消せる。
+
+次に $r=2$ とする。一次まで既に一致するので，二つの式の共通の低次項は相殺される。
+$h^3$ 係数の差は再び同じ古典線型化の核となる。
+$h^2$ 次から始まる同じ群の元を用いて，二次の差も消せる。
+この操作は中央元の尺度とPoisson方向を正規形の許容範囲内に保つ。
+$B$ の $u^6$ 係数はambientの積を変えず，ここで比較する生成元の差にも影響しない。
+その値を交換子から推定することはせず，中心商の関係核に残す。
+
+こうして真の生成元と $Y$ が $h^3$ を法として一致した。
+系\ref{cor:ku-fourth-shadow-generator-precision}を適用すると，最後の主張を得る。
+この証明は，接写像が全射であるという主張で代用せず，
+核の全方向が実際の座標群へ積分することを使っている。
+\end{proof}
+
+\subsection{五段jetの有限計算と四次汎関数の非零剰余}
+
+有限体計算では $p=123001$ とし，幾何的入力証明書の八点と
+正規化した三次式 $Q$ を用いる。
+AKO正規形に入れる対称tensorは
+\[
+ P(h)=\Psi^{-1}(hQ/6)
+     =hQ/6-h^3\det\operatorname{Hess}(Q)/1296\pmod{h^5}
+\]
+である。この高次補正により，全ての標識点で $\det\mu(P(h))=0$ が成立し，
+左右のrank二の尾部が $h^5$ まで持ち上がる。
+反標準一次部分の三次式 $b$ に対応するcocycleには
+\[
+       \operatorname{Hess}\bigl((D\Psi)_{P(h)}^{-1}(b/6)\bigr)
+\]
+を関係tensorへpairingしたものを用いる。
+$D\Psi=1+O(h^2)$ なので，この逆は有限回の反復で求まり，
+得た全cocycleが閉じていることも実装内で直接検査する。
+
+射影複体の単元消去と右加群の積を関係次数6まで実行し，
+重み6の $22\times23$ 完全対称化行列の五段jetを作る。
+生成元の $h,h^2$ 補正と $A,B$ の各次数の補正を，前補題の56行26列の系で逐次解く。
+各段階で残差を実際の非可換積へ戻し，六つの交換子が所要精度で零となることを確認する。
+その後に対称化行列を再計算して，$z^2$ 係数 $1/2$ の核 $F_h$ を得る。
+
+この入力では古典核 $F_0$ が短い曲面
+\[
+ z^2/2+y^3/3+(x^3u-21u^4)y+x^6/60-7x^3u^3+42u^6
+\]
+に全係数で一致した。重み6のJacobian行列は23行15列で階数15である。
+式\eqref{eq:ku-fourth-shadow-gauge-correction}の $f_1,g_2,g_3$ は
+有限体上で全てJacobian像に属し，補正後の四次代表元 $\mathcal G_4$ に対して
+\begin{equation}\label{eq:ku-short-fourth-residue}
+ \Lambda(\mathcal G_4)=92235,\qquad
+              -\Lambda(\mathcal G_4)=30766\ne0\quad\text{in }\mathbb F_{123001}
+\end{equation}
+を得た。負号は $\delta=\rho_{\rm Ku}-\operatorname{sh}$ の規約による。
+独立した標準ライブラリの行消去でも，五段の $M(h)F(h)=0$，古典rank22，
+低次の三回の指数gauge，Jacobian像と混合像 $\C U$ の $\Lambda$ による消滅を確認した。
+
+短い曲面の正規形接行列とJacobian行列は，別の有理数計算でそれぞれ
+23次小行列式 $7620480$，15次小行列式 $-1/100$ を持つことも確認した。
+いずれも $p$ で単元である。計算の他の除算は，非零の有限体pivot，
+単元の古典項を持つjet，および高々6の対称化分母だけである。
+選択したpivotの添字を固定すれば，同じ有限個の式を幾何入力のHensel持上げ上で実行できる。
+有限体で零であった係数が持上げ後に $p$ の倍数として現れるときは，その項も保持する。
+それらの出現は，既に選んだ単元消去の順序や残る射影加群の添字を変える必要を生じない。
+
+式\eqref{eq:ku-short-fourth-residue}は剰余体での厳密値であり，
+有理数上の四次値の閉式を決定したという主張ではない。
+また $g_3$ の有限体での消滅から，その特定のray上での標数零の消滅を推論しない。
+標数零では偶比較写像から三次類が混合像 $\C U$ に入ることを用い，
+必要な二次の方向補正を加えてから四次障害を比較する。
+良い還元とこの補正を組み合わせる議論は，幾何入力の持上げの証明とともに適用する。
+
+\begin{proof}[定理\ref{thm:ku-short-null-length-five}の証明]
+曲面の滑らかさは補題\ref{lem:ku-short-good-reduction}，
+二次イデアル $(ab,b^2)$ とその独立な像 $U,V$ は
+命題\ref{prop:ku-short-null-quadratic-rank}による。
+命題\ref{prop:ku-short-marked-hensel-lift}により，有限体入力は
+この固定曲面と規格化した方向 $D$ の標数零入力へ持ち上がる。
+
+正規形の接行列の階数は23であり，表示した小行列式は $p$ で単元である。
+従って線型化の像は持上げの係数環上で直和因子となる。
+標数零での真の正規形の存在により各段の残差は分数体上でこの像に入り，
+単元小行列式を用いることで，生成元の一次・二次補正も整係数で解ける。
+命題\ref{prop:ku-d1-second-order-normalization-certificate}と
+系\ref{cor:ku-fourth-shadow-generator-precision}により，
+この核は真のshadowを必要な精度で与える。
+
+有限計算は式\eqref{eq:ku-short-fourth-residue}の非零剰余を与える。
+補題\ref{lem:ku-short-unit-fourth-specialization}は，
+三次類を消す横方向の二次補正を含めて，
+この非零値を標数零の四次商障害へ移す。
+短い例の巡回指標によりその像は $W_\zeta/\C U$ に入り，
+$V\in W_1$ なので $W/(\C U+\C V)$ における像も非零である。
+命題\ref{prop:ku-null-fourth-obstruction}と
+定理\ref{thm:ku-null-even-normal-forms}から
+式\eqref{eq:ku-short-exact-length-five-ring}を得る。
+
+そのベクトル空間基底は $1,a,a^2,a^3,b$ であり，
+socleは $\C a^3\oplus\C b$ である。
+整域 $\C[[h]]$ への局所準同型は $a^4=b^2=0$ により $a=b=0$ を満たすので，
+非定数の形式固定曲線は存在しない。
+\end{proof}
+
+\begin{remark}[証明書の分担]
+幾何入力は \path{ku_short_blowdown_p123001.json} と
+\path{verify_kuznetsov_short_blowdown.py}，
+五段の行列と核は \path{ku_short_degree_one_fourth_p123001.json}，
+その独立検算は \path{verify_kuznetsov_short_fourth.py} に置く。
+後者は保存した全五段の核方程式と指数gaugeを検査し，orbit全体を再構成しない。
+全orbitの再生成は \path{verify_kuznetsov_orbit_higher.py}，
+二つの有理数小行列式の検査は \path{verify_kuznetsov_normal_form.py} が担う。
+入力，積移送，正規化の十分性，算術的持上げはそれぞれ別の論証であり，
+プログラムの成功を形式証明器による全定理の検証とは扱わない。
+\end{remark}

@@ -1,6 +1,6 @@
 # 研究方針：次数1・2の非可換del Pezzo n-fold
 
-**2026-11-29（JST） / v0.26。再開時に最初に読む。**
+**2026-11-29（JST） / v0.27。再開時に最初に読む。**
 
 正本は [uedakazushi/nc-del-pezzo](https://github.com/uedakazushi/nc-del-pezzo) のmain。本共同研究の入口は [research-hub-okawa](https://github.com/uedakazushi/research-hub-okawa)。続いて [研究ノート](research/research_notes.md)、[主原稿](papers/nc-del-pezzo.tex)、[再現手順](docs/reproduction.md) を読む。
 
@@ -53,7 +53,7 @@ Uの全幾何学的点で全Abel Artin変形を同じ族が実現する。Abel H
 
 両次数の普遍Jacobian加群は反射的であり、多項式延長の判定を実曲面判別式の一般節点に絞る。次数1のrank-drop余次元は正確に8で、Disc(4A³+9B²)=c Res(A,B)³ D₁により楕円pencilの余分な境界を分離する。次数1の共変式の分類H₁+sR₁の定数は、有理点p_i=[1:i:i³], i=1,…,8、Q=v₀²v₂−v₁³の実際のKu固定代数をQ[h]/h³上で計算してs=0と確定した。関係次数6までの積、22×23の対称化核、一次補正、δ₂−H₁のJacobian証明書とR₁非零を確認し、別実装の有理行消去でも検査した。巨大な全鎖写像のQQ再展開は行っていない。
 
-一般曲面の二次差の階数は次数1で3、次数2で6となり、標識付き同時固定環はC[[ξ₁,…,ξ_(d+1)]]/m²、長さ3・4と決定した。Fermat曲面では長さ4・8となる。一方、次数1の短い例A=x³u−21u⁴, B=x⁶/60−7x³u³+42u⁶では、実際のδ₂(∂x,∂x)=0となる。この例の二次イデアルは正確に(ab,b²)であり、偶固定環の三型正規形とμ3対称性から、四次障害を一つのスカラーへ還元した。その値が非零なら厳密長さ5だが、その実際の値と全高次固定曲線の存在は未決定である。無限長型では被約曲線は滑らかでも、原点の長さ1の冪零成分が残る。有限Poisson群の奇数周期がR₁方向を検出しないことと、根格子での同時解消障害は、直接計算と必要な変形格子を選ぶ理由として保持する。元の保存性・一般全枝分離・曲面の一般二次差は解決したので、現在は四次障害のスカラー値と、高次元の一般係数・大域的降下を優先する。包括的な優先権は未確認である。
+一般曲面の二次差の階数は次数1で3、次数2で6となり、標識付き同時固定環はC[[ξ₁,…,ξ_(d+1)]]/m²、長さ3・4と決定した。Fermat曲面では長さ4・8となる。次数1の短い例 `A=x³u−21u⁴, B=x⁶/60−7x³u³+42u⁶, D=∂x` では、二次イデアルは(ab,b²)であるが、実際の四次障害は非零で、固定環は `C[[a,b]]/(ab,b²,a⁴)`、長さ5となる。法123001の規格化済み実orbitから `−Λ(G₄)=30766≠0` を得て、良い還元と三次の方向補正により標数0へ移した。非定数の形式固定曲線は存在しない。一般の偶固定環の三型と、巡回族では見えない四次共変式 `yD²(4AD²A−3(DA)²)` は一般問題のために保持する。曲面のcompanion・貼合せという構図はRains Theorem 4.30の先行結果であり、本稿の全Artin比較と指定shadowとの差とは区別する。次数1の内在的点模型 `N_p=S_Ku⁻¹(I_p)[2]` と有理数上の行列因子化も得た。
 
 全次元の通常残余圏について、全Abel Artin変形から古典del Pezzo変形への自然な形式retractionを得た。通常Kuは `⟨O,…,O(n−2)⟩^perp` である。rotation固定HH²は幾何KSの像と一致し、HH²の余分な1次元はn=3だけに現れる。既に存在する同値双加群のHH¹剛性を使って持上げ障害を固定部分に入れ、幾何パラメータで消す。Ku固定形式ファイバーはd1でAhat^n、d2でPlücker錐Gr(2,n+1)の頂点完備化となる。n≠3ではcompact generator付きsmooth properな通常Artin圏変形は全て古典的である。
 
@@ -76,7 +76,8 @@ Uの全幾何学的点で全Abel Artin変形を同じ族が実現する。Abel H
 | 両次数の曲面で全係数・全方向Hessian公式 | d2の一意性、d1の有理較正によるs=0を合わせる。d1の有限計算証明書を別実装で検査。高次元一般係数へは未拡張 | `thm:ku-surface-hessian-formula` |
 | 一般曲面の厳密同時固定環は平方零、長さ3・4 | actual二次差の全階数とNakayama。Fermat曲面の長さ4・8とは異なる | `cor:ku-generic-surface-square-zero-intersection` |
 | 二次イデアル(ab,b²)を持つ偶固定環の完全な三型正規形 | 有限長は2s+1または2r+2、無限長型は滑らかな被約枝と原点の長さ1の冪零成分。非定数形式曲線の存在判定を含む | `thm:ku-null-even-normal-forms` |
-| 短いd1零方向の四次障害を一スカラーへ還元 | actual二次rank2、μ3指標、座標不変な混合像の商。四次障害の値が非零なら長さ5。実値・どの正規形になるかは未計算 | `prop:ku-short-null-quadratic-rank`、`prop:ku-null-fourth-obstruction`、`cor:ku-short-null-cyclic-normal-forms` |
+| 短いd1零方向の実四次障害は非零、厳密固定環の長さは5 | 実8点・規格化Q、全orbit mod h⁵、NC二次正規化、五段の核・指数gauge、法123001で30766≠0。固定Q曲面へのHensel持上げと三次横方向補正で標数0へ。標識付き形式交わり | `thm:ku-short-null-length-five`、`lem:ku-short-unit-fourth-specialization` |
+| d1のKu固定ファイバーは基点完成X̂_(p₀)で表示される | `N_p=T(I_p)` の全導来evaluation、Ext²=0、KS同型。スカラーgerbeを保持。点入力8×8 MFをQQで検算、Orlov窓・orbit比較は未実行 | `thm:ku-point-gluing-formal`、`lem:ku-point-explicit-mf` |
 | 全nの構造対象の相対右直交はsmooth properで全O同値に降下 | 相対exceptional性、有限窓・基底変更で証明。n≥3の通常の長い例外blockとは区別 | `thm:relative-structure-orthogonal` |
 | 曲面のHH²制限はPoisson方向を全て消し、終域は8・6次元 | Kuznetsov Theorem 8.5の既知結果の適用。射影核で制限写像を点検、点配置代数でも独立に計算 | `thm:surface-ku-hochschild`、`rem:surface-ku-relative-bar` |
 | 曲面の残余圏の全通常Artin Morita変形は古典曲面で一意に復元 | 特殊ファイバー付き同値類関手。tilting因子の持上げ、corner階数、点配置の復元で証明。スカラー2自己同型を残す | `thm:surface-ku-formal` |
@@ -89,7 +90,7 @@ Uの全幾何学的点で全Abel Artin変形を同じ族が実現する。Abel H
 | 内在的対合の同変周期は全古典点で形式的局所Torelliを満たす | LRZ Proposition4.1・Theorem4.2、相対HP/GM、Landesman Theorem4.3と分岐曲線への微分単射性。d2は6→6同型、d1は8→10閉埋込み | `thm:ku-intrinsic-formal-torelli` |
 | d2は多項式延長の下で全二次差がHessian/8に限る | 分類命題は延長を仮定するが、その仮定は別の一般節点延長定理で充足した。Schur分解による一意性と、滑らか部分の自然性だけの不足を示すcatalecticant補正を保持 | `prop:ku-degree-two-polynomial-rigidity`, `cor:ku-degree-two-hessian-conditional`, `prop:ku-catalecticant-ambiguity` |
 | d1共変式の分類はH₁+sR₁、実際の係数はs=0 | 分類・巡回較正に、一般節点での延長と実AKO模型の有理較正を加えて決定 | `prop:ku-d1-polynomial-classification`、`prop:ku-orbit-rational-hessian-calibration`、`thm:ku-surface-hessian-formula` |
-| d1の実際の二次差に滑らかな零方向、d2は一般階数6 | 全Hessian公式と既存のsyzygy・平滑性・Klein階数を組み合わせる。二次零方向の全高次延長は未決定 | `prop:ku-d1-hessian-null-direction`, `prop:ku-hessian-klein-rank` |
+| d1の実際の二次差に滑らかな零方向、d2は一般階数6 | 全Hessian公式と既存のsyzygy・平滑性・Klein階数を組み合わせる。短い例は四次で阻害される。一般の零locusの分類は未決定 | `prop:ku-d1-hessian-null-direction`, `prop:ku-hessian-klein-rank` |
 | d2の多項式延長は一般節点での正則性と同値 | 普遍Jacobian加群のrank-drop余次元≥6と反射性を証明。一般の節点への帰着と単純極の曖昧さを証明。極消滅は後掲の弱del Pezzoによる定理で解決 | `thm:ku-degree-two-nodal-extension-criterion`、`prop:ku-simple-pole-ambiguity` |
 | d1の多項式延長も実曲面判別式の一般節点DVRで判定 | rank-drop余次元8、反射性、既約判別式とresultantの指数3、横断chartを証明。極消滅は後掲の弱del Pezzoによる定理で解決 | `prop:ku-d1-universal-jacobian-reflexive`、`prop:ku-d1-surface-discriminant-factor`、`thm:ku-degree-one-nodal-extension-criterion` |
 | d1候補H₁+sR₁は全sで一般階数3 | 係数に共通のA=0の証人で証明。実際の一般長さ3は全Hessian公式と結合して無条件に得る | `prop:ku-d1-candidate-generic-rank`、`cor:ku-d1-conditional-generic-intersection` |
@@ -190,23 +191,19 @@ Uの全幾何学的点で全Abel Artin変形を同じ族が実現する。Abel H
 
 **優先目標：Kuが保持する古典幾何と、ambientの非可換性を担う貼合せの分離。** 全nの形式・étale局所古典復元を基礎に、残余圏を固定して動くn次元／Plücker錐のパラメータが、例外blockとKuの貼合せにどう記録されるかを具体化する。これが、既存のPoisson shadowと新しい古典companionの差、Poisson比較の5・4枚を残余圏で区別する問題へつながる。全nの存在証明を繰り返すより、実際の復元射の計算と相対比較核の構造を優先する。
 
-第一課題は、短い次数1の実際の零二次方向における四次障害のスカラー値を計算し、厳密長さ5か、さらに高次へ残るかを判定することである。二次イデアル(ab,b²)、形式固定環の三型、μ3による一スカラー還元は得たが、四次障害の実際のスカラー値は未計算である。曲面の全係数二次式・極消滅・係数s=0、両次数全nのFermat厳密環は得たので、その再証明や有限体例の追加を優先しない。高次元では一般係数での復元射を進め、d2 Fermat環については一般Hilbert級数・長さの閉式を残る組合せ論的課題とする。全nの最初の非零差、d1三様体の無標識非同値、κ_Y=0も解決済みである。一般の大域古典Torelli・stack降下は別に文献の適用条件を確認する。
+短い次数1の零二次方向では四次非消滅と厳密長さ5を確定した。この例で六次以降を計算して固定曲線を探す必要はない。現在の第一課題は、二次零方向のlocusに沿う四次商障害の幾何を調べ、今回の点計算を内在的・相対的な説明へ移すことである。次数1のKu固定ファイバーを曲面の基点完成で表示する点模型と8×8行列因子化を次の入力にする。全nのFermat厳密環、曲面の全係数二次式、d1三様体のnc-cubic Torelliによる非同値は再証明しない。高次元一般係数、d2 Fermatの一般Hilbert閉式、大域降下はそれぞれ別の未解決課題として保つ。
 
 両次数の一般次数5・4と一般モノドロミーS₅・S₄は、全lower、規格化中心torsor、全同値商を経た結果である。有限族のCasimir係数に余分な分枝があっても全同値群oidで同一視される。次数1のy正規化と全座標商の比較も完了し、係数次数だけからの推測ではない。自由語中心証明書、逆式、S₃同変性、Sylvester判別式と有限体Bézout証明書を再現資産として保持する。
 
-0. **具体的な第一課題：短い零方向の四次障害のスカラー値。** `cor:ku-actual-degree-one-null-direction` の `A=x³u−21u⁴, B=x⁶/60−7x³u³+42u⁶, D=∂x` を固定する。`prop:ku-short-null-quadratic-rank` により二次イデアルは(ab,b²)であり、`x↦ζx` の下で四次障害は `W_ζ/CU` の一成分に限られる。係数順 `(x²u⁴,x⁵u,yx²u²)` で汎関数Λ=(2,−210,21)を評価する。非零なら `C[[a,b]]/(ab,b²,a⁴)`・長さ5、零なら六次ベクトル以降へ進む。四次障害のスカラー値と全高次固定曲線の有無は未決定である。
+0. **具体的な第一課題：零二次方向に沿う四次障害の幾何。** 短い例の四次非消滅・厳密長さ5は `thm:ku-short-null-length-five` で解決した。保存証明書はその特定曲面の入力であり、別のmoment配置を代用していない。一般の零二次方向について、二次混合像の商へ値を持つ四次障害がどこで消えるかを調べる。一例の非消滅から零locus全体の非消滅を推論しない。
 
-   全幾何自己同型群は既に用いたμ3×Bertini μ2であり、四次障害空間では自明に作用する（研究ノートの短い証明）。追加の幾何対称性による強制消滅を探す代わりに、実際の高次入力を求める。
+   **内在的な有限入力。** `kuznetsov_intrinsic_point_gluing.tex` の `N_p=T(I_p)` と `Def(N_(p₀))≅X̂_(p₀)` を使う。短い例の点は `[a:b:−6:c]`、`c²=144+12A(a,b)−2B(a,b)` であり、係数を有理数で扱える。点層の切断加群 `Q[[a,b]][t]` の8×8行列因子化は検算済み。次は内部次数のOrlov窓、点層からI_pへのmutation、Tの規約とPoisson接尺度を照合し、合成を保つ有限dg模型へ移す。pairwise Extだけでorbit積を置き換えない。
 
-   **入力の構成。** この特定曲面の互いに交わらない8本の例外曲線とblow-downを選び、点配置p_i、三次式空間L_p、古典反標準生成元との同定を厳密に求める。D=∂xに対応する三次形式Qを、選んだ体積形式で尺度を固定してp_iを通る三次式空間内に求める。s=0の較正に用いたmoment配置は別の曲面なので、そのままこの四次計算の入力にはしない。
+   **四次公式を得るための条件。** 二次Hessian場をそのまま積分してcompanionと同定しない。共変式 `C₄=yD²(4AD²A−3(DA)²)` は二次情報・全巡回族・固定反標準曲線の周期に見えず、短い例ではΛ(C₄)=−756となる。実際の四次圏論的入力による係数決定が必要である。標数0の四次値の閉式と、他の零方向で四次が消える場合の六次以降は未決定。
 
-   **有限代数と精度。** P=Ψ⁻¹(hQ/6) mod h⁵を用い、`verify_kuznetsov_orbit_shadow.py` の現在mod h³の反復縮約をh⁴係数まで拡張する。右加群の積と進行順の経路連結が逆順である規約を保つ。真の非可換正規形とmod h³一致するようh・h²の生成元補正を解けば、精度補題によりh³・h⁴のliftは任意に選べる。古典還元だけの正規化で四次値が不変とはしない。
+   **検算の入口。** 幾何入力は `verify_kuznetsov_short_blowdown.py`、保存5jetの独立検算は `verify_kuznetsov_short_fourth.py`、全orbitは `verify_kuznetsov_orbit_higher.py --normalize-h2`。56×26正規化の核は実三次元群に一致し、係数に依存しない23次minor5760を持つ。Jacobian像は15次minor−1/100で飽和する。三次の有限体での零は標数0の未補正rayの零を意味せず、p倍の横方向補正を含める。
 
-   **障害の抽出と達成基準。** 関係次数6の22×23完全対称化行列をh⁴まで作り、五段のjet方程式からF_hを回収する。低次の座標・方程式単元補正を適用して四次残差を取り、Λを厳密に評価する。必要な混合方向補正も記録し、単に未補正のf₄へΛを掛けない。非零なら長さ5の証明書を保存し、零ならμ3同変枝 `b=a³ψ(a⁶)` 上の六次・八次条件を計算する。二次階数とΛを検査する `verify_kuznetsov_null_obstruction.py` は、この実四次計算を代行するものではない。
-
-   AKO入力はKu固定側の座標であり、shadow固定側の直線とは自動的には一致しない。固定直線の値を比較するには両側の形式座標変換が必要である。補正を許した同時固定曲線の存在を判定する場合は、Ku固定側でshadowの高次方程式を解いてよい。四次障害の商による座標不変性と、直線上の四次ベクトル自体を区別する。
-
-   曲面の一般平方零環・Fermat環・短い零方向の三型を踏まえ、二次差の階数と固定環が変わる特殊locusを調べる。d1の全sの候補幾何は保持するが、実際の係数はs=0である。d2 Fermat全nの厳密環はグラフ補題と指標で決定済みであり、一般Hilbert閉式を次の組合せ論的課題とする。高次元の一般係数二次公式、相対Morita核の大域貼合せ、全stackへのcompanion降下はそれぞれ別課題として扱う。
+   **研究間の関係。** nc-cubic v95の三重積・古典Torelliはd1三様体の無標識非同値の入力として保持する。今回の曲面の四次非消滅は独立のAKO計算であり、三様体Torelliから導いていない。大域stack降下と全nのTorelliは別に解決する。
 
 1. **具体的な開像と境界全体。** 有限正規化Zと最大有限locus N\ν(B)、次数1の全零切断上の欠落四枚、次数2の各零点上の欠落分岐点は得た。次は正規化上で中心分母・smooth proper開・Casimir Jacobianの消滅条件を比較し、選んだ構成近傍M^ncの像とB全体を同定する。次数1の明示的monic五次式と正則I,J,αを具体的な着手点とする。境界自身の形式完備化を四つの形式近傍と同一視せず、係数判別式だけで全境界を決めない。
 2. **次数2の零切断上の局所模型。** 接線因子Hに沿う符号分岐は証明済みだが、高余次元の零切断上の分岐指数、全ファイバーの長さ、欠落点の個数、正規化の平坦性は未決定である。最高活性逆写像の1+3型を出発点に、全lower係数の復元行列と全座標商を含む整閉包・付値を計算する。最高活性部分の模型を全モジュライの局所模型とするには追加の証明が必要である。
@@ -221,6 +218,4 @@ Uの全幾何学的点で全Abel Artin変形を同じ族が実現する。Abel H
 - 曲面の全係数二次公式：AKO Theorem 2.5の任意の相異なる点での強例外列と、Dolgachevの確認したオンライン稿Lemma 8.3.1・式(8.13)の反標準消滅を使う。三点共線配置による一般判別式の支配、有限perfectな軌道格子、有限型spreadによる比較、Jacobian像の飽和性は `kuznetsov_shadow_polynomial_extension.tex` に証明を置く。
 - 次数1の係数較正：`kuznetsov_orbit_reduction.tex` の単元消去と有理較正。`verify_kuznetsov_orbit_shadow.py` が実積から関係を再生成し、`verify_kuznetsov_shadow_certificate.py` が保存証明書を独立な有理行消去で検査する。QQの全鎖word再展開を省いた範囲と有限体全鎖検査との区別は `docs/reproduction.md` に記す。
 - 次数2Fermatの全次元固定環：`kuznetsov_fermat_plucker.tex` のサイクル・三角形消滅、有限群指標、Nakayamaを使う。`verify_kuznetsov_fermat_plucker.py` のN=5,6の有理数計算はHilbert級数を検査し、全次元の証明とは区別する。
-- 短い零方向の高次障害：`kuznetsov_null_higher.tex` の三型正規形、μ3指標、座標不変な四次障害を使う。`verify_kuznetsov_null_obstruction.py` は二次階数とΛを検査するが、四次障害のスカラー値は未計算である。必要な正規化精度と低次gaugeの式は `kuznetsov_shadow_extraction.tex` 末尾に置く。
-- nc-cubicの入力：固定v95（commit `eae13561a7c92c367ba6aa3983e743ea1e2b8cdf`）の `nft:thm:triple-kernel` を古典的な次数1三様体のTorelliに使い、多重巡回族の一般複素点で無標識Ku非同値を得る。相対Artin Torelliや全nのTorelliへは拡張しない。具体的な一次資料・確認箇所は `research/literature.md` が正本である。
-- 再開時は本方針、`research/research_notes.md`、主原稿、`docs/reproduction.md` の順に読む。原稿の証明と独立AI点検、実行した有限計算、組版、main反映を別に記録する。形式証明器・人間による通読・包括的新規性調査は未実施。組版と計算の依存は再現手順に固定し、GitHub保存だけに対象repoへの書込み認証を要する。
+- 短い零方向の高次障害：`kuznetsov_null_higher.tex` の一般正規形・Λ、`kuznetsov_short_blowdown.tex` の入力・良い還元、`kuznetsov_short_fourth.tex` の正規化・実四次非消滅・長さ5。元の二次checkerと新しい実四次checkerの役割は別である。内在的な次の入力は `kuznetsov_intrinsic_point_gluing.tex`。

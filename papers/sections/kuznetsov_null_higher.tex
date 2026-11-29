@@ -425,8 +425,84 @@ $E\in W_\zeta\setminus\C U$ を選ぶ。
 
 内在的Bertini周期の形式局所Torelliは，得られた古典companionの差を検出する。
 しかし，それ自体はこの四次スカラーや枝上の六次以降の係数を計算しない。
-従って実際の短い例については，正規化した高次の乗法・shadow，または
-内在的周期の高次jetのいずれかを追加して，まず四次障害を決める必要がある。
+実際の短い例の四次非消滅は，第\ref{sec:ku-short-blowdown-input}・\ref{sec:ku-short-fourth-computation}節で，
+正規化した高次の乗法とshadowの計算から証明する。
+
+\subsection{二次公式と巡回族だけでは四次障害を決定できない}
+\label{sec:ku-fourth-covariant-ambiguity}
+
+次数1の表示
+\[
+ F=\frac{z^2}{2}+\frac{y^3}{3}+A(x,u)y+B(x,u),\qquad
+ \deg A=4,\quad\deg B=6
+\]
+と方向 \(D=d_x\partial_x+d_u\partial_u\) を考える。
+次の命題は，実際の四次companionを与える公式ではない。
+二次Hessian公式を高次へ積分したり，巡回族の値だけから四次を決めたりする際に，
+なお区別しなければならない多項式共変式を示す。
+
+\begin{proposition}[巡回族に見えない四次共変式]
+\label{prop:ku-fourth-polynomial-ambiguity}
+\[
+ R_D=4A D^2A-3(DA)^2,\qquad
+ C_4(A,D)=yD^2R_D
+   =y\bigl(4A D^4A+2(DA)(D^3A)-2(D^2A)^2\bigr)
+\]
+と置く。この式は係数に多項式的，\(D\) に斉次四次であり，
+depressedな重み付き方程式の変形と同じ共変則を持つ。
+さらに次が成り立つ。
+\begin{enumerate}
+\item \(A=\alpha\ell^4\) なら \(C_4=0\) である。
+      特に既存の全巡回族において恒等的に消える。
+\item \(\ell_D=d_xu-d_ux\) とすると \(\ell_D^2\mid C_4\) である。
+      従って \(F+tC_4=0\) は反標準曲線 \(X\cap\{\ell_D=0\}\) を，
+      方程式も含めて変えない。
+\item 短い零方向例 \(A=x^3u-21u^4,\ D=\partial_x\) では
+      \[
+       R_D=-3x^4u^2-504xu^5,\qquad
+       C_4=-36yx^2u^2,\qquad
+       \Lambda(C_4)=-756\ne0.
+      \]
+      この非零値はJacobian像および混合二次像 \(\C U\) を法としても残る。
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+既存の座標変換
+\[
+ (x',u')=M(x,u),\quad y'=cy,\quad z'=\eta z,\quad\eta^2=c^3,
+ \qquad D'=\frac c\eta MD
+\]
+の下で，変数の引戻しを略記すると \(R_{D'}'=\eta^2R_D\) である。
+従って \((D')^2R_{D'}'=c^2D^2R_D\) となり，
+\(y'(D')^2R_{D'}'=\eta^2yD^2R_D\) を得る。
+これが必要な共変則である。
+純四乗については
+\(4\alpha\ell^4\cdot12\alpha(D\ell)^2\ell^2
+-3(4\alpha(D\ell)\ell^3)^2=0\) である。
+また既存の二次恒等式
+\[
+ R_D=\frac13\ell_D^2\det\operatorname{Hess}_{x,u}(A)
+\]
+と \(D\ell_D=0\) から第二項を得る。
+短い例に代入すると表示した多項式となり，
+\(\Lambda=2c_{x^2u^4}-210c_{x^5u}+21c_{yx^2u^2}\) より
+\(\Lambda(C_4)=21(-36)=-756\) である。
+命題\ref{prop:ku-short-null-quadratic-rank}で確認した通り，
+\(\Lambda\) はJacobian像と \(U\) を消す。
+\end{proof}
+
+特に，同じ三次までのjetを持つ二つの候補の四次差に \(cC_4\) を加えても，
+二次Hessian公式，係数の多項式正則性，共変性，全巡回族での値，
+固定反標準曲線から得る有限Poisson同変周期は変わらない。
+一方，短い例の四次障害は \(-756c\) だけ変わる。
+従ってこれらの条件だけでは実際の四次スカラーを強制できない。
+これは候補を区別するために実際の四次圏論的入力が必要だという主張であり，
+全ての \(c\) を実際のcompanionが実現するという主張ではない。
+
+同様に，普遍二次Hessian場を形式的な常微分方程式として積分しても，
+その流れが本稿の実際の復元射であることは別に証明しなければならない。
+上の \(C_4\) は，そのような同定を二次情報からだけでは結論できない
+具体的な多項式の障害である。
 
 \subsection{実際のKu固定族からの四次障害の抽出}
 
@@ -457,27 +533,22 @@ $t$ に対する二次項の係数変化は四次項へ寄与しない。
 shadow固定の直線における四次値を $\C U$ で割った障害と一致する。
 gluing座標の直線とshadow固定Poisson座標の直線そのものを同一視してはいない。
 
-\begin{remark}[実係数を得るために残る入力]
-本節と第\ref{subsec:ku-fourth-shadow-extraction}節は四次障害を一つの線型汎関数へ還元し，
-必要な生成元の精度と可換座標補正式を与える。実際の $\mathcal G_4$，従って
-式\eqref{eq:ku-short-null-extract-fourth-obstruction}の値はまだ計算していない。
+\begin{remark}[有限計算への適用と残る一般問題]
+本節は四次障害を一つの線型汎関数へ還元し，
+必要な生成元の精度と可換座標補正式を与える。
+短い例については第\ref{sec:ku-short-blowdown-input}節が
+標識付きblow-down，三次式 $Q$ とPoisson尺度を構成し，
+第\ref{sec:ku-short-fourth-computation}節が実際の非零四次障害を計算する。
+その結果は定理\ref{thm:ku-short-null-length-five}の厳密長さ五である。
 
-既存AKO checkerの反復縮約は $\C[h]/(h^5)$ に拡張できるが，
-この特定曲面の標識付きblow-downと $Q$ の明示が最初の入力である。
-一般の有理点配置から得た較正曲面を，この零方向曲面の代用にはできない。
-重み付き表示から $(-1)$-曲線を求める一つの有限手順は，
-$y=q_2(x,u)$，$z=q_3(x,u)$ を代入して七つの係数方程式を解くことである。
-その中から相互に交わらない八本を選び，三次式の平面表示と
-Poisson方向 $Q$ の尺度を回収する必要がある。
-
-一次方向が $Q$ のKu固定形式rayに対しては
+一次方向が $Q$ のKu固定形式rayには
 \[
  P(h)=\Psi^{-1}(hQ/6)
        =\frac h6Q-\frac{h^3}{1296}\det\operatorname{Hess}(Q)+O(h^5)
 \]
-を入力する。四次には $C+(h/6)\operatorname{Hess}(Q)$ だけでは足りない。
-低重みの交換子関係を三次まで比較して非可換生成元を二次まで正規化し，
-関係次数六までの積を四次まで得れば，本節の式が適用できる。
-三次類が非零なら，先に入力arcの二次補正を解く。
-これらの入力・正規化・四次核の計算は，今回のスカラー汎関数の検算には含めない。
+を用いる。四次には $C+(h/6)\operatorname{Hess}(Q)$ だけでは足りない。
+この高次入力，低重み交換子による二次までの非可換正規化，
+関係次数六の五段の核，三次類を消す入力arcの補正は別々の確認を要する。
+一例の非消滅は，一般の零二次方向に沿う四次公式や，
+全高次で同時固定曲線を持つ曲面の不存在を意味しない。
 \end{remark}

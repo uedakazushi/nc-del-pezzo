@@ -363,10 +363,11 @@ def rational(x):
 
 
 def check_general_position(points,p):
-    assert general_position(points),'The rational point configuration is not general'
-    if not p:return
+    if not p:
+        assert general_position(points),'The rational point configuration is not general'
+        return
     def rank(rows):
-        return sparse_rank([{i:c for i,c in enumerate(row) if c%p} for row in rows],p)
+        return field_reducer([{i:c for i,c in enumerate(row) if c%p} for row in rows],p).rank
     assert all(rank(list(triple))==3 for triple in combinations(points,3))
     quadrics=[(i,j,2-i-j) for i in range(3) for j in range(3-i)]
     assert all(rank([evaluation(t,quadrics) for t in six])==6
@@ -399,7 +400,7 @@ def field_reducer(columns,p):
         while v:
             i=min(v)
             if i not in piv:
-                inv=pow(int(v[i]),-1,p) if p else 1/v[i]
+                inv=(v[i].inverse() if hasattr(v[i],"inverse") else pow(int(v[i]),-1,p)) if p else 1/v[i]
                 piv[i]=({j:norm(c*inv) for j,c in v.items()},
                         {j:norm(c*inv) for j,c in src.items()});break
             c=v[i]

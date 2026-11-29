@@ -1,6 +1,6 @@
 # 研究方針：次数1・2の非可換del Pezzo n-fold
 
-**2026-11-30（JST） / v0.31。再開時に最初に読む。**
+**2026-11-30（JST） / v0.32。再開時に最初に読む。**
 
 正本は [uedakazushi/nc-del-pezzo](https://github.com/uedakazushi/nc-del-pezzo) のmain。本共同研究の入口は [research-hub-okawa](https://github.com/uedakazushi/research-hub-okawa)。続いて [研究ノート](research/research_notes.md)、[主原稿](papers/nc-del-pezzo.tex)、[再現手順](docs/reproduction.md) を読む。
 
@@ -221,11 +221,13 @@ Uの全幾何学的点で全Abel Artin変形を同じ族が実現する。Abel H
 
 0. **具体的な第一課題：種数9曲線上の四次商障害。** `kuznetsov_null_curve.tex` の実粗曲線・13点境界と `kuznetsov_null_higher.tex` の同変四次障害から再開する。全零方向対の階数は2なので、二次階数低下の探索は完了した。正規化の三式、導手(K₂,T₃)、正則微分9基底を使い、二次像全体による商への四次切断の係数を求める。c=1切片は種数40の被覆であり、商の種数9と混同しない。最初の比較点はtrace零の5軌道（短い冪零型、追加の有理半単純型、c=0の3軌道）とr=0の2軌道である。既知の非零開以外の同型類は有限だが、零点数・消滅位数・全点非消滅は未決定。四次像が零なら六次以降と非定数形式固定曲線の有無を調べる。弱三次曲面上の(3,3)模型はこの係数曲線の古典幾何であり、nc-cubicの圏同値を自動的に与えない。
 
-   **内在的な有限入力。** `kuznetsov_intrinsic_point_gluing.tex` の `N_p=T(I_p)` と `Def(N_(p₀))≅X̂_(p₀)` を使う。短い例の点は `[a:b:−6:c]`、`c²=144+12A(a,b)−2B(a,b)` であり、係数を有理数で扱える。点層の切断加群 `Q[[a,b]][t]` の8×8行列因子化は検算済み。`prop:ku-point-mf-window` により標準MFの内部シフト(2)がN_pと同定され、Orlov窓・I_pへのmutation・Tの規約は解決した。次はこのMF(2)の実dg合成、Poisson接尺度と既存AKO模型の積を照合し、合成を保つ有限dg模型へ移す。pairwise Extだけでorbit積を置き換えない。
+   **内在的な有限入力。** `prop:ku-point-serre-cone` と `cor:ku-point-six-object-orbit` は、貼合せ圏のSerre関手をevaluation coneで構成し、関係次数6までを六対象 `S_Ku^r N_p`（0≤r≤5）のdg Hom・合成とSerre作用へ還元する。基点での全Hom cohomologyは例外対象も含め113次元であり、単純な内部shiftのorbitのHilbert関数は実反標準環と異なる。次はこの有限入力の合成と高次演算を実装する。点chartの幾何Poisson一次項と楕円対数には三次補正がなく、Hesse余核線束は−3qとなるが、AKOの左直交から右Kuへの標識・尺度比較は未完成。cohomology次元だけを実dg模型や積へ読み替えない。
 
-   **四次公式を得るための条件。** 二次Hessian場をそのまま積分してcompanionと同定しない。共変式 `C₄=yD²(4AD²A−3(DA)²)` は二次情報・全巡回族・固定反標準曲線の周期に見えず、短い例ではΛ(C₄)=−756となる。さらに `C₄ᴵ=y(2AD⁴A−2(DA)(D³A)+(D²A)²)=4I(A)yℓ_D⁴` は全巡回族と短い例でも消え、μ4三点で既存C₄と独立である。短い例の較正を加えても一般式は決まらないため、別の実際の四次圏論的入力による係数決定が必要である。標数0の四次値の閉式と、他の零方向で四次が消える場合の六次以降は未決定。
+   **四次公式を得るための条件。** `prop:ku-fourth-polynomial-space` により多項式候補は八代表元・二Jacobian関係で六次元、指定した巡回族 `A=αx⁴,B=βx⁶+γu⁶,D=∂x` の較正後は五次元となる。`thm:ku-fourth-three-point-calibration` により三つのμ4点の実値を合わせればこの五次元を一意に決定できる。短い例の較正を加えた四次元核から各μ4点の三成分への評価は全射で、一例の実値から一般式を推測する方法は不十分である。実四次差の全係数への多項式延長は未証明。この点を解決してから三点較正を普遍公式へ移す。
 
-   **検算の入口。** 現在の第一課題には、`verify_kuznetsov_null_coarse.py`（唯一の節点）、`verify_kuznetsov_null_open_curve.py`（正規化・13点境界・C≠0の滑らかさ）、`verify_kuznetsov_null_symmetry.py`（μ4制約と追加共変式）、`verify_kuznetsov_point_window.py`（MF(2)と点窓）を用いる。既存の幾何入力では、`verify_kuznetsov_null_curve.py` が七次式・絶対既約性・六節点・正規化・導手・三次曲面模型を、`verify_kuznetsov_null_cover.py` がKummer関数の十単純零点と六極・15分岐点・種数40を、`verify_kuznetsov_null_rank.py` がQQ上の飽和指数7と追加有理軌道の階数を検査する。 `verify_kuznetsov_null_global.py` がresultant・有限性恒等式・法71証明書・subresultant・trace零の追加有理例を、`verify_kuznetsov_null_boundary.py` が補集合11軌道・滑らかさ・横断性・二次階数を検査する。`verify_kuznetsov_null_node.py` が全12式、全次数のgaugeと消去、節点二次形式、μ₆商、代数分枝のJacobianを有理数で再生成する。四次非零の入力は `verify_kuznetsov_short_fourth.py`、幾何入力は `verify_kuznetsov_short_blowdown.py`、全orbitは `verify_kuznetsov_orbit_higher.py --normalize-h2`。新checkerは新しいNC四次値を計算しない。三次の有限体での零を未補正rayの標数0での零とせず、既存のp倍横方向補正を含む証明を使う。
+   **直ちに使えるμ4入力。** `ku_mu4_blowdown_p269_quadratic.json` はt=220、k=F₂₆₉[w]/(w²−2)で36例外曲線・八点・生成元・Qを固定する。`verify_kuznetsov_mu4_blowdown.py` が全恒等式とHenselの単元条件を検査する。`verify_kuznetsov_orbit_higher.py` の二次体対応から、同じΨ入力、全鎖検査、生成元のh²正規化を伴う関係次数6の五段jetを回収し、独立な可換gaugeで四次商障害へ射影する。幾何入力の完成と実四次の検証を別状態として扱う。
+
+   **検算の入口。** 現在の第一課題には、`verify_kuznetsov_null_coarse.py`（唯一の節点）、`verify_kuznetsov_null_open_curve.py`（正規化・13点境界・C≠0の滑らかさ）、`verify_kuznetsov_null_symmetry.py`（μ4制約と追加共変式）、`verify_kuznetsov_point_window.py`（MF(2)と点窓）を用いる。既存の幾何入力では、`verify_kuznetsov_null_curve.py` が七次式・絶対既約性・六節点・正規化・導手・三次曲面模型を、`verify_kuznetsov_null_cover.py` がKummer関数の十単純零点と六極・15分岐点・種数40を、`verify_kuznetsov_null_rank.py` がQQ上の飽和指数7と追加有理軌道の階数を検査する。 `verify_kuznetsov_null_global.py` がresultant・有限性恒等式・法71証明書・subresultant・trace零の追加有理例を、`verify_kuznetsov_null_boundary.py` が補集合11軌道・滑らかさ・横断性・二次階数を検査する。`verify_kuznetsov_null_node.py` が全12式、全次数のgaugeと消去、節点二次形式、μ₆商、代数分枝のJacobianを有理数で再生成する。四次非零の入力は `verify_kuznetsov_short_fourth.py`、幾何入力は `verify_kuznetsov_short_blowdown.py`、全orbitは `verify_kuznetsov_orbit_higher.py --normalize-h2`。多項式候補・点校正checkerは実NC四次値を計算せず、μ4実orbitと別に扱う。三次の有限体での零を未補正rayの標数0での零とせず、既存のp倍横方向補正を含む証明を使う。
 
    **研究間の関係。** nc-cubic v95の三重積・古典Torelliはd1三様体の無標識非同値の入力として保持する。今回の曲面の四次非消滅は独立のAKO計算であり、三様体Torelliから導いていない。大域stack降下と全nのTorelliは別に解決する。
 

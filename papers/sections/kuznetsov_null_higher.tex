@@ -677,20 +677,181 @@ $V$ は負指標なので，これらの非零性と独立性は $W/W_2$ でも�
 これは実際のcompanionが任意の係数 $c$ を実現するという主張ではない。
 \end{proof}
 
-特に，同じ三次までのjetを持つ二つの候補の四次差に \(cC_4\) を加えても，
-二次Hessian公式，係数の多項式正則性，共変性，全巡回族での値，
-固定反標準曲線から得る有限Poisson同変周期は変わらない。
-一方，短い例の四次障害は \(-756c\) だけ変わる。
-従ってこれらの条件だけでは実際の四次スカラーを強制できない。
-さらに $C_4^I$ は短い例で零なので，そのスカラーの実計算を追加しても
-一般係数での四次比較にはなお独立な圏論的入力が必要である。
-これは候補を区別するために実際の四次圏論的入力が必要だという主張であり，
-全ての \(c\) を実際のcompanionが実現するという主張ではない。
+これらの共変式は，二次Hessian場を積分した候補と実際の復元射との同定が，
+二次情報だけからは従わないことを示す。次に，係数に多項式的な候補を
+全て扱った場合に，追加の較正が何を決定できるかを調べる。
 
-同様に，普遍二次Hessian場を形式的な常微分方程式として積分しても，
-その流れが本稿の実際の復元射であることは別に証明しなければならない。
-上の \(C_4\) は，そのような同定を二次情報からだけでは結論できない
-具体的な多項式の障害である。
+\subsection{多項式四次候補の六次元空間と三点較正}
+\label{subsec:ku-fourth-polynomial-calibration}
+
+本項の「多項式候補」は，$A,B$ の係数に多項式的，$D$ に斉次四次で，
+重み六の簡約代表元
+\[
+ \Phi(A,B;D)\in k[x,u]_6\oplus yk[x,u]_4
+\]
+を持ち，前項の全てのdepressed座標変換に対し
+$\Phi'=\eta^2\Phi$ という共変則を満たす式をいう。
+係数体は標数零とする。実際の四次障害が，この意味で全係数空間へ
+多項式的に延長することは仮定しておらず，以下でも証明しない。
+
+\begin{proposition}[八代表元と二つの普遍Jacobian関係]
+\label{prop:ku-fourth-polynomial-space}
+多項式候補の空間は八次元で，次の基底を持つ。
+\begin{align*}
+ P_0&=yA D^4A,& P_1&=y(DA)(D^3A),&P_2&=y(D^2A)^2,\\
+ R_i&=(D^iA)(D^{4-i}B)&& (0\le i\le4).
+\end{align*}
+全ての滑らかな $(A,B)$ と方向 $D$ でJacobian類が零となる
+定数係数線型結合の空間は，次の二式で生成される。
+\begin{equation}\label{eq:ku-fourth-universal-jacobian-relations}
+ \begin{split}
+ P_1+R_3&=(D^3A)DF,\\
+ 4P_0+6R_4&=(D^4A)(xF_x+uF_u).
+ \end{split}
+\end{equation}
+従って普遍的なJacobian類の空間 $\mathcal V_4$ は六次元である。
+\end{proposition}
+\begin{proof}
+$z=0$，$y^2=-A$ により表示した形へ簡約する。
+$y'=cy,z'=\eta z,\eta^2=c^3$ の変換で，$D$ の四次は $c^{-2}$ 倍される。
+$A$ に次数 $a$，$B$ に次数 $b$，$y$ に次数 $j\in\{0,1\}$ の項は
+従って $2a+3b+j=5$ を満たす。
+可能性は $AB$ と $A^2y$ の二つだけである。
+
+$X=(x,u)$ と $D$ が一次独立である稠密開集合を考える。
+$\mathrm{GL}_2$-共変性により，$X,D$ を標準基底に移したときの
+$A,B$ の係数から候補を復元できる。
+対角行列の重みを比較すると，二つの形式に配る $D$ のslotの総数は四である。
+$AB$ では $i=0,\ldots,4$ という五通り，$A^2$ では二因子の交換を除いて
+$0+4,1+3,2+2$ の三通りである。
+それぞれが表示した $R_i,P_j$ を定数倍を除いて与え，互いに独立である。
+稠密開集合上の多項式恒等式は全空間に延びるので，これで八次元性を得る。
+
+式\eqref{eq:ku-fourth-universal-jacobian-relations}は
+$DF=yDA+DB$ とEulerの公式から従う。
+これ以外の定数係数関係がないことは，一つの特殊化で確認できる。
+例えば
+\[
+ \begin{split}
+ A&=2x^4+3x^3u-x^2u^2+5xu^3+7u^4,\\
+ B&=11x^6-2x^5u+3x^4u^2+13x^3u^3-5x^2u^4
+                    +17xu^5+19u^6,\quad D=\partial_x
+ \end{split}
+\]
+で，簡約した十二単項式上のJacobian四列
+$(xF_x,uF_x,xF_u,uF_u)$ の階数は四，八代表元を加えた行列の階数は十である。
+有理係数の行消去は \path{verify_kuznetsov_fourth_covariants.py} が再生成する。
+従って商の階数は少なくとも六であり，既知の二関係と合わせて六である。
+このminorの非消滅は開条件なので，同じ下界を滑らかな係数の稠密開集合でも得る。
+\end{proof}
+
+ここで較正に使う巡回族と方向を，明確に
+\begin{equation}\label{eq:ku-fourth-calibration-cyclic-family}
+ A=\alpha x^4,\qquad B=\beta x^6+\gamma u^6,
+ \qquad D=\partial_x
+\end{equation}
+およびその座標変換とする。巡回曲面上の任意の方向の値を全て指定する，
+という意味ではない。
+
+\begin{proposition}[巡回較正に見えない五次元空間]
+\label{prop:ku-fourth-cyclic-kernel-five}
+$\mathcal V_4$ の巡回族\eqref{eq:ku-fourth-calibration-cyclic-family}への制限は
+階数一である。その核 $\mathcal K_4$ は五次元で，次の代表元の類を基底に持つ。
+\begin{equation}\label{eq:ku-fourth-five-calibration-candidates}
+ \begin{gathered}
+ C_4=4P_0+2P_1-2P_2,\qquad C_4^I=2P_0-2P_1+P_2,\\
+ K_1=4R_0-3R_1,\qquad K_2=R_0-R_2,\qquad K_3=2R_0-5R_3.
+ \end{gathered}
+\end{equation}
+これらは巡回族上で代表元そのものが零である。
+短い例の汎関数 $\Lambda$ による五つの値は
+\begin{equation}\label{eq:ku-fourth-five-short-values}
+       (-756,\ 0,\ -1512,\ -378,\ -1134)
+\end{equation}
+である。
+\end{proposition}
+\begin{proof}
+一般の代表元を $\sum c_jP_j+\sum d_iR_i$ とし，
+\[
+ S=c_0+4c_1+6c_2,\qquad
+ T=15d_0+20d_1+15d_2+6d_3+d_4
+\]
+と置く。巡回族上の値は
+\[
+ 24\bigl(\alpha^2S\,yx^4+\alpha\beta T\,x^6
+                         +\alpha\gamma d_4u^6\bigr)
+\]
+である。Jacobian商では $u^6=0$，
+$4\alpha yx^4+6\beta x^6=0$ なので，類の消滅条件は $T=3S/2$ の一つである。
+一般の非零 $\alpha,\beta,\gamma$ で残る $x^6$ の類は非零だから，制限の階数は一である。
+
+代表元自体の消滅は $S=T=d_4=0$ という独立な三条件である。
+二つの普遍Jacobian関係の $(S,T,d_4)$ はそれぞれ $(4,6,0)$，$(4,6,6)$ となる。
+従って類が消える任意の代表元から，これらを一意に引いて
+代表元自体が消えるものを得る。
+その五次元空間の基底が式\eqref{eq:ku-fourth-five-calibration-candidates}である。
+短い例に代入し，既知の $\Lambda$ を適用すると
+式\eqref{eq:ku-fourth-five-short-values}を得る。
+\end{proof}
+
+\begin{theorem}[三つの $\mu_4$ 点による多項式候補の完全較正]
+\label{thm:ku-fourth-three-point-calibration}
+系\ref{cor:ku-null-mu-four-three-orbits}の三つの曲面での四次障害空間を
+$E_i=W_{+,i}/\C U_i$ とする。それぞれ $\dim E_i=3$ である。
+評価写像
+\[
+            \mathcal K_4\otimes\C\longrightarrow E_1\oplus E_2\oplus E_3
+\]
+は単射である。
+一方，短い例の較正にも見えない四次元部分空間
+\[
+ \ker(\Lambda|_{\mathcal K_4})
+  =\langle C_4^I,\ K_1-2C_4,\ 2K_2-C_4,\ 2K_3-3C_4\rangle
+\]
+から各 $E_i$ への評価は全射である。
+従って指定した巡回較正と短い例の一つの実四次値だけでは，
+各点を個別に扱い複素係数の候補を許す限り，各 $\mu_4$ 点の三成分には
+線型な制約を一つも課せない。
+\end{theorem}
+\begin{proof}
+$P_3(t)=3t^3+944t^2+143600t+4400000$ と置き，
+その三根を一度に扱うため $K=\mathbb Q[t]/(P_3)$ で計算する。
+既存の三点の式を代入すると，正指標の簡約単項式は六個であり，
+Jacobian二列と混合二次列 $U$ に加え，$C_4,C_4^I,K_1$ を並べた
+六次正方行列の行列式は $P_3$ と互いに素である。
+従って後三列は，三点全てで商の基底を与える。
+
+五つの候補をこの商基底で表すと $K$ 上の $3\times5$ 行列を得る。
+各係数を $1,t,t^2$ で展開し，三つの座標ごとに縦へ並べると
+$\mathbb Q$ 上の $9\times5$ 行列となる。
+その零始まりの行番号 $(0,1,2,3,6)$ からなるminorは，17を法として
+\[
+ \begin{pmatrix}
+ 1&0&0&16&12\\
+ 0&0&0&5&2\\
+ 0&0&0&7&3\\
+ 0&1&0&3&10\\
+ 0&0&1&9&4
+ \end{pmatrix}
+\]
+に一致し，行列式は $1\bmod17$ である。使った全分母は17の単元である。
+従って有理数上の階数は五である。
+$P_3$ は分離的なので，この係数表示と三つの複素根での評価とは
+可逆なVandermonde変換で移り合う。これで三点評価の単射性を得る。
+
+第二の主張は，表示した四列のうち初めの三列と，Jacobian二列，$U$ を並べた
+六次行列式が $P_3$ と互いに素であることから従う。
+いずれも上記checkerが $\mathbb Q[t]$ 上で再生成し，剰余と最大公約数で検証する。
+\end{proof}
+
+\begin{remark}[実四次公式への条件付き帰結]
+実際の四次差が上で指定した多項式代表元を持ち，巡回族での値も既知であるならば，
+三つの $\mu_4$ 点での実四次値は残りの普遍Jacobian類を一意に決める。
+これは三点での実計算を行う理由を与えるが，多項式延長の証明や
+実際の値の計算を代替しない。特に，一点での非零性だけでは普遍公式は決定しない。
+$K_1,K_2,K_3$ に固定反標準曲線を保つという追加条件は課していないので，
+その条件も利用する問題では，さらに部分空間を求める必要がある。
+\end{remark}
 
 \subsection{実際のKu固定族からの四次障害の抽出}
 

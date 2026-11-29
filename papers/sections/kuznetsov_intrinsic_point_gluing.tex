@@ -548,27 +548,241 @@ perfectな \(\mathsf A(-1)\)，残る次数零のcohomologyは
 これは式\eqref{eq:ku-point-mf-shifts}の
 \(\Psi(N_{p_0})=q(M_{p_0})(1)[-1]\) と一致する。
 
-\subsection{軌道積の計算へ移す際の残る入力}
+\input{sections/kuznetsov_point_calibration}
 
-新しい例外対象 \(e\) の反標準軌道環は
+\subsection{貼合せ圏のSerre関手による有限cone再帰}
+
+以下では系\ref{cor:ku-point-gluing-fibre}の貼合せ圏を
+$\mathcal C=\langle\mathcal K,e\rangle$ と書き，$N=N_p$ を固定する。
+全てのHomはdg Hom複体とし，$(-)^\vee$ は係数環上の導来双対を表す。
+三角のconeは固定したdg増強で取る。
+
+\begin{proposition}[貼合せ圏のSerre cone]
+\label{prop:ku-point-serre-cone}
+$u:jN\to e$ を $\operatorname{id}_N$ に対応する貼合せの評価射とし，
 \[
- \bigoplus_{m\ge0}
- \operatorname{Hom}\bigl(e,S_{\mathcal C_p}^{-m}[2m]e\bigr)
+ C=\operatorname{Cone}(u),\qquad
+ V_X=\operatorname{RHom}_{\mathcal K}(X,N)^\vee
+ \quad (X\in\mathcal K)
 \]
-である。\(I_\Delta\)，tensor \(L\)，導来evaluationの三つから
-\(N_p\) のperfect kernelを直接作れるため，
-この模型のために八点のblow-downを先に求める必要はない。
-しかし，\(N_p\) の自己Extのベクトル空間だけでは上の積を回収できない。
-固定圏 \(\mathcal K\) のdgまたは \(A_\infty\) 模型と，
-\(N_p\) の加群構造，双対化，合成を保持する必要がある。
+と置く。このとき
+\begin{equation}\label{eq:ku-point-serre-cone}
+ \begin{split}
+ S_{\mathcal C}e&\simeq C,\\
+ S_{\mathcal C}(jX)&\simeq
+ \operatorname{Cone}\bigl(
+ C\otimes V_X[-1]\xrightarrow{\ \eta_X\ }jS_{\mathcal K}X
+ \bigr).
+ \end{split}
+\end{equation}
+ここで $\eta_X$ は自然な同型
+\[
+ \operatorname{RHom}_{\mathcal C}
+       (C,jS_{\mathcal K}X[1])
+ \simeq\operatorname{RHom}_{\mathcal K}(N,S_{\mathcal K}X)
+ \simeq V_X
+\]
+の下で $V_X$ の恒等射に対応する。
+これらの式は，Serre双対性の自然性を保つdgまたは
+$A_\infty$ の射と高次ホモトピーを含めて用いる。
 
-具体的には，既存の有限生成窓の \(\OO_X(j)\) を \(\mathsf L_{\OO}\) で射影し，
-\(I_\Delta\) の評価kernelとともにČechまたはgraded行列因子化で表す方法がある。
-Čechの各項は一般には有限次元ではないので，
-単にpairwiseなExtへ置き換えて通常の積だけを残すことは正当でない。
-有限perfectな縮約と，それが保つ合成の証明が必要である。
-本節はその有限入力を幾何学的に特定し，命題\ref{prop:ku-point-mf-window}で
-行列因子化の内部シフトまで同定したものである。
-新模型からの \(m\le6\) の軌道積，二次までのNC生成元正規化，
-四次障害の抽出は未実行である。
-短い例の実際の四次非消滅は，第\ref{sec:ku-short-fourth-computation}節で別のAKO入力から証明する。
+特に反標準一次複体は自然に
+\begin{equation}\label{eq:ku-point-first-orbit-ext}
+ \operatorname{RHom}_{\mathcal C}
+          (e,S_{\mathcal C}^{-1}e[2])
+ \simeq
+ \operatorname{Cone}\bigl(
+ R\xrightarrow{\operatorname{id}_N}
+ \operatorname{RHom}_{\mathcal K}(N,N)\bigr)[1]
+\end{equation}
+となる。基点完成上でこの複体は次数零に集中し，
+その階数2の加群は $\operatorname{Ext}^1_{\mathcal K}(N,N)$ である。
+\end{proposition}
+\begin{proof}
+貼合せの定義により，任意の $Y\in\mathcal K$ について
+\[
+ \operatorname{RHom}_{\mathcal C}(jY,C)=0,
+ \qquad \operatorname{RHom}_{\mathcal C}(e,C)=R
+\]
+である。従って $C$ は
+$\operatorname{RHom}_{\mathcal C}(e,-)^\vee$ を表し，
+$S_{\mathcal C}e\simeq C$ となる。
+
+式\eqref{eq:ku-point-serre-cone}の第二のconeを $Z_X$ と書く。
+$\operatorname{RHom}(jY,C)=0$ から
+\[
+ \operatorname{RHom}(jY,Z_X)
+ \simeq\operatorname{RHom}_{\mathcal K}(Y,S_{\mathcal K}X)
+ \simeq\operatorname{RHom}_{\mathcal K}(X,Y)^\vee
+\]
+となる。一方，$\operatorname{RHom}(e,jS_{\mathcal K}X)=0$ と
+$\operatorname{RHom}(e,C)=R$ から
+$\operatorname{RHom}(e,Z_X)\simeq V_X$ を得る。
+貼合せの射 $jY\to e$ に関する両者の互換性は，
+$\eta_X$ を恒等射に対応させたこととSerre pairingの自然性そのものである。
+$e$ と $j\mathcal K$ が $\mathcal C$ を生成するので，
+この自然なHom複体の比較は $Z_X\simeq S_{\mathcal C}jX$ を与える。
+
+射に対する再帰も明示できる。
+$f:X\to Y$ は $V_X\to V_Y$ と $S_{\mathcal K}f$ を誘導し，
+$\eta$ の可換四角からcone間の射を得る。
+$a:jX\to e$ は $V_X^\vee$ の元なので，そのSerre像は
+\[
+ Z_X\longrightarrow C\otimes V_X
+       \xrightarrow{\operatorname{id}_C\otimes a} C
+\]
+である。鎖レベルでは，この四角のホモトピーと合成の整合性も保つ。
+cohomology上だけのpairingを任意に選んで代入することはしない。
+
+最後にSerre関手を両変数に作用させ，$C$ の定義三角を用いると
+\[
+ \operatorname{RHom}(e,S_{\mathcal C}^{-1}e[2])
+ \simeq\operatorname{RHom}(C,e)[2]
+ \simeq\operatorname{Cone}\bigl(R\to
+       \operatorname{RHom}_{\mathcal K}(N,N)\bigr)[1]
+\]
+を得る。定理\ref{thm:ku-point-gluing-formal}で用いた相対自己Homの計算により，
+単位のconeは階数2の自由加群の $[-1]$ シフトである。
+以上の構成はperfect複体のtensor，双対，評価，coneだけを用いるため，
+局所Artin基底変更と両立する。
+\end{proof}
+
+\begin{corollary}[六次数までの軌道積に必要な有限対象集合]
+\label{cor:ku-point-six-object-orbit}
+$X_r=S_{\mathcal K}^rN$ と置く。
+反標準軌道環の次数 $m\le6$ と，$i+j\le6$ の積は，
+\[
+ e,\quad X_0,X_1,\ldots,X_5
+\]
+のdgまたは $A_\infty$ Hom複体，合成，Serre pairing，
+および添字が5以下に留まる $S_{\mathcal K}$ の射への作用から回収できる。
+窓同値の下では
+\begin{equation}\label{eq:ku-point-six-mf-inputs}
+              \Psi(X_r)=\mathcal D_p(2-r)[2r],
+              \qquad 0\le r\le5
+\end{equation}
+である。
+\end{corollary}
+\begin{proof}
+$\mathcal F_m$ を $e,X_0,\ldots,X_{m-1}$ から有限coneとシフトで作る対象の
+dg部分圏とし，$\mathcal F_0=\langle e\rangle$ とする。
+命題\ref{prop:ku-point-serre-cone}は
+$S_{\mathcal C}(\mathcal F_m)\subset\mathcal F_{m+1}$ を与える。
+実際，$S_{\mathcal C}e=C$ は $e,X_0$ から作られ，
+$S_{\mathcal C}jX_r$ は $C,X_{r+1}$ と
+$V_{X_r}$ から作られる。従って $S_{\mathcal C}^me\in\mathcal F_m$ である。
+
+$B_m$ の元をSerre移送により
+$\alpha:S_{\mathcal C}^me\to e[2m]$ と表示する。
+本稿の右加群規約で，次数 $i,j$ の元の積は
+\begin{equation}\label{eq:ku-point-serre-orbit-product}
+                  \alpha[2j]\circ S_{\mathcal C}^i(\beta)
+\end{equation}
+である。この式のために $S_{\mathcal C}$ を射にも作用させる際，
+$\mathcal F_j$ から $\mathcal F_{i+j}$ までしか使わない。
+前命題の射に対する式で現れる $S_{\mathcal K}X_r=X_{r+1}$ と
+$S_{\mathcal K}$ によるHomの移送は，$i+j\le6$ なら全て添字5以下に収まる。
+評価・双対・coneの微分は同じ有限対象集合内の合成とpairingで定まる。
+$A_\infty$ 模型を用いる場合も，有限なtwisted complexの上三角filtrationにより，
+各coneと積に寄与する高次積は有限個である。
+この議論は対象の個数だけでなく，必要な射とその合成の範囲も与える。
+式\eqref{eq:ku-point-six-mf-inputs}は
+$S_{\mathcal K}=T^{-1}[2]$ と $\Psi T=(1)\Psi$ から従う。
+\end{proof}
+
+\subsection{内部シフト軌道との相違と入力の大きさ}
+
+\begin{proposition}[基点でのstable Homと誤った軌道の排除]
+\label{prop:ku-point-tate-orbit-audit}
+基点で $N=N_{p_0}$ とする。
+$\Psi(N)=q\mathbb Q[-1]$ を用いると，
+$w=(1,1,2,3)$ に対して
+\begin{equation}\label{eq:ku-point-tate-hom-count}
+ \dim\operatorname{Hom}(N,N(m)[n])
+ =\#\left\{(J,r)\ \middle|\
+ \begin{array}{l}
+ J\subset\{1,2,3,4\},\ r\in\mathbb Z,\\
+ n=|J|+2r,\quad m=-\sum_{j\in J}w_j-6r
+ \end{array}\right\}.
+\end{equation}
+特に，内部シフトだけの軌道とambientの反標準軌道の次数別次元は
+\[
+\begin{array}{c|rrrrrrr}
+ m&0&1&2&3&4&5&6\\\hline
+ \dim\operatorname{Hom}(N,N(m))&1&1&2&2&1&1&0\\
+ \dim B_m&1&2&4&7&11&16&22
+\end{array}
+\]
+であり，次数1から異なる。
+また $G=\bigoplus_{r=0}^5X_r$ とすれば
+\begin{equation}\label{eq:ku-point-cohomology-input-size}
+ \dim H^*\operatorname{RHom}_{\mathcal K}(G,G)=96,
+ \qquad
+ \dim H^*\operatorname{RHom}_{\mathcal C}(e\oplus jG,e\oplus jG)=113.
+\end{equation}
+これらは基点における全cohomologyの次元であり，
+構成済みのstrict dg代数の行列サイズではない。
+\end{proposition}
+\begin{proof}
+$P=\mathbb Q[x,u,y,z]$ の剰余体のKoszul解消を用いる。
+重み付きEuler式により
+\[
+ F=\sum_{i=1}^4x_i f_i,
+ \qquad f_i=\frac{w_i}{6}\frac{\partial F}{\partial x_i}.
+\]
+Koszul微分 $\partial=\sum x_i\iota_i$ と
+$s=\sum f_i\varepsilon_i$ は
+$\partial^2=s^2=0$，$\partial s+s\partial=F$ を満たす。
+Shamash周期化は $P/(F)$ 上の剰余体の解消を与える
+\cite[Construction~4.1.3, Proposition~4.1.4, Remark~4.1.5]{EisenbudPeeva2016}。
+$F$ は通常の極大イデアルの二乗に属するため，全ての $f_i$ は極大イデアルに入り，
+この解消はminimalである。その生成元は
+\[
+ (J,r),\quad r\ge0,
+ \qquad\text{homological次数 }|J|+2r,
+ \qquad\text{内部生成次数 }\sum_{j\in J}w_j+6r
+\]
+で添字付けられる。
+剰余体へのHomでは微分が全て零となる。
+周期部分からstable Homを取ると $r$ が任意の整数に拡張され，
+内部シフトの規約 $M(m)_d=M_{d+m}$ から
+式\eqref{eq:ku-point-tate-hom-count}を得る。
+これは高い正次数で通常のExtを計算し，$[2]=(6)$ で移送しても同じである。
+従って $N$ の自己Extの次元は $(1,2)$，他の次数は零となり，
+命題\ref{prop:ku-intrinsic-point-gluing}の幾何学的計算とも一致する。
+
+表の第二行は同式で $n=0$ とすれば得られる。
+第三行は基点で $e=\OO_X$，$S_{\mathcal C}^{-1}[2]=(-)\otimes L$ とし，
+Kodaira消滅とRiemann--Rochを適用した $1+m(m+1)/2$ である。
+
+最後に
+\[
+ \operatorname{RHom}(X_r,X_s)
+ \simeq\operatorname{RHom}(N,N(r-s)[2(s-r)])
+\]
+なので，式\eqref{eq:ku-point-tate-hom-count}の有限計数により
+六行六列の全cohomology次元行列は
+\[
+ \begin{pmatrix}
+ 3&3&2&3&3&2\\2&3&3&2&3&3\\3&2&3&3&2&3\\
+ 3&3&2&3&3&2\\2&3&3&2&3&3\\3&2&3&3&2&3
+ \end{pmatrix}
+\]
+となり，総和は96である。
+$\operatorname{RHom}(X_r,e)=\operatorname{RHom}_{\mathcal K}(X_r,N)$ の
+全cohomology次元は順に $3,2,3,3,2,3$ で総和16，
+$\operatorname{RHom}(e,X_r)=0$，$\operatorname{End}(e)=\mathbb Q$ なので
+$96+16+1=113$ を得る。
+\end{proof}
+
+\path{verify_kuznetsov_point_orbit.py}は十二個の一般係数を持つ
+$A_4,B_6$ について，Koszul微分と零ホモトピーの全行列恒等式，
+minimal性の次数条件，stable Homの計数と96・113の値を検査する。
+Serre coneと積の同定は本文の証明による。
+これによって必要な対象集合と合成の規約は具体化したが，
+六対象のHom複体の縮約，Serre traceと高次積の実装，
+二次までのNC生成元正規化，四次障害の抽出はまだ実行していない。
+基点の113次元のcohomology空間へ移す際も，
+高次積と変形後の微分を保持する必要がある。
+短い例の実四次非消滅は，第\ref{sec:ku-short-fourth-computation}節の
+別のAKO入力による結果として保持する。

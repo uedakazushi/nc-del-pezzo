@@ -1,0 +1,199 @@
+% !TeX root = ../nc-del-pezzo.tex
+\subsection{点chartのPoisson一次項と楕円対数}
+\label{subsec:ku-point-calibration}
+
+点対象の窓の同定に続いて，幾何的な規格化を記録する。
+以下の計算は点chartと行列式表示の比較に必要な有限入力である。
+最後に述べる右直交への貼合せの比較を済ませたという主張ではない。
+
+\begin{lemma}[基点でのPoisson一次項]
+\label{lem:ku-point-poisson-jet}
+$F=z^2/2+y^3/3+A(x,u)y+B(x,u)$ の滑らかな次数一曲面に対し，
+$p_0=[0:0:-6:12]$ の形式chartを $[a:b:-6:c(a,b)]$ とする。
+$D=d_x\partial_x+d_u\partial_u$ に対し
+$\{x,y\}=d_xz$，$\{u,y\}=d_uz$，$\{x,u\}=0$
+と規格化したPoisson構造は，このchartで
+\begin{equation}\label{eq:ku-point-poisson-chart}
+ \pi_D=\frac{c(a,b)}{12}(d_xb-d_ua)
+                       \partial_a\wedge\partial_b
+\end{equation}
+となる。特に $p_0$ における一次項は
+$(d_xb-d_ua)\partial_a\wedge\partial_b$ である。
+
+一般に，二次元の滑らかな点で消えるbivectorの一次項は
+$T_{p_0}^*X\otimes\det T_{p_0}X$ に属する。
+これを同型
+\[
+ T_{p_0}X\longrightarrow T_{p_0}^*X\otimes\det T_{p_0}X,
+ \qquad v\longmapsto(w\longmapsto v\wedge w)
+\]
+で読み替えると，式\eqref{eq:ku-point-poisson-chart}は
+$D\mapsto d_x\partial_a+d_u\partial_b$ を与える。
+\end{lemma}
+\begin{proof}
+重み付き射影空間の形式chartを $t^2=-y/6$，
+$a=x/t$，$b=u/t$，$c=z/t^3$ で計算する。
+$dt/dy=-1/(12t)$ とLeibniz則から
+\[
+ \{x/t,u/t\}=\frac{z(d_xu-d_ux)}{12t^4}
+             =\frac c{12}(d_xb-d_ua)
+\]
+となる。$c(0,0)=12$ なので一次項の式が従う。
+最後の同型は二次元線型代数であり，座標変更と両立する。
+\end{proof}
+
+\begin{lemma}[点ray上の楕円対数]
+\label{lem:ku-point-abel-log}
+非零方向 $D=(d_x,d_u)$ を固定し，
+$E_D=(d_xu-d_ux=0)\cap X$ とする。
+基点からの点rayは
+\[
+ p_D(t)=[td_x:td_u:-6:c_D(t)],\qquad
+ c_D(t)^2=144+12A(D)t^4-2B(D)t^6
+\]
+である。$E_D$ が滑らかな場合，$p_0$ を原点とし，
+接ベクトル $D$ における値を一に規格化した不変微分は
+\[
+ \eta_D=\frac{12}{c_D(t)}\,dt.
+\]
+その形式対数は
+\begin{equation}\label{eq:ku-point-abel-log}
+ \log_D p_D(t)
+  =t-\frac{A(D)}{120}t^5+\frac{B(D)}{1008}t^7
+                +\frac{A(D)^2}{3456}t^9+O(t^{11}).
+\end{equation}
+従って三次の補正はない。この局所式は特異なintegral反標準曲線でも，
+滑らかな基点における一般化Jacobianの形式群に対して成立する。
+\end{lemma}
+\begin{proof}
+adjunctionにより $E_D$ のdualizing微分は定数倍を除いて
+$dt/c_D(t)$ である。$p_0$ での値を一にする定数が12である。
+楕円曲線上ではこれは不変微分であり，integralな種数一曲線でも
+Abel対応の滑らかな部分で一般化Jacobianの不変微分を与える。
+直接展開すると
+\[
+ \frac{12}{c_D(t)}
+   =1-\frac{A(D)}{24}t^4+\frac{B(D)}{144}t^6
+                          +\frac{A(D)^2}{384}t^8+O(t^{10})
+\]
+なので，項別積分で式\eqref{eq:ku-point-abel-log}を得る。
+$I_{p/E_D}(p_0)$ のPicard群の対数を使う場合は，この式の符号を反転する。
+\end{proof}
+
+\begin{lemma}[Hesse表示の行列式と余核線束]
+\label{lem:ku-point-hesse-calibration}
+$k$ を標数零の体，$\kappa^3\ne1$ とし，
+\[
+ E:\quad F=X^3+Y^3+Z^3-3\kappa XYZ=0,
+ \qquad O=[0:-1:1]
+\]
+と置く。$s=s(r)\in r k[[r]]$ を
+\[
+ 4r^3+s^3+3s+3\kappa r(1-s^2)=0,
+ \qquad s(0)=0
+\]
+の唯一の形式解とし，
+\[
+ M_r=
+ \begin{pmatrix}
+ 2rX&(s-1)Z&(s+1)Y\\
+ (s+1)Z&2rY&(s-1)X\\
+ (s-1)Y&(s+1)X&2rZ
+ \end{pmatrix},\qquad h=2r(1-s^2)
+\]
+とする。このとき $\det M_r=hF$ である。
+$E_{k[[r]]}$ 上の行列 $M_r:\OO_E(-1)^3\to\OO_E^3$ の余核線束を
+$\mathscr L_r$ とすると，
+\begin{equation}\label{eq:ku-point-hesse-cokernel}
+ \mathscr L_r\otimes\OO_E(-1)
+       \quad\longleftrightarrow\quad -3q_r\in E(k[[r]]),
+ \qquad q_r=[2r:s-1:s+1]
+\end{equation}
+がPicard群と $E$ の同定の下で成り立つ。
+$Z=1$ で $\eta=dX/(\partial F/\partial Y)$ とすると，
+\begin{equation}\label{eq:ku-point-hesse-log}
+ 3\log_\eta(q_r)
+     =h+\frac{\kappa(\kappa^3+8)}{80}h^5+O(h^7).
+\end{equation}
+特に行列式の振幅と三倍の楕円対数は四次まで一致する。
+\end{lemma}
+\begin{proof}
+行列式を展開すれば，$\det M_r-hF$ は
+\[
+ 2\bigl(4r^3+s^3+3s+3\kappa r(1-s^2)\bigr)XYZ
+\]
+である。$s$ に関する偏微分は原点で3なので，形式解は一意であり，
+$s(-r)=-s(r)$ である。
+
+$M_0(v)=C(v)$ は全ての $v\in E$ で階数二である。
+従って全Artin商上で $M_r$ の余核は線束で，
+余核の商写像は $E\to\PP^2$ を定める。
+$v=(X,Y,Z)^{\mathsf T}$，$w=(W_0,W_1,W_2)^{\mathsf T}$ に対し，
+この行列は正確な恒等式
+\[
+ M_r(v)^{\mathsf T}w=M_r(w)v
+\]
+を満たす。余核の商を $w^{\mathsf T}$ で書くと，
+$M_r(w)v=0$，従って $\det M_r(w)=hF(w)=0$ を得る。
+源 $E_{k[[r]]}$ は $k[[r]]$ 上平坦で $h$ は $r$ の単元倍だから，
+$F(w)=0$ である。この議論は各Artin商で $h$ を割るのではなく，
+形式族全体で行う。従って余核の射は $E$ の自己射 $\tau_r$ であり，
+$\tau_0=1$ なので形式的な自己同型となる。
+これは交代積の変形による核・余核の楕円曲線の対応
+\cite[Construction~2.9とその直前]{AKO2006}の，この行列に対する直接確認でもある。
+楕円曲線の原点を固定する自己同型群は標数零で\'etaleだから，
+恒等からの形式的な自己同型は平行移動である。
+また $q_r^{\mathsf T}M_r(O)=0$ なので $\tau_r(O)=q_r$ である。
+従って $\tau_r$ は $q_r$ による平行移動であり，
+$\mathscr L_r=\tau_r^*\OO_E(1)$ となる。
+$O$ は変曲点で $\OO_E(1)=\OO_E(3O)$ だから，
+そのPicard差は $-3q_r$ であり，式\eqref{eq:ku-point-hesse-cokernel}を得る。
+
+最後の級数を明示的に確認する。
+\[
+ s=-\kappa r+\frac43(\kappa^3-1)r^3
+               -4\kappa^2(\kappa^3-1)r^5+O(r^7).
+\]
+$q_r$ のaffine座標を
+$X=2r/(1+s)$，$Y=(s-1)/(1+s)$ として微分を引き戻し，積分すると
+\[
+ \begin{aligned}
+ 3\log_\eta(q_r)
+  &=2r-2\kappa^2r^3
+           +\frac{86\kappa^4-32\kappa}{15}r^5+O(r^7),\\
+ h&=2r-2\kappa^2r^3
+           +\frac{16\kappa(\kappa^3-1)}3r^5+O(r^7).
+ \end{aligned}
+\]
+差の五次係数は $2\kappa(\kappa^3+8)/5$ であり，
+$r=h/2+O(h^3)$ から式\eqref{eq:ku-point-hesse-log}が従う。
+これらの行列・級数恒等式は
+\path{verify_kuznetsov_point_calibration.py}で有理係数のまま検算する。
+\end{proof}
+
+\begin{remark}[実際の貼合せへの適用範囲]
+\label{rem:ku-point-calibration-scope}
+上のHesse行列は
+$C+\operatorname{Hess}(P)$，
+$P=\frac r3(X^3+Y^3+Z^3)+sXYZ$ であり，
+$P=(r/3)F+O(r^3)$，$h=2r+O(r^3)$ である。
+従って命題\ref{prop:ku-gluing-poisson-six}の一次係数6と整合する。
+
+Rainsの貼合せ定理
+\cite[Theorem~11.31, Remarks~1--3]{Rains2025Difference}
+では，固定した古典曲面・反標準曲線と $q\in\operatorname{Pic}^0(E)$ を使う。
+その $q$ と式\eqref{eq:ku-point-hesse-cokernel}の余核線束との対応には，
+AKO模型の左直交から右直交への相対Serre移送と標識の照合が必要である。
+本項ではこの同定を完了していない。
+従って式\eqref{eq:ku-point-poisson-chart}の幾何的な一次同型を，
+点族の貼合せKodaira--Spencer写像の尺度決定と同一視しない。
+二つの楕円対数に三次補正がないことも，この比較を経ずに
+点rayが規格化済みのKu固定Poisson rayと四次まで一致するという主張へ移さない。
+
+比較が得られた場合には，四次障害の零・非零の判定に必要な尺度は軽くなる。
+実際，$f_2(v,v)=0$ となるray上で
+$h\mapsto\lambda h+\gamma h^3+O(h^5)$ という非零一次係数の奇変換を行っても，
+二次像全体による商での四次係数は $\lambda^4$ 倍になるだけである。
+三次の\emph{横方向}補正はこの議論では消せないため，
+固定した反標準曲線と余核線束の比較を先に行う必要がある。
+\end{remark}

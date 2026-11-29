@@ -22,6 +22,10 @@ verify:
 	python3 computations/verify_kuznetsov_normal_form.py
 	python3 computations/verify_kuznetsov_short_fourth.py
 	python3 computations/verify_kuznetsov_point_window.py
+	python3 computations/verify_kuznetsov_fourth_covariants.py
+	python3 computations/verify_kuznetsov_point_orbit.py
+	python3 computations/verify_kuznetsov_point_calibration.py
+	python3 computations/verify_kuznetsov_mu4_blowdown.py
 	python3 computations/verify_degree_one_period_quadratic.py
 	python3 computations/verify_degree_one_period_fibres.py
 	python3 computations/verify_degree_two_period.py

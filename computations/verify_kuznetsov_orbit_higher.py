@@ -31,8 +31,11 @@ import verify_kuznetsov_orbit_shadow as old
 
 class Jets:
     """Exact k[h]/h^precision, with optional FLINT rational coefficients."""
-    def __init__(self, prime=None, precision=5):
+    def __init__(self, prime=None, precision=5, field=None):
+        if field is not None and field.p != prime:
+            raise ValueError('The scalar field and jet characteristic must agree')
         self.p = prime
+        self.field = field
         self.precision = precision
         if prime is None:
             from flint import fmpq
@@ -43,6 +46,10 @@ class Jets:
         self.scalar_denominator_residues = set()
 
     def c(self, x):
+        if self.field is not None:
+            if isinstance(x, (int, Fraction)):
+                self.scalar_denominator_residues.add(Fraction(x).denominator % self.p)
+            return self.field(x)
         if self.p:
             x = Fraction(x)
             self.scalar_denominator_residues.add(x.denominator % self.p)
@@ -80,8 +87,8 @@ class Jets:
     def inv(self, a):
         assert a[0]
         if self.p:
-            self.unit_inverse_residues.append(int(a[0]) % self.p)
-        v = pow(int(a[0]), -1, self.p) if self.p else self.fmpq(1)/a[0]
+            self.unit_inverse_residues.append(a[0] if self.field is not None else int(a[0]) % self.p)
+        v = (self.field(a[0]).inverse() if self.field is not None else pow(int(a[0]), -1, self.p)) if self.p else self.fmpq(1)/a[0]
         b = [v]
         for k in range(1, self.precision):
             value = -v * sum(a[i]*b[k-i] for i in range(1, k+1))
@@ -127,9 +134,9 @@ def determinant_hessian(coefficients, R, direction=None):
 def inverse_psi(Q, R, Q2=None):
     """Psi(P)=P+det Hess(P)/6=h Q/6, with Q a geometric cubic."""
     sixth = R.scalar(Fraction(1, 6))
-    target = [R.monomial(Fraction(c)/6, 1) for c in Q]
+    target = [R.monomial(R.c(c)*R.c(Fraction(1, 6)), 1) for c in Q]
     if Q2 is not None:
-        target = [R.add(a, R.monomial(Fraction(c)/6, 2)) for a, c in zip(target, Q2)]
+        target = [R.add(a, R.monomial(R.c(c)*R.c(Fraction(1, 6)), 2)) for a, c in zip(target, Q2)]
     P = target
     for _ in range(R.precision+1):
         det = determinant_hessian(P, R)
@@ -143,7 +150,7 @@ def inverse_psi(Q, R, Q2=None):
 def inverse_psi_derivative(P, b, R):
     """Solve D(Psi)_P(dot P)=b/6, hence an actual tangent to Z_p."""
     sixth = R.scalar(Fraction(1, 6))
-    target = [R.scalar(Fraction(c)/6) for c in b]
+    target = [R.scalar(R.c(c)*R.c(Fraction(1, 6))) for c in b]
     dot = target
     for _ in range(R.precision+1):
         derivative = determinant_hessian(P, R, dot)
@@ -275,14 +282,15 @@ class OrbitModel(low.OrbitModel):
 
 
 class OrbitTower(old.OrbitTower):
-    def __init__(self, points, prime=1000003, precision=5, Q=None, section_basis=None, Q2=None):
+    def __init__(self, points, prime=1000003, precision=5, Q=None, section_basis=None, Q2=None, field=None):
         self.prime, self.points = prime, list(points)
-        self.R = Jets(prime, precision)
-        self.basis = low.nullspace([low.evaluation(p, EXP) for p in self.points])
+        self.R = Jets(prime, precision, field)
+        coerce = self.R.c if field is not None else Fraction
+        self.basis = low.nullspace([low.evaluation(p, EXP) for p in self.points], coerce)
         if Q is None:
             Q = self.basis[0]
         else:
-            Q = [Fraction(c) for c in Q]
+            Q = [coerce(c) for c in Q]
             assert all(self.R.c(sum(c*x for c, x in zip(Q, low.evaluation(p, EXP)))) == 0
                        for p in self.points), 'Q must vanish at every marked point'
             basis = [Q]
@@ -295,13 +303,13 @@ class OrbitTower(old.OrbitTower):
             self.basis = basis
         self.Q = Q
         if section_basis is not None:
-            self.basis = [[Fraction(c) for c in b] for b in section_basis]
+            self.basis = [[coerce(c) for c in b] for b in section_basis]
             assert len(self.basis) == 10-len(points)
             assert old.field_reducer([{i: self.R.c(c) for i, c in enumerate(b) if self.R.c(c)}
                                       for b in self.basis], prime).rank == len(self.basis)
             assert all(self.R.c(sum(c*x for c, x in zip(b, low.evaluation(point, EXP)))) == 0
                        for b in self.basis for point in self.points)
-        self.Q2 = [Fraction(c) for c in Q2] if Q2 is not None else None
+        self.Q2 = [coerce(c) for c in Q2] if Q2 is not None else None
         self.model = OrbitModel(self.points, Q, self.R, Q2=self.Q2)
         self.complexes = [old.ProjectiveComplex(self.model, {0: (0, 0)}, {})]
         self.tensor_keys, self.tensor_ids = [None], [None]
@@ -374,9 +382,9 @@ def choose_generators(T, degree):
 def input_checks(T):
     R = T.R
     old.check_general_position(T.points, T.prime)
-    target = [R.monomial(Fraction(c)/6, 1) for c in T.Q]
+    target = [R.monomial(R.c(c)*R.c(Fraction(1, 6)), 1) for c in T.Q]
     if T.Q2 is not None:
-        target = [R.add(a, R.monomial(Fraction(c)/6, 2)) for a, c in zip(target, T.Q2)]
+        target = [R.add(a, R.monomial(R.c(c)*R.c(Fraction(1, 6)), 2)) for a, c in zip(target, T.Q2)]
     det = determinant_hessian(T.model.P, R)
     assert [R.add(a, R.mul(R.scalar(Fraction(1, 6)), b))
             for a, b in zip(T.model.P, det)] == target
@@ -547,12 +555,12 @@ def normalize_degree_one(T, weights, generators, F0):
 
 
 def run(points, prime, precision, output, check, Q=None, max_degree=None, normalize=False,
-        section_basis=None, Q2=None):
+        section_basis=None, Q2=None, field=None):
     started = time.time()
     d = 9-len(points)
     assert d in (1, 2)
     e = 6 if d == 1 else 4
-    T = OrbitTower(points, prime, precision, Q, section_basis, Q2)
+    T = OrbitTower(points, prime, precision, Q, section_basis, Q2, field)
     input_checks(T)
     T.build(max_degree or e, check)
     if max_degree and max_degree < e:
@@ -581,7 +589,7 @@ def run(points, prime, precision, output, check, Q=None, max_degree=None, normal
                                             for k in range(precision)]})
     status = 'NORMALIZED_FIVE_JET_CERTIFICATE' if normalize else 'RAW_KERNEL_ONLY'
     data = {'status': status, 'actual_quartic_scalar_computed': False,
-            'coefficient_field': 'Q' if prime is None else f'F_{prime}',
+            'coefficient_field': (field.description() if field is not None else ('Q' if prime is None else f'F_{prime}')),
             'precision': precision, 'prime': prime, 'points': points,
             'plane_cubic_exponents': EXP, 'geometric_Q': T.Q,
             'section_basis': T.basis, 'geometric_Q2': T.Q2,
@@ -600,7 +608,7 @@ def run(points, prime, precision, output, check, Q=None, max_degree=None, normal
             'matrices': [[[c[k] for c in row] for row in matrix] for k in range(precision)],
             'second_class_check': report, 'commutators': commutators,
             'seconds': time.time()-started}
-    Path(output).write_text(json.dumps(data, indent=2, default=str)+'\n')
+    Path(output).write_text(json.dumps(data, indent=2, default=lambda x: x.to_pair() if hasattr(x, 'to_pair') else str(x))+'\n')
     print(json.dumps({'status': data['status'], 'degree': d, 'precision': precision,
                       'hessian_second_class': True, 'seconds': round(data['seconds'], 2),
                       'output': str(output), 'bytes': Path(output).stat().st_size}), flush=True)
@@ -612,6 +620,7 @@ if __name__ == '__main__':
     parser.add_argument('--r', type=int, choices=(7, 8), default=8)
     parser.add_argument('--prime', type=int, default=1000003)
     parser.add_argument('--rational', action='store_true')
+    parser.add_argument('--quadratic-nonresidue', type=int, help='Use F_p[w]/(w^2-d); input scalars are pairs [a,b]')
     parser.add_argument('--precision', type=int, default=5)
     parser.add_argument('--configuration', choices=('moment', 'legacy'), default='moment')
     parser.add_argument('--input', help='JSON with points and optional geometric_Q in EXP order')
@@ -622,12 +631,18 @@ if __name__ == '__main__':
     args = parser.parse_args()
     points = ([(1, t, t**3) for t in range(1, args.r+1)] if args.configuration == 'moment'
               else low.configuration()[:args.r])
+    field = None
+    if args.quadratic_nonresidue is not None:
+        assert not args.rational, 'Choose rational or quadratic finite-field arithmetic'
+        from quadratic_finite_field import QuadraticFiniteField
+        field = QuadraticFiniteField(args.prime, args.quadratic_nonresidue)
+    coerce = field if field is not None else Fraction
     Q = None
     section_basis = None
     Q2 = None
     if args.input:
         payload = json.loads(Path(args.input).read_text())
-        points = [tuple(Fraction(c) for c in p) for p in payload['points']]
+        points = [tuple(coerce(c) for c in p) for p in payload['points']]
         order = payload.get('cubic_monomial_order', EXP)
         perm = [order.index(list(e)) if isinstance(order[0], list) else order.index(e) for e in EXP]
         def reorder(v):
@@ -643,4 +658,4 @@ if __name__ == '__main__':
         Q2 = reorder(Q2) if Q2 is not None else None
     run(points, None if args.rational else args.prime, args.precision,
         args.output, not args.no_chain_check, Q, args.max_degree, args.normalize_h2,
-        section_basis, Q2)
+        section_basis, Q2, field)

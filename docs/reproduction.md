@@ -1,6 +1,6 @@
 # 再現手順と検証範囲
 
-2026-11-30（JST） / v0.31
+2026-11-30（JST） / v0.32
 
 ## 組版
 
@@ -48,6 +48,10 @@ python3 computations/verify_kuznetsov_null_coarse.py --singular Singular
 python3 computations/verify_kuznetsov_null_open_curve.py --singular Singular
 python3 computations/verify_kuznetsov_null_symmetry.py
 python3 computations/verify_kuznetsov_point_window.py
+python3 computations/verify_kuznetsov_fourth_covariants.py
+python3 computations/verify_kuznetsov_point_orbit.py
+python3 computations/verify_kuznetsov_point_calibration.py
+python3 computations/verify_kuznetsov_mu4_blowdown.py
 python3 computations/verify_degree_one_period_quadratic.py
 python3 computations/verify_degree_one_period_fibres.py
 python3 computations/verify_degree_two_period.py
@@ -85,6 +89,21 @@ python3 computations/verify_degree_two_shadow_top.py
 `verify_kuznetsov_null_symmetry.py` はμ4三点をQQ[t]/P₃で同時に扱い、Wの±各4次元、二次像の各1次元、四次障害の3次元と、C₄,C₄ᴵの商像の独立性を単元minorで確認する。C₄ᴵ=4I(A)yℓ_D⁴は全係数・全方向の恒等式を検査する。実NC四次値は計算しない。
 
 `verify_kuznetsov_point_window.py` は既存の8×8点MF入力を読み、有限P解消の生成次数、平方零ホモトピー、augmentation、Hilbert級数、ShamashのG₃/G₄と第8項までの微分をQQで検査する。Orlov窓同値とN_pへのシフト(2)の証明は本文に置く。pairwise Extやこの有限解消だけで実orbit積を計算したとはしない。
+
+### 四次候補・内在的cone・新しいμ4入力
+
+```bash
+python3 computations/verify_kuznetsov_fourth_covariants.py
+python3 computations/verify_kuznetsov_point_orbit.py
+python3 computations/verify_kuznetsov_point_calibration.py
+python3 computations/verify_kuznetsov_mu4_blowdown.py
+```
+
+前の三checkerはSymPyの厳密有理演算を使う。四次候補では二普遍Jacobian恒等式、6次元性のrank、5次元の巡回核、短例Λ値、三つのμ4点での評価rank5と法17minorを確認する。多項式候補が全てを尽くす証明は本文のGL₂・重みの議論であり、実NC四次の多項式延長は未証明。点orbitは全12係数でTate微分、Hom次元、六対象の全cohomology96＋貼合せ16＋単位1を検査し、実dg積は計算しない。点校正はPoisson chart、Hesse行列式、核・余核のtensor恒等式と楕円対数を検査し、右KuへのKS比較とは分ける。
+
+μ4blowdown checkerは標準ライブラリのみで、`ku_mu4_blowdown_p269_quadratic.json` の有限体k=F₂₆₉[w]/(w²−2)を独立に実装する。36グラフとJacobian、8非交叉・28直線、30交比、一般位置、反標準基底、元の次数18方程式、L₁₂制限、κ=258+155w、Q=Q_u/κの全恒等式を再計算する。原稿にHensel持上げの証明を置くが、checkerがその定理自体を形式検証するという意味ではない。
+
+実orbitコードは `--prime 269 --quadratic-nonresidue 2` を受け付け、スカラーを `[a,b]`（a+bw）で入出力する。`quadratic_finite_field.py` はこの係数演算のみを担い、Koszul・縮約・完全対称化・正規化の数学的手順は共通である。F₂₆₉²の全非零元の逆数を独立実装と照合した。幾何入力証明書と五段jetの出力は別物であり、後者から低次の可換gaugeと二次像の商を経て四次障害を得る。
 
 ### 二次零incidenceの大域構造
 
@@ -175,11 +194,11 @@ python3 computations/verify_kuznetsov_orbit_shadow.py --r 7 --configuration lega
 
 ## 検証の状態
 
-**v0.31で実行・点検した範囲。** 新しい粗曲線・開曲線境界・μ4対称性・MF窓の四checkerをcanonicalファイル上で実行し、全てPASS。粗曲線と主成分の飽和指数1、曲面特異点idealの飽和指数11をQQ上で確認した。粗曲線・MFシフト・同変正規形と共変式は別担当が独立点検し、短い点の基底指標とfiber指標の規約を本文とコードで一致させた。実NC四次orbitの追加計算、形式証明器、人間の通読、包括的新規性確認は未実施。
+**v0.32で実行・点検した範囲。** 多項式四次候補・三点較正、点orbitのTate次元、点chartとHesse楕円対数、μ4点の36曲線blow-downの各checkerをcanonicalファイルで実行し、全てPASS。Serre coneと右orbit積の規約、多項式分類・三点評価、幾何入力の持上げ条件を独立AI担当が点検した。二次有限体の演算を独立な幾何checkerと照合し、実orbitの次数2全鎖検査と既存素体入力の回帰を確認。関係次数6の全積と独立な四次gaugeの検証は別に記す。形式証明器、人間の通読、包括的新規性確認は未実施。
 
 種数9/40・全二次rank2の既存三checkerの成功結果を保持する。行列正規化の高さ2・CM性・錐の正規性、導手、弱三次曲面模型、方向忘却の閉埋込み、有限例外の証明を保持し、その全再実行・原稿全体の再監査は行っていない。
 
-相対長さ5には、現行原稿の四次切断と短い例の非零証明書を入力として使う。新しい曲面でのNC四次orbit計算は実行していない。上流全構成の一括再検証、形式証明器、人間の通読、外部査読、包括的新規性調査は未実施である。以下は現行の再現資産が保持する入力と既存の確認範囲であり、全てを今回再実行したという意味ではない。
+相対長さ5には、現行原稿の四次切断と短い例の非零証明書を入力として使う。μ4曲面の全orbit再生成と四次gaugeの完了状態は本節冒頭に記す。上流全構成の一括再検証、形式証明器、人間の通読、外部査読、包括的新規性調査は未実施である。以下は現行の再現資産が保持する入力と既存の確認範囲であり、全てを今回再実行したという意味ではない。
 
 ### 保持する入力と既存の確認範囲
 
@@ -222,7 +241,7 @@ orbitの有限体計算を標数零の二次乗法係数の出力へ読み替え
 
 orbit checkerは `verify_kuznetsov_gluing_normal_form.py`、点配置の `verify_surface_kuznetsov.py` などの既存helpersをimportする。配置の一般位置、普遍行列式・slice階数・tail jetの関連証明書もこの実行で再検算される。shadow抽出CLIは、三つのN×(N+1)行列をキー `matrices`、z²列の0始まり番号を `z2_column` とするJSONを受け取り、z²係数1/2の核の三つの係数列を返す。一般の入力行列を自動で生成する機能とは区別する。
 
-**組版の確認状態：** v0.31をLuaLaTeX・latexmkで全体組版し、413頁のPDFと同じ出力先のSyncTeXを生成した。表題・摘要の1–2頁、MF窓の304–308頁、μ4正規形・追加共変式の330–336頁、実粗曲線・正規化・13点境界・四次降下の362–374頁、計27頁をPNGで個別に表示して点検した。数式・表・本文の重なり、欠け、文字化け、余白逸脱は見つからなかった。最後に注意55.14の適用範囲を「短い例」へ明記し、336頁を再描画して確認した。他の確認26頁は最終PDFとの画素単位の一致も照合した。
+**組版の確認状態：** 現行v0.32のLuaLaTeX・latexmk全体組版は通過し、PDFとSyncTeXを同じbuild出力先へ生成した。追加節の最終PNG確認は未完了。PDF・組版の中間生成物はGitで追跡しない。
 
 68個のTeXソース、914個のlabel、全参照・引用、82件の文献項目を静的に照合し、重複label・文献キー、未解決参照・引用、欠落inputはない。Markdownのローカルリンク71件も全て解決する。最終組版ログのTeXエラー・Overfull・Underfull・欠落文字・未解決参照と引用は0件。既存の非致命的警告6件（和文倍率、addjfontfeature、RSFSのサイズ代替、旧式のrm、分数記法overとサイズ要約）は保持し、組版環境の設定を変更していない。
 

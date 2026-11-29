@@ -1,6 +1,6 @@
 # 文献・依存関係・新規性の範囲
 
-2026-11-30（JST） / v0.31。完全な書誌は [references.bib](../references.bib)。以下は使用する一次資料の具体的な箇所、現行論文での適用とその限界を示す。外部論文のPDFは収録しない。
+2026-11-30（JST） / v0.32。完全な書誌は [references.bib](../references.bib)。以下は使用する一次資料の具体的な箇所、現行論文での適用とその限界を示す。外部論文のPDFは収録しない。
 
 ## 1. 他研究からの数学的入力
 
@@ -203,6 +203,14 @@ Devriendt–Friedman–Reinke–Sturmfels, *The two lives of the Grassmannian*, 
 - Eisenbud–Peeva, *Minimal Free Resolutions over Complete Intersections*, LNM 2152, Springer, 2016, DOI [10.1007/978-3-319-26437-0](https://doi.org/10.1007/978-3-319-26437-0)。[著者本文](https://pi.math.cornell.edu/~irena/papers/ci.pdf) Construction 4.1.3・Proposition 4.1.4、印刷pp.36–37を確認。正則列上の有限自由解消と高次ホモトピーからShamash自由解消を得る既知結果である。本研究では平方零のホモトピーを明示し、実際の生成次数から点MFの内部シフト(2)を決定する。既存Orlov窓の規約、基点での独立確認と区別して示す。
 
 2026-11-30に上記一次本文・出版社書誌を確認。13点境界、安定化群指標、追加四次共変式とMFシフトの具体的な計算の包括的新規性・優先権は未確認である。実NC四次値の追加計算は含まない。
+
+### 内在的coneと三点較正の既知入力
+
+Rains, *The (noncommutative) geometry of difference equations*, [arXiv:2504.16187v1](https://arxiv.org/abs/2504.16187v1), 22 April 2025, DOI 10.48550/arXiv.2504.16187。2026-11-30にTheorem 11.31の仮定・証明、Lemmas 11.29–11.30、Remarks 1–3を一次本文で確認した。非可換平面・Hirzebruch曲面の反復blow-upに対する古典companionと反標準線束による貼合せは既知である。Remark 3の任意形式変形への示唆を、本研究の全Artin比較の証明として引用しない。Hesse行列の余核を−3qとする直接計算はこのqとの比較入力であり、右Kuへの尺度一致は未証明。
+
+Eisenbud–Peeva Remark 4.1.5は、Koszul解消とShamash構成から得る剰余体のTate解消を説明する。これを重み(1,1,2,3)、関係次数6で使い、基点における六対象のHom次元を求める。Serre coneの具体式と六対象への還元は本稿で証明し、113次元のcohomologyをstrict dg模型と同一視しない。
+
+多項式四次候補の分類はGL₂共変性・重みと二つのEuler/Jacobian恒等式から本文で証明する。六次元空間、指定巡回較正の五次元核、三つのμ4点への同時評価の単射性は厳密有理計算を伴う。一般の共変式理論の新規性は主張せず、この具体的較正の包括的優先権調査も未了である。μ4点の有限体blow-downは既存の収縮・交比・Henselの原理を使う具体的入力であり、それ自体は実四次障害の計算ではない。
 
 ### 整な種数1曲線のAbel対応と点模型
 

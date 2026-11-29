@@ -1,6 +1,6 @@
 # 研究ノート：次数1・2のnc del Pezzo n-fold
 
-2026-11-30（JST） / v0.31。証明本文は主原稿、一次資料の位置は [文献と依存](literature.md)。この文書は現在有効な知識と障害を整理する。
+2026-11-30（JST） / v0.32。証明本文は主原稿、一次資料の位置は [文献と依存](literature.md)。この文書は現在有効な知識と障害を整理する。
 
 ## 1. 形式局所環と数値
 
@@ -549,7 +549,7 @@ s=−7/8の補完例は50000r²+500r+1=0を使い、V=u∂x+x∂uについて2B_
 
 **四次の一般公式が二次だけから決まらない理由。** `C₄=yD²(4AD²A−3(DA)²)` はDに四次、係数に多項式的で同じ共変則を持ち、A=αℓ⁴の巡回族で零、ℓ_D²で割れる。短い例ではC₄=−36yx²u²、Λ(C₄)=−756となる。従って二次Hessian公式・巡回族・固定反標準曲線の有限Poisson周期だけでは実四次を決められない。これは候補共変式の曖昧さであり、任意の係数が実companionに現れるという主張ではない。`prop:ku-fourth-polynomial-ambiguity` に証明を置く。
 
-さらに `C₄ᴵ=y(2AD⁴A−2(DA)(D³A)+(D²A)²)=4I(A)yℓ_D⁴`、`I(A)=12a₀a₄−3a₁a₃+a₂²` は純四乗Aの全巡回族と短い例の双方で恒等的に消える。p=c=0,v=1のμ4三軌道ではC₄とC₄ᴵの像がW₊/CUで一次独立である。従って既存の短い例の実四次値を加えても一般公式は決まらない。μ4三点の実障害は3次元、非零なら長さ5、偶数長は8,12,…に限られる。対称性は四次消滅を強制しない。証明は `prop:ku-null-mu-four-normal-forms` と `prop:ku-fourth-short-calibration-ambiguity`、QQの単元minor検算は `verify_kuznetsov_null_symmetry.py`。実companionに任意係数が実現するという主張ではない。
+さらに `C₄ᴵ=y(2AD⁴A−2(DA)(D³A)+(D²A)²)=4I(A)yℓ_D⁴` は純四乗Aの全巡回族と短い例で消える。一般の多項式候補は `P₀=yAD⁴A,P₁=yDA·D³A,P₂=y(D²A)²,R_i=D^iA·D^(4−i)B` の八個で尽き、普遍Jacobian関係 `P₁+R₃=0,4P₀+6R₄=0` により六次元となる。指定巡回族・活性方向の較正の核は五次元で、基底はC₄,C₄ᴵ,4R₀−3R₁,R₀−R₂,2R₀−5R₃。短い例のΛ値は(−756,0,−1512,−378,−1134)。三つのμ4複素点で同時評価すると、この五次元空間の写像は単射である。QQ[t]/P₃で計算した9×5行列に、法17で行列式1のminorを持つ。一方、Λも零となる四次元核は各μ4点の三次元障害空間へ全射。これは複素係数の候補の主張であり、一つのK値を有理係数で任意に指定できるという意味ではない。実四次差の多項式延長は未証明である。証明と範囲は `subsec:ku-fourth-polynomial-calibration`、再現は `verify_kuznetsov_fourth_covariants.py`。
 
 **有限の幾何学的Poisson対称性の検出限界。** 主原稿 `thm:ku-poisson-period-blindness` により、E=Z(π_D)が滑らかなとき、古典変形F+tR_Dは任意の有限G⊂Aut(X,π_D)の同じ作用を保ち、全ての奇数同変filtered flat周期が定数となる。有限Poisson群は中心巡回群KとE[d]の部分群の拡大であり、奇数周期はH¹(E)の|K|−1コピーだけである。R_Dはℓ_D²で割り切れるのでEは方程式・作用・標識を含めて固定される。内在的Bertini周期は[R_D]≠0なら非零の微分を持つため、これは残余圏の不変性ではなく、指定した周期による不検出である。証人 `A=x⁴+u⁴,B=x⁶+u⁶,D=∂x` ではEの判別式13、[R_D]=48[x²u⁴]≠0で、非自明なu↦−uもPoisson対称性となる。
 
@@ -595,13 +595,21 @@ rank証明では12×6の実tensor行列の二つの6次minorから共通因子C�
 
 長さ5を外れ得る同型類は有限である。四次切断o₄自身の非零性では足りず、二次像全体による商への像を調べる。主sliceの整曲線上の真の閉集合は有限、slice外も11軌道だけであることから従い、大域coarse空間の存在は使わない。零点数・所在・位数と、零点での高次環はまだ分からない。 種数9から、二次零条件を保ち同型類が変化する曲面族の射影基底Bは、商曲線への次数dについてg(B)−1≥8dを満たす。有理基底上の族は一般同型類が一定となる。下限9は鋭く、正規化上でp=r=1,s=0,c=hを係数再帰へ代入し、滑らかな非空開へ縮めると次数1の非定数族が得られる。四次零部分は粗曲線上の有限有効Cartier因子となる。ただし値束 `(L∨)^4⊗(W/imQ)` は短い点とμ4三点で降下しない。短い点ではPoisson指標χに対してfiberは 自明指標1コピー・χ指標3コピー・χ²指標2コピー、枝tはχ²なので、同変成分はf₀(t³), t²f₁..₃(t³), tf₄..₅(t³)となる。split nodeの粗押下げはA⊕B^5、BはAの正規化で、節点fiber次元は11である。μ4三点の有効μ2では正負各3次元。切断の零idealが(t^m)、粗座標u=t^eなら粗零idealは(u^ceil(m/e))。この格子を保って内在的点模型または実orbitを計算する。
 
+### μ4点の実blow-down入力
+
+`P₃(t)=3t³+944t²+143600t+4400000`、p=269、t=220、k=F₂₆₉[w]/(w²−2)を用いる。A=x⁴+105x²u²+123u⁴、B=229x⁵u+125x³u³+132xu⁵。八本の非交叉例外曲線と28本の直線曲線を36個の二次・三次グラフとして保持し、30交比、全一般位置条件、反標準次元2,4,7、重み6の階数22、元の次数18関係式を独立checkerで検証した。L₁₂制限は元のx,u,yとz符号を固定する。全Poisson恒等式のκ=258+155wからQ=Q_u/κとする。P₃′(220)=67、36個の7×7Jacobian、κのノルム222はいずれも単元で、固定した標数0のμ4曲面への非分岐持上げが可能である。詳細証明は `kuznetsov_mu4_blowdown.tex`、完全入力は `ku_mu4_blowdown_p269_quadratic.json`、再計算は `verify_kuznetsov_mu4_blowdown.py`。この入力だけで実四次値や標数0の三次消滅を主張しない。
+
 ### 次数1の内在的貼合せと有限点入力
 
 `kuznetsov_intrinsic_point_gluing.tex` では、反標準基点p₀と `T=L_O(−⊗ω⁻¹)=S_Ku⁻¹[2]` に対し `N_p=T(I_p)` を構成する。p₀のKoszul列に全導来evaluationを施すと `N_(p₀)=j!O=Cone(O→ω[2])[−1]` となる。基点ではH⁰(I_pL)だけでなくH¹(I_pL)=Cも残るので、通常のevaluationのcokernelで代用しない。Tの自己同値性、Ext²(I_p,I_p)=0、Ext¹=T_pXから、標識付き対象変形の通常同型類はX̂_(p₀)となる。スカラー自己同型1+m_Rを持つ群oidは別に保持する。
 
-短例では `p(a,b)=[a:b:−6:c]`, `c²=144+12A(a,b)−2B(a,b)`、c≡12という有理数形式chartが使える。Bertiniは(a,b)↦(−a,−b)、μ3は(a,b)↦(ζa,b)。規格化Poisson座標との接尺度・高次移送は未照合である。点層の切断加群はQ[[a,b]][t]であり、次数1のtを保持する。これを表す8×8行列因子化は `verify_kuznetsov_point_input.py` でQQ上の全成分恒等式・内部次数・増大写像を検算した。`prop:ku-point-mf-window` は標準MFの内部シフト(2)をN_pへ同定する。有限P解消の項はV, V(−1)^2⊕V(−3), V(−2)⊕V(−4)^2, V(−5)。ShamashのG₃=W(−5), G₄=W(−8)から `q coker(d₁₀)=qM_p(−1)[−1]`、窓とrotationから `Ψ(N_p)=q coker(d₁₀)(2)` を得る。基点でもqM₀=qk(−1), ΨN₀=qk[−1]が一致する。窓・mutation・rotationの規約は解決したが、実dg合成・orbit積・Poisson接尺度は未実装。任意Artin環上の絶対特異圏全体のOrlov同値を仮定せず、固定dg窓の係数拡大を使う。
+短例では `p(a,b)=[a:b:−6:c]`, `c²=144+12A(a,b)−2B(a,b)`、c≡12という有理数形式chartが使える。Bertiniは(a,b)↦(−a,−b)、μ3は(a,b)↦(ζa,b)。規格化Poisson座標との接尺度・高次移送は未照合である。点層の切断加群はQ[[a,b]][t]であり、次数1のtを保持する。これを表す8×8行列因子化は `verify_kuznetsov_point_input.py` でQQ上の全成分恒等式・内部次数・増大写像を検算した。`prop:ku-point-mf-window` は標準MFの内部シフト(2)をN_pへ同定する。有限P解消の項はV, V(−1)^2⊕V(−3), V(−2)⊕V(−4)^2, V(−5)。ShamashのG₃=W(−5), G₄=W(−8)から `q coker(d₁₀)=qM_p(−1)[−1]`、窓とrotationから `Ψ(N_p)=q coker(d₁₀)(2)` を得る。基点でもqM₀=qk(−1), ΨN₀=qk[−1]が一致する。窓・mutation・rotationの規約と有限coneによるorbit構成は解決したが、実MF合成と右KuへのPoisson接尺度比較は未実装。任意Artin環上の絶対特異圏全体のOrlov同値を仮定せず、固定dg窓の係数拡大を使う。
 
-この構図の先行研究はRains 1907.11301v1 Theorem 4.30とRemarks 1–3である。古典companion、反標準曲線上のqによる貼合せ、可換点のCone(tr)[−1]は既知であり、全Artin普遍性はRemark 3の示唆だけから引用しない。内在的点模型と今回の四次計算の包括的新規性は未確認。
+貼合せ圏C=⟨K,e⟩、C₀=Cone(jN→e)に対し、S_Ce=C₀、S_CjX=Cone(C₀⊗RHom_K(X,N)^∨[−1]→jS_KX)。evaluationとSerre pairingを保って反復すると、m≤6の反標準orbit積は六対象S_K^rN（0≤r≤5）のdg合成とS_Kの写像作用から得られる。基点のTate解消による全Hom cohomology次元は六対象間96、eへの貼合せ16、End(e)1で計113。これはstrict dg模型の次元ではない。内部shiftのみの次数0..6の列(1,1,2,2,1,1,0)は実orbitの(1,2,4,7,11,16,22)と異なる。
+
+点chartのPoisson式は `(c/12)(d_xb−d_ua)∂a∧∂b`。点rayの楕円対数は `t−A(D)t⁵/120+B(D)t⁷/1008+…` で三次補正がない。Hesse行列の余核線束は−3q、行列式振幅hは `3log(q)=h+κ(κ³+8)h⁵/80+…` を満たす。幾何的な一次同型を右Ku貼合せのKS尺度と同一視する比較は未完了。固定反標準曲線と右直交へのSerre移送を先に照合する必要がある。本文の `kuznetsov_point_calibration.tex`、checkerは `verify_kuznetsov_point_calibration.py`。
+
+この構図の先行研究はRains 1907.11301v1 Theorem 4.30とRemarks 1–3、および統合原稿2504.16187v1 Theorem 11.31である。古典companion、反標準曲線上のqによる貼合せ、可換点のCone(tr)[−1]は既知であり、全Artin普遍性はRemark 3の示唆だけから引用しない。内在的点模型と今回の四次計算の包括的新規性は未確認。
 
 特異反標準曲線についても `prop:ku-point-gluing-integral-fibres` が適用できる。L·E=1から全Eは整で、Cartier・adjunctionによりGorenstein種数1、pencilの基点schemeの長さ1からp₀は各Eの滑らかな点となる。p≠p₀では `N_p=i_*(I_(p/E)(p₀))`。次数0の階数1捩れなし層qに対しχ(q(−p₀))=−1とH⁰=0を用い、coherent Serre双対からHom(q,O_E(p₀))を1次元とする。非零射の長さ1のcokernelが一意なpを定める。q=O_Eはp=p₀に対応し、右射影後は全Eについて共通のN₀となる。非局所自由層へベクトル束Riemann–Rochを適用しない。Abel対応はAltman–Kleiman Example 8.9(iii)に既知であり、相対compactified Picardの縮約・全gerbe同定は未証明である。
 

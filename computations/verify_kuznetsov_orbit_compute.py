@@ -72,8 +72,8 @@ def inverse(matrix, ring):
     return [row[n:] for row in a]
 
 
-def nullspace(rows):
-    a = [[Fraction(x) for x in row] for row in rows]
+def nullspace(rows, coerce=Fraction):
+    a = [[coerce(x) for x in row] for row in rows]
     pivots = []
     for j in range(len(a[0])):
         k = next((k for k in range(len(pivots), len(a)) if a[k][j]), None)
@@ -91,7 +91,7 @@ def nullspace(rows):
     out = []
     for j in range(len(a[0])):
         if j not in pivots:
-            v = [Fraction(0)]*len(a[0]); v[j] = Fraction(1)
+            v = [coerce(0)]*len(a[0]); v[j] = coerce(1)
             for i,k in enumerate(pivots): v[k] = -a[i][j]
             out.append(v)
     return out
@@ -213,7 +213,7 @@ class OrbitModel:
         if a[0]=='v' and b[0]=='z':
             i=b[1];j,others=self.qbasis[i];v=a[1]
             if v in others:return ((('b',i,others.index(v)),R.one),)
-            return tuple((('b',i,n),R.scalar(-Fraction(self.points[i][o],self.points[i][j])))
+            return tuple((('b',i,n),R.neg(R.mul(R.scalar(self.points[i][o]),R.inv(R.scalar(self.points[i][j])))))
                          for n,o in enumerate(others) if self.points[i][o])
         if a[0]=='w' and b[0]=='z':return ((('l',b[1]),self.ell[b[1]][a[1]]),)
         if a[0]=='u' and b[0]=='b':

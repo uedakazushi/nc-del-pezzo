@@ -1,0 +1,135 @@
+% !TeX root = ../nc-del-pezzo.tex
+\section{四次巡回対称点の標識付きblow-down}
+\label{subsec:ku-mu-four-blowdown}
+
+系\ref{cor:ku-null-mu-four-three-orbits}の三曲面に対する実四次計算の入力を，
+短い曲面とは独立に構成する。
+\[
+ P_3(T)=3T^3+944T^2+143600T+4400000,
+ \qquad k=\mathbb F_{269}[w]/(w^2-2)
+\]
+と置く。$2$ は $\mathbb F_{269}$ の非平方であり，$k$ は二次拡大体である。
+$P_3(220)=0$，$P_3'(220)=67\ne0$ である。
+この根での曲面は
+\begin{equation}\label{eq:ku-mu-four-reduction-surface}
+ \begin{split}
+ F&=z^2/2+y^3/3+A(x,u)y+B(x,u),\\
+ A&=x^4+105x^2u^2+123u^4,\\
+ B&=229x^5u+125x^3u^3+132xu^5.
+ \end{split}
+\end{equation}
+ここでも変数順を $(u,x,y,z)$ とし，規格化するPoisson方向は $D=\partial_x$ とする。
+
+\begin{proposition}[二次拡大体上の実blow-down入力]
+\label{prop:ku-mu-four-finite-blowdown}
+式\eqref{eq:ku-mu-four-reduction-surface}は滑らかな次数一del Pezzo曲面を定める。
+次の八点のblow-upはこの曲面と同型である。
+\begin{equation}\label{eq:ku-mu-four-eight-points}
+ \begin{aligned}
+ p_1&=(1:0:0),\qquad p_2=(0:1:0),\qquad p_3=(0:0:1),\\
+ p_4&=(1:1:1),\\
+ p_5&=(1:102+99w:224+224w),\\
+ p_6&=(1:268+127w:35+268w),\\
+ p_7&=(1:190+42w:235+81w),\\
+ p_8&=(1:35:169+152w).
+ \end{aligned}
+\end{equation}
+保存証明書には，元の曲面上の互いに交わらない八本 $E_i$ と
+それらの二本ずつに交わる二十八本 $L_{ij}$，反標準生成元
+$Q_u,Q_x,Y,Z$，および平面三次式 $Q$ が含まれる。
+これらは元の重み付き座標を保つ同型
+$(u,x,y,z)=(Q_u,Q_x,Y,Z)$ を与え，
+\begin{equation}\label{eq:ku-mu-four-poisson-scale}
+ \kappa=258+155w,\qquad Q=Q_u/\kappa,\qquad
+ \left\{\frac{Q_x}{Q_u},\frac{Y}{Q_u^2}\right\}_{\pi_Q}
+       =\frac{Z}{Q_u^3}
+\end{equation}
+が成立する。ここで平面座標は $v_0,v_1,v_2$ とし，
+$v_0=1$ 上で $\pi_Q=Q\partial_{v_1}\wedge\partial_{v_2}$ とする。
+\end{proposition}
+\begin{proof}
+証明書\path{ku_mu4_blowdown_p269_quadratic.json}と独立checker
+\path{verify_kuznetsov_mu4_blowdown.py}は，$k$ の厳密演算で次を検査する。
+$4A^3+9B^2$ は次数十二の平方因子を持たない二変数形式であり，
+無限遠でも零でない。従ってWeierstrass表示の全空間は滑らかである。
+重み付き射影空間の非自明な安定化群を持つ座標点は曲面上にないので，
+重み付き随伴公式から $-K=\OO(1)$，$K^2=1$ を得る。
+
+三十六本の曲線を
+$y=ax^2+bxu+cu^2$，$z=dx^3+ex^2u+fxu^2+gu^3$
+のグラフとして代入し，七係数が全て零となることを確かめる。
+各グラフは反標準次数一の $\PP^1$ だから自己交点は $-1$ である。
+二つのグラフの交点数は，二次式・三次式の差の共通零因子の次数であり，
+無限遠の寄与も含めて計算する。
+これにより $E_i\cdot E_j=0$，
+$L_{ij}\cdot E_k=1$（$k=i,j$），それ以外は零と確認する。
+八本を収縮した次数九曲面には有理点があり，従って平面である。
+$L_{12},L_{13}$ 上の交比で最初の四点を射影frameに規格化し，
+残る四点を得る。両軸で三十個の直線交点を再照合する。
+三点共線，六点が同じ二次曲線上，八点を通りその一つで特異な三次曲線の
+各可能性は，対応する評価・微分行列の最大階数により排除する。
+
+反標準次数一，二，三の多重消失空間の次元はそれぞれ $2,4,7$ であり，
+$Q_u,Q_x,Y,Z$ とその積が基底を与える。
+$F(Q_u,Q_x,Y,Z)=0$ を次数十八の全係数で検査し，
+関係次数六の二十三単項式の階数が二十二であることを確かめる。
+$Q_u$ の偏導関数に二次単項式を掛けた行列は階数十五を持つので，
+$Q_u=0$ は滑らかな反標準楕円曲線である。
+この曲線への制限完全列とRiemann--Rochにより，全次数で
+$h^0(-mK)=1+m(m+1)/2$ を得る。
+従って，次の体積恒等式が与える $Q_u,Q_x,Y$ の代数的独立性と合わせ，
+反標準環全体の同型を得る。
+
+$A_i=Q_u\partial_{v_i}Q_x-Q_x\partial_{v_i}Q_u$，
+$B_i=Q_u\partial_{v_i}Y-2Y\partial_{v_i}Q_u$ と置くと，全係数恒等式は
+\[
+ A_1B_2-A_2B_1=\kappa v_0Q_uZ
+\]
+である。これを $v_0=1$ で $\kappa Q_u^4$ により割れば
+式\eqref{eq:ku-mu-four-poisson-scale}を得る。
+さらに $L_{12}$ 上では，平面座標の線型表示から得る $H=v_0v_1$ に対し
+$Q_u=Hu$，$Q_x=Hx$，$Y=H^2y$，$Z=H^3z$ を二変数多項式として照合する。
+従って $z$ の符号とPoisson尺度も固定されている。
+\end{proof}
+
+\begin{proposition}[固定した代数的曲面への非分岐持上げ]
+\label{prop:ku-mu-four-marked-hensel-lift}
+$R=W(k)$ とし，$\tau\in\mathbb Z_{269}$ を
+$P_3(\tau)=0$，$\tau\equiv220\pmod{269}$ を満たす唯一の根とする。
+系\ref{cor:ku-null-mu-four-three-orbits}の係数へ $t=\tau$ を代入した固定曲面上で，
+前命題の標識付きblow-downと規格化Poisson入力は $R$ 上へ持ち上がる。
+その有限個の係数は標数零の有限数体に属する。
+\end{proposition}
+\begin{proof}
+各グラフの七係数式を七変数で微分した行列は，
+$(y^2+A)\operatorname{Sym}^2\langle x,u\rangle$ と
+$z\operatorname{Sym}^3\langle x,u\rangle$ を次数六で表示した行列である。
+保存した三十六本全てでその行列式は非零である。
+八本の $E_i$ に対しては順に
+\[
+175,\ 126+78w,\ 126+191w,\ 134+79w,\ 134+190w,
+\ 113+158w,\ 182+34w,\ 60+85w
+\]
+である。従って多変数Hensel補題で三十六本は一意に持ち上がる。
+グラフの相対交点数は一定であり，八本の互いに素な例外曲線を相対的に収縮できる。
+交比と一般位置の行列式は単元なので，平面frameと八点も持ち上がる。
+反標準基底は多重消失行列の単元minorで選ぶ。
+元の曲面との比較は命題\ref{prop:ku-short-marked-hensel-lift}と同じく，
+$x/u$ の比較，$y,z$ の正規化，$L_{12}$ 上の符号の照合によって行える。
+体積比較の係数は $\kappa\equiv258+155w\ne0$ という単元であり，
+$Q=Q_u/\kappa$ の規格化も保たれる。
+係数方程式のJacobian開部分は相対次元零であるから，
+これらの有限個の係数は $\mathbb Q(\tau)$ 上代数的である。
+\end{proof}
+
+\begin{remark}[入力証明書と四次障害]
+この証明書は実際の幾何入力を固定するものであり，
+非可換orbit積，生成元の二次正規化，低次の可換gauge，四次商障害は別に計算する。
+本例の標数零における四次障害は
+$(W_+/\mathbb C U)\otimes(L^*)^{\otimes4}$ の三成分に属する。
+その一つでも非零なら，命題\ref{prop:ku-null-mu-four-normal-forms}により
+固定環の長さは五となる。
+有限体での非零をこの結論へ移す際には，さらに実四次計算の全pivot，
+Jacobian商と二次像の飽和性，低次gaugeとの両立を検証する必要がある。
+上のHensel持上げだけでこれらの条件を代用しない。
+\end{remark}

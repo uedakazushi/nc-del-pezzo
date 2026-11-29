@@ -4,9 +4,10 @@
 
 本節では $n=d=2$ とする。
 巡回族の計算を一般の四次式へ移す際，座標変換に対する自然性だけでは
-二次差を決定できない。本節は，必要な追加条件を普遍Jacobian加群への
-多項式延長として明確にする。その条件の下ではHessian公式が強制されるが，
-実際のカテゴリー的二次差に対する延長条件はまだ証明していない。
+二次差を決定できない。本節は，普遍Jacobian加群への多項式延長を
+仮定した剛性を証明する。この延長は定理\ref{thm:ku-shadow-polynomial-extension}で
+実際のカテゴリー的二次差について確立され，
+定理\ref{thm:ku-surface-hessian-formula}の全係数Hessian公式へ適用される。
 さらに，滑らかな係数空間上の正則性・同変性・巡回族での値を全て保ちながら
 異なるテンソルを与える明示式を構成する。
 
@@ -130,13 +131,16 @@ $\delta_2(P,P)=18[x_0^2x_1^2]$ を与え，
 $[Q(F,P)]=144[x_0^2x_1^2]$ なので $c=1/8$ である。
 \end{proof}
 
-\begin{remark}[延長条件の状態]
+\begin{remark}[多項式剛性と境界延長の役割]
 \label{rem:ku-polynomial-extension-open}
 補題\ref{lem:ku-quadratic-algebraic-tensor}による滑らかな古典モジュライ上の
 代数的正則性は，系\ref{cor:ku-degree-two-hessian-conditional}の追加仮定を含まない。
 判別式を反転した座標環の元には，係数次数を保つ分母が存在する。
-特異な四次曲線を含めた境界でのカテゴリー的復元を構成した，
-あるいは実際の $\delta_2$ の境界極を除いた，とは主張しない。
+実際の $\delta_2$ の境界極の消滅は，
+定理\ref{thm:ku-shadow-polynomial-extension}の弱del Pezzo上の有限軌道格子によって証明する。
+従って上の条件付き剛性と合わせて定理\ref{thm:ku-surface-hessian-formula}を得る。
+滑らかなlocus上の代数的正則性，境界での延長，延長後の共変式の分類は，
+この証明の異なる段階である。
 \end{remark}
 
 \subsection{巡回族の値を保つ明示的な有理係数の曖昧さ}
@@ -216,19 +220,17 @@ $h$ は巡回型locusで零なので，$h^N$ に置き換えれば
 特殊族から一般公式を補間する方法に必要な境界制御を示すものである。
 \end{remark}
 
-\subsection{Hessian候補の一般階数とKlein四次曲線}
+\subsection{Hessian共変式の一般階数とKlein四次曲線}
 
-\begin{proposition}[Hessian候補の一般階数6]
+\begin{proposition}[Hessian共変式の一般階数6]
 \label{prop:ku-hessian-klein-rank}
-候補 $[Q_F]:\Sym^2(\bigwedge^2V)\to\operatorname{Jac}(F)_4$ は，
+共変式 $[Q_F]:\Sym^2(\bigwedge^2V)\to\operatorname{Jac}(F)_4$ は，
 滑らかな四次式の稠密開集合で同型である。
 具体的にはKlein四次式
 \[
  F_K=x_0^3x_1+x_1^3x_2+x_2^3x_0
 \]
 で階数6となる。Fermat四次式での階数は3である。
-この命題は候補 $[Q]$ の主張であり，追加仮定なしの実際の $\delta_2$ の
-一般階数6を主張するものではない。
 \end{proposition}
 \begin{proof}
 $F_K$ の偏導関数は
@@ -264,6 +266,11 @@ Hessianの余因子をこの基底で還元すると
 Fermatの場合はHessianが対角行列であり，三つの対角余因子だけが非零となる。
 \end{proof}
 
+定理\ref{thm:ku-surface-hessian-formula}により $\delta_2=[Q]/8$ であるから，
+この階数計算は実際の二次差にも適用される。
+一般曲面での同時固定環への帰結は
+系\ref{cor:ku-generic-surface-square-zero-intersection}にまとめる。
+
 Hessian小行列式をJacobian idealへ加える操作は，
 Dimca--SticlaruのHessian algebra $H_2(F)$ の定義そのものである
 \cite[(1.2), Remark 3.3(iii)]{DimcaSticlaru2015}。
@@ -271,5 +278,6 @@ Dimca--SticlaruのHessian algebra $H_2(F)$ の定義そのものである
 当該文献はKuznetsov成分の二次差との同定を与えない。
 式の厳密検証は
 \texttt{computations/verify\_degree\_two\_hessian\_rigidity.py}
-で再現する。表現論による一意性，境界延長の追加仮定，
-実際の二次差との未証明の比較を分けて扱う。
+で再現する。このcheckerは本節の共変式とJacobian計算を検証する。
+実際の二次差との同定には，境界延長を与える
+定理\ref{thm:ku-shadow-polynomial-extension}と既知の巡回較正を用いる。

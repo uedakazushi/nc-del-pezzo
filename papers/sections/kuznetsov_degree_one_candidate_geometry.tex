@@ -1,23 +1,23 @@
 % !TeX root = ../nc-del-pezzo.tex
-\section{次数1の候補の一般階数と滑らかな零方向}
+\section{次数1の二次共変式の一般階数と滑らかな零方向}
 \label{sec:ku-d1-candidate-geometry}
 
-本節は次数1の多項式候補
+本節は次数1の多項式共変式族
 \[
                     T_s:=\mathcal H_1+s\mathcal R_1,
                     \qquad s\in\C
 \]
 の幾何を調べる。
-実際の $\delta_2$ との同定には，命題\ref{prop:ku-d1-polynomial-classification}の
-多項式延長仮定が引き続き必要である。
-候補の一般階数は $s$ によらず最大である一方，
+定理\ref{thm:ku-surface-hessian-formula}により実際の二次差は $\delta_2=T_0$ である。
+ここでは全ての $s$ を扱い，自然な共変式族自体の幾何も明らかにする。
+その一般階数は $s$ によらず最大である一方，
 \emph{全ての} $s$ に対して滑らかな曲面上の零方向を構成できる。
 以下の二つの有理係数族に，$s=-7/8$ に対する
 $\mathbb Q(\sqrt5)$ 上の明示例を加えることで，全ての値を覆う。
 
 \subsection{補正係数によらない一般階数}
 
-\begin{proposition}[次数1の候補の一般階数3]
+\begin{proposition}[次数1の共変式族の一般階数3]
 \label{prop:ku-d1-candidate-generic-rank}
 各 $s\in\C$ に対して，滑らかな次数1曲面の非空稠密開集合上で
 \[
@@ -74,6 +74,10 @@ $\delta_2(p,p)\ne0$ である。
 定理\ref{thm:ku-fixed-shadow-intersection}の二次有限決定性を適用すると，
 二次イデアルは二変数の全二次式で生成される。
 \end{proof}
+
+この系の延長仮定は定理\ref{thm:ku-shadow-polynomial-extension}で満たされる。
+従って実際の二次差の一般階数と長さ3の結論は無条件に成立する。
+両次数を合わせた主張は系\ref{cor:ku-generic-surface-square-zero-intersection}で述べる。
 
 \subsection{一つの短い族による零方向}
 
@@ -166,7 +170,7 @@ $V(A_t)=0$ かつ $V(B_t)$ がその六次式に等しい必要がある。
 表示した非零六次式はこれを満たさないため，その類は非零である。
 \end{proof}
 
-\begin{corollary}[Hessian候補を判別する短い滑らかな例]
+\begin{corollary}[Hessian共変式の短い滑らかな零方向]
 \label{cor:ku-d1-short-hessian-null}
 \[
  X:\quad \frac{z^2}{2}+\frac{y^3}{3}
@@ -363,25 +367,22 @@ $u=0$ での唯一の候補は $y=z=0,x\ne0$ だが，
 残る $s=-7/8$ は命題\ref{prop:ku-d1-exceptional-smooth-null}で得られる。
 \end{proof}
 
-\begin{remark}[全候補の零方向と実際の二次差]
+\begin{remark}[共変式族の零方向と実際の二次差]
 \label{rem:ku-d1-exceptional-coefficient-scope}
-全ての候補に滑らかな零方向があるため，
+全ての $T_s$ に滑らかな零方向があるため，
 全滑らか点・全非零方向での非消滅を満たす定数 $s$ は存在しない。
-従って実際の $\delta_2$ が共変多項式へ延長するなら，
-どこかの滑らかな次数1曲面には非零の二次零方向が存在する。
-逆に実際の $\delta_2$ について全滑らか点・全非零方向での非消滅が成立するなら，
-その普遍Jacobian加群への多項式延長は存在しない。
-いずれも条件付きの含意であり，実際の係数や延長の存在を決定したものではない。
+実際の二次差については，定理\ref{thm:ku-surface-hessian-formula}で $s=0$ が確定する。
+従って系\ref{cor:ku-d1-short-hessian-null}は実際の二次零方向を与え，
+系\ref{cor:ku-actual-degree-one-null-direction}の結論を得る。
 Fermatを含む稠密開上の既存の非消滅とは矛盾しない。
 また二次零方向だけから，高次まで続くKu・shadow同時固定変形の存在は従わない。
 
-系\ref{cor:ku-d1-short-hessian-null}の短い曲面で実際の内在的周期を二次まで計算すれば，
-多項式延長の下では $\delta_2(\partial_x,\partial_x)=s\mathcal R_1(\partial_x)$
-の係数を一回の計算で判別できる。
-候補の一般階数と零方向の証明書は
+係数 $s$ の較正には，命題\ref{prop:ku-orbit-rational-hessian-calibration}の
+別の有理一般位置点における実orbit積を用いる。
+共変式族の一般階数と零方向の証明書は
 \path{computations/verify_degree_one_candidate_geometry.py}で再現する。
 $s=-7/8$ の二次体演算・B\'ezout証明書・Jacobian非消滅の検証は，独立した
 \path{computations/verify_degree_one_exceptional_null.py}で再現する。
 これは非可換乗法や実際の周期を計算するコードではない。
-本節の候補の幾何に関する優先権の包括的確認は未了である。
+本節の共変式族の幾何に関する優先権の包括的確認は未了である。
 \end{remark}

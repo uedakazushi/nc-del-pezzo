@@ -22,7 +22,7 @@ latexmk -norc -r .latexmkrc papers/nc-del-pezzo.tex
 
 ## 有限計算
 
-Python 3を使う。既存の多くのcheckerと `verify_kuznetsov_multicyclic.py` は標準ライブラリだけで動く。`verify_degree_one_nodal_extension.py` はSymPy 1.14.0を使う。追加の有理数計算用依存は `computations/requirements.txt` に固定する。
+Python 3を使う。既存の多くのcheckerと `verify_kuznetsov_multicyclic.py` は標準ライブラリだけで動く。`verify_degree_one_nodal_extension.py` はSymPy 1.14.0を使う。実orbitの有理数計算 `verify_kuznetsov_orbit_shadow.py --rational` はpython-flint 0.9.0を使う。保存証明書の独立checkerは標準ライブラリのみ。依存は `computations/requirements.txt` に固定する。
 
 ```bash
 python3 -m pip install -r computations/requirements.txt
@@ -49,6 +49,7 @@ python3 computations/verify_degree_one_exceptional_null.py
 python3 computations/verify_kuznetsov_gluing_poisson_scale.py
 python3 computations/verify_kuznetsov_orbit_compute.py --full
 python3 computations/extract_shadow_jet.py --self-check
+python3 computations/verify_kuznetsov_shadow_certificate.py
 python3 computations/verify_formal_geometry.py
 python3 computations/verify_finite_families.py
 python3 computations/verify_cubic_top.py
@@ -62,6 +63,27 @@ python3 computations/verify_poisson_shadow.py
 python3 computations/verify_degree_one_shadow_top.py
 python3 computations/verify_degree_two_shadow_top.py
 ```
+
+### 実際のKu固定模型の有理数計算
+
+独立に保存証明書だけを点検する場合は、次を実行する。既定の `computations/certificates/ku_degree_one_shadow_qq.json` を読み、全3jet核・古典正方部分の可逆性・一次導分・Jacobian恒等式・δ₂=H₁≠0・R₁≠0をFractionによる別の行消去で検査する。orbit複体の再構築とは別の検査である。
+
+```bash
+python3 computations/verify_kuznetsov_shadow_certificate.py
+```
+
+反標準orbitの積から再生成する場合は、次を使う。出力先は再生成可能な中間証明書である。
+
+```bash
+mkdir -p build/verification
+python3 computations/verify_kuznetsov_orbit_shadow.py --r 8 --configuration moment --rational --no-chain-check --output build/verification/ku_d1_qq.json
+python3 computations/verify_kuznetsov_shadow_certificate.py build/verification/ku_d1_qq.json
+python3 computations/verify_kuznetsov_orbit_shadow.py --r 7 --configuration legacy --rational --output build/verification/ku_d2_qq.json
+```
+
+次数1の入力はp_i=[1:i:i³], i=1,…,8、Q=v₀²v₂−v₁³、gluing尺度1/6。次数2のlegacy配置は既存helperのseed1729の先頭7点と評価核の第一基底元である。どちらも `μ=C+(h/6)Hess(Q) mod h³` を用い、幾何的Poisson方向をQへ規格化する。`--no-chain-check` は各段の全鎖写像を巨大なwordへ再展開する検査だけを省く。実際の縮約、乗法の結合性、一次中心性、対称化核とJacobian等式は実行する。指定しなければ全鎖検査も行う。任意の点配置・任意次数・高次h-jetを扱うCLIではない。
+
+同じ次数1入力の有限体での全鎖検査は、`--rational --no-chain-check` を外して `--prime 1000003` としたコマンドで再現できる。有限体検算の成功を有理数結果の代用にはしない。一般の単元消去と積移送の証明は `papers/sections/kuznetsov_orbit_reduction.tex`、二次類の生成元不変性は `kuznetsov_shadow_extraction.tex` に置く。
 
 `verify_formal_geometry.py` はPython 3の標準ライブラリのみを使用する。`n=2,...,8` と両次数について、重み付き単項式の独立な計数、monic中心商の基底、簡約Hilbert級数、反標準部分列の第n差分を照合する。次数2の全四添字に対して `P=εQ+ε²R` の二次Plücker係数を記号的に展開し、具体的な障害方向を確認する。さらに二次標準Plücker単項式を独立に数え、符号粗商の接空間次元の閉公式と照合し、両次数の特異性を確認する。
 
@@ -95,6 +117,12 @@ python3 computations/verify_degree_two_shadow_top.py
 
 ## 検証の状態
 
+曲面の全係数Hessian公式について、一般一節点を支配する3点共線配置、AKOの任意distinct点に対する強例外列、弱del Pezzoの反標準消滅、相対有向bar解消とperfect cornerの自由性、古典unit正規化、Poisson格子の同定、Jacobian像の飽和性とDVR付値の降下を独立AI点検した。任意の拡大体に既存普遍性を暗黙に適用せず、関係次数までの有限個の操作を有限型近傍へ広げ、滑らかな複素閉点での比較と二次差の代数性を使う。弱特殊ファイバーのAbel heartやshadowの同時解消は仮定しない。AKO Theorem 2.5（著者版p.7）とDolgachevオンライン稿 CAG.21.pdf §8.3、Lemma 8.3.1・(8.13)・反標準模型（本文p.419,425）を一次本文で確認した。
+
+次数1の較正は、実際の8点模型の関係次数6までの積をQ[h]/h³上で再構成して行った。canonical CLIでも再実行し、Jacobian階数15、δ₂=H₁≠0、R₁≠0、s=0を確認した。保存証明書は120,295 bytes、SHA-256 `44861332e2d32678eeeeaf7c4c55bbfe8278daa7a3a6317b361797de72d8eca9`。全3jetの核、古典minor階数22、f₁=vFとδ₂−H₁=wFの全係数恒等式・非消滅を、元のreducerを再利用しないstdlib checkerでも独立に検査して成功した。QQの巨大な全鎖写像の再展開は省き、一般縮約証明と同じ入力の有限体全鎖検査を用いた。次数2のlegacy7点模型はQQの全鎖検査を有効にし、関係次数4、21×22核、Jacobian階数16、δ₂=Hess/8≠0を確認した。後者の大きな出力は再生成可能なので収録しない。
+
+一般多項式延長とこの有理較正から、次数1の全係数式δ₂=H₁が従う。次数2は延長と既存の一意性から決まる。一般階数3・6とNakayamaによる同時固定環の長さ3・4、短い次数1の例の実際の二次消滅も依存を照合した。これらの一般証明と一例の計算、独立AI点検、形式証明器による検証は別の状態である。
+
 v0.25の一般証明として、多重巡回SODと有限群同変companion、相対filtered HPからの全nのHessian二次差、Fermatの全二次式・d1全nとd2n3の厳密な同時固定環、d1三様体の一般閉点での無標識Ku不一致を独立AI点検した。最後の主張ではnc-cubic固定v95の `nft:thm:triple-kernel` の本文と古典Torelliへの適用範囲を再確認した。d1普遍Jacobian加群の反射性、実曲面判別式の既約性とresultant因子の指数3、一般節点DVRへの延長判定も独立に点検した。Wahl (1979) pp.44–47のA₁同時解消を一次資料で確認し、根格子と曲面格子の差は本文に直接証明した。
 
 `verify_kuznetsov_multicyclic.py` はn=2,…,9の二次指標、全係数の活性Hessian/Jacobian恒等式、平方零環のPlücker乗法の有理数階数とHilbert関数(1,6,14,14)を検算し、全項目が成功した。`verify_degree_one_nodal_extension.py` はPython 3.12.14・SymPy 1.14.0で、rank小行列式256、節点とcuspにおける判別式消滅位数1・3、12パラメータchartのJacobian、節点値H₁=1/2・R₁=−8、根格子の係数比較を厳密に検算した。有限例の計算を全nのカテゴリー的周期比較や一般の反射性の機械証明とは扱わない。
@@ -117,7 +145,7 @@ v0.25の一般証明として、多重巡回SODと有限群同変companion、相
 | `verify_degree_one_candidate_geometry.py` | 既存二族の普遍syzygy、平滑性除外値、補完3例、一般階数3の小行列式8100。全s定理は新しい二次体の例と組み合わせる |
 | `verify_finite_families.py` | 回収ベンチマークの依存となる全係数PBW overlapとCasimir中心式、両重み・停止性を有理係数多項式環で再検算 |
 
-orbitの有限体計算を標数零の二次乗法係数の出力へ読み替えない。実際のδ₂の全係数公式・多項式延長・d1の係数sは未完である。二次の零方向から高次の同時固定変形の存在も結論しない。全s定理が実際のδ₂の零方向を与えるのは、多項式延長を仮定した場合である。
+orbitの有限体計算を標数零の二次乗法係数の出力へ読み替えない。曲面の全係数公式・多項式延長・d1のs=0は上記の一般証明と有理較正によって決定した。二次の零方向から高次の同時固定変形の存在は結論しない。高次元の一般係数公式は未決定である。
 
 orbit checkerは `verify_kuznetsov_gluing_normal_form.py`、点配置の `verify_surface_kuznetsov.py` などの既存helpersをimportする。配置の一般位置、普遍行列式・slice階数・tail jetの関連証明書もこの実行で再検算される。shadow抽出CLIは、三つのN×(N+1)行列をキー `matrices`、z²列の0始まり番号を `z2_column` とするJSONを受け取り、z²係数1/2の核の三つの係数列を返す。一般の入力行列を自動で生成する機能とは区別する。
 

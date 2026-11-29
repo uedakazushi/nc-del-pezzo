@@ -121,14 +121,18 @@ shadowとの二次差が活性Hessian行列式の $1/8$ のJacobian類となる�
 標識付き形式変形の局所環は二次差だけで決まる。
 Fermat点では二変数または三変数の各二乗を零とする環となり，長さは4，8である。
 また内在的なGeiser・Bertini対合の同変周期による，全古典点での形式的局所Torelliを得る。
-一般Hessian公式については，両次数の多項式延長を一般節点での正則性へ帰着し，
-次数1の候補直線の一般階数と，全ての候補に対する滑らかな零方向を記述する。
+曲面の全係数・全Poisson方向について，二次差の一般Hessian公式を証明する。
+普遍Jacobian加群の反射性と一般一節点の弱del Pezzo模型により多項式延長を示し，
+次数1で残る共変式の係数を実際のKu固定有限代数の有理数計算で決定する。
+同時固定交わりの一般局所環は極大イデアルの平方を零とする環であり，
+長さは次数1で3，次数2で4である。次数1では非零方向の二次差が消える滑らかな例も与える。
 有限の幾何学的Poisson対称性の奇数周期では見えない補正方向を示す一方，
 残余圏を固定する全通常Artin Abel変形の有限行列正規形を与える。
 その反標準環の一次部分を正規形の接空間として表示し，全次数の有限乗法複体と
 生成元の二次補正，shadowを一つの線型方程式から回収する手順を与える。
 二次類の回収には古典生成元の正規化だけで足りることも示す。
-一般係数に対する実際の二次差の式と，判別式境界での極消滅は未完了である。
+高次の復元式，零二次方向における四次以上の障害，
+高次元の一般係数公式と大域的な古典stackへの降下は残る。
 \end{abstract}
 \clearpage
 \tableofcontents
@@ -636,32 +640,55 @@ Fermat点ではイデアルは $(p_1^2,\ldots,p_{d+1}^2)$ で，長さは $2^{d+
 後半には\cite[Proposition~4.1, Theorem~4.2]{LinRampazzoZhang2026}の内在的対合と
 分岐曲線の認識，および\cite[Theorem~4.3]{Landesman2019Torelli}の既知の周期微分公式を用いる。
 
-一般公式の問題には次数による違いがある。
-次数2では普遍Jacobian加群へ多項式延長できれば
-$\delta_2=[q^{\mathsf T}\operatorname{adj}(\operatorname{Hess}F)q]/8$ が強制される。
-本稿ではこの加群の反射性を示し，延長を一般の一節点四次曲線に沿う正則性へ帰着する
-（定理\ref{thm:ku-degree-two-nodal-extension-criterion}）。
-しかし単純極まで許せば，巡回族の値を変えない不変有理関数による補正が残る。
-従って滑らか部分の自然性と極の次数の上界だけでは一般式は決まらない。
-判別式の一般点と節点の関係には
-\cite[\S2, Propositions~5.1--5.2, Theorem~1.1]{PoonenStoll2025}を，
-反射的加群の高さ1局所化による判定には\cite[Tag~0AVB]{StacksProject}を用いる。
+\begin{theorem}[曲面の全係数Hessian公式]
+\label{thm:main-surface-hessian}
+滑らかな次数1曲面の正規形 $F=z^2/2+y^3/3+A(x,u)y+B(x,u)$ について，
+定数係数導分 $D$ が与えるPoisson方向の二次差は
+\[
+ \delta_{2,X}(D,D)=\frac18[2yD^2B-2A D^2A-(DA)^2].
+\]
+滑らかな次数2曲面の正規形 $F=z^2/2+f(x_0,x_1,x_2)$ については，
+$P=\sum_{i<j}p_{ij}\partial_{x_i}\wedge\partial_{x_j}$，
+$q=(p_{12},-p_{02},p_{01})^{\mathsf T}$ と置くと
+\[
+ \delta_{2,X}(P,P)=\frac18[q^{\mathsf T}\operatorname{adj}(\operatorname{Hess}f)q].
+\]
+いずれも関係次数のJacobian商における等式であり，全係数・全方向で成り立つ。
+一般曲面でKuとshadowを同時に固定する標識付き形式局所環は
+$\C[[\xi_1,\ldots,\xi_{d+1}]]/(\xi_1,\ldots,\xi_{d+1})^2$ で，
+長さは次数1で3，次数2で4である。
+\end{theorem}
+\begin{proof}
+第\ref{sec:ku-shadow-polynomial-extension}節で普遍Jacobian加群への多項式延長を証明する。
+三点共線の相異なる点配置が一般一節点の判別式を支配し，
+その弱del Pezzo模型の有限代数と反標準軌道から，二次差に極がないことを示す。
+次数2は共変式の一意性で決まり，次数1の残る一係数は
+命題\ref{prop:ku-orbit-rational-hessian-calibration}の有理較正で零と決まる。
+一般局所環は二次差の全階数性とNakayamaの補題による
+（系\ref{cor:ku-generic-surface-square-zero-intersection}）。
+\end{proof}
 
-次数1では，多項式延長の下でも
-$\delta_2=\mathcal H_1+s\mathcal R_1$ の定数 $s$ が残る。
-この全ての候補の一般階数は3であるから，延長を仮定すれば
-残余圏とshadowの同時固定交わりの一般長さは3となる。
-さらに全ての $s\in\C$ の候補に滑らかな零方向を構成する。
+延長証明には，\cite[Theorem~2.5]{AKO2006}が相異なる任意の点配置に適用できることと，
+弱del Pezzoの反標準消滅・環の生成関係
+\cite[\S8.3, Lemma~8.3.1, pp.~419, 425]{DolgachevCAGOnline}を用いる。
+有限perfectな逆Serre軌道を自由格子へ縮約し，古典正規化後の対称化関係を回収する。
+一般節点でJacobian商が自由であることから，一次の座標補正も極なしで選べる。
+特異反標準模型のshadowを構成する議論であり，その非可換heartや
+$h$ 方向の同時解消を仮定していない。
+反射性の高さ1交叉表示には\cite[Tag~0AVB]{StacksProject}を用いる。
+次数2の単純極補正，次数1の候補直線 $\mathcal H_1+s\mathcal R_1$ は，
+滑らか部分の自然性と巡回族の値だけではこの定理を導けない理由を示す。
+
+次数1では，実際の二次差が非零方向で消える滑らかな例も存在する。
 例えば
 \[
  A=x^3u-21u^4,\qquad B=x^6/60-7x^3u^3+42u^6,\qquad D=\partial_x
 \]
-では，曲面は滑らかで $\mathcal H_1(D)=0$，$\mathcal R_1(D)\ne0$ である。
-残る係数 $s=-7/8$ には $\mathbb Q(\sqrt5)$ 上の滑らかな例を与える。
-従って実際の $\delta_2$ が多項式延長を持つなら，ある滑らかな次数1曲面上で
-非零方向の二次差が消える。ただし特定の例における実際の消滅には，なお係数の決定が必要である。
-完全な証明は第\ref{sec:kuznetsov-hessian-counterexample}・
-\ref{sec:ku-d1-candidate-geometry}節に置く。
+では，曲面は滑らかで $\delta_2(D,D)=\mathcal H_1(D)=0$ である。
+偶性に適合するPoisson座標の固定直線上での四次以上の差と，
+全高次で同時固定する非定数形式曲線の存在は未決定である。
+候補直線全体の一般階数と零方向の例は，
+第\ref{sec:kuznetsov-hessian-counterexample}・\ref{sec:ku-d1-candidate-geometry}節に保持する。
 Hessian小行列式のJacobian商での研究には\cite{DimcaSticlaru2015}の既存の枠組みがあり，
 候補の性質と残余圏の二次差との同定を区別する。
 
@@ -705,8 +732,12 @@ $B_1\simeq T_PZ_p=(d\Psi_P)^{-1}L_p$ と同定する
 （定理\ref{thm:ku-orbit-degree-one-tangent}）。
 mutationと初commutatorの計算により，通常の幾何学的Poisson方向 $Q$ に対する入力は
 $P=\Psi^{-1}(hQ/6)$ となる。生成元の二次補正もこの規格化で明示する。
-有限計算では次数1の全生成元と次数2への全順序積の閉性を有理数上で検算し，
-次数2の全複体と一次交換子には明記した有限体上の検算を加える。
+射影加群としての単元消去を反復することで，巨大な全wordを列挙せずに
+関係次数までの積を計算できる。
+次数1では $p_i=[1:i:i^3]$，$1\le i\le8$ と
+$Q=v_0^2v_2-v_1^3$ を用い，実際の反標準積から
+$\delta_2=\mathcal H_1\ne0$，$\mathcal R_1\ne0$ を有理数上で確認した。
+完全対称化行列，核の三つのjet，Jacobian恒等式の証明書と独立な検算コードを保持する。
 
 古典正規形の生成元を選んだ後は，shadowの二次類の回収には
 次数1で $22\times23$，次数2で $21\times22$ の対称化行列の核があれば十分である。
@@ -714,7 +745,7 @@ $P=\Psi^{-1}(hQ/6)$ となる。生成元の二次補正もこの規格化で明
 （命題\ref{prop:ku-shadow-single-kernel}・系\ref{cor:ku-shadow-kernel-jet}）。
 命題\ref{prop:ku-shadow-classical-normalization-suffices}により，
 その非可換liftを追加正規化する必要はない。
-一般係数に対する関係次数4・6までの積と二次類の閉公式は残る。
+この方法と一般節点での格子の正則性が，上の全係数二次公式の証明を与える。
 行列正規形の三次座標を高次までPoisson shadowの座標と同一視しない。
 
 \subsection{有限正規化と零切断に向かう分枝}
@@ -1135,6 +1166,8 @@ $(-(n-1))[n]$ と長さ $n+5$（次数1），$n+3$（次数2）のcompact生成�
 \input{sections/kuznetsov_gluing_poisson_scale}
 \input{sections/kuznetsov_orbit_compute}
 \input{sections/kuznetsov_shadow_extraction}
+\input{sections/kuznetsov_orbit_reduction}
+\input{sections/kuznetsov_shadow_polynomial_extension}
 \input{sections/shadow_top_inverse}
 \input{sections/degree_two_shadow_degree}
 \input{sections/degree_one_shadow_degree}
@@ -1191,30 +1224,26 @@ affine有限表示であることも与える。
 第\ref{sec:usual-ku-formal-companion}・\ref{sec:kuznetsov-standard-relative}節で得た。
 第\ref{sec:ku-multicyclic-discrepancy}節では，全次元の明示族で二次差を計算し，
 Fermat点での全二次テンソルと，次数1の全次元・次数2三様体の同時固定局所環を決定した。
-次の目標は，Kuを固定した非可換方向を例外blockとの貼合せに記述し，
-一般係数の二次差とその境界への延長を決めることである。
+第\ref{sec:ku-shadow-polynomial-extension}節では，曲面の一般係数の二次差と
+判別式境界への多項式延長を決定した。
+次の目標は，Kuを固定した非可換方向の高次の差を例外blockとの貼合せに記述し，
+二次差が零になる特別な方向の次の障害を求めることである。
 曲面の残余圏については，第\ref{sec:kuznetsov-surface}・\ref{sec:kuznetsov-relative}節で
 相対構成，通常Artin変形の古典的復元，\'{e}tale局所幾何化と粗射を得た。
 第\ref{sec:kuznetsov-shadow-obstruction}・\ref{sec:kuznetsov-cyclic-fibres}節では，
 巡回族の非零な二次差と，一般Poissonファイバーの残余圏の相互非同値性を得た。
-同時固定条件の交わりは二次差により完全に決まり，内在的同変周期は全古典点で変形を検出する。
-次の核心は，定理\ref{thm:ku-gluing-formal-universality}のKu固定有限代数から
-反標準環の乗法を一般係数について関係次数4・6まで実行することである。
-一次部分・生成元の二次補正・全次数の有限複体と積は
-第\ref{sec:kuznetsov-orbit-compute}節で与えた。
-古典生成元の正規化後は，第\ref{subsec:ku-finite-shadow-extraction}項の単一の核計算でshadow二次類を回収し，
-一次座標変更の二次補正を含めて $\delta_2$ を読み取れる。
-内在的周期またはHochschild--Serre積の直接計算も並行する。
-有限の幾何学的Poisson群の奇数周期は補正方向を検出できないため，
-群を増やす方法だけで次数1の係数を決定することはできない。
-両次数の多項式延長は一般節点DVRでの正則性に帰着したが，
-実際の極消滅は未証明であり，単純極の上界でも不十分である。
-次数1では候補の一般階数3と，延長を仮定した一般交わり長さ3を得た。
-定数 $s$ と延長は未決定で，系\ref{cor:ku-d1-short-hessian-null}の短い例が
-実際の二次差を計算するための検査点となる。
-全ての候補に滑らかな零方向があることは定理\ref{thm:ku-d1-candidate-smooth-null}で得たが，
-実際の式との同定と高次復元射全体の明示式は残る。
-高次元の大域古典stackへの降下と一般係数の高次復元式は残る。
+全非零方向で二次差が非零となる曲面の開集合では，同時固定交わりは二次差だけで決まる。
+内在的同変周期は全古典点で変形を検出する。
+一般曲面では同時固定環の長さが3，4となる一方，Fermat曲面では4，8となる。
+系\ref{cor:ku-actual-degree-one-null-direction}の短い次数1の例では実際の二次差が消えるため，
+偶Poisson座標の固定直線の四次項が非零か，
+また高次補正を許せば同時固定形式曲線が存在するかを調べる。
+ここでは一般の対称化の三次異常があるので，二次jetの生成元不変性を
+無条件に高次へ延ばしてはならない。
+第\ref{sec:kuznetsov-orbit-compute}節の有限乗法複体と単元縮約を高次係数へ拡張し，
+必要な生成元の正規化を含めて計算することが具体的な着手方法である。
+高次元では次数2の $n\ge4$ のFermat同時固定環，一般係数の二次差，
+大域古典stackへの降下と比較核の貼合せが残る。
 
 \begingroup
 \small

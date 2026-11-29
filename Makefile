@@ -20,6 +20,7 @@ verify:
 	python3 computations/verify_kuznetsov_gluing_poisson_scale.py
 	python3 computations/verify_kuznetsov_orbit_compute.py --full
 	python3 computations/extract_shadow_jet.py --self-check
+	python3 computations/verify_kuznetsov_shadow_certificate.py
 	python3 computations/verify_formal_geometry.py
 	python3 computations/verify_finite_families.py
 	python3 computations/verify_cubic_top.py

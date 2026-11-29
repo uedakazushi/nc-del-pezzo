@@ -1,0 +1,373 @@
+% !TeX root = ../nc-del-pezzo.tex
+% 2026-11-29 / v0.25
+\subsection{射影複体の反復縮約による関係次数までの乗法}
+\label{subsec:ku-orbit-projective-reduction}
+
+命題\ref{prop:ku-orbit-finite-products}の全wordを最初に列挙する必要はない。
+次の縮約は $A$-加群の構造を保つため，反標準一次部分の単なるベクトル空間としての
+縮約と異なり，次の逆双対化複体とのtensorへ反復して使える。
+
+左右の規約を明示する。
+数学的な経路積は合成順であり，計算資産は矢の\emph{進行順}を使う。
+従って計算側の代数を $\widetilde A=A^{\mathrm{op}}$ と書く。
+進行順の右 $\widetilde A$-加群複体は，数学的には左 $A$-加群複体に対応する。
+第\ref{sec:kuznetsov-orbit-compute}節の graded reversal の下で
+\[
+ e_0\widetilde{\mathcal T}^{\otimes_{\widetilde A}m}
+       \quad\longleftrightarrow\quad
+ \mathcal T^{\otimes_A m}e_0.
+\]
+両者の $e_0$-corner は同じ $\mathcal C_m$ を計算する。
+以下の縮約は進行順の右 $\widetilde A$-加群として記述する。
+
+\begin{lemma}[単元成分の射影加群としての消去]
+\label{lem:ku-orbit-projective-unit-cancellation}
+$C$ を有限射影右 $\widetilde A$-加群の有界複体とし，各項を
+$e_v\widetilde A$ の有限直和として表示する。
+次数 $k$ の生成元 $a$ と次数 $k+1$ の生成元 $b$ が同じ頂点に属し，
+$d(a)$ の $b$ 成分が $u\in R^\times$ であるとする。
+このとき二つのsummandを消して，鎖ホモトピー同値な射影複体 $C'$ を得る。
+
+具体的に
+\[
+ d(a)=bu+\sum_y yC_y,\qquad
+ d(x)=bB_x+\sum_y yD_{yx}
+\]
+と書くと，残る次数 $k$ から $k+1$ への微分は
+\begin{equation}\label{eq:ku-orbit-projective-schur}
+ D'_{yx}=D_{yx}-C_yu^{-1}B_x
+\end{equation}
+である。他の次数では $a,b$ の行と列を除く。
+射影 $p:C\to C'$ と包含 $i:C'\to C$ は
+\begin{equation}\label{eq:ku-orbit-projective-pi}
+ \begin{aligned}
+ &p(a)=0,\qquad p(b)=-\sum_y yC_yu^{-1},\qquad p(x)=x\ (x\ne a,b),\\
+ &i(x)=x-au^{-1}B_x\quad(\deg x=k),\qquad
+ i(y)=y\quad(\deg y\ne k)
+ \end{aligned}
+\end{equation}
+で与えられ，$pi=1$ である。
+\end{lemma}
+\begin{proof}
+係数の積は全て $\widetilde A$ における合成可能な積である。
+次数 $-1$ の写像 $s$ を $s(b)=au^{-1}$，他の生成元上零と定める。
+$sds=s$，$s^2=0$ を直接確認できる。
+式\eqref{eq:ku-orbit-projective-schur}と
+式\eqref{eq:ku-orbit-projective-pi}に代入すると
+\[
+ pd=d'p,\qquad di=id',\qquad
+ pi=1,\qquad ip=1-ds-sd
+\]
+を得る。
+二つの鎖写像の式は $d^2=0$ と表示したSchur補正から従い，
+後二式は生成元 $a,b,x,y$ 上での代入で確認できる。
+従って $C'$ は $C$ の強変形収縮である。
+全ての操作は $\widetilde A$-線型なので，この同値は
+射影bimodule複体とのtensorで保存される。
+\end{proof}
+
+\begin{proposition}[反復縮約と積の移送]
+\label{prop:ku-orbit-iterated-projective-contraction}
+$C_0=e_0\widetilde A$ とし，帰納的に
+\[
+ C_{m-1}\otimes_{\widetilde A}\widetilde{\mathcal T}
+ \mathrel{\substack{\xrightarrow{\ p_m\ }\\[-2pt]
+                    \xleftarrow[\ i_m\ ]{}}} C_m
+\]
+を前補題による縮約として構成する。
+このとき，$C_m$ は
+$e_0\widetilde{\mathcal T}^{\otimes m}$ と鎖ホモトピー同値である。
+特殊ファイバーにおける同一頂点間の可逆成分を全て消去すると，
+$C_me_0$ は次数零にだけ集中し，その自由階数は
+$1+dm(m+1)/2$ である。
+
+さらに，縮約と包含をfactorizedなまま保持すれば，各次数の積を移送できる。
+展開されたwordの全てを保持する必要はない。
+\end{proposition}
+\begin{proof}
+$I_0=P_0=1$ とし，
+\[
+ I_m=(I_{m-1}\otimes1)i_m,\qquad
+ P_m=p_m(P_{m-1}\otimes1)
+\]
+と置く。
+前補題の $p_mi_m=1$ とtensorでのホモトピー不変性から
+$P_mI_m=1$ および $I_mP_m\simeq1$ が帰納的に従う。
+
+進行順のquiverで頂点 $0$ はsourceなので
+$e_v\widetilde A e_0=0$ は $v\ne0$ で成り立つ。
+また各頂点の自己cornerは $R e_v$ である。
+従って全単元成分を消した複体の $e_0$-cornerの微分は，
+特殊ファイバー上で零である。
+命題\ref{prop:ku-orbit-finite-products}の古典的なコホモロジー消滅から，
+頂点 $0$ のsummandは次数零以外に存在できない。
+従ってArtin基底上でも $C_me_0$ 自体が次数零の自由加群であり，
+その階数は同命題のHilbert関数となる。
+
+次数零の $a\in C_ie_0$，$b\in C_je_0$ に対する進行順の積は
+\begin{equation}\label{eq:ku-orbit-transferred-travel-product}
+ a\star b=P_{i+j}\bigl(I_i(a)\otimes I_j(b)\bigr)
+\end{equation}
+である。$I_j$ を一段ずつ展開し，各段に $P_{i+k}$ を施すことでこの式を計算する。
+写像は全て鎖写像なので，中間の因子が次数零でなくても操作は正当である。
+途中で包含と射影を挿入した操作は $I_kP_k\simeq1$ により全展開と同じ
+コホモロジー類を与える。最終cornerには境界がないので，出力は実際に一致する。
+$C_me_0$ の境界は零であるから，コホモロジー上の結合性はこの自由加群上の
+実際の結合性となる。
+数学的な右加群orbit積の規約では
+\[
+ ab=b\star a.
+\]
+特に実装の交換子は $[a,b]=b\star a-a\star b$ とする。
+\end{proof}
+
+\subsubsection*{関係式を回収する小さい計算}
+
+生成元 $g_i$ の重みを $w_i$ とし，$\alpha=(\alpha_i)$ に対する完全対称化を
+$S_\alpha$ とする。
+$N=\sum_i\alpha_i$ によって
+\begin{equation}\label{eq:ku-orbit-symmetry-recursion}
+ S_0=1,\qquad
+ S_\alpha=\frac1N\sum_{\alpha_i>0}\alpha_i
+                      (S_{\alpha-e_i}\star g_i)
+\end{equation}
+と計算できる。
+実際，ラベルを付けた $N$ 個の因子の順列を最後の因子で分類すればこの式を得る。
+全wordの平均は反転で変わらないので，$\star$ と数学的な積の順の違いは
+完全対称化に影響しない。
+この再帰により，関係次数 $e$ の可換単項式だけを列として持つ
+$21\times22$ または $22\times23$ 行列を得る。
+
+生成元は古典正規形だけを揃える。
+非可換liftの選択は命題\ref{prop:ku-shadow-classical-normalization-suffices}により
+二次Jacobian類に影響しない。
+具体的には，gluing入力を
+\[
+ \mu_h=C+\frac h6\operatorname{Hess}(Q)\pmod{h^3}
+\]
+とし，$B_1$ の基底の第一元を古典三次式 $Q$ に取る。
+これが幾何的Poisson方向 $Q$ に対応する。
+この第一元を中央座標 $u$ の古典還元に使う。
+生成元のcocycleは系\ref{cor:ku-orbit-generator-second-jet}の補正を含める。
+
+次数二では他の一次元を $x_1,x_2$ とし，
+$z$ の古典還元を $h^{-1}[x_1,x_2]\bmod h$ に取る。
+次数一では $B_2/\operatorname{Sym}^2B_1$ の非零元 $y$ を選び，
+$z$ の古典還元を $h^{-1}[x,y]\bmod h$ に取る。
+$h^{-1}$ は形式級数体での除算ではなく，交換子の零次係数が零であることを確認して
+係数列を一つずらす操作である。得られない最高次の係数は任意に持ち上げてよい。
+
+古典式の $z^2$ 係数を $1/2$ として，$z$ 一次項が零であることを検査する。
+次数一で残る式が
+\[
+ z^2/2+c y^3+a_2(u,x)y^2+a_4(u,x)y+a_6(u,x)
+\]
+であるとき，$c\ne0$ を確認し，
+\[
+ y'=3c\,y+a_2(u,x),\qquad z'=3c\,z
+\]
+とする。古典式は $z'^2/2+y'^3/3+A(u,x)y'+B(u,x)$ の形になる。
+この変更後の生成元で式\eqref{eq:ku-orbit-symmetry-recursion}をもう一度計算する。
+古典的な非線型置換と非可換対称化を無条件に交換してはいない。
+
+行列の核を $F_h=F+hf_1+h^2f_2$ と回収した後は，
+全ての重み零の多項式導分を列に持つJacobian行列で
+$f_1=v(F)$ を解く。
+実際の差の規約は
+\[
+ \delta_2=-\bigl[f_2-\tfrac12v(f_1)\bigr]
+\]
+である。商のpivotと $v$，および比較多項式との差のJacobian表現を
+再現証明書へ記録する。
+
+\begin{remark}[今回の有限体検算の範囲]
+同じ一般位置7点・8点配置と $L_p$ の第一基底元を用いて，
+$\mathbf F_{1000003}[h]/(h^3)$ 上で反復縮約を実行した。
+この有限体検算の入力は既存checkerと同じ
+$\mu=C+h\operatorname{Hess}(Q)$ であり，幾何的三次方向は $6Q$ である。
+上記の $Q/6$ 入力による規格化手順とは，この入力尺度を区別する。
+Hessianとの比較では，実際に得た一次交換子によって $z$ を規格化している。
+最終次数までの入力複体と縮約後の $d^2=0$，$pi=1$，包含の鎖写像性を検査した。
+縮約後の射影summand数は次の通りであった。
+\[
+\begin{array}{c|rrrrrr}
+ &m=1&m=2&m=3&m=4&m=5&m=6\\\hline
+ d=2&15&27&43&61&\text{---}&\text{---}\\
+ d=1&17&32&46&59&71&88
+\end{array}
+\]
+既存の次数二の積階数と一次交換子の階数を再現し，移送した積の異なる括弧付けも検査した。
+完全対称化の核は，次数二で21次元への22列，次数一で22次元への23列として得られた。
+一方向の二次Jacobian類は，次数二でHessian候補の $1/8$ 倍，
+次数一で $\mathcal H_1$ と一致した。
+次数一の同じ点で $\mathcal R_1$ の類は非零であった。
+これらは有限体上の実際のAKO模型の計算であり，既知PBW模型を入力した検査ではない。
+有限体での一致だけから，標数零での一致や一般係数でのHessian公式を結論しない。
+\end{remark}
+
+\subsubsection*{有理一般位置の一例による次数一の係数の較正}
+
+\begin{lemma}[疎な三次式を含む有理一般位置配置]
+\label{lem:ku-orbit-rational-calibration-points}
+$p_i=[1:i:i^3]$ $(1\le i\le8)$ はdel Pezzo曲面を得る一般位置にある。
+これらを通る三次式の空間は，
+\[
+ Q=v_0^2v_2-v_1^3
+\]
+と，次で一意に定める三次式 $P$ を基底とする：
+\[
+ P(1,t,t^3)=\frac{(t+36)\prod_{i=1}^8(t-i)}{1451520},
+ \qquad [v_0^2v_2]P=0.
+\]
+\end{lemma}
+\begin{proof}
+直線の $(1,t,t^3)$ への制限には $t^2$ 項がない。
+三つの相異なる正の根を持つ非零三次多項式の $t^2$ 係数は，
+最高次係数と根の和の積の負であり，零にならない。
+従って三点共線はない。
+二次式の制限には $t^5$ 項がないので，同じ議論で六点が二次曲線上に乗ることもない。
+制限が恒等的に零となる非零二次式は，三次曲線 $Q=0$ の既約性から存在しない。
+
+三次式の制限の次数は高々九であり，$t^8$ 項がない。
+八点を通り，そのうち $p_j$ で二重となる三次式があれば，制限の根は
+$1,\ldots,8$ と $j$ の二重の寄与を持つ。
+非零制限の場合は九個の根の和 $36+j$ が非零なので $t^8$ 係数の消滅に矛盾する。
+恒等的に零の場合，元の三次式は $Q$ の倍数であるが，
+$\partial_{v_2}Q(p_j)=1$ なので $p_j$ で二重ではない。
+従って八点を通り一つで特異となる三次曲線も存在しない。
+これらが次数一del Pezzo曲面の一般位置条件である。
+
+三次式の制限の像は
+$\langle1,t,t^2,t^3,t^4,t^5,t^6,t^7,t^9\rangle$，核は $\mathbf Q Q$ である。
+表示した九次多項式は根の和が零なので $t^8$ 係数を持たず，この像に入る。
+条件 $[v_0^2v_2]P=0$ は核の自由度を一意に除く。
+また $1451520=36\cdot8!$ なので $P(1,0,0)=1$ である。
+この九次以下の制限空間において八点で消える多項式は
+$\prod_{i=1}^8(t-i)(at+b)$ の形であり，$t^8$ 係数の消滅が $b=36a$ を与える。
+従って制限空間の評価核は一次元であり，元の三次式空間の評価核は
+$\langle P,Q\rangle$ である。
+\end{proof}
+
+\begin{proposition}[次数一の有理較正点での実際の二次差]
+\label{prop:ku-orbit-rational-hessian-calibration}
+前補題の八点のblow-upを $X$ とし，Ku固定AKO模型の入力を
+\[
+ \mu_h=C+\frac h6\operatorname{Hess}(Q)\pmod{h^3}
+\]
+とする。反標準一次生成元の古典還元を $u=Q,x=P$ とし，
+上記の交換子と古典depressionによって $y,z$ を規格化する。
+この座標で幾何的Poisson方向は $D=\partial_x$ であり，
+\begin{equation}\label{eq:ku-orbit-rational-calibration-result}
+ \delta_{2,X}(D,D)=\mathcal H_{1,X}(D)\ne0,
+ \qquad \mathcal R_{1,X}(D)\ne0.
+\end{equation}
+これは実際のAKO模型の積から有理数上で得る二次Jacobian類の等式である。
+\end{proposition}
+\begin{proof}[証明（有限有理数計算を含む）]
+計算資産 \texttt{computations/verify\_kuznetsov\_orbit\_shadow.py} の
+\texttt{--r 8 --configuration moment --rational}，
+\texttt{--no-chain-check --output build/ku-d1.json}
+を用いる。保存した証明書は
+\texttt{computations/certificates/ku\_degree\_one\_shadow\_qq.json}，
+別実装の検算は
+\texttt{computations/verify\_kuznetsov\_shadow\_certificate.py} に置く。
+点配置，$L_p$ の基底，$Q/6$ の尺度，生成元の補正，
+射影複体の単元消去と全積の操作は前述の式で定義されている。
+有理数演算にはFLINTを使い，浮動小数点近似を使わない。
+
+反復縮約で得る $C_me_0$ の次元は $m=1,\ldots,6$ に対し
+$(2,4,7,11,16,22)$ である。
+一次交換子について
+\[
+ \{u,x\}=\{u,y\}=0,\qquad \{x,y\}=z
+\]
+を計算して確認する。
+最後の式は $z$ の定義でもあるが，その古典還元が新しい三次生成元であることは，
+後の古典乗法行列の階数によっても確認する。
+Jacobi恒等式から $\{u,z\}=0$ である。
+古典関係 $F=z^2/2+f(u,x,y)$ の括弧を取れば，整域性により
+$\{y,z\}=F_x,\ \{z,x\}=F_y$ も従う。
+従ってこの規格化は $D=\partial_x$ に対応し，gluing座標の尺度を
+Poisson方向の尺度に読み替えていない。
+
+得られた古典式は
+\[
+ F=z^2/2+y^3/3+A(u,x)y+B(u,x),\qquad
+ A=\sum_{i=1}^4a_i u^i x^{4-i},\quad
+ B=\sum_{i=1}^6b_i u^i x^{6-i},
+\]
+であり，係数は次の通りである。
+\[
+\begin{array}{c|c|c}
+ i&a_i&b_i\\\hline
+ 1&-\dfrac{25}{4032}&-\dfrac1{20160}\\[4pt]
+ 2&\dfrac{1740217}{433520640}&-\dfrac{346673}{585252864}\\[4pt]
+ 3&\dfrac{38530021}{9103933440}&\dfrac{820228487629}{471947909529600}\\[4pt]
+ 4&-\dfrac{3991371637859}{645241282560000}&-\dfrac{44581687542829}{19821812200243200}\\[4pt]
+ 5&0&\dfrac{140143029928590653}{93658062646149120000}\\[4pt]
+ 6&0&-\dfrac{24603145630798159417}{47203663573659156480000}
+\end{array}
+\]
+計算した完全対称化行列 $M(h)$ は $22\times23$ で，
+$z^2$ 列を除いた零次部分行列が可逆である。
+その $z^2$ 係数 $1/2$ の核を $F_h=F+hf_1+h^2f_2$ とすると，
+\[
+ M_0F=0,\quad M_0f_1+M_1F=0,\quad
+ M_0f_2+M_1f_1+M_2F=0
+\]
+を有理数上で直接検査する。
+重み零の導分のJacobian行列は階数15である。
+この行列により $f_1=v(F)$ を解き，
+\[
+ -f_2+\tfrac12v(f_1)-\tfrac18\det\operatorname{Hess}_{x,y}(f)
+             =w(F)
+\]
+となる重み零の多項式導分 $w$ を有理係数で得る。
+出力証明書は $v,w$ の係数を含み，この表示を全単項式の係数で再検査する。
+命題\ref{prop:ku-shadow-classical-normalization-suffices}と
+命題\ref{prop:ku-shadow-jet-discrepancy}により，これが実際の二次差の等式である。
+
+最後に，重み六のJacobian商の基底を
+\[
+ \bigl[x^6,u^2x^4,u^3xy,u^3x^3,u^4y,u^4x^2,u^5x,u^6\bigr]
+\]
+に取れる。上の階数15の行消去でこの基底を確認し，この基底で
+$u^2x^4$ の係数を読むと
+\[
+ [u^2x^4]\mathcal R_1=-\frac{625}{5419008},\qquad
+ [u^2x^4]\delta_2=\frac{1265183}{522547200000}
+\]
+となる。ここで角括弧に続く記法は表示した商基底に対する係数を意味する。
+いずれも零ではないので非消滅を得る。
+
+同じ出力に対し，FLINTによる消去を再利用しない標準有理数演算の別実装でも，
+三つの核恒等式，古典行列の階数，$f_1=vF$，上の $wF$ の恒等式，
+両非消滅を独立に点検した。
+これは形式証明器による検証や全係数の恒等式の証明とは区別する。
+\end{proof}
+
+\begin{corollary}[多項式延長が存在すれば次数一の係数は零]
+\label{cor:ku-degree-one-extension-forces-hessian}
+実際の次数一の二次差が，既存の多項式分類の仮定を満たす形で全係数へ延長すると仮定する。
+このとき
+\[
+ \delta_2=\mathcal H_1
+\]
+である。すなわち，既存の表示 $\delta_2=\mathcal H_1+s\mathcal R_1$ における
+定数 $s$ は零である。
+\end{corollary}
+\begin{proof}
+命題\ref{prop:ku-d1-polynomial-classification}から
+$\delta_2=\mathcal H_1+s\mathcal R_1$ を得る。
+前命題の点と方向に評価すると $s\mathcal R_1=0$ であり，
+$\mathcal R_1\ne0$ なので $s=0$ である。
+\end{proof}
+
+この系で用いる多項式延長は，
+定理\ref{thm:ku-shadow-polynomial-extension}で一般曲面判別式の極消滅から証明する。
+有理数上の較正計算では，最終の積・対称化核・Jacobian恒等式を厳密演算した。
+各段の全鎖写像を有理数上で巨大なwordへ再展開する検査は行わず，
+上の単元消去の証明と有限体での全鎖検査を用いた。
+次数二の既存一般位置7点・$Q/6$ 入力についても，独立に有理数上で
+$\delta_2=\det\operatorname{Hess}_{x_1,x_2}(f_4)/8\ne0$ を確認した。
+これらの新しい有限計算の包括的な新規性確認は未了である。

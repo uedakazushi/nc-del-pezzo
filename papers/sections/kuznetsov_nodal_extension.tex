@@ -5,8 +5,9 @@
 本節では前節の普遍Jacobian加群 $M$ の延長条件を，判別式の一般点における
 一つの離散付値の条件へ帰着する。さらに，巡回族での値を保ち，判別式に沿って
 高々単純極しか持たない異なる自然テンソルを構成する。
-これらは延長条件の具体化であり，実際のカテゴリー的二次差の極が消えることを
-証明したという主張ではない。
+これらは定理\ref{thm:ku-shadow-polynomial-extension}で
+実際のカテゴリー的二次差の極を消すための境界格子と判定条件を与える。
+同定後の全係数公式は定理\ref{thm:ku-surface-hessian-formula}にまとめる。
 
 \subsection{普遍Jacobian加群の反射性}
 
@@ -171,7 +172,8 @@ $q_i(x_0,x_1)$ ($i=2,3,4$) の係数を独立とし，
 である\cite[Theorem 1.1]{PoonenStoll2025}。
 これにより一般判別式の付値を，独立係数の関数体上の $t$-進付値として計算できる。
 同変なテンソルの場合は上の平行移動を戻し，式\eqref{eq:ku-generic-nodal-transverse-family}の表示で調べてよい。
-この横断族上の実際のカテゴリー的周期計算は，なお未実行である。
+実際の二次差についてこの付値が非負となることは，
+定理\ref{thm:ku-shadow-polynomial-extension}の弱del Pezzo上の有限軌道格子から従う。
 
 \subsection{単純極でも残る曖昧さ}
 
@@ -244,5 +246,6 @@ $x_0x_1\ne0$ とすると前二式の和から $2x_2^2=0$ となって矛盾す�
 となる。有限計算は \path{computations/verify_degree_two_nodal_extension.py} に収録する。
 ここで示したのは，多項式延長を一般の一節点で検査できることと，
 単純極の上界だけでは十分でないことである。
-Gauss--Manin接続の正則特異性から実際の $\delta_2$ のこの格子に対する極の上界を得た，
-あるいは極を消した，とは主張しない。
+実際の $\delta_2$ の極の消滅は，Gauss--Manin接続の正則特異性だけから推論せず，
+定理\ref{thm:ku-shadow-polynomial-extension}の正則な有限軌道格子と
+Jacobian像の飽和性によって証明する。

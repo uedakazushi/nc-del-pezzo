@@ -69,16 +69,25 @@ Fermatでは自己同型群の指標から全二次テンソルを決定した�
 
 全ての滑らかな古典点では、内在的対合 `S_Ku²[−3]`（次数2）・`S_Ku³[−5]`（次数1）の同変周期が残余圏の通常Artin変形を検出する。分岐曲線の種数は3・4であり、形式周期写像は次数2で6次元同士の同型、次数1で8次元から10次元への閉埋込みとなる。Lin–Rampazzo–Zhangの内在的対合とLandesmanの既知の周期微分公式に、相対HPと本稿の形式復元を組み合わせた帰結である。
 
-一般二次差の計算は、境界への延長と具体的な有限代数の二つから進める。
+**曲面では全係数・全Poisson方向のHessian公式を証明した。** 次数1の正規形 `F=z²/2+y³/3+Ay+B` では
 
-| 次数 | 証明した分類・障害 | 残る入力 |
-|---|---|---|
-| 2 | 普遍Jacobian加群は反射的。実際のδ₂の多項式延長は一般の一節点四次曲線における正則性と同値で、それが成立すれば `δ₂=[qᵗ adj(Hess F₄)q]/8`。単純極まで許すと巡回族の値を保つ補正が残る | 一般節点DVRでの実際のδ₂の極消滅 |
-| 1 | 普遍Jacobian加群はrank-drop余次元8の反射的加群。多項式延長は実曲面判別式の一般節点DVRでの正則性と同値。延長後は `δ₂=H₁+sR₁`。全sの候補は一般階数3で滑らかな零方向を持つ | 一般節点DVRでの極消滅と定数s。延長が成立すれば実際の同時固定交わりの一般長さは3 |
+`δ₂(D,D)=[2yD²B−2A D²A−(DA)²]/8 = H₁(D)`、
 
-次数1の短い検査例は `A=x³u−21u⁴`、`B=x⁶/60−7x³u³+42u⁶`、`D=∂x` であり、滑らかな曲面上で `H₁(D)=0`、`R₁(D)≠0` となる。ただし、この候補の零方向を実際のδ₂の零方向とはまだ同定していない。
+次数2の正規形 `F=z²/2+f(x₀,x₁,x₂)` では、`q=(p₁₂,−p₀₂,p₀₁)` として
 
-次数1の実曲面判別式D₁は既約で、`Disc(4A³+9B²)=c Res(A,B)³ D₁` となる。resultant因子は曲面が滑らかなまま楕円pencilにcuspが生じる境界であり、曲面判別式とは分ける。一般節点を覆う横断chartと、節点でH₁=1/2・R₁=−8となる較正点を与えた。同時解消の根座標 `t=q²` における正則持上げは曲面の変形格子での正則性より強く、弱del Pezzo模型の存在だけから必要な極消滅は従わない。
+`δ₂(P,P)=[qᵗ adj(Hess f)q]/8`。
+
+いずれも関係次数のJacobian商における等式である。次数1の共変式の分類に現れる定数sは0と決まった。**一般曲面の同時固定環は `C[[ξ₁,…,ξ_(d+1)]]/(ξ₁,…,ξ_(d+1))²` で、長さは次数1で3、次数2で4。** Fermat曲面の長さ4・8とは異なる。
+
+| 証明の段階 | 内容と確認範囲 |
+|---|---|
+| 境界への帰着 | 両次数の普遍Jacobian加群は反射的で、多項式延長を実曲面判別式の一般節点DVRに帰着。次数1のrank-drop余次元は8で、`Disc(4A³+9B²)=c Res(A,B)³ D₁` により楕円pencilの余分な境界を分離 |
+| 極消滅 | 三点共線の相異なる7・8点のblow-upが一般節点を支配する。AKOの強例外列、弱del Pezzoの反標準消滅、有限perfectな逆Serre軌道から関係式を正則な格子上で回収。Jacobian像の飽和性により一次座標補正も正則となる |
+| 次数1の係数の決定 | `p_i=[1:i:i³] (i=1,…,8)`、`Q=v₀²v₂−v₁³`、`μ=C+(h/6)Hess(Q)` の実際のKu固定代数で、関係次数6まで有理数上の積を計算。`δ₂=H₁≠0` かつ `R₁≠0` からs=0。22×23行列・核・Jacobian恒等式の証明書と独立stdlib checkerを保持 |
+
+この延長証明は、弱特殊ファイバーのAbel heartやshadowの同時解消を仮定しない。根座標 `t=q²` の上でshadowをさらに解消するには別の障害があり、曲面変形の正則性とは区別する。全係数への一般証明と、一例で定数を決める有理数計算を組み合わせている。
+
+次数1の `A=x³u−21u⁴, B=x⁶/60−7x³u³+42u⁶, D=∂x` は、**実際の二次差が非零方向で消える滑らかな例**となる。この二次消滅だけから、全高次でKuとshadowを同時に固定する曲線の存在は従わない。偶性に適合したPoisson座標の固定直線における四次項と、高次補正を許した障害が次の問題である。
 
 **有限の幾何学的Poisson対称性による奇数周期には、明確な検出限界がある。** 滑らかな反標準零因子Eを持つ有限Poisson群Gは、中心巡回群KとE[d]の部分群Hによる拡大となる。EとG作用を固定する族では、残余圏の奇数同変周期はH¹(E)の |K|−1 個のコピーで一定である。次数1の古典変形 `F+tR₁(D)=0` はこの周期では検出できず、非零の変形類なら内在的Bertini周期は検出する。群の取り方を増やすだけでは残存係数sは決まらない。
 
@@ -86,9 +95,11 @@ Fermatでは自己同型群の指標から全二次テンソルを決定した�
 
 **shadowの二次類の回収には、生成元の古典還元を正規化すれば足りる。** その後の任意のliftから、次数1の22×23行列・次数2の21×22行列の核を三段の線型方程式で回収できる。恒等に還元する生成元置換に対し完全対称化がmod h³で可換な座標置換と両立することを証明した。h・h²の非可換正規化は二次Jacobian類には不要である。一方、古典的な非線型置換には二次の異常があり、三次以降にも同じ主張はできない。既知PBW二例について、実際のh依存生成元変更後の核と座標置換を厳密に照合した。
 
-有限計算の証明は [Poisson方向の規格化](papers/sections/kuznetsov_gluing_poisson_scale.tex)、[反標準生成元と有限乗法複体](papers/sections/kuznetsov_orbit_compute.tex)、[shadowの回収](papers/sections/kuznetsov_shadow_extraction.tex) に置く。
+実際の関係次数までの積は、射影複体の単元消去を反復して計算する。[有理較正と縮約の証明](papers/sections/kuznetsov_orbit_reduction.tex) と [全係数への延長・一般公式](papers/sections/kuznetsov_shadow_polynomial_extension.tex) を参照する。有理数上の次数1較正では巨大な全鎖写像の再展開を省き、一般の縮約証明と有限体の全鎖検査、実際の積・核・Jacobian等式の有理数検算を組み合わせた。
 
-一般の全係数・全Poisson方向に対するHessian公式、高次復元式、古典モジュライstackへの大域的な射、全近傽での一つのMorita同値は未解決である。
+有限計算の基礎は [Poisson方向の規格化](papers/sections/kuznetsov_gluing_poisson_scale.tex)、[反標準生成元と有限乗法複体](papers/sections/kuznetsov_orbit_compute.tex)、[shadowの回収](papers/sections/kuznetsov_shadow_extraction.tex) に置く。
+
+曲面の一般Hessian二次公式は得た。高次復元式、高次元の一般係数の二次公式、次数2・n≥4のFermat同時固定環、古典モジュライstackへの大域的な射と比較核の貼合せは未解決である。
 
 証明は [曲面の形式復元](papers/sections/kuznetsov_surface.tex)、[相対構成・étale局所幾何化](papers/sections/kuznetsov_relative.tex)、[二次差・同時固定交わり](papers/sections/kuznetsov_shadow_obstruction.tex)、[一般Poissonファイバーの分離](papers/sections/kuznetsov_cyclic_fibres.tex)、[内在的周期](papers/sections/kuznetsov_intrinsic_period.tex)、[次数2の条件付き剛性](papers/sections/kuznetsov_hessian_rigidity.tex)、[次数1の分類・反例](papers/sections/kuznetsov_hessian_counterexample.tex)、[次数2の節点延長判定](papers/sections/kuznetsov_nodal_extension.tex)、[次数1の節点延長判定](papers/sections/kuznetsov_degree_one_nodal_extension.tex)、[次数1候補の幾何](papers/sections/kuznetsov_degree_one_candidate_geometry.tex)、[有限Poisson対称性の限界](papers/sections/kuznetsov_poisson_symmetry_obstruction.tex)、[Ku固定ファイバーの有限行列正規形](papers/sections/kuznetsov_gluing_normal_form.tex)。各主張の既知入力と追加仮定を本文で明示する。一次資料・論理の独立点検と有理数・多項式の厳密計算を実施した。形式証明器による検証と包括的な新規性確認はしていない。
 
@@ -171,7 +182,7 @@ Veronese環の有限表示は右Noether性とaugmentationの有限syzygyから�
 
 一般モノドロミーS₅・S₄は、逆方程式の厳密な判別式と単純分岐から証明した。一般拡大は真の中間体を持たず、一分枝を選ぶ最小拡大次数は5・4、全分枝を個別に定義する最小次数は120・24となる。次数1の符号二次体は逆五次式の判別式D₁(I,J)の平方根で得る。次数2では対称係数切断のD₂(u,v)にnormalizerの符号捩れが加わり、全商の符号二次体は√((u³−27v²)D₂(u,v))である。これらの関数体の式を全境界のスキーム構造とは同一視しない。
 
-**Kuznetsov成分の一般二次差・高次復元式と並行して、具体的な開像と境界B全体、次数2の零切断上の全ファイバーの長さ・局所模型、開部分Uの外の対象・成分を調べる。** 有限正規化と最大有限locusは得たので、中心分母・smooth proper開・Casimir Jacobianの条件を正規化上で比較する。次数2の最高活性部分で現れる1+3型を着手点とし、全lower係数と全座標商を加えたときの整閉包を調べる。1+3型が全モジュライで成立することは未証明である。一般論の障害を示すμ₂同変な t↦t+t³ の反例も保持している。
+**Kuznetsov成分の高次復元式・零二次方向の障害と並行して、具体的な開像と境界B全体、次数2の零切断上の全ファイバーの長さ・局所模型、開部分Uの外の対象・成分を調べる。** 有限正規化と最大有限locusは得たので、中心分母・smooth proper開・Casimir Jacobianの条件を正規化上で比較する。次数2の最高活性部分で現れる1+3型を着手点とし、全lower係数と全座標商を加えたときの整閉包を調べる。1+3型が全モジュライで成立することは未証明である。一般論の障害を示すμ₂同変な t↦t+t³ の反例も保持している。
 
 全Mの被覆、可換locusに接しない成分、中心増大層での追加同値も調べる。特殊な可換模型について `R_X^Aut(X)` を計算し、粗空間の特異層を記述する。中心元・smoothness・Casimir Jacobian・Hochschild階数の追加開条件の最小明示式、全有限パラメータの境界分類、全成分数は残る。形式的普遍性だけでは有限型表示へ移れない一般群oidの反例も、追加の持上げ・有限表示条件が必要な理由として保持する。
 

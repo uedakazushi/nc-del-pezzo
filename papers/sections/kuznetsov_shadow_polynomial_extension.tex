@@ -1,0 +1,364 @@
+% !TeX root = ../nc-del-pezzo.tex
+% 2026-11-29 / v0.25
+\section{弱del Pezzo模型による二次差の多項式延長}
+\label{sec:ku-shadow-polynomial-extension}
+
+本節では曲面，すなわち $n=2$，$d=1,2$ に限る。
+一般一節点の最小解消上で有限代数と反標準軌道を構成することにより，
+実際の二次差の極が消えることを示す。
+特異ファイバーに非可換Abel heartが存在するとは仮定しない。
+そこで用いるのはsmooth properな有限代数の導来圏と，
+有限個の逆Serre軌道の乗法だけである。
+
+\subsection{一般判別式を支配する相異なる点配置}
+
+\begin{lemma}[三点共線境界による一般一節点の支配]
+\label{lem:ku-distinct-nodal-configurations}
+$r=9-d\in\{7,8\}$ とする。
+相異なる順序付き $r$ 点の配置で，最初の三点だけが共線であるものの中に，
+そのblow-up $S$ が弱del Pezzoであり，唯一の $(-2)$-曲線が
+三点を通る直線の固有変換である非空開集合がある。
+その反標準模型は唯一の $A_1$ 特異点を持つ。
+反標準生成元の座標を付け加えると，この配置因子は
+正規形係数空間の曲面判別式を支配し，その一般点のDVRを支配するDVRを与える。
+この付値の拡大の正確な分岐指数は以下の議論には不要である。
+\end{lemma}
+
+\begin{proof}
+滑らかな平面三次曲線 $E$ と，それと三点で横断的に交わる直線を取り，
+その交点を $p_1,p_2,p_3$ とする。残る点は $E$ 上で一般に選ぶ。
+$E$ の固有変換 $\widetilde E$ は滑らかな反標準因子であり，
+$\widetilde E^2=9-r=d>0$ である。
+既約な有効因子は自分以外の既約曲線と非負に交わるので，
+$-K_S$ はnefかつbigである。
+
+$K_S^\perp$ は負定値なので，平方 $-2$ の整な類は有限個である。
+有効な $(-2)$-曲線は $\widetilde E$ と交わらず，その線束を $\widetilde E$ へ
+制限したものは自明でなければならない。
+$\alpha=L-E_1-E_2-E_3$ については，三点共線条件がこの自明性を与える。
+他の根に関する自明性は，一般に避けられる真の閉条件である。
+実際，根を $aL-\sum b_iE_i$ と書くと，制限は
+$\OO_E(a)(-\sum b_ip_i)$ である。
+$i\ge4$ の点を独立に動かした後，
+$p_1+p_2+p_3\sim\OO_E(1)$ の下で $p_1,p_2$ を動かすと，
+恒等的に自明となるためには
+$b_i=0$ $(i\ge4)$，$b_1=b_2=b_3=a$ が必要である。
+平方 $-2$ の条件から $a=\pm1$ となるので，残るのは $\pm\alpha$ だけである。
+負の平面次数を持つ $-\alpha$ は有効でない。
+従って $\alpha$ の直線の固有変換が唯一の $(-2)$-曲線となる。
+
+弱del Pezzoの反標準模型は，この曲線を収縮して $A_1$ 特異点を持つ。
+反標準環の生成重みと唯一の関係は，通常の曲面と同じく
+$(1,1,2,3;6)$ または $(1,1,1,2;4)$ である。
+ここでは \cite[\S8.3, Lemma~8.3.1, (8.13), pp.~419, 425]{DolgachevCAGOnline}
+にある弱del Pezzoの反標準環の記述を用いる。
+
+三点共線の配置因子を $\operatorname{PGL}_3$ で割った次元は $2r-9$ である。
+同じ反標準模型を与える配置は，射影変換を除いて有限個である。
+実際，最小解消は一意であり，その $(-1)$-曲線の類は
+$C^2=K_SC=-1$ を満たす有限個の格子点に限る。
+有限性は $K_S^\perp$ の負定値性から従い，各負の平方の曲線類は
+高々一つの既約曲線で表される。
+したがって，$r$ 個の相異なる例外曲線を選ぶblow-downも有限個である。
+一つのblow-downが与える平面配置は $\operatorname{PGL}_3$ を除いて一意である。
+
+対象となる一般配置は射影frameを含むため，その反標準模型の自己同型群も有限である。
+実際，自己同型は最小解消の有限個の $(-1)$-曲線を置換し，
+一つのblow-downの例外曲線を全て固定する核は射影frameを固定するので恒等となる。
+曲面判別式は既約であり，その古典moduliでの次元も $2r-9$ である。
+従って上の準有限な像は判別式を支配する。
+正規形の反標準座標を選ぶframe束を取れば，係数空間の判別式自体に対する支配を得る。
+配置因子の一般点で局所化し，必要なら有限な剰余体拡大と完成を取ると，
+主張したDVRの支配となる。
+\end{proof}
+
+以下の付値計算では $S_0=\kappa[[q]]$ と置く。
+ここで $\kappa$ は配置因子の一般点の剰余体の拡大であり，標数は零である。
+複素閉点を通る横断曲線を使う場合は $\kappa=\C$ となるが，
+一般判別式での正則性には上の一般点のDVRを用いる。
+$X\to\operatorname{Spec}S_0$ は相異なる点の相対blow-upであり，
+特殊ファイバーは上の弱del Pezzo，generic fibreは滑らかなdel Pezzoである。
+
+\subsection{弱ファイバーでの有限代数と軌道の自由性}
+
+\begin{lemma}[弱del Pezzo上の有限軌道格子]
+\label{lem:ku-weak-orbit-lattice}
+上の点配置 $p_i(q)$ に対して
+\[
+ L_p=\ker\left(S_0\otimes\operatorname{Sym}^3V^*
+                  \longrightarrow\bigoplus_{i=1}^rS_0\right)
+\]
+は階数 $d+1$ の自由加群である。
+任意の $Q\in L_p$ と $R=S_0[h]/(h^3)$ について
+\[
+ \mu=C+\frac h6\operatorname{Hess}(Q)
+\]
+からAKO有限代数 $A=A_{\mu,p}$ を作ることができる。
+$\Theta_A=\operatorname{RHom}_{A^e}(A,A^e)$，$\mathcal T=\Theta_A[2]$ と置けば，
+各 $m\ge0$ の有限perfect複体 $e_0\mathcal T^{\otimes_A m}e_0$ は
+次数零だけにcohomologyを持ち，その階数は $1+dm(m+1)/2$ である。
+したがって，関係次数 $e=6$ または $4$ までの全乗法は $q$ に極を持たない格子上で定まる。
+\end{lemma}
+
+\begin{proof}
+\cite[Theorem~2.5]{AKO2006} のfull strong exceptional collectionは
+\emph{任意の相異なる点}のblow-upに対する定理であり，三点共線を除外しない。
+従って $(\OO,\pi^*T_{\PP^2}(-1),\pi^*\OO(1),\OO_{E_i})$ は
+特殊弱ファイバーでもtilting生成対象となる。
+相対blow-up上の同じ対象のHomと積は，既存の交代積と評価tailであり，
+相対cohomologyと基底変更から $A_{C,p}$ を得る。
+
+弱del Pezzoでは全 $m\ge0$ について
+\[
+ H^{>0}(X_0,-mK_{X_0})=0,\qquad
+ h^0(X_0,-mK_{X_0})=1+\frac d2m(m+1)
+\]
+が成り立つ\cite[Lemma~8.3.1 and (8.13)]{DolgachevCAGOnline}。
+特に三次式の評価は全射であり，その核 $L_p$ は自由である。
+各 $p_i(q)$ はprimitiveなベクトルで，$C(p_i)$ の二次小行列式の一つは単元である。
+一方，$Q(p_i)=0$ と $h^3=0$ から $\det\mu(p_i)=0$ である。
+従って既存のSchur補元とtailの構成は $R$ 上でも成立する。
+その有限自由代数は，有向bar解消，または
+命題\ref{prop:ku-orbit-koszul}の相対分裂する解消によりsmooth properである。
+この完全性は点の共線性に依存しない。
+
+相対逆Serreの評価・余評価を有限射影解消で構成し，
+特殊ファイバーでの同値とperfectなconeへのderived Nakayamaを用いると，
+$\mathcal T$ は $S^{-1}[2]$ を表示する。
+各tensor powerの $e_0$-cornerは $R$ 上perfectであり，
+$(q,h)=0$ への還元は
+\[
+ \operatorname{RHom}_{X_0}(\OO_{X_0},\OO_{X_0}(-mK_{X_0}))
+\]
+に等しい。
+直前の消滅により，この還元は次数零の所定次元のベクトル空間である。
+局所環上の有界自由複体の単元成分を縮約する，あるいはperfect複体の
+Tor振幅判定を使うと，元のcornerも同じ階数の自由加群を次数零に置いたものとなる。
+ここでは $R$ の正則性も，$A$ の絶対大域次元の一様上界も仮定しない。
+tensor連結による既存のorbit積はこの自由格子を保つ。
+\end{proof}
+
+\subsection{古典正規化，方向の格子，Jacobian像の飽和性}
+
+古典的な反標準環 $B/hB$ の生成元を $S_0$ 上で選ぶ。
+弱特殊ファイバーの上記生成重みと唯一の関係から，低次数の商の基底を持ち上げればよい。
+$z^2$ の係数は単元であり，次数1では $y^3$ の係数も単元である。
+線型 $z$ 項を平方完成で除き，次数1ではさらに $y^2$ 項をdepressionで除く。
+単元の平方根・三乗根は必要な有限剰余体拡大後のHenselian環で選べる。
+従って，$q$ を反転せずに
+\[
+ F(q)=z^2/2+f(q),\qquad
+ f=y^3/3+A(x,u)y+B(x,u)\quad(d=1)
+\]
+という既定の古典正規形を取れる。
+次数2では $f$ は三変数四次式である。
+
+この古典生成元を $B$ へ任意に持ち上げる。
+重み $e$ の完全対称化行列で $z^2$ 列を除くと，
+特殊ファイバーで可逆な正方行列となるため，$R$ 上でも可逆である。
+従ってその核の $z^2$ 係数 $1/2$ の生成元は
+\[
+ \widetilde F_h=F(q)+hf_1(q)+h^2f_2(q)
+\]
+と $q$ に極なしで求まる。
+generic $q$ 上では既存のAbel Artin普遍性が適用できるので，
+この有限代数はKu固定の実際のAbel変形を表示する。
+命題\ref{prop:ku-shadow-classical-normalization-suffices}を
+$\operatorname{Frac}(S_0)[h]/(h^3)$ 上で用いると，
+$\widetilde F_h$ は実際のshadowと同じ二次可換変形類を与える。
+generic fibreで比較する非可換正規形の生成元が $q$ に正則に取れることは，
+この推論の仮定ではない。
+
+このgeneric fibreの同定は，複素点に関する既存の復元定理を
+任意の拡大体へ無断で拡張することなく得られる。
+実際，ここまでに必要なのは $m\le e$ の有限個の行列，単元小行列式の反転，
+および単元の平方根・三乗根だけである。
+従って配置因子の一般点の有限型近傍と必要な有限\'{e}tale拡大上へ全構成を広げられる。
+その滑らかなdel Pezzoに対応する稠密な複素閉点で，既存のAbel Artin普遍性と
+二次対称化の命題を適用する。
+得られた式と既存の $\delta_2$ はともに滑らかなlocus上の代数的二次テンソルなので，
+閉点での一致はgeneric fibreでの一致を与える。
+同じ議論で以下の $[f_1]=0$ もgeneric fibre上で成立する。
+全ての $m$ を同時に自由化する一つの有限型開集合を要求してはいない。
+
+Poisson方向の格子もこの比較と両立する。
+反標準収縮 $X_0\to Y_0$ はcrepantであり，族でも
+\[
+ L_p=H^0(X,-K_{X/S_0})
+     =H^0(Y,\OO_Y(1))
+\]
+である。右の $\OO_Y(1)$ は本件の曲面の反標準重みを指す。
+左の同定は三次曲線の固有変換，右の同定は相対反標準環そのものであり，
+$q$ による非単元の尺度を含まない。
+命題\ref{prop:ku-gluing-poisson-six}の射影chart上の恒等式は，
+この同じ $Q$ に対して $\mu=C+(h/6)\operatorname{Hess}(Q)$ の一次方向が
+$Q$ となることを与える。
+blow-downの体積形式と反標準座標の相対adjunctionによる尺度は，
+特殊ファイバーでも非消滅な線束の同型として選ぶので単元である。
+特にgeneric fibreだけの同定に $q^a$ を掛ける余地はない。
+より具体的には，次数1の正規形座標 $(u,x,y,z)$ では
+\[
+ D=D_u\partial_u+D_x\partial_x
+ \longmapsto uD_x-xD_u\in H^0(Y,\OO_Y(1)),
+\]
+次数2の座標 $(x_0,x_1,x_2,z)$ では
+\[
+ P\longmapsto x_0p_{12}-x_1p_{02}+x_2p_{01}
+       \in H^0(Y,\OO_Y(1))
+\]
+が方向の同定である。符号は体積規約に合わせて一度固定する。
+例えば前者は $u\ne0$ のchart上の $s=x/u,t=y/u^2$ について
+$\{s,t\}=(D_x-sD_u)z/u^3$ を計算し，残差二形式と比較すればよい。
+後者も $x_0\ne0$ のchartで同様に得る。
+これらは $S_0$ 上の線型同型であり，境界の一様化子を割らない。
+二次元では全ての二重ベクトルが積分可能であり，$L_p$ の全方向を使える。
+
+\begin{theorem}[実際の曲面二次差の多項式延長]
+\label{thm:ku-shadow-polynomial-extension}
+次数 $d=1,2$ の曲面の実際の二次差 $\delta_2$ は，
+全正規形係数空間の普遍Jacobian加群へ一意に多項式延長する。
+従って次数2では全滑らかな曲面と全方向について
+\[
+ \delta_{2,X}(P,P)
+   =\frac18[\mathbf q^{\mathsf T}\operatorname{adj}(\operatorname{Hess}f)\mathbf q],
+ \qquad \mathbf q=(p_{12},-p_{02},p_{01})^{\mathsf T}
+\]
+となる。次数1では，曲面・方向に依存しない一つの定数 $s\in\C$ により
+\[
+ \delta_{2,X}(D,D)=\mathcal H_1(D)+s\mathcal R_1(D)
+\]
+となる。
+\end{theorem}
+
+\begin{proof}
+両次数の一般節点判定により，曲面判別式の一般点のDVRだけを調べればよい。
+補題\ref{lem:ku-distinct-nodal-configurations}の支配DVR $S_0$ 上へ移り，
+前の構成を行う。
+普遍Jacobian加群は一般節点で局所自由である。
+次数1では表示行列のrank-drop locusの余次元が8，
+次数2では少なくとも6であり，判別式の一般点を含まないためである。
+従ってその $S_0$ への引戻し $M$ も自由となる。
+
+重み $e$ の式全体を $P_e$，同じ重みを保つ多項式導分の加群を $\mathcal V$ とする。
+\[
+ M=\operatorname{coker}(\mathcal V\xrightarrow{v\mapsto vF}P_e)
+\]
+であり，方程式のスカラー倍もEuler導分によってこの像に含まれる。
+この記述は，次数1なら $z$ と $y^2$ を消去した既存の12行4列表現に等しい。
+$M$ が無捩れなので，$\operatorname{im}(v\mapsto vF)$ は $P_e$ 内で飽和している。
+
+generic fibreで $\rho$ はKu固定により一定であり，shadowとの差は一次で零である。
+従って $f_1=vF$ が $\operatorname{Frac}(S_0)$ 上で成り立つ。
+$f_1\in P_e$ と飽和性から，この等式を満たす $v$ を $S_0$ 上で選べる。
+よって
+\[
+ \left[-f_2+\frac12v(f_1)\right]\in M
+\]
+は $q$ に正則であり，generic fibreでは実際の $\delta_2(Q,Q)$ に等しい。
+$L_p$ の基底 $Q_i$ と $Q_i+Q_j$ に同じ構成を適用し，標数零でpolarizationすると，
+二次テンソルの全成分が正則である。
+
+もとの判別式DVRの自由なJacobian格子とPoisson格子を基底表示すると，
+上の格子はその引戻しと単元行列によって同定される。
+支配DVRへの基底変更は各成分の付値を正の分岐指数倍するので，
+引戻し後に極がなければ元の成分にも極はない。
+両次数の反射性と高さ1交叉表示により，全係数への一意な延長が従う。
+最後の二式は既存の多項式共変式の分類と巡回較正による。
+\end{proof}
+
+\begin{remark}[根格子障害との両立]
+この証明が $q$ 上で構成したのは，有限代数の軌道環から得るshadowの
+特異反標準模型の変形である。そのshadowをさらに同時解消することは要求していない。
+従って $t=q^2$ と $t_h=q^2+h^2c$ に関する
+注意\ref{rem:ku-nodal-root-lattice-obstruction}の障害と矛盾しない。
+弱特殊ファイバーのAbel heartや，そこでのKuの古典復元定理も使用していない。
+
+\end{remark}
+
+\subsection{全曲面でのHessian公式と同時固定交わり}
+
+\begin{theorem}[両次数の曲面に対する全係数二次差]
+\label{thm:ku-surface-hessian-formula}
+$X$ を滑らかな複素次数1または2のdel Pezzo曲面とする。
+古典companionと対称化shadowの二次差は，次の式で与えられる。
+\begin{enumerate}
+\item 次数1の正規形
+ $F=z^2/2+y^3/3+A(x,u)y+B(x,u)$ と定数係数導分 $D$ に対して
+ \begin{equation}\label{eq:ku-d1-actual-global-hessian}
+ \delta_{2,X}(D,D)
+   =\mathcal H_1(D)
+   =\frac18\bigl[2yD^2B-2A D^2A-(DA)^2\bigr].
+ \end{equation}
+ 特に，多項式共変式の分類に現れる定数 $s$ は零である。
+\item 次数2の正規形 $F=z^2/2+f(x_0,x_1,x_2)$ と
+ $P=\sum_{i<j}p_{ij}\partial_{x_i}\wedge\partial_{x_j}$ に対し，
+ $q=(p_{12},-p_{02},p_{01})^{\mathsf T}$ と置くと
+ \begin{equation}\label{eq:ku-d2-actual-global-hessian}
+ \delta_{2,X}(P,P)
+   =\frac18\bigl[q^{\mathsf T}\operatorname{adj}(\operatorname{Hess}f)q\bigr].
+ \end{equation}
+\end{enumerate}
+角括弧は関係次数のJacobian商における類である。
+polarizationにより混合二次差も定まる。
+この定理は曲面の全係数・全Poisson方向に対する主張であり，
+高次元の一般係数公式を含まない。
+\end{theorem}
+\begin{proof}
+定理\ref{thm:ku-shadow-polynomial-extension}により両次数で多項式延長が存在する。
+次数2は既存の一意性と巡回較正で決まる。
+次数1は命題\ref{prop:ku-d1-polynomial-classification}により
+$\mathcal H_1+s\mathcal R_1$ となり，
+命題\ref{prop:ku-orbit-rational-hessian-calibration}の有理数上の一例で
+$\delta_2=\mathcal H_1$，$\mathcal R_1\ne0$ である。
+従って系\ref{cor:ku-degree-one-extension-forces-hessian}から $s=0$ を得る。
+次数1の表示は $y^2=-A$ により活性Hessian行列式を簡約した式である。
+\end{proof}
+
+\begin{corollary}[一般曲面の同時固定環と長さ]
+\label{cor:ku-generic-surface-square-zero-intersection}
+各次数の古典モジュライのある稠密開部分で，Kuとshadowを同時に固定する
+標識付き形式変形の局所環は
+\[
+ \C[[\xi_1,\ldots,\xi_{d+1}]]/
+       (\xi_1,\ldots,\xi_{d+1})^2
+\]
+である。従って一般長さは次数1で3，次数2で4となる。
+Fermat曲面の長さ4，8とは異なる。
+\end{corollary}
+\begin{proof}
+次数1は命題\ref{prop:ku-d1-candidate-generic-rank}，次数2は
+命題\ref{prop:ku-hessian-klein-rank}と前定理により，
+二次差の一般階数はそれぞれ3，6となる。
+これはPoisson空間の対称二乗の次元に等しい。
+
+Ku固定形式ファイバーの環を $A=\C[[\xi_1,\ldots,\xi_{d+1}]]$，
+その極大イデアルを $\mathfrak m$ とする。
+shadowも固定するイデアル $I$ は $\mathfrak m^2$ に含まれ，
+上の全階数性により $I+\mathfrak m^3=\mathfrak m^2$ である。
+有限生成 $A$-加群 $\mathfrak m^2/I$ にNakayamaの補題を適用すると
+$I=\mathfrak m^2$ を得る。この議論には高次項の偶性も不要である。
+Fermatの長さは系\ref{cor:ku-fermat-intersection-algebra}による。
+\end{proof}
+
+\begin{corollary}[実際の二次差が消える滑らかな次数1の例]
+\label{cor:ku-actual-degree-one-null-direction}
+\[
+ A=x^3u-21u^4,\qquad
+ B=x^6/60-7x^3u^3+42u^6
+\]
+の滑らかな次数1曲面には，$D=\partial_x\ne0$ に対し
+$\delta_{2,X}(D,D)=0$ となる実際のPoisson方向が存在する。
+従って，全非零方向で二次差が非零となる古典開集合は全古典モジュライではない。
+\end{corollary}
+\begin{proof}
+系\ref{cor:ku-d1-short-hessian-null}の平滑性とJacobian恒等式に，
+定理\ref{thm:ku-surface-hessian-formula}を適用する。
+\end{proof}
+
+この二次消滅だけでは，Kuとshadowを全高次で同時に固定する
+非定数の形式曲線は得られない。
+命題\ref{prop:surface-ku-parity}の偶性に適合するshadow固定ファイバーのPoisson座標で
+$p=h\pi$ としたとき，次に調べる項は四次である。
+一般の高次補正 $p=h\pi+h^2\pi_2+\cdots$ では混合二次項から三次項も生じ得るので，
+その補正問題と固定直線上の四次項を区別する。
+これらの高次障害と，特殊係数での同時固定環の長さは残る問題である。

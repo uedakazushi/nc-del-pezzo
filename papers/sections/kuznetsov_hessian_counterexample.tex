@@ -1,12 +1,13 @@
 % !TeX root = ../nc-del-pezzo.tex
-\section{次数1の全係数Hessian候補と特殊族からの決定の限界}
+\section{次数1の二次共変式と特殊族からの決定の限界}
 \label{sec:kuznetsov-hessian-counterexample}
 
-本節では，全係数に対する二次差の候補を実際のカテゴリー的二次差から区別する。
-巡回族のHessian公式は，自然な全係数多項式へ拡張できる。
-しかし，その候補には滑らかな曲面上で零となる非零方向が存在し，
-さらに全ての既知の巡回族計算を保つ別の多項式項も存在する。
-従って，一般公式の確定には新しいカテゴリー的な計算が必要である。
+本節では，全係数に対する自然な二次共変式を分類する。
+巡回族のHessian公式は全係数多項式へ拡張できるが，
+全ての巡回族計算を保つ別の多項式項も存在する。
+定理\ref{thm:ku-shadow-polynomial-extension}の境界延長と有理較正を用いる
+定理\ref{thm:ku-surface-hessian-formula}が，実際の二次差をHessian共変式へ確定する。
+本節で構成する滑らかな零方向は，その実際の二次差にも適用される。
 
 \subsection{全係数に対する自然な二次共変式}
 
@@ -78,7 +79,7 @@ $D^2B=30\beta x^4$ を代入すればよい。
 
 \subsection{滑らかな曲面上での非零方向の消滅}
 
-\begin{proposition}[Hessian候補の零方向を持つ滑らかな曲面]
+\begin{proposition}[Hessian共変式の零方向を持つ滑らかな曲面]
 \label{prop:ku-d1-hessian-null-direction}
 式\eqref{eq:ku-d1-full-hessian-model}において
 \begin{equation}\label{eq:ku-d1-hessian-null-example}
@@ -107,7 +108,7 @@ $V=x\partial_x-5u\partial_u$ と置く。
  =V(f)+2A_{xx}f_y
  =xf_x-5uf_u+2A_{xx}f_y
 \end{equation}
-である。これはJacobianイデアルの元なので，候補の消滅が従う。
+である。これはJacobianイデアルの元なので，共変式の消滅が従う。
 
 滑らかさも厳密に確認する。
 $u=1$ で $\Delta(x)=4A(x,1)^3+9B(x,1)^2$ と置くと，
@@ -152,16 +153,16 @@ $f=f_y=f_x=0$ となる。
 重み付き随伴公式から $-K_X=\OO_X(1)$，$K_X^2=1$ を得る。
 \end{proof}
 
-\begin{remark}[候補の反例と実際の二次差]
+\begin{remark}[実際の二次差の零方向]
 \label{rem:ku-d1-hessian-null-scope}
-命題\ref{prop:ku-d1-hessian-null-direction}は
-全係数Hessian候補に関する証明済みの反例である。
-この曲面で実際の $\delta_{2,X}(D,D)$ が零になることや，
-Hessian候補が実際の二次差と一致しないことは，まだ結論しない。
-また，系\ref{cor:ku-generic-all-directions-quadratic}の
-稠密開上の全非零方向での非消滅とは矛盾しない。
-一般公式がHessian候補に一致する場合には，その稠密開から除くべき
-滑らかな特殊点が実際に存在することになる。
+命題\ref{prop:ku-d1-hessian-null-direction}と
+定理\ref{thm:ku-surface-hessian-formula}により，この滑らかな曲面では
+実際に $\delta_{2,X}(D,D)=0$ となる非零方向が存在する。
+系\ref{cor:ku-actual-degree-one-null-direction}は，さらに短い方程式を持つ例を与える。
+これらは系\ref{cor:ku-generic-all-directions-quadratic}の
+稠密開上の全非零方向での非消滅と両立し，その開集合から除くべき
+滑らかな特殊点を具体化する。
+二次零方向だけから，全高次でKuとshadowを同時に固定する形式曲線の存在は従わない。
 \end{remark}
 
 \subsection{巡回族では検出できない多項式項}
@@ -291,7 +292,9 @@ $G$-共変な $\mathscr J_6$ 値の式の空間は三次元であり，
 特に，実際の $\delta_2$ がこの普遍Jacobian加群へ共変多項式として
 延長するという\emph{追加仮定}の下では，その全係数公式は
 式\eqref{eq:ku-d1-conditional-general-form}の一つに限られる。
-この延長の存在と定数 $s$ の値は，いずれも本命題では証明していない。
+本命題は延長を仮定した分類である。
+延長の存在は定理\ref{thm:ku-shadow-polynomial-extension}，
+定数 $s=0$ の決定は定理\ref{thm:ku-surface-hessian-formula}で別に証明する。
 \end{proposition}
 \begin{proof}
 $y^2=-A$ により，共変式は
@@ -355,5 +358,6 @@ $q=-1/4+4s,r=-1/8-3s$ であり，
 以上の多項式恒等式，判別式，有限体B\'ezout証明書，小行列式は
 \path{computations/verify_degree_one_hessian_counterexample.py}
 で有理数・整数の厳密演算により再現できる。
-この計算は候補の性質を検証するものであり，
-非可換Hochschild--Serre乗法や実際の $\delta_2$ の一般公式を検証したものではない。
+このcheckerは共変式の恒等式と零方向を検証する。
+実際の二次差との同定には，定理\ref{thm:ku-shadow-polynomial-extension}と
+命題\ref{prop:ku-orbit-rational-hessian-calibration}の有限模型の有理較正を用いる。

@@ -5,7 +5,9 @@
 次数1でも，全係数の多項式延長は一つの離散付値だけで判定できる。
 ただし，反標準楕円pencilの判別式をもう一度判別した式を，
 曲面自身の判別式と同一視してはいけない。
-以下は境界格子と検査族の確定であり，実際の二次差の極消滅を示すものではない。
+以下で確定する境界格子と検査族を用い，
+定理\ref{thm:ku-shadow-polynomial-extension}で実際の二次差の極消滅を証明する。
+有理較正を合わせた全係数公式は定理\ref{thm:ku-surface-hessian-formula}で与える。
 
 $W=\Sym^4\C^2{}^*\oplus\Sym^6\C^2{}^*$，$R=\C[W]$ と置き，
 普遍係数を $A,B$ とする。普遍Jacobian加群は
@@ -235,14 +237,16 @@ Jacobian加群から局所平滑化空間 $T^1_p\simeq\C$ への写像を与え�
 \[
  s=\frac{1/2-c_0}{8}
 \]
-である。これは $c_0$ を計算したという主張ではなく，残る係数決定を
-一つの局所 $A_1$ 平滑化成分へ限定する。
+である。この式は多項式共変式の係数と，局所 $A_1$ 平滑化成分での値の関係を与える。
 \end{corollary}
 \begin{proof}
 節点では全偏導関数が零なので，評価はJacobian商を通る。
 $A(p)=-1,A_x(p)=0,A_{xx}(p)=2,B_{xx}(p)=0,y(p)=1$ を
 既存の二式へ代入すればよい。
 \end{proof}
+
+定理\ref{thm:ku-surface-hessian-formula}により実際の二次差では $s=0$ であるから，
+この節点における延長の評価は $c_0=1/2$ となる。
 
 \begin{remark}[同時解消の格子と曲面の格子は異なる]
 \label{rem:ku-nodal-root-lattice-obstruction}
@@ -261,10 +265,10 @@ $q^2\mid c(q)$ である。
 $(\mathcal H_1+s\mathcal R_1)(\partial_x)=1/2$ である。
 実際 $A_{xx}=A_x=0,B_{xx}=2$ であり，
 $D_E=3x^2(x^4+1)(3x^6+3x^2+4)$ の重根は $x=0$ だけである。
-従って候補の曲面格子での正則性を，root座標の正則性で置き換えることはできない。
-この注意は実際の二次差に極があると主張するものではない。
-AKOの点配置から弱del Pezzoを経由する方法では，
-解消の変形格子と特異反標準模型の変形格子の比較が別途必要である。
+従って共変式の曲面格子での正則性を，root座標の正則性で置き換えることはできない。
+定理\ref{thm:ku-shadow-polynomial-extension}は，AKOの点配置から弱del Pezzoを経由し，
+有限軌道格子と特異反標準模型のJacobian格子を比較して正則性を証明する。
+そこで得られるshadowの同時解消は要求しないため，このroot座標の障害と両立する。
 局所同時解消の二重被覆については，\cite[pp.~44--47, Theorem~1.3 and Section~1.4]{Wahl1979Simultaneous}を参照。
 \end{remark}
 

@@ -1,6 +1,6 @@
 # 文献・依存関係・新規性の範囲
 
-2026-11-30（JST） / v0.28。完全な書誌は [references.bib](../references.bib)。以下は使用する一次資料の具体的な箇所、現行論文での適用とその限界を示す。外部論文のPDFは収録しない。
+2026-11-30（JST） / v0.29。完全な書誌は [references.bib](../references.bib)。以下は使用する一次資料の具体的な箇所、現行論文での適用とその限界を示す。外部論文のPDFは収録しない。
 
 ## 1. 他研究からの数学的入力
 
@@ -187,6 +187,14 @@ Devriendt–Friedman–Reinke–Sturmfels, *The two lives of the Grassmannian*, 
 `kuznetsov_shadow_extraction.tex` の一般r+2精度補題は、Jordan積の結合子が二重交換子となる恒等式から証明する。四次核の回収には生成元を二次まで非可換正規化すれば足り、可換方程式の逐次exp補正を含めて `−Λ(G₄)` を抽出する。同じ二次テンソル・偶性・μ3・滑らかなretractionを持つ長さ5/8/無限長の形式模型があるため、これらの構造だけで実四次値は決まらない。短い例の非消滅は `kuznetsov_short_fourth.tex` の実orbit計算と標数0への持上げによる独立の入力である。
 
 `kuznetsov_null_incidence.tex` の節点は、全係数の二次零条件・線型syzygy・明示群sliceの有理数計算から得る。形式Morse補題と非分裂節点の二次形式による分類は既知であり、[Stacks Tag 0C46](https://stacks.math.columbia.edu/tag/0C46), Lemma 53.19.3とRemark 53.19.8を2026-11-30に一次本文で確認した。本稿の具体的内容は二次形式S²+222T²、分裂体Q(√−222)、残余μ₆作用、二代数分枝の明示式である。相対四次切断は本稿の有限型étale companionと有限jetから構成し、rank 2零incidenceの非零開上で長さ5を族にする。有限型chart上の局所構成を未証明の大域stack降下へ読み替えない。この特定incidence・相対固定環の包括的な新規性調査は未完了である。
+
+### 二次零incidenceの大域整性に用いる既知の原理
+
+係数incidenceの具体的resultant、絶対既約な主曲線、補集合11軌道、trace零の5軌道と一般長さ5への帰結は本稿の `kuznetsov_null_global.tex` に証明を置く。包括的な優先権・既存の曲線分類との同一性は未確認である。syzygyの常微分方程式形を既知の可積分系と同一視する根拠は得ていない。
+
+一般の可換環論は [Stacks Tag 00SC, Lemma 10.135.4](https://stacks.math.columbia.edu/tag/00SC)（余次元個の生成元による局所完全交叉判定）、[00SB, Lemma 10.135.3](https://stacks.math.columbia.edu/tag/00SB)（局所完全交叉⇒Cohen–Macaulay）、[031R, Lemma 10.157.3](https://stacks.math.columbia.edu/tag/031R)（R₀とS₁による被約性）を一次資料で確認した。適用は滑らかな係数開内の有限型QQ代数と、その代数閉体への基底変更である。
+
+有限体の既約性証明書はFrobenius剰余とBézout恒等式からなる。`x^(q^n)−x` の因子次数による判定は本文にも短い証明を置き、[FLINT公式文書のRabin判定](https://flintlib.org/doc/algorithms/polynomials/irreducibility.html)と照合した。これは一般アルゴリズムであり、本稿固有なのは法71の具体的多項式と、互いに素な部分次数17・10を使う絶対既約性への帰結である。
 
 ### 整な種数1曲線のAbel対応と点模型
 

@@ -1,0 +1,538 @@
+% !TeX root = ../nc-del-pezzo.tex
+\section{二次零incidenceの大域整性と一般の長さ五}
+\label{sec:ku-null-global}
+
+前節の局所節点を含む全二次零incidenceの大域構造を決定する。
+記号 $\mathcal N,H,K$ と係数式は前節のものを用いる。
+主sliceの絶対既約性とその補集合の十一軌道を証明し，
+全体の幾何的整性と一般の標識付き同時固定環の長さ五を導く。
+既約性の一般原理と有限体の判定法は既知のものである。
+本節の具体的曲線・分類と既存文献との包括的な優先権比較は未了である。
+
+\subsection{二次零sliceの大域既約性}
+\label{subsec:ku-null-global-irreducibility}
+
+$r=1,s=0$ とし，$a_3=c$ をまだ一に固定しない。
+$v=a_4$ と置くと，残る係数は次の再帰式で与えられる：
+\begin{equation}\label{eq:ku-null-weighted-elimination}
+\begin{aligned}
+ a_2&=-8p^2v-\tfrac72pc-2qv-800v^2,\\
+ b_6&=(c+4vp)/60,\qquad b_5=(2a_2+3pc+4vq)/40,\\
+ a_1&=-240cv-\tfrac23a_2p-cq-20pb_5-24qb_6,\\
+ b_4&=(3a_1+2a_2p+3cq)/24,\\
+ a_0&=-21c^2-44a_2v-(a_1p+2a_2q)/4-4pb_4-5qb_5,\\
+ b_3&=(4a_0+a_1p+2a_2q)/12,\qquad b_2=a_1q/4,\\
+ b_1&=-(24a_0v+18a_1c+8a_2^2+2pb_2+3qb_3)/5,\\
+ b_0&=-(12a_0c+8a_1a_2+pb_1+2qb_2)/6.
+\end{aligned}
+\end{equation}
+このとき残る二式を
+\[
+ E=32a_1v+28a_2c+4b_2+3pb_3+4qb_4,\qquad
+ G=4a_0a_2+a_1^2+qb_1
+\]
+とする。$p,q,v,c$ の重みはそれぞれ $1,2,2,3$ であり，
+$E,G$ は重み $7,10$ の斉次式である。
+$c=1$ とすれば前節のsliceを回収する。
+
+\begin{lemma}[resultantの二因子]
+\label{lem:ku-null-global-resultant}
+$C=(c+4pv)^2+1600v^3$ と置く。
+整数係数の重み二十三の斉次多項式 $P(p,v,c)$ があり，
+\begin{equation}\label{eq:ku-null-global-resultant}
+ \operatorname{Res}_q(E,G)=-\frac7{60750}C P
+\end{equation}
+となる。$P$ は四十七個の非零単項式を持つ。
+$P_0(p,v)=P(p,v,1)$ と書くと
+\[
+ \deg_pP_0=17,\qquad\deg_vP_0=10,
+\]
+\[
+ [v^{10}]P_0=16097303416799232000p^3,
+ \qquad [v^7]P_0(0,v)=469779915063951360.
+\]
+$C=0$ を満たすincidenceの点では，対応する反標準超曲面は特異である。
+\end{lemma}
+\begin{proof}
+式\eqref{eq:ku-null-weighted-elimination}を代入して
+$q$ の二次式 $E$ と三次式 $G$ のSylvester行列式を計算すれば，
+式\eqref{eq:ku-null-global-resultant}と次数・係数を得る。
+この等式は $P$ の定義をも与え，巨大な展開表を入力として別途必要としない。
+全十二個の元の係数式への代入とresultantの等式は
+\texttt{verify\_kuznetsov\_null\_global.py} が有理数上で再生成する。
+
+特異性を示すには $u=0,x=1$ とする。
+$C=0$ は三次式 $y^3/3+vy+b_6$ の重根条件である。
+重根を $y_0$ とすると
+\[
+ v=-y_0^2,\qquad b_6=2y_0^3/3,
+ \qquad c+4pv=40y_0^3.
+\]
+最高係数のincidence方程式は
+$b_5=-6pb_6-40v^2$ を与えるので，
+\[
+ F_u(1,0,y_0,0)=cy_0+b_5
+   =y_0(c+4pv-40y_0^3)=0.
+\]
+$F_y=F_z=F=0$ は重根条件から従い，$F_x=0$ は重み付きEuler等式から従う。
+従ってこの点は特異である。
+\end{proof}
+
+\begin{lemma}[主因子の絶対既約性]
+\label{lem:ku-null-main-factor-absolutely-irreducible}
+$P_0(p,v)$ は $\mathbb Q$ 上絶対既約である。
+\end{lemma}
+\begin{proof}
+$v$ の最高係数が定数倍の $p^3$ であり，$v^7$ の係数は $p=0$ で非零なので，
+$P_0$ の $\mathbb Q[p]$ 上のcontentは一である。
+$p=1$ への特殊化は $v$ の次数十を保つ。
+もし $P_0$ が二つの非定数因子へ分かれれば，content一より両因子の $v$ 次数は正である。
+両者の最高係数の積は定数倍の $p^3$ なので，どちらも $p=1$ で消えない。
+従って $P_0(1,v)$ の既約性を示せば十分である。
+
+法七十一で $P_0(1,v)$ をmonic化すると
+\begin{equation}\label{eq:ku-null-prime-seventy-one-certificate}
+\begin{aligned}
+ f(v)={}&v^{10}-14v^9-32v^8+15v^7+21v^6-32v^5\\
+        &\hspace{20mm}+26v^3-16v^2-31v+26
+       \quad\in\mathbb F_{71}[v]
+\end{aligned}
+\end{equation}
+となる。次の有限な多項式剰余と最大公約数の等式が成立する：
+\[
+ v^{71^{10}}\equiv v\pmod f,\qquad
+ \gcd(f,v^{71^5}-v)=\gcd(f,v^{71^2}-v)=1.
+\]
+検算コードは反復二乗とEuclid互除法でこれらを計算し，二つのBezout恒等式も確認する。
+$x^{71^n}-x$ の既約因子は，次数が $n$ を割るmonic既約多項式全体であり，重複しない。
+従って最初の等式により $f$ は平方因子を持たず，因子の次数は十を割る。
+真の約数 $1,2,5$ は後の二つの最大公約数で排除されるので，$f$ は既約である。
+Gaussの補題と上の特殊化から $P_0$ は $\mathbb Q[p,v]$ で既約となる。
+
+絶対既約性には二変数の次数を使う。
+$\overline{\mathbb Q}$ 上での既約因子はGalois群で推移的に置換されるので，
+その個数を $m$ とすると，各因子の $p$ 次数は同じで，各因子の $v$ 次数も同じである。
+従って $m$ は $17$ と $10$ の両方を割り，$m=1$ となる。
+\end{proof}
+
+\begin{theorem}[滑らかな曲面の二次零sliceは一つの幾何的成分]
+\label{thm:ku-null-slice-geometrically-integral}
+$c=1$ としたアフィンsliceで
+\[
+ Z=V(E,G)\cap D(C)\subset\mathbb A^3_{p,q,v},\qquad
+ Y=V(P_0)\cap D(C)\subset\mathbb A^2_{p,v}
+\]
+と置く。射影 $Z\to Y$ は有限かつ双有理であり，$Z$ は幾何学的に整である。
+対応する曲面が滑らかとなる部分は $Z$ の非空開集合であり，これも幾何学的に整である。
+特に短い例における二つの複素形式分枝は，同じ大域幾何成分上の二分枝である。
+\end{theorem}
+\begin{proof}
+まず滑らかな曲面の開条件を課す前の $Z$ について有限性を示す。
+$q$ の最高係数は
+\[
+ [q^2]E=-\tfrac8{15}(3c+2pv),\qquad
+ [q^3]G=-\tfrac8{15}v(p^2+144v).
+\]
+$e=3c+2pv$ と書けば
+\[
+ 9C=e(e+20pv)+100v^2(p^2+144v).
+\]
+従って $C$ が可逆な部分では，二つの最高係数の少なくとも一方が可逆な開集合で覆える。
+そこで $q$ はmonicな方程式を満たすので，射影は有限である。
+resultantは係数環上で $E,G$ の生成するイデアルに属する。
+式\eqref{eq:ku-null-global-resultant}と $C$ の可逆性から
+$P_0\in(E,G)$ が従い，射影はスキームとして $Y$ を経由する。
+
+$q$ に関するsubresultant列の次数は $3,2,1,0$ であり，
+一次の元を $Lq+M$ と書くと $L\ne0$，$L,M$ の重みは $14,16$ である。
+直接計算で $\deg_p L(p,v,1)=8<17=\deg_pP_0$ なので，
+$c=1$ 後にも $L$ は $P_0$ 上恒等的に零ではない。
+$E,G$ の $q$ の最高係数も $p$ 次数が十七未満の非零式であり，
+$Y$ の関数体上でそれぞれ二次，三次の次数を保つ。
+resultantが零で一次subresultantが非零なので，この関数体上で最大公約数は一次で，
+\[
+                         q=-M/L
+\]
+となる。一般ファイバーはその関数体自身であり，射影は双有理で，一般点で被約である。
+
+$Z$ は三次元の滑らかな空間の二式で定義されるので，その各成分の次元は少なくとも一である。
+有限射の下で各成分の像も一次元であり，絶対既約な曲線 $Y$ 全体を支配する。
+一般ファイバーが一点なので，成分は一つだけである。
+従って二式は余次元二の完全交叉を定め，Cohen--Macaulay性から埋込み成分はない
+\cite[Tags~00SC, 00SB]{StacksProject}。
+一般点で被約であることと合わせて $Z$ は被約，従って整である
+\cite[Tag~031R]{StacksProject}。
+同じ議論は $\overline{\mathbb Q}$ 上でも成立する。
+
+滑らかな曲面の条件は開であり，既知の短い例を含むので非空である。
+最後に，前節で得た短い例の節点の二分枝は，
+この同じ整曲線の局所環の完備化に現れる分枝となる。
+\end{proof}
+
+\begin{corollary}[trace零の二軌道]
+\label{cor:ku-null-trace-zero-c-nonzero}
+$r=1,s=0,c\ne0$ の滑らかな二次零incidenceで $p=\operatorname{tr}V=0$ を課すと，
+残る重み付き乗法群作用の下で幾何学的軌道はちょうど二つである。
+一つは短い例の軌道であり，他方は
+\[
+ t=\frac{23}{29760},\qquad (p,q,v,c)=(0,188t,-t,t)
+\]
+を代表元に持つ。
+\end{corollary}
+\begin{proof}
+再帰式から直接
+\[
+ E|_{p=0}=-\frac85c(q+100v)(q+188v),
+\]
+\[
+ G|_{p=0,q=-100v}=56320v^2(c^2+1600v^3),\qquad
+ G|_{p=0,q=-188v}=\frac{39424}{5}v^2(23c^2+29760v^3)
+\]
+を得る。$C=0$ は特異曲面を与えるので除くと，
+$q=v=0$ の短い軌道と
+$q=-188v$, $23c^2+29760v^3=0$ の軌道が残る。
+後者で $v,c$ は非零であり，重み $2,3$ の作用はこの曲線上で推移的である。
+上の有理代表元について $u=1$ とした
+$\Delta(x)=4A(x,1)^3+9B(x,1)^2$ は次数十二で最高係数が非零，
+かつ $\gcd(\Delta,\Delta')=1$ であることを有理数上で検算した。
+従って対応する曲面は滑らかである。
+同じ検算コードは
+\[
+ P(0,v,c)=15785615425536c^3v^4(23c^2+29760v^3)
+\]
+も確認する。
+\end{proof}
+
+\begin{remark}[正規化の計算への帰着]
+$Z\to Y$ が有限双有理なので，両者の正規化は同じである。
+従って正規化と滑らかな射影モデルの幾何種数の計算を，
+resultantで定義した平面曲線 $P_0=0$ へ帰着できる。
+正規化の全体的な方程式，この幾何種数，および四次障害の零点は
+この定理だけからは決まらない。
+\end{remark}
+
+\subsection{座標sliceの補集合にある十一軌道}
+\label{subsec:ku-null-eleven-boundary-orbits}
+
+本小節では代数閉体 $k$ の標数を零とし，
+式\eqref{eq:ku-null-incidence-syzygy}を満たす滑らかな曲面だけを扱う。
+方向直線は $[D]=[\partial_x]$ に固定し，$H$ はその方向を保つ上三角座標群とする。
+$K=ra_3-4sa_4$ と置く。
+$rK\ne0$ という座標chartの補集合は空ではないが，有限個の軌道として決定できる。
+
+\begin{proposition}[$D$ がsyzygyの固有方向となる二軌道]
+\label{prop:ku-null-rzero-two-orbits}
+$r=0$ を満たす滑らかな二次零方向付き曲面は，ちょうど二つの $H$-軌道をなす。
+それぞれ $p=1,q=r=0,s=\lambda,a_3=1$ と規格化でき，
+$\lambda=-5,-9$ に対応する。
+$A$ の係数は次の通りである：
+\[
+\begin{array}{c|ccccc}
+\lambda&a_4&a_3&a_2&a_1&a_0\\\hline
+-5&0&1&-21/2&21&-14\\
+-9&-1/100&1&-1575/667&275625/215441&-826453125/3736177822
+\end{array}
+\]
+$B$ の係数は
+\begin{align*}
+ b_{i+2}&=\frac{i+(4-i)\lambda}{2(i+2)(i+1)}a_i\quad(0\le i\le4),\\
+ b_1&=-\frac{12a_0a_3+8a_1a_2}{1+5\lambda},\qquad
+ b_0=-\frac{4a_0a_2+a_1^2}{6\lambda}
+\end{align*}
+により一意に定まる。
+両点で二次差の階数は二であり，二次イデアルは $(ab,b^2)$ である。
+両点で全零incidenceは滑らかで，$r=0$ は横断的な因子となる。
+方向付き対の $H$ 内のstabilizerは，いずれもBertiniの $\mu_2$ である。
+\end{proposition}
+\begin{proof}
+最上端の二係数を比較すると
+\[
+ b_6=pa_4/15,\qquad a_4(p^2+100a_4)=0
+\]
+となる。まず $a_4=0$ とする。このとき $b_6=0$ であり，
+$[x:u:y:z]=[1:0:0:0]$ での滑らかさは $b_5\ne0$ を要求する。
+次の二係数は
+\[
+ (3p+s)a_3=40b_5,\qquad(5p+s)b_5=0
+\]
+なので，$s=-5p$ かつ $pa_3\ne0$ となる。
+
+$a_4\ne0$ の場合は $p\ne0$ であり，
+$a_4=-p^2/100,b_6=-p^3/1500$ となる。
+$u=0$ 上の三次式は $y=-p/10$ に二重根を持つ。
+この点で $F_x=F_y=F_z=0$ なので，滑らかさは
+\[
+ b_5-pa_3/10\ne0
+\]
+を要求する。
+$H_0=(s-p)a_3-p^2q/25$ と書くと，最初の式の $x^3u$ 係数から
+$40(b_5-pa_3/10)=H_0$ である。
+さらに二番目の式の $x^5u$ 係数は
+\[
+ (s+9p)H_0=0
+\]
+となるため，$s=-9p$ である。
+
+両場合とも $p\ne s$ なので，上三角のshearで $q=0$ とできる。
+その後の $a_3$ は非零であり，二つの対角変数により $p=a_3=1$ とできる。
+残る $a_2,a_1,a_0$ の係数方程式は順に線型で，その係数は
+\[
+\begin{array}{c|ccc}
+\lambda& a_2\text{ の係数}&a_1\text{ の係数}&a_0\text{ の係数}\\\hline
+-5&2&14&90\\
+-9&667/75&1292/25&7644/25
+\end{array}
+\]
+である。従って全て一意に解け，表示した二模型を得る。
+残余の座標変換は $\pm I$ だけである。
+
+これらの模型が実際に滑らかであることも確認する。
+$\Delta=4A^3+9B^2$ の $u=1$ chartでの次数はそれぞれ十と十一で，
+$\gcd(\Delta,\partial_x\Delta)=1$ および $\operatorname{Res}_x(A,B)\ne0$ が
+有理数上のEuclid算法で得られる。
+$u=0$ の上記候補点では，$F_u$ の値はそれぞれ $-1/20,-1/4$ である。
+反標準基点でも $y,z$ はともに非零なので滑らかである。
+これで全点の滑らかさが従う。
+
+Jacobian関係の四列に二次tensorの三列を加えた有理行列の階数は六であり，
+混合列だけを加えると五となる。従って二次階数は二で，零方向は一意である。
+十二係数式の十六変数に関するJacobianは両点で階数十二，
+さらに $dr$ を加えると階数十三となる。
+よって零incidenceは滑らかで，$r$ はその正則パラメータの一つである。
+これらの有理数行消去は本小節末尾のcheckerが再生成する。
+\end{proof}
+
+次に $r\ne0$ とする。この部分では $r=1,s=0$ と規格化でき，
+残る対角変換は
+\[
+ (p,q,v,c)\longmapsto
+ (\alpha^2p,\alpha^4q,\alpha^4v,\alpha^6c),
+ \qquad v=a_4,\quad c=a_3
+\]
+である。従って $K=0$ は $c=0$ に一致する。
+
+\begin{proposition}[$K=0$ の九軌道]
+\label{prop:ku-null-Kzero-nine-orbits}
+$r\ne0,K=0$ を満たす滑らかな二次零方向付き曲面は，ちょうど九つの $H$-軌道をなす。
+そのうち三つは $p=0,v=1$ と規格化され，$q=t$ は
+\begin{equation}\label{eq:ku-null-Kzero-cubic}
+ P_3(t)=3t^3+944t^2+143600t+4400000=0
+\end{equation}
+の根である。残る六つは $p=1$ と規格化され，$v$ は
+\begin{equation}\label{eq:ku-null-Kzero-sextic}
+\begin{aligned}
+R_6(v)={}&628800914718720v^6-547850531307520v^5\\
+&-20300773984256v^4-272770360576v^3\\
+&-1589883936v^2-3356892v+243=0
+\end{aligned}
+\end{equation}
+の根，$q=-J(v)/L(v)$ である。ただし
+\begin{align*}
+ L(v)&=118206581760v^3+3063135040v^2+25941392v+71307,\\
+ J(v)&=10(100v+1)(4484183040v^3+48383680v^2-107632v-1431).
+\end{align*}
+全九点で二次差の階数は二，零incidenceの横断曲線は滑らかであり，
+$c=0$ との交わりは被約かつ横断的である。
+$H$ 内のstabilizerは三つの $p=0$ 点で $\mu_4$，六つの $p=1$ 点で $\mu_2$ となる。
+\end{proposition}
+\begin{proof}
+式\eqref{eq:ku-null-weighted-elimination}で $c=0$ とする。
+残る二式は $E=32a_1v+4b_2+3pb_3+4qb_4=0$，
+$G=4a_0a_2+a_1^2+qb_1=0$ である。
+$v=0$ なら $A=B=0$ となって曲面は特異なので，$v\ne0$ とする。
+
+$p=0$ なら $E=0$ は恒等的で，
+\[
+ G=-\frac{128}{5}v^2
+ (3q^3+944q^2v+143600qv^2+4400000v^3).
+\]
+$v=1$ と規格化すると式\eqref{eq:ku-null-Kzero-cubic}を得る。
+この三次式は分離的である。
+
+$p\ne0$ の場合は $p=1$ とし，$E=-2ve/15,G=8vg/45$ と置く。
+ここで
+\[
+ e=30-151q-2840v+8q^2-15096qv-584000v^2
+\]
+であり，$q$ に関する除算から
+\begin{align*}
+ g\bmod e&=-(Lq+J)/64,\\
+ \operatorname{Res}_q(e,g)&=6300(100v+1)^2R_6(v),\\
+ L^2e\bigl(v,-J/L\bigr)&=403200(100v+1)^2R_6(v)
+\end{align*}
+を得る。
+$v=-1/100$ では
+\[
+ E=\frac{q(200q-1)}{18750},\qquad
+ G=-\frac{q^2(1650q-17)}{703125}
+\]
+なので $q=0$ だけが残る。しかしその模型は
+$A=-x^4/100,B=-x^6/1500$ となり特異である。
+一方
+\[
+ \gcd\bigl(R_6,R'_6L\,v(100v+1)\bigr)=1
+\]
+なので，六つの根はすべて異なり，それぞれに一意な $q$ が対応する。
+法47でのmonic還元
+\[
+v^6-5v^5-19v^4+20v^3+7v^2-3v+15
+\]
+は既約であるから，$R_6$ は $\mathbb Q$ 上でも既約である。
+
+得た九模型が全て滑らかであることは，次の小さな良い還元証明書で確認できる。
+$P_3$ は法31で異なる三根 $8,10,29$ を持ち，
+それぞれの模型で $\Delta(x,1)$ は次数十二で
+$\gcd(\Delta,\partial_x\Delta)=1$ となる。
+$R_6$ の法47の既約還元で定めた $\mathbb F_{47^6}$ 上でも，
+$q=-J/L$ とした同じ十二次判別式とその微分は互いに素である。
+全ての分母と $v^2(100v+1)$ はこれらの体で非零である。
+従って判別式resultantのnormは非零に還元し，
+標数零の全ての埋め込みでも曲面は滑らかとなる。
+同じ還元においてJacobianの四列と二次tensorの三列の階数は六，
+混合列だけを加えた階数は五であるため，二次階数二も全九点で従う。
+
+横断性も係数式から分かる。
+$p=0,v=1$ の三点では
+\[
+ \gcd\bigl(P_3,
+ (8t^2-15096t-584000)(9t^2+1888t+143600)\bigr)=1
+\]
+なので，$E_pG_q\ne0$ であり，$(p,q)$ を $c$ の関数として解ける。
+$p=1$ の六点では，上の $L^2e$ の恒等式と $R'_6\ne0$ から，
+$(v,q)$ に関するJacobianが可逆である。
+最後に残余対角作用を使えば，stabilizerはそれぞれ
+$\alpha^4=1$ と $\alpha^2=1$ で与えられる。
+\end{proof}
+
+\begin{corollary}[全成分は主要な座標chartへ入る]
+\label{cor:ku-null-all-components-meet-chart}
+\label{prop:ku-null-boundary-orbits}
+滑らかな二次零incidence $\mathcal N$ の $rK=0$ 部分は，
+上の十一個の三次元 $H$-軌道に尽きる。
+従って $\mathcal N$ の全ての既約成分は $rK\ne0$ の開部分と交わる。
+特にその開部分が幾何学的に既約なら，$\mathcal N$ 全体も幾何学的に既約である。
+\end{corollary}
+\begin{proof}
+命題\ref{prop:ku-null-rzero-two-orbits}と
+命題\ref{prop:ku-null-Kzero-nine-orbits}が補集合を尽くす。
+全てのstabilizerは有限なので，各軌道の次元は三である。
+一方 $\mathcal N$ は十六変数に対する十二方程式の開部分だから，
+全ての既約成分の次元は少なくとも四である。
+従ってどの成分もこの三次元の補集合に含まれない。
+最後の結論は，既約な開部分が全成分と交わることから従う。
+ここでは粗空間の存在・正規化・完備化の同定は主張していない。
+\end{proof}
+
+\begin{remark}[確認範囲]
+\label{rem:ku-null-boundary-checks}
+\texttt{verify\_kuznetsov\_null\_boundary.py} は，
+全係数syzygyと消去式，二つの $r=0$ 模型の有理数検査，
+三次・六次方程式とresultant，横断性の互いに素性，
+法31および $\mathbb F_{47^6}$ 上の良い還元証明書を再生成する。
+係数の丸めや数値近似は使わない。
+十一軌道はいずれも二次イデアル $(ab,b^2)$ を持つが，
+これらの点での実際の四次障害は本小節では評価していない。
+従ってその厳密固定環の長さ五を無条件に結論しない。
+\end{remark}
+
+\subsection{全二次零incidenceと一般の同時固定環}
+
+\begin{theorem}[全滑らかな二次零incidenceの幾何的整性]
+\label{thm:ku-null-global-integral}
+方向直線 $[D]=[\partial_x]$ を固定した，滑らかな次数1曲面の
+二次零incidence $\mathcal N$ は，$\mathbb Q$ 上幾何学的に整な
+四次元局所完全交叉である。
+従って方向保存群 $H$ による商stack $[\mathcal N/H]$ は
+幾何学的に整な一次元代数stackである。
+短い例における二つの幾何的形式枝は，同じ大域幾何成分の枝である。
+\end{theorem}
+\begin{proof}
+$U=\mathcal N\cap D(rK)$ と置く。
+式\eqref{eq:ku-null-incidence-slice}の明示的な規格化により，
+$U$ の各点を $r=1,s=0,c=1$ のsliceへ移す座標変更は
+$\alpha^6=K^{-1}$ の六つの根でちょうど記述される。
+従って作用射は，滑らかな曲面を与えるsliceを $Z^{\rm sm}$ と書いて
+\[
+                         H\times Z^{\rm sm}\longrightarrow U
+\]
+という有限\'{e}tale全射となる。これは残余 $\mu_6$ のtorsorであり，
+残余群がslice上で有効でないことは，$H$ 因子上の自由作用を妨げない。
+定理\ref{thm:ku-null-slice-geometrically-integral}より
+$Z^{\rm sm}$ は幾何学的に整な曲線で，$H$ は幾何学的に整な三次元群である。
+従って $U$ は幾何学的に既約で，忠実平坦降下により被約でもあり，次元四である。
+
+系\ref{cor:ku-null-all-components-meet-chart}により，
+$\mathcal N$ の全既約成分は $U$ と交わる。
+よって $\mathcal N$ の台空間は幾何学的に既約で，純次元四となる。
+その定義は滑らかな十六次元係数空間内の十二式であり，余次元は十二である。
+従ってこれは局所完全交叉，特にCohen--Macaulayである
+\cite[Tags~00SC, 00SB]{StacksProject}。
+稠密開 $U$ が被約であるため $(R_0)$ が成立し，
+Cohen--Macaulay性から $(S_1)$ が成立する。
+従って $\mathcal N$ は被約である\cite[Tag~031R]{StacksProject}。
+同じ論証は代数閉体上でも成立するので，幾何学的整性を得る。
+
+$H$ は滑らかな三次元群なので，商stackのatlas
+$\mathcal N\to[\mathcal N/H]$ は滑らかで相対次元三である。
+整性はこのatlasで検査でき，商の次元は $4-3=1$ となる。
+最後の主張は定理\ref{thm:ku-null-incidence-node}と大域整性を合わせたものである。
+\end{proof}
+
+\begin{corollary}[trace零の五つの幾何的軌道]
+\label{cor:ku-null-global-trace-five}
+$\mathcal N$ の $\operatorname{tr}V=0$ 部分は，ちょうど五つの $H$-軌道からなる。
+そのうち一つは短い例の冪零型であり，一つは
+\[
+ t=\frac{23}{29760},\qquad
+ (r,s,p,q,v,c)=(1,0,0,188t,-t,t)
+\]
+で表される有理半単純型である。
+残る三つは式\eqref{eq:ku-null-Kzero-cubic}の根による型である。
+\end{corollary}
+\begin{proof}
+変換式\eqref{eq:ku-null-incidence-group}より
+$\operatorname{tr}V$ は $\alpha^2$ 倍となるので，零条件は $H$-不変である。
+$r=0$ の二模型ではtraceは $-4,-8$ であり零ではない。
+$r\ne0$ では $r=1,s=0$ とでき，trace条件は $p=0$ となる。
+$c\ne0$ の分類は系\ref{cor:ku-null-trace-zero-c-nonzero}により二軌道であり，
+$c=0$ の分類は命題\ref{prop:ku-null-Kzero-nine-orbits}により三軌道である。
+\end{proof}
+
+\begin{corollary}[全二次零incidenceの一般点における長さ五]
+\label{cor:ku-null-global-generic-five}
+複素数上の $\mathcal N$ には，短い例を含む稠密開部分
+$\mathcal N^{(5)}$ が存在する。
+その上で古典曲面とPoisson方向に標識を合わせた有限型の\'{e}tale chartを取ると，
+Kuとshadowを各基底点の古典曲面へ同時に固定する相対形式環は，
+局所的に
+\[
+                      R[[a,b]]/(ab,b^2,a^4)
+\]
+と書ける。これは $R$ 上自由階数五である。
+従って二次零方向を持つ一般の古典曲面・方向の対では，
+標識付き同時固定変形は有限長で，非定数の形式固定曲線は存在しない。
+\end{corollary}
+\begin{proof}
+系\ref{cor:ku-short-length-five-open}は，短い例を含む非空開を与える。
+その条件は二次階数と四次切断の非消滅であり，
+標識付きchartの重なりで不変である。
+\'{e}tale射は開写像なので，その像として $\mathcal N$ の非空開を取れる。
+定理\ref{thm:ku-null-global-integral}により $\mathcal N$ は既約であり，
+この非空開は稠密である。
+相対正規形と自由階数五は命題\ref{prop:ku-quartic-algebraic-section}による。
+\end{proof}
+
+\begin{remark}[大域結果の範囲と残る問題]
+本節が決定したのは，滑らかな次数1古典曲面と二次零方向のincidenceである。
+全非可換del Pezzoモジュライの既約成分を分類したものではない。
+また上三角群 $H$ はreductiveでないため，ここで商stackを作ったことだけから
+大域粗空間の存在を結論しない。
+長さ五は標識付きchart上の相対固定環についての主張であり，
+有限自己同型群で割った粗NCファイバーの長さとは区別する。
+
+明示した主曲線の正規化，その射影正規モデルの幾何種数，残余 $\mu_3$ の作用，
+二次階数が下がる点，四次障害の零点とそこでの高次固定環は残る。
+特に補集合の十一軌道では二次階数二まで確認したが，
+それら全ての四次障害を評価したわけではない。
+trace零の五軌道は次の四次計算の具体的な候補となる。
+\end{remark}

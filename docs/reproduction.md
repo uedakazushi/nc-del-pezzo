@@ -1,6 +1,6 @@
 # 再現手順と検証範囲
 
-2026-11-30（JST） / v0.28
+2026-11-30（JST） / v0.29
 
 ## 組版
 
@@ -22,7 +22,7 @@ latexmk -norc -r .latexmkrc papers/nc-del-pezzo.tex
 
 ## 有限計算
 
-Python 3を使う。既存の多くのcheckerと `verify_kuznetsov_multicyclic.py`、`verify_kuznetsov_fermat_plucker.py`、`verify_kuznetsov_null_obstruction.py` は標準ライブラリだけで動く。`verify_degree_one_nodal_extension.py` と `verify_kuznetsov_null_node.py` はSymPy 1.14.0を使う。実orbitの有理数計算 `verify_kuznetsov_orbit_shadow.py --rational` はpython-flint 0.9.0を使う。保存証明書の独立checkerは標準ライブラリのみ。依存は `computations/requirements.txt` に固定する。
+Python 3を使う。既存の多くのcheckerと `verify_kuznetsov_multicyclic.py`、`verify_kuznetsov_fermat_plucker.py`、`verify_kuznetsov_null_obstruction.py` は標準ライブラリだけで動く。`verify_degree_one_nodal_extension.py` と `verify_kuznetsov_null_node.py`、`verify_kuznetsov_null_global.py`、`verify_kuznetsov_null_boundary.py` はSymPy 1.14.0を使う。実orbitの有理数計算 `verify_kuznetsov_orbit_shadow.py --rational` はpython-flint 0.9.0を使う。保存証明書の独立checkerは標準ライブラリのみ。依存は `computations/requirements.txt` に固定する。
 
 ```bash
 python3 -m pip install -r computations/requirements.txt
@@ -39,6 +39,8 @@ python3 computations/verify_kuznetsov_multicyclic.py
 python3 computations/verify_kuznetsov_fermat_plucker.py
 python3 computations/verify_kuznetsov_null_obstruction.py
 python3 computations/verify_kuznetsov_null_node.py
+python3 computations/verify_kuznetsov_null_global.py
+python3 computations/verify_kuznetsov_null_boundary.py
 python3 computations/verify_degree_one_period_quadratic.py
 python3 computations/verify_degree_one_period_fibres.py
 python3 computations/verify_degree_two_period.py
@@ -66,6 +68,12 @@ python3 computations/verify_poisson_shadow.py
 python3 computations/verify_degree_one_shadow_top.py
 python3 computations/verify_degree_two_shadow_top.py
 ```
+
+### 二次零incidenceの大域構造
+
+`verify_kuznetsov_null_global.py` は重み付きsliceの12係数式、E,G、resultantのC・P分解、主因子の47項・重み23・部分次数17/10、Q[p] content一、p=1・法71の10次式のFrobenius剰余とBézout恒等式を再生成する。さらにsubresultant次数列と一次係数の次数、有限射の最高係数恒等式、C=0の特異点、trace零の追加有理軌道の滑らかさを検査する。既約性を浮動小数点の根の近似から推測しない。
+
+`verify_kuznetsov_null_boundary.py` はr=0の二つの有理模型と、r≠0・K=0の3+6軌道の全係数式・消去・横断性を検査する。r=0ではQQ上で曲面の滑らかさ、12式のJacobian階数と二次階数2を確認する。c=0の三次式は法31の全三根、六次式は法47の六次体で良い還元を使い、曲面の滑らかさと二次階数2を標数0へ移す。詳細な分母と判別式条件はコードと本文に置く。二つのcheckerは新しいNC四次値を計算せず、既存の四次非零開と大域既約性を組み合わせる証明は本文に置く。
 
 ### Fermatの全次元固定環と零二次方向の構造検査
 
@@ -146,9 +154,9 @@ python3 computations/verify_kuznetsov_orbit_shadow.py --r 7 --configuration lega
 
 ## 検証の状態
 
-**v0.28で実行・点検した範囲。** Python 3.12.14・SymPy 1.14.0で `verify_kuznetsov_null_node.py` が成功した。別担当が係数12式と全消去を独立に再構成し、同じ節点・群作用・代数分枝を確認した。相対偶正規形は任意のQ代数と非自由なprojective補加群を含めて点検し、scheme論的rank条件、有限型étale chartの零切断の整合、Bertiniの一意持上げ、四次商切断の座標独立性を独立AI監査した。特異反標準曲線の整性・基点の滑らかさ、coherent Serre双対による階数1層の分類、点模型との比較も独立AI点検した。
+**v0.29で実行・点検した範囲。** `verify_kuznetsov_null_global.py` と `verify_kuznetsov_null_boundary.py` の厳密計算を実行した。独立担当が主因子の部分次数・content、法71のFrobenius/gcd証明書、subresultant、有限射の恒等式、r=0の最高係数分岐、trace零の追加有理例を別に計算した。全Nへの延長は、補集合の有限軌道性・12式の次元下界・局所完全交叉・一般点被約性を明示して独立AI監査した。
 
-依存する短い例の幾何入力checkerと保存五段核の独立checkerを再実行し、双方が成功した。法123001の `−Λ(G₄)=30766≠0` を再確認したが、全orbitとNC正規化の再生成は今回実行していない。上流の全構成・全checkerの一括再検証、形式証明器、人間の通読、外部査読、包括的新規性調査は未実施である。以下は現行の再現資産が保持する入力と既存の確認範囲であり、全てを今回再実行したという意味ではない。
+相対長さ5には、現行原稿の四次切断と短い例の非零証明書を入力として使う。依存する `verify_kuznetsov_null_node.py` と `verify_kuznetsov_short_fourth.py` も再実行し、節点と法123001の非零値30766を確認した。新しい曲面でのNC四次orbit計算は実行していない。上流全構成の一括再検証、形式証明器、人間の通読、外部査読、包括的新規性調査は未実施である。以下は現行の再現資産が保持する入力と既存の確認範囲であり、全てを今回再実行したという意味ではない。
 
 ### 保持する入力と既存の確認範囲
 
@@ -191,7 +199,7 @@ orbitの有限体計算を標数零の二次乗法係数の出力へ読み替え
 
 orbit checkerは `verify_kuznetsov_gluing_normal_form.py`、点配置の `verify_surface_kuznetsov.py` などの既存helpersをimportする。配置の一般位置、普遍行列式・slice階数・tail jetの関連証明書もこの実行で再検算される。shadow抽出CLIは、三つのN×(N+1)行列をキー `matrices`、z²列の0始まり番号を `z2_column` とするJSONを受け取り、z²係数1/2の核の三つの係数列を返す。一般の入力行列を自動で生成する機能とは区別する。
 
-**組版の確認状態：** v0.28をLuaHBTeX 1.18.0・latexmk 4.86で全体組版し、386頁のPDFと同じ出力先のSyncTeXを生成した。検証環境では不足していたTeX LiveのLuaTeX・日本語パッケージと標準フォントmapを補い、通常のLuaLaTeX formatを生成した。repoの組版設定や数式フォント指定は変更していない。66個のTeXソース、851個のlabel、559種類の参照キー（頁参照を含む）、78件のBibTeX項目と78種類の引用キーを静的に照合し、重複label・文献キー、未解決参照・引用、欠落inputはない。Markdownのローカルリンク65件も全て解決する。最終組版ログではOverfull・Underfull・欠落文字・重複PDF destination・BibTeX警告はいずれも0件である。非致命的な警告見出しは6件で、和文倍率、addjfontfeature、数式フォントの指定サイズとサイズ代替、旧式の `\rm`、分数記法 `\over` に関する既存の警告である。
+**組版の確認状態：** v0.29をLuaLaTeX・latexmkで全体組版し、393頁のPDFと同じ出力先のSyncTeXを生成した。第59節の347–354頁全8頁を画像で確認し、長い係数表・六次式・大域定理・相対長さ5の表示に重なり・欠けはない。67個のTeXソース、871個のlabel、全参照・引用、78件の文献項目を静的に照合し、重複label・文献キー、未解決参照・引用、欠落inputはない。Markdownのローカルリンク69件も全て解決する。最終組版ログではTeXエラー・Overfull・Underfull・欠落文字・未解決参照と引用はいずれも0件である。非致命的な既存警告は6件で、和文倍率、addjfontfeature、RSFSの指定サイズとサイズ代替、旧式の `\rm`、分数記法 `\over` に関するものである。repoの組版設定と数式フォント指定は変更していない。
 
 生成したPDFは2,972,668 bytes、SHA-256 `2539209e1599061ab1b140873334e2a415a1449993c0c994ed61a5821c104110`。表題・摘要・導入・先行研究比較、特異反標準曲線の点模型、零incidenceと相対四次障害の新節全体、今後の課題、文献を含む19頁（1・2・20・23・299〜301・338〜347・380・381頁）の画像を担当別に個別表示して点検し、切れ・重なり・余白逸脱・文字化けは見つからなかった。最終説明追加前に確認した2・20・299〜301頁は、最終PDFの再描画と画素単位の完全一致も照合した。全386頁の画像通読ではない。VS Code UI・SyncTeXクリック・形式証明器・人間の通読・外部査読・包括的新規性調査は今回実施していない。
 

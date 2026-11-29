@@ -2,7 +2,7 @@
 
 **大川新之介・植田一石の共同研究。** 研究プロジェクトの共同性を示すもので、論文の著者確定とは区別する。共有用の入口は [research-hub-okawa](https://github.com/uedakazushi/research-hub-okawa)。
 
-**2026-11-30（JST） / v0.28 — 現行研究一式**
+**2026-11-30（JST） / v0.29 — 現行研究一式**
 
 最初に [研究方針](00_research_plan.md) を読む。対象は一般の `n ≥ 2`、次数 `d=1,2`。構造対象 **Oだけを標識**し、射には全てのO保存完全Abel同値を採用する。GitHub mainが正本である。
 
@@ -97,6 +97,8 @@ Fermatでは自己同型群の指標から全二次テンソルを決定した�
 
 rank 2の二次零incidence上では、四次商障害を有限型の標識付きétale chart上の正則な切断として構成できる。その二次像全体による商への像が非零となる開集合で、相対同時固定環は `R[[a,b]]/(ab,b²,a⁴)`、基底R上自由階数5となる。短い例の非零値により、この開集合は節点と両代数分枝の原点近傍を含む。従って横断節点上の相対環は `C[[ξ,υ,a,b]]/(ξυ,ab,b²,a⁴)`。古典曲面と零方向の族が動く結果であり、各曲面を固定した非定数NC同時固定曲線の存在ではない。残余μ₆の有効μ₃作用を忘れた粗零incidenceも節点となるが、この階数5を粗NCファイバー長へ読み替えない。[零incidenceと相対四次障害](papers/sections/kuznetsov_null_incidence.tex) に証明、[有理数checker](computations/verify_kuznetsov_null_node.py) に厳密な消去式を置く。
 
+**滑らかな次数1曲面の二次零incidence全体は、一つの幾何的成分である。** 係数模型Nは幾何的に整な4次元局所完全交叉で、方向保存群Hによる商stackは1次元となる。重み(1,2,2,3)のsliceを消去すると、resultantは曲面が特異になる因子C=(c+4pv)²+1600v³と、重み23・47項の主因子Pに分かれる。c=1でのPの部分次数は17と10で、法71の10次既約性証明書から絶対既約性を証明した。sliceはC≠0上でP=0へ有限双有理となる。座標sliceの補集合rK=0は、全て滑らかで二次階数2を持つ11個のH軌道に尽き、別の大域成分はない。従って短い例の二分枝は同じ大域成分上の節点の枝であり、**標識付き相対長さ5は全二次零incidenceの稠密開で成立する。** 正規化・種数・四次障害の零点はまだ決定していない。大域粗商の存在や全NCモジュライの成分数はこの定理の範囲外である。[大域曲線と補集合の証明](papers/sections/kuznetsov_null_global.tex)、[主因子の厳密checker](computations/verify_kuznetsov_null_global.py)、[補集合の厳密checker](computations/verify_kuznetsov_null_boundary.py) を参照。
+
 **有限の幾何学的Poisson対称性による奇数周期には、明確な検出限界がある。** 滑らかな反標準零因子Eを持つ有限Poisson群Gは、中心巡回群KとE[d]の部分群Hによる拡大となる。EとG作用を固定する族では、残余圏の奇数同変周期はH¹(E)の |K|−1 個のコピーで一定である。次数1の古典変形 `F+tR₁(D)=0` はこの周期では検出できず、非零の変形類なら内在的Bertini周期は検出する。群の取り方を増やすだけでは残存係数sは決まらない。
 
 **次数1曲面のKu固定形式ファイバーは、反標準基点p₀における曲面X自身の完成としても表示できる。** `T=L_O(−⊗ω⁻¹)=S_Ku⁻¹[2]` と `N_p=T(I_p)` により、`N_(p₀)=j!O=Cone(O→ω[2])[−1]` の全対象変形を与える。通常同型類とスカラー自己同型を持つ群oidを区別した。短い例では有理数形式chartと、点層の切断加群の8×8行列因子化も構成・検算した。この入力からのOrlov窓・orbit積は未実装である。[内在的貼合せ模型](papers/sections/kuznetsov_intrinsic_point_gluing.tex) を参照。
@@ -113,7 +115,7 @@ rank 2の二次零incidence上では、四次商障害を有限型の標識付�
 
 有限計算の基礎は [Poisson方向の規格化](papers/sections/kuznetsov_gluing_poisson_scale.tex)、[反標準生成元と有限乗法複体](papers/sections/kuznetsov_orbit_compute.tex)、[shadowの回収](papers/sections/kuznetsov_shadow_extraction.tex) に置く。
 
-曲面の一般Hessian二次公式、両次数全nのFermat同時固定環、短い零方向の四次非消滅・厳密長さ5は得た。次は二次零方向全体に沿う四次障害の幾何と、内在的点模型を用いる一般計算法を優先する。次数2Fermat環の一般Hilbert閉式、高次元の一般係数の二次公式、古典モジュライstackへの大域的な射と比較核の貼合せは未解決である。
+曲面の一般Hessian二次公式、両次数全nのFermat同時固定環、短い零方向の四次非消滅・厳密長さ5は得た。全二次零incidenceの既約性と一般長さ5まで得たので、次は正規化・種数、二次階数低下点と四次障害の零点、および内在的点模型を用いる一般計算法を優先する。次数2Fermat環の一般Hilbert閉式、高次元の一般係数の二次公式、古典モジュライstackへの大域的な射と比較核の貼合せは未解決である。
 
 証明は [曲面の形式復元](papers/sections/kuznetsov_surface.tex)、[相対構成・étale局所幾何化](papers/sections/kuznetsov_relative.tex)、[二次差・同時固定交わり](papers/sections/kuznetsov_shadow_obstruction.tex)、[一般Poissonファイバーの分離](papers/sections/kuznetsov_cyclic_fibres.tex)、[内在的周期](papers/sections/kuznetsov_intrinsic_period.tex)、[次数2の条件付き剛性](papers/sections/kuznetsov_hessian_rigidity.tex)、[次数1の分類・反例](papers/sections/kuznetsov_hessian_counterexample.tex)、[次数2の節点延長判定](papers/sections/kuznetsov_nodal_extension.tex)、[次数1の節点延長判定](papers/sections/kuznetsov_degree_one_nodal_extension.tex)、[次数1候補の幾何](papers/sections/kuznetsov_degree_one_candidate_geometry.tex)、[有限Poisson対称性の限界](papers/sections/kuznetsov_poisson_symmetry_obstruction.tex)、[Ku固定ファイバーの有限行列正規形](papers/sections/kuznetsov_gluing_normal_form.tex)。各主張の既知入力と追加仮定を本文で明示する。一次資料・論理の独立点検と有理数・多項式の厳密計算を実施した。形式証明器による検証と包括的な新規性確認はしていない。
 

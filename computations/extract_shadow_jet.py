@@ -1,17 +1,21 @@
 #!/usr/bin/env python3
 """Recover a normalized symmetric relation from three exact matrix coefficients.
 
-2026-11-29 / v0.22. Standard library only.
+2026-11-29 / v0.25. Standard library only.
 
 Input JSON: {"matrices": [M0, M1, M2], "z2_column": j}.
 Each Mk is N by N+1; entries are integers or rational strings.
 Output: three coefficient vectors for a kernel with z^2 coefficient 1/2.
-The matrices must be computed using the normalized generators of the paper.
-This program cannot certify that prerequisite or manufacture an orbit product.
+For the exact shadow equation, the matrices must use the normalized generators.
+For its second-order deformation class, arbitrary lifts suffice once their
+classical reductions agree with the normalized classical generators (paper,
+Proposition ku-shadow-classical-normalization-suffices). The program cannot
+certify that classical normalization or manufacture an orbit product.
 
 --self-check builds two actual PBW central quotient tables modulo h^3, with
 weights (1,1,1,2) and (1,1,2,3), and independently recovers their known symbols.
-These are normalization benchmarks, not the general Ku-fixed family.
+It also checks the sharp third-order symmetrization anomaly in a weighted
+Heisenberg algebra. These are benchmarks, not the general Ku-fixed family.
 """
 
 import argparse
@@ -176,8 +180,82 @@ def pbw_benchmark(degree):
                             zip(changed[order][0], matrices[order-1][1])]
     changed[2][1] = [x+y for x, y in zip(changed[2][1], matrices[0][0])]
     assert extract_kernel(changed, z_column) == recovered
+
+    # Replace the last generator by z+h*x^k, k=weight(z), keeping the
+    # classical generators fixed. Build every symmetric product anew in the
+    # noncommutative quotient, then compare with the commutative inverse
+    # substitution in the recovered equation. This tests noncentral brackets.
+    shift_weight = weights[-1]
+    lifted = [[[Q(0) for _ in source] for _ in target] for _ in range(3)]
+    for column, exponent in enumerate(source):
+        word = "".join(ch*k for ch, k in zip(letters, exponent))
+        distinct = set(permutations(word))
+        for perm in distinct:
+            terms = [("", 0)]
+            for ch in perm:
+                choices = [(ch, 0)]
+                if ch == "z":
+                    choices.append(("x"*shift_weight, 1))
+                terms = [(prefix+part, order+extra)
+                         for prefix, order in terms for part, extra in choices
+                         if order+extra < 3]
+            for expanded, extra in terms:
+                for (ordered, order), coefficient in normal(expanded, extra).items():
+                    lifted[order][rows[ordered]][column] += coefficient/len(distinct)
+    lifted_expected = [part.copy() for part in expected]
+    xkz = (shift_weight, 0, 0, 1)
+    x2k = (2*shift_weight, 0, 0, 0)
+    add_to(lifted_expected[1], xkz, Q(-1))
+    add_to(lifted_expected[2], x2k, Q(1, 2))
+    assert extract_kernel(lifted, z_column) == [
+        [part.get(a, Q(0)) for a in source] for part in lifted_expected]
     print(f"PASS: d={degree}, exact {len(target)} by {len(source)} PBW symbol "
-          "kernel modulo h^3, including target-basis change")
+          f"kernel modulo h^3, target-basis change and lift z+h*x^{shift_weight}")
+
+
+def check_lift_symmetrization_anomaly():
+    """Exact PBW check: one x^2 block differs from total sym by h^2 z^2/6.
+
+    Relations: [x,y]=hz, [z,x]=[z,y]=0. No h-adic truncation is used.
+    Multiplying this anomaly by h tests a change z -> z+h*x^2.
+    """
+    @lru_cache(None)
+    def normal(word, order=0):
+        for j in range(len(word)-1):
+            pair = word[j:j+2]
+            if pair == "yx":
+                rules = [("xy", 0, Q(1)), ("z", 1, Q(-1))]
+            elif pair in ("zx", "zy"):
+                rules = [(pair[::-1], 0, Q(1))]
+            else:
+                continue
+            result = {}
+            for replacement, extra, coefficient in rules:
+                for key, value in normal(
+                        word[:j]+replacement+word[j+2:], order+extra).items():
+                    add_to(result, key, coefficient*value)
+            return result
+        return {(word, order): Q(1)}
+
+    def average(blocks):
+        orders = set(permutations(blocks))
+        result = {}
+        for ordering in orders:
+            for key, value in normal("".join(ordering)).items():
+                add_to(result, key, value/len(orders))
+        return result
+
+    delta = average(("xx", "y", "y"))
+    for key, value in average(("x", "x", "y", "y")).items():
+        add_to(delta, key, -value)
+    assert delta == {("zz", 2): Q(1, 6)}
+    identity_lift_delta = {(word, order+1): value
+                           for (word, order), value in delta.items()}
+    assert identity_lift_delta == {("zz", 3): Q(1, 6)}
+    assert not {key: value for key, value in identity_lift_delta.items()
+                if key[1] < 3}
+    print("PASS: classical substitution anomaly h^2*z^2/6; "
+          "identity-lift anomaly h^3*z^2/6, exact and nonzero")
 
 
 def main():
@@ -188,8 +266,9 @@ def main():
     if args.self_check:
         pbw_benchmark(1)
         pbw_benchmark(2)
-        print("Scope: two known PBW quotient benchmarks; no claim of a computed "
-              "general Ku-fixed shadow.")
+        check_lift_symmetrization_anomaly()
+        print("Scope: two PBW quotient benchmarks and a sharp substitution "
+              "anomaly; no claim of a computed general Ku-fixed shadow.")
     elif args.input:
         with open(args.input, encoding="utf-8") as stream:
             data = json.load(stream)

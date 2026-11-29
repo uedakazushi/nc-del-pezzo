@@ -66,8 +66,93 @@ $F^{\mathrm{sh}}=\operatorname{Sym}^{-1}\Omega$ の $z^2$ 係数は $1/2$ であ
 本命題のshadowとの同定には，中心商正規形との比較を入力として使う。
 補題\ref{lem:all-graded-isom-weighted-linear}による正規形間の
 重み付き線型変更には対称化が可換する。
-有限代数からの任意のliftを使う計算では，
+全Artin次数で実際のshadow方程式を求める場合は，
 この正規化の確認も計算証明書に含める必要がある。
+ただし，古典的な生成元を同じ正規形へ揃えた後の二次jetについては，
+次の命題により非可換liftの追加正規化を省ける。
+\end{remark}
+
+\begin{lemma}[恒等に還元する置換と二次対称化]
+\label{lem:symmetrization-identity-lift-second-jet}
+$R=\C[h]/(h^3)$，$B$ を $R$-代数とし，$B/hB$ は可換とする。
+元 $X_1,\ldots,X_N$ と可換多項式 $f_i,g_i$ に対し
+\[
+ Y_i=X_i+h\operatorname{Sym}_X(f_i)
+             +h^2\operatorname{Sym}_X(g_i),\qquad
+ \phi_i=x_i+hf_i+h^2g_i
+\]
+と置く。このとき任意の $P\in R[x_1,\ldots,x_N]$ に対して
+\begin{equation}\label{eq:symmetrization-identity-lift-second-jet}
+ \operatorname{Sym}_Y(P)=\operatorname{Sym}_X(P\circ\phi)
+ \quad\text{in }B
+\end{equation}
+が成り立つ。各 $f_i,g_i$ が $x_i$ と同じ重みなら重みも保つ。
+\end{lemma}
+\begin{proof}
+Jordan積 $a\circ b=(ab+ba)/2$ の結合子は
+\[
+ (a\circ b)\circ c-a\circ(b\circ c)
+       =\tfrac14[b,[a,c]]
+\]
+である。$[B,B]\subset hB$ だから右辺は $h^2B$ に入る。
+従って $B/h^2B$ はJordan積によって可換結合代数となり，
+完全対称化された積はこの可換積の反復に一致する。
+特に，一つの多項式を一つの因子と見て外側を対称化する操作と，
+その全単語を一度に対称化する操作は $h^2B$ を法として一致する。
+
+$Y_i=X_i+h\operatorname{Sym}(f_i)+h^2\operatorname{Sym}(g_i)$ を
+$\operatorname{Sym}_Y(P)$ に代入して展開する。
+補正を含まない項は両辺で同一である。
+$hf_i$ を一つ含む項では，直前の比較の誤差にさらに $h$ が掛かるので零になる。
+$h^2g_i$ を一つ，または $hf_i$ を二つ含む項は，
+可換特殊ファイバー上の代入公式だけで一致する。
+残る項は $h^3$ の倍数である。$P$ の係数に含まれる $h$ に対しても
+同じ次数別の議論が使え，式を得る。
+\end{proof}
+
+\begin{proposition}[古典正規化だけによるshadow二次類の回収]
+\label{prop:ku-shadow-classical-normalization-suffices}
+命題\ref{prop:ku-shadow-single-kernel}の $R=\C[h]/(h^3)$ の場合を考える。
+生成元 $Y_i$ の古典還元が，本稿の中心商正規形の古典生成元と一致すると仮定する。
+その $h$，$h^2$ 係数は任意に持ち上げてよい。
+$Y_i$ から完全対称化の核として回収した，$z^2$ 係数 $1/2$ の式を
+$\widetilde F_h$ とする。この式が定める可換超曲面変形は，
+実際のshadow $F_h^{\mathrm{sh}}$ と，特殊ファイバーで恒等な
+重み付き可換座標変更および方程式の単元倍のもとで同型である。
+従って命題\ref{prop:ku-shadow-jet-discrepancy}のJacobian類は，
+$F_h^{\mathrm{sh}}$ の代わりに $\widetilde F_h$ から計算できる。
+\end{proposition}
+\begin{proof}
+正規形生成元の持上げを $X_i$ と取る。
+生成重みは関係次数 $e$ より小さいので，その次数の対称化は
+古典点で同型であり，Artin基底上でも同型である。
+従って $Y_i$ は前補題の形に表せる。
+前補題と $\operatorname{Sym}_Y(\widetilde F_h)=0$ により
+\[
+ \operatorname{Sym}_X(\widetilde F_h\circ\phi)=0.
+\]
+重み $e$ の核は $RF_h^{\mathrm{sh}}$ だから，
+$\widetilde F_h\circ\phi=c(h)F_h^{\mathrm{sh}}$ となる。
+古典還元と $z^2$ の規格化から $c(0)=1$ であり，$c(h)$ は単元である。
+$\phi$ は恒等を法 $h$ に持つ重み付き自己同型なので，主張した同型を得る。
+特殊ファイバーの標識も保たれる。
+\end{proof}
+
+\begin{remark}[古典座標の条件と三次での障害]
+\label{rem:symmetrization-lift-order-sharp}
+この命題は，古典段階で非線型の座標変更を行う必要まで取り除かない。
+その変更は先に行い，得られた古典生成元を持ち上げる必要がある。
+また二次という範囲は本質的である。
+$[x,y]=hz$，$z$ が中心という重み $(1,1,2)$ の代数で
+$Y_z=z+hx^2$，$Y_x=x$，$Y_y=y$ とすると，
+$P=zy^2$ に対し
+\[
+ \operatorname{Sym}_Y(P)
+       -\operatorname{Sym}_X(P(x,y,z+hx^2))
+   =\frac{h^3z^2}{6}.
+\]
+同様に，$z\mapsto z+x^2$ という古典的な変更では差が $h^2z^2/6$ となる。
+これらは計算資産 \texttt{extract\_shadow\_jet.py} で厳密に検算する。
 \end{remark}
 
 \begin{corollary}[二次までの回収に必要な三つの線型方程式]
@@ -138,8 +223,10 @@ $w(f_1)=w(vF)=[w,v](F)$ はJacobianイデアルに入る。
 従って右辺の類は変わらない。
 \end{proof}
 
-この回収法は両次数で内部次数4・6までの有限計算に帰着するが，
-正規形生成元の選択と，その次数までのorbit乗法がなお必要である。
+この回収法は両次数で内部次数4・6までの有限計算に帰着する。
+二次類だけを求める場合，命題\ref{prop:ku-shadow-classical-normalization-suffices}により，
+古典生成元を正規形に揃えれば，その非可換liftの追加正規化は不要である。
+関係次数までのorbit乗法の計算はなお必要である。
 一方向の式は幾何学的Poisson方向を固定して使う。
 Hessian sliceの係数をそのままPoisson方向と同一視してはいけない。
 全二次テンソルは，基底方向と二つの基底方向の和で計算してpolarizeすればよく，

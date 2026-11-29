@@ -1,6 +1,6 @@
 # 研究方針：次数1・2の非可換del Pezzo n-fold
 
-**2026-11-29（JST） / v0.22。再開時に最初に読む。**
+**2026-11-29（JST） / v0.23。再開時に最初に読む。**
 
 正本は [uedakazushi/nc-del-pezzo](https://github.com/uedakazushi/nc-del-pezzo) のmain。本共同研究の入口は [research-hub-okawa](https://github.com/uedakazushi/research-hub-okawa)。続いて [研究ノート](research/research_notes.md)、[主原稿](papers/nc-del-pezzo.tex)、[再現手順](docs/reproduction.md) を読む。
 
@@ -54,6 +54,8 @@ Uの全幾何学的点で全Abel Artin変形を同じ族が実現する。Abel H
 次数2の普遍Jacobian加群は反射的であるため、多項式延長は一般の一節点四次曲線に沿う正則性だけで判定できる。滑らか部分での自然性と巡回族の値は、単純極を許す補正でも保たれるので、実際の極消滅が必要である。次数1の候補H₁+sR₁は全sで一般階数3となり、延長を仮定すれば実際の同時固定交わりの一般長さ3を得る。全てのsの候補に滑らかな零方向がある。s=0には短い有理係数例、s=−7/8にはQ(√5)上の例と厳密な平滑性・R₁非消滅証明書を与えた。従って多項式延長が成立すれば実際のδ₂にもある滑らかな曲面上で零方向が存在する。実際の係数sと延長は未解決であり、特定の候補例でのδ₂消滅はまだ同定していない。
 
 方針上の障害として、滑らかなPoisson零因子を固定する古典変形F+tR₁(D)は、全ての有限の幾何学的Poisson群の奇数filtered flat周期に見えないことを証明した。非零変形類は内在的Bertini周期なら検出できる。従って有限Poisson群を増やす周期計算から、内在的周期・反標準環・HS積を直接計算する方向へ重点を置く。元の保存性と一般全枝分離は解決済みであり、一般二次差・高次復元と境界・全成分の課題を保持する。包括的な優先権は未確認である。
+
+高次元の残余圏の比較では、`nc-cubic` v95の反例、周期付き生成対象による認識、次数1 del Pezzo三様体の被覆対合を保つ形式変形を入力候補とする。これはO-marked Abel圏の枠組みを参照した `nc-cubic-threefold` とは別の研究である。特にn=3,d=1では、通常のKuの35次元形式変形の中で古典的な34次元部分を識別できるため、本研究のAbel Poisson変形がその法方向に写るかを最初に調べる。曲面の全Artin古典復元を高次元へ延長したとは扱わず、通常blockの構成・降下と自然な接写像を別々に確認する。固定版・具体的な定理・未確認点はEと研究ノートに記す。
 
 ## C. 主要到達点と確実性
 
@@ -168,6 +170,10 @@ Uの全幾何学的点で全Abel Artin変形を同じ族が実現する。Abel H
 
 ## D. 未解決の核心と次の一手
 
+**高次元Kuの並行課題。** n=3,d=1を最初の比較対象とする。選択したAS表示・基本シフト上で例外対 `(O,O(1))` をArtin基底へ持ち上げ、通常の残余圏への制限から
+`κ_Y:H⁰(Λ²T_Y)→HH²(Ku(Y))/im H¹(T_Y)≅HH²(Ku(Y))⁻≅C`
+を計算する。末尾の同定には `nc-cubic` の `nft:thm:deck-formal` を入力とし、被覆対合と特殊ファイバーの標識を固定する。κ_Yの階数は未計算であり、次元差だけで非零と結論しない。非零なら指定標識の下で古典次数1三様体のKuによる幾何化の一次障害を得る。零でも高次の対合持上げは別問題で、無標識の任意同値へ移すには自己同値による共役の制御が必要である。研究ノートの既存のnormal複体・α¹/α²の候補を再開先とし、基本シフトとblockの全O同値への降下を別に確認する。以下の曲面の二次差計算と並行し、三次五様体との一般の比較核を既成結果としない。
+
 両次数の一般次数5・4と一般モノドロミーS₅・S₄は、全lower、規格化中心torsor、全同値商を経た結果である。有限族のCasimir係数に余分な分枝があっても全同値群oidで同一視される。次数1のy正規化と全座標商の比較も完了し、係数次数だけからの推測ではない。自由語中心証明書、逆式、S₃同変性、Sylvester判別式と有限体Bézout証明書を再現資産として保持する。
 
 0. **優先：Ku固定正規形の反標準環を関係次数まで計算する。** `thm:ku-orbit-degree-one-tangent` と `cor:ku-orbit-generator-second-jet` の一次生成元、`prop:ku-orbit-finite-products` のtensor複体を入口とする。通常のPoisson方向Qには `P=Ψ⁻¹(hQ/6)`、`μ=C+(h/6)Hess(Q) mod h³` を使う。既存checkerは次数2への全順序積の閉性を有理数上で確認済みである。次は小複体への縮約を保ちながらB₂の積を商基底へ射影し、次数2で新しい重み2生成元、次数1で重み2・3生成元を選び、次数4・6まで進める。右加群の積とコードの経路wordの連結順は逆であることを保持する。
@@ -187,6 +193,7 @@ Uの全幾何学的点で全Abel Artin変形を同じ族が実現する。Abel H
 
 ## E. 依存・再開・検証
 
+- 高次元Kuの認識と障害：`nc-cubic` main `eae13561a7c92c367ba6aa3983e743ea1e2b8cdf`、研究方針・主稿v95。`nft:thm:triple-kernel` は可換三次五様体・古典次数1三様体・指定偶符号残余圏の合併内の完全不変量、`nft:thm:deck-formal` は標識付きArtin変形の35次元hullと34次元幾何的因子、`cog:thm:recognition` は周期整合・外積型の厚生成対象・Massey三次からの実比較を扱う。`vbm:thm:semistable-pair` は指定二成分への実核で、全四成分への延長と一般ファイバーの比較は未完である。定理文・指定証明の構造を確認した未公表研究稿であり、全原典の独立再監査ではない。本稿の曲面定理の証明には使わず、n=3,d=1の接写像と通常blockの研究方針に用いる。
 - 相対Poisson錐・商・自己同型：`poisson-del-pezzo` main `4834ea4f3e13bff4d6c5793cec9b169d8f1ad56f`、主原稿v1.4の定理7.3・8.8・9.2、補題8.7、注意8.5、命題9.4。古典対角の有限性には定理9.2とLunaのaffine作用の結果を使用する。粗shadowの厳密な平坦点集合は定理9.6、各固定古典模型上の一般Poisson自己同型の自明性は命題9.5に依存する。錐の局所完全交叉判定・零切断解消・discrepancyは補題10.1・定理10.3・命題10.4を使用し、固定commitの本文と証明を確認した。
 - O-marked枠組み：`nc-cubic-threefold` の固定入力commit `6c35d2c84671c2538e61836a6bf3a511392eacce`（旧主原稿v22）。現行の主原稿は `papers/nc-cubic-threefold.tex`（v23）。三次三様体固有の次数一生成・指数2・残余圏の結論を無条件に輸入しない。
 - 曲面の残余圏：Kuznetsov 0904.4330 Theorem 8.5、Orlovのblow-up公式、Toën–Vaquié Theorem 3.6 / Corollaries 3.15・3.17・3.21–3.24、Perry Lemma 4.15(4)。古典Torelliは Lin–Rampazzo–Zhang 2609.10344v1 Theorem 1.2、内在的対合と分岐曲線の同変周期は同論文Proposition 4.1・Theorem 4.2、周期微分はLandesman 1911.02187v1 Theorem 4.3。主証明は `kuznetsov_surface.tex`、`kuznetsov_relative.tex`、`kuznetsov_shadow_obstruction.tex`、`kuznetsov_cyclic_fibres.tex`、`kuznetsov_intrinsic_period.tex`。相対同変周期にはKeller、Elagin、Sheridan、Tuを用いる。これらの曲面結果を高次元へ自動的に移さない。

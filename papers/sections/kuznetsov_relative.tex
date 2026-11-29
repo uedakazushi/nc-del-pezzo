@@ -129,6 +129,72 @@ $\langle\OO,\OO(1),\ldots,\OO(n-2)\rangle$ の右直交圏は区別する。
 Serre関手の根が無条件に一意であるとは仮定しない。
 \end{remark}
 
+\subsection{次数1三様体と三次五様体の比較}
+\label{sec:ku-threefold-cubic-comparison}
+
+高次元での比較方針には，未公表研究稿
+\cite{NCCubicRealization2026}のv95を固定した入力として用いる。
+以下はその到達範囲と本研究で残る課題の整理であり，
+次項以降の $n=2$ の復元定理の証明に新しい仮定を加えるものではない。
+滑らかな次数1 del Pezzo三様体を
+\[
+ Y=V(s^2+w^3+wB_4(v)+B_6(v))\subset\PP(1,1,1,2,3)
+\]
+と書き，$\mathcal C=\operatorname{Ku}(Y)
+=\langle\OO_Y,\OO_Y(1)\rangle^\perp$ と置く。
+これは上で全次元に構成した一対象直交圏 $\mathcal K^{\OO}$ とは異なる。
+NC族へ移る際には，基本シフトとこの例外対の持上げ・降下を別に扱う。
+
+同稿の定理\texttt{nft:thm:triple-kernel}は，滑らかな可換三次五様体のKu，
+全ての滑らかな次数1三様体のKu，および同稿で指定した滑らかな偶符号被覆の
+残余圏の合併内での分類である。
+$\rho=S_{\mathcal C}^{-1}[3]$，
+$R_j=\Hom(\mathrm{id},\rho^j)$ とすると，
+\[
+ \left(R_1,\ker\bigl(\operatorname{Sym}^3R_1\longrightarrow R_3\bigr)\right)
+\]
+の線型同型類がdg Morita同値類を決定する。
+$\dim R_1=7$，$\dim R_3=35$ で，三重積の階数は三次五様体側で35，
+次数1三様体側で34である。階数だけによる全同値類の分類ではなく，
+未知のsmooth proper dg圏がこのクラスに属することも結論していない。
+抽象圏から可換三次への実比較を得る同稿の定理\texttt{cog:thm:recognition}では，
+三次五様体の場合，$J=S^{-1}[3]$ と対象 $P$ に対して
+$P,JP,J^2P$ の厚生成，合成の高次整合を含む $J^3\simeq[2]$ の周期dg模型，
+七次元空間 $U$ の外積代数型の軌道コホモロジー，および
+自己三重Massey積の三次式の滑らかさを要求する。
+自然変換環の一致だけからこの生成対象を構成する問題は残る。
+
+被覆対合 $\tau:s\mapsto-s$ に関する同稿の定理\texttt{nft:thm:deck-formal}は，
+特殊ファイバーの標識を固定した通常の局所Artin $\C$ 代数上の
+compactly generatedな圏の実変形を扱う。
+その形式hullは35次元であり，$\tau$ が持ち上がる部分は滑らかな34次元の形式因子で，
+方程式 $s^2+H_A$ の相対Kuによる幾何化と同値である。
+持上げは存在のみを要求する。
+幾何的Kodaira--Spencer写像は
+$H^1(T_Y)\simeq HH^2(\mathcal C)^+$ を与え，
+$HH^2(\mathcal C)^-\simeq\C$ である。
+従って本研究では，固定した例外対の右直交へのHochschild制限から得る射
+\[
+ \kappa_Y:H^0(Y,\Lambda^2T_Y)\longrightarrow
+ \frac{HH^2(\operatorname{Ku}(Y))}
+ {\operatorname{im}\bigl(H^1(Y,T_Y)\longrightarrow HH^2(\operatorname{Ku}(Y))\bigr)}
+ \simeq HH^2(\operatorname{Ku}(Y))^-
+\]
+の実計算が最初の課題となる。この射は本稿では未計算である。
+あるPoisson方向の像が非零なら，その一次変形では指定した $\tau$ は持ち上がらず，
+指定標識の下で古典次数1三様体の相対Kuとして幾何化できない。
+無標識の同値まで排除するには，特殊ファイバーの自己同値による $\tau$ の共役，
+または幾何的接部分の移送をさらに制御する必要がある。
+像が零でも，高次の対合持上げや幾何化はまだ従わない。
+
+曲面で後に計算する反標準軌道環
+$B_m=\Hom_{\mathcal D}(\OO,S_{\mathcal D}^{-m}[2m]\OO)$
+（$\mathcal D$ はambientのperfect圏）と，
+上の残余圏のSerre自然変換環 $R_j$ は別の環である。
+通常のHochschild群の次元，これらの環の次数付きベクトル空間，
+実際の乗法と高次合成を区別し，曲面の軌道計算だけから
+三様体の三重積や生成対象の条件を満たすとは推論しない。
+
 \subsection{同値bimoduleの空間による\'{e}tale局所幾何化}
 
 以下は $n=2$ に限る。$b_d=b_{2,d}$，$q_d=h^0(X,-K_X)=d+1$ とおく。

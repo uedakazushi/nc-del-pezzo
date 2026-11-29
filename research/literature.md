@@ -1,6 +1,6 @@
 # 文献・依存関係・新規性の範囲
 
-2026-11-29（JST） / v0.22。完全な書誌は [references.bib](../references.bib)。以下は使用する一次資料の具体的な箇所、現行論文での適用とその限界を示す。外部論文のPDFは収録しない。
+2026-11-29（JST） / v0.23。完全な書誌は [references.bib](../references.bib)。以下は使用する一次資料の具体的な箇所、現行論文での適用とその限界を示す。外部論文のPDFは収録しない。
 
 ## 1. 他研究からの数学的入力
 
@@ -28,6 +28,22 @@
 [固定した研究一式](https://github.com/uedakazushi/nc-cubic-threefold/tree/6c35d2c84671c2538e61836a6bf3a511392eacce)
 
 `abel_marked_moduli.tex` のO-marked全Abel同値、反標準軌道、豊富列の選択を忘れる規約と、`abel_cubic_deformations.tex`・`abel_formal_descent.tex` の全Artin変形を比較した。三次三様体固有の次数一生成、二次包絡、指数2、残余圏の比較は本件の定理として輸入しない。本稿のVeronese復元は指数r=n−1を扱い、中心の一次変数を二つ以上使う一般命題として証明する。
+
+### nc-cubic（残余圏の認識・次数1三様体との実比較）
+
+固定入力は [commit eae13561a7c92c367ba6aa3983e743ea1e2b8cdf](https://github.com/uedakazushi/nc-cubic/tree/eae13561a7c92c367ba6aa3983e743ea1e2b8cdf)、主原稿v95。上の `nc-cubic-threefold` とは別研究である。本研究との直接の接点は、滑らかな次数1 del Pezzo三様体 `Y=V(s²+w³+wB₄(v)+B₆(v))⊂P(1,1,1,2,3)` の通常例外対の残余圏であり、本稿のn=3、d=1に一致する。
+
+| 固定ソースと定理ラベル | 確認した内容 | 本研究への使用範囲・不足する入力 |
+|---|---|---|
+| [even_sign_sextic.tex](https://github.com/uedakazushi/nc-cubic/blob/eae13561a7c92c367ba6aa3983e743ea1e2b8cdf/papers/sections/even_sign_sextic.tex)、`nft:thm:sign-sextic-kernel` | 指定された滑らかな零係数偶符号被覆の残余圏を、次数1三様体の `⟨O,O(H)⟩^perp` と実Morita双加群で比較する。生成対象間の射代数と厚生成を証明する | 本研究の可換n=3、d=1との対象の対応。任意のnc del Pezzo変形が指定偶符号族に属することは与えない |
+| [fivefold_triple_kernel.tex](https://github.com/uedakazushi/nc-cubic/blob/eae13561a7c92c367ba6aa3983e743ea1e2b8cdf/papers/sections/fivefold_triple_kernel.tex)、`nft:thm:triple-kernel` | `ρ=S_Ku⁻¹[3]`、`R_j=Hom(id,ρ^j)`、`V=R₁` とし、`ker(Sym³V→R₃)` が指定三クラスの合併内でdg Morita同値類を決定。三重積の階数35が可換三次五様体側、34が次数1三様体側。二重積では不足 | 三クラスは滑らかな可換三次五様体のKu、滑らかな次数1三様体のKu、指定された滑らかな偶符号被覆の残余圏。未知のsmooth proper圏に対する一般的な可換実現定理ではなく、クラスへの所属または実比較核を別に要する |
+| 同ファイル、`nft:thm:deck-formal` | 次数1三様体の被覆対合τ:s↦−sについて、特殊ファイバーを固定した通常Artin変形のhullは35次元、τ固定部分は34次元。`HH²⁺=H¹(T_Y)` は34次元、`HH²⁻=C`。実際の圏変形でτを持ち上げられることと方程式族 `s²+H_R` による実現が同値 | 余分な1次元のnormal方向と幾何的形式因子を識別する。対象は指定したcompactly generated圏の標識付き通常Artin変形。無標識な一般ファイバーの代数化・可換実現や、本研究のPoisson方向のnormal成分の非零性は含まない |
+| [cubic_orbit_generator.tex](https://github.com/uedakazushi/nc-cubic/blob/eae13561a7c92c367ba6aa3983e743ea1e2b8cdf/papers/sections/cubic_orbit_generator.tex)、`cog:thm:recognition` | smooth proper冪等完備dg圏に、周期J³≃[2]と高次合成まで整合する二重次数模型、外積型軌道コホモロジー、P・JP・J²Pの厚生成、滑らかな自己三重Massey三次式があることを、可換三次Ku実現の必要十分条件とする。比較を実双加群で構成 | 低次数自然変換環から方程式を復元することと実圏同値を区別する基準。本研究の残余圏に対して必要な対象・周期模型・Massey積をまだ構成していない |
+| [veronese_cubic_degeneration.tex](https://github.com/uedakazushi/nc-cubic/blob/eae13561a7c92c367ba6aa3983e743ea1e2b8cdf/papers/sections/veronese_cubic_degeneration.tex)、`vcd:prop:cubic-arc`；[veronese_boundary_mutation.tex](https://github.com/uedakazushi/nc-cubic/blob/eae13561a7c92c367ba6aa3983e743ea1e2b8cdf/papers/sections/veronese_boundary_mutation.tex)、`vbm:thm:semistable-pair`、`vbm:cor:rigid-side` | Yに対応する三次五様体の幾何的退化弧と、半安定中央ファイバーの指定二成分の和への完全忠実な実核。例外側の埋込みを固定し、二成分への完全忠実性を保つ場合、他方の値を変えても四成分全体へ延長できない | 指定条件の下での延長障害であり、全ての比較核の不存在ではない。固定条件を変えた核、平滑化方向の相対核と一般ファイバー比較は未完成。幾何的退化だけを可換Ku実現の証明にしない |
+
+本項では、この未公表稿の指定定理文と対応する証明箇所を読んだ範囲を入力として記録する。そこで引用される全原典を含めた独立再監査を完了したという意味ではなく、本稿自身の証明とも区別する。証明全文は転載せず、比較に必要な仮定と未完成部分を保持する。
+
+本稿の `B_m=Hom(O,S_tot⁻ᵐ[nm]O)` は全圏のSerre関手と構造対象の反標準軌道であり、上のR_jは残余圏の対角自然変換である。両環の同一視や乗法比較は追加の定理を要する。高次元の次手は、選択表示上で通常例外対を持ち上げた後の制限写像 `κ_Y:H⁰(Λ²T_Y)→HH²(Ku(Y))/im H¹(T_Y)` の計算である。その階数は未計算であり、標識付きの一次障害と無標識の任意同値を区別する。具体的なnormal複体、τと幾何接空間の自己同値不変性、高次への持上げの問題は [研究ノート](research_notes.md) §4の三様体の項に記す。
 
 ## 2. 全Abel変形と量子化
 

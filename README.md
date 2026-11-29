@@ -2,7 +2,7 @@
 
 **大川新之介・植田一石の共同研究。** 研究プロジェクトの共同性を示すもので、論文の著者確定とは区別する。共有用の入口は [research-hub-okawa](https://github.com/uedakazushi/research-hub-okawa)。
 
-**2026-11-29（JST） / v0.22 — 現行研究一式**
+**2026-11-29（JST） / v0.23 — 現行研究一式**
 
 最初に [研究方針](00_research_plan.md) を読む。対象は一般の `n ≥ 2`、次数 `d=1,2`。構造対象 **Oだけを標識**し、射には全てのO保存完全Abel同値を採用する。GitHub mainが正本である。
 
@@ -55,6 +55,8 @@ Fermatでは自己同型群の指標から全二次テンソルを決定した�
 証明は [曲面の形式復元](papers/sections/kuznetsov_surface.tex)、[相対構成・étale局所幾何化](papers/sections/kuznetsov_relative.tex)、[二次差・同時固定交わり](papers/sections/kuznetsov_shadow_obstruction.tex)、[一般Poissonファイバーの分離](papers/sections/kuznetsov_cyclic_fibres.tex)、[内在的周期](papers/sections/kuznetsov_intrinsic_period.tex)、[次数2の条件付き剛性](papers/sections/kuznetsov_hessian_rigidity.tex)、[次数1の分類・反例](papers/sections/kuznetsov_hessian_counterexample.tex)、[一般節点での延長判定](papers/sections/kuznetsov_nodal_extension.tex)、[次数1候補の幾何](papers/sections/kuznetsov_degree_one_candidate_geometry.tex)、[有限Poisson対称性の限界](papers/sections/kuznetsov_poisson_symmetry_obstruction.tex)、[Ku固定ファイバーの有限行列正規形](papers/sections/kuznetsov_gluing_normal_form.tex)。各主張の既知入力と追加仮定を本文で明示する。一次資料・論理の独立点検と有理数・多項式の厳密計算を実施した。形式証明器による検証と包括的な新規性確認はしていない。
 
 ## 形式モジュライと圏論的結果
+
+**高次元Kuとnc-cubicの接続。** [nc-cubic v95](https://github.com/uedakazushi/nc-cubic/tree/eae13561a7c92c367ba6aa3983e743ea1e2b8cdf) の次数1三様体・三次五様体の比較を、曲面結果と区別して研究方針へ組み込む。n=3,d=1では通常のKuは `⟨O,O(1)⟩^perp` であり、本稿が全nで構成した一対象直交圏 `O^perp` とは異なる。被覆対合を保つ34次元の古典的因子に対し、Abel Poisson変形が35次元の圏変形の法方向へ写るかをまず計算する。三重積核の完全不変量は指定クラス内の結果であり、未知の非可換圏への適用には所属認識・生成対象・実比較核が必要である。接写像の階数、通常blockの降下、一般の比較核は未解決。具体的な出典と着手方法は [研究ノート](research/research_notes.md) と [文献・依存](research/literature.md) を参照する。
 
 framed形式環は、次数1では `b(n,1)+n` 変数の冪級数環、次数2では `b(n,2)` 次元の形式円板とPlücker錐の頂点完備化の積である。各可換点の形式分枝は一つ。次数2・`n≥3` は特異で、二次障害は `Q∧Q`。通常の多様体の変形方向では相殺できない。
 
@@ -150,5 +152,7 @@ Veronese環の有限表示は右Noether性とaugmentationの有限syzygyから�
 `latexmk` または `make pdf` で `build/nc-del-pezzo.pdf` とSyncTeXを生成する。有限チェックは `make verify`。PDF・ZIP・組版中間物はGitで追跡しない。
 
 ## 研究間の関係
+
+`nc-cubic-threefold` は全O保存Abel変形の枠組み、`nc-cubic` は可換Ku実現の障害・内在的認識・次数1三様体との比較の入力である。二つのrepoを同じ研究・同じ定理と扱わない。反標準軌道環の積と、残余圏のSerre自然変換環の積も区別する。
 
 [poisson-del-pezzo](https://github.com/uedakazushi/poisson-del-pezzo) の相対Jacobi錐・Poisson商スタックを入力とし、[nc-cubic-threefold](https://github.com/uedakazushi/nc-cubic-threefold) のO-marked Abel圏の枠組みを重み付きの次数1・2へ展開する。本共同研究の入口は [research-hub-okawa](https://github.com/uedakazushi/research-hub-okawa)。

@@ -2,7 +2,7 @@
 
 **大川新之介・植田一石の共同研究。** 研究プロジェクトの共同性を示すもので、論文の著者確定とは区別する。共有用の入口は [research-hub-okawa](https://github.com/uedakazushi/research-hub-okawa)。
 
-**2026-11-29（JST） / v0.27 — 現行研究一式**
+**2026-11-30（JST） / v0.28 — 現行研究一式**
 
 最初に [研究方針](00_research_plan.md) を読む。対象は一般の `n ≥ 2`、次数 `d=1,2`。構造対象 **Oだけを標識**し、射には全てのO保存完全Abel同値を採用する。GitHub mainが正本である。
 
@@ -93,11 +93,17 @@ Fermatでは自己同型群の指標から全二次テンソルを決定した�
 
 主結果は [四次障害と長さ5](papers/sections/kuznetsov_short_fourth.tex)。[入力と算術的持上げ](papers/sections/kuznetsov_short_blowdown.tex)、[一般の高次固定環](papers/sections/kuznetsov_null_higher.tex) を分けて記述した。独立checkerは [幾何入力](computations/verify_kuznetsov_short_blowdown.py) と [五段の核・四次gauge](computations/verify_kuznetsov_short_fourth.py)。全orbitの再生成とこれらの保存証明書の検算は別々に実行した。
 
+**この一点を通る二次零方向のモジュライは横断節点であり、両分枝上の曲面族で長さ5が保たれる。** 方向をD=∂xに固定すると、二次零条件は一意な線型ベクトル場Vについて `V(A)=2B_xx, V(B)=−2AA_xx−A_x²` という12本の係数方程式になる。短い例の接空間は5次元、座標軌道は3次元で、横断sliceの完備局所環は `Q[[S,T]]/(S²+222T²)`。複素数上では二つの分枝が横断し、両分枝を `Q(√−222)` 上の実際の代数曲線族として構成した。実数上には座標変換を除いた非定数形式弧はないが、Artin接方向は存在する。μ₃対称性を保つ滑らかな零方向例は全て同じ座標軌道に入り、二つの新しい分枝はその対称性を破る。
+
+rank 2の二次零incidence上では、四次商障害を有限型の標識付きétale chart上の正則な切断として構成できる。その二次像全体による商への像が非零となる開集合で、相対同時固定環は `R[[a,b]]/(ab,b²,a⁴)`、基底R上自由階数5となる。短い例の非零値により、この開集合は節点と両代数分枝の原点近傍を含む。従って横断節点上の相対環は `C[[ξ,υ,a,b]]/(ξυ,ab,b²,a⁴)`。古典曲面と零方向の族が動く結果であり、各曲面を固定した非定数NC同時固定曲線の存在ではない。残余μ₆の有効μ₃作用を忘れた粗零incidenceも節点となるが、この階数5を粗NCファイバー長へ読み替えない。[零incidenceと相対四次障害](papers/sections/kuznetsov_null_incidence.tex) に証明、[有理数checker](computations/verify_kuznetsov_null_node.py) に厳密な消去式を置く。
+
 **有限の幾何学的Poisson対称性による奇数周期には、明確な検出限界がある。** 滑らかな反標準零因子Eを持つ有限Poisson群Gは、中心巡回群KとE[d]の部分群Hによる拡大となる。EとG作用を固定する族では、残余圏の奇数同変周期はH¹(E)の |K|−1 個のコピーで一定である。次数1の古典変形 `F+tR₁(D)=0` はこの周期では検出できず、非零の変形類なら内在的Bertini周期は検出する。群の取り方を増やすだけでは残存係数sは決まらない。
 
 **次数1曲面のKu固定形式ファイバーは、反標準基点p₀における曲面X自身の完成としても表示できる。** `T=L_O(−⊗ω⁻¹)=S_Ku⁻¹[2]` と `N_p=T(I_p)` により、`N_(p₀)=j!O=Cone(O→ω[2])[−1]` の全対象変形を与える。通常同型類とスカラー自己同型を持つ群oidを区別した。短い例では有理数形式chartと、点層の切断加群の8×8行列因子化も構成・検算した。この入力からのOrlov窓・orbit積は未実装である。[内在的貼合せ模型](papers/sections/kuznetsov_intrinsic_point_gluing.tex) を参照。
 
 曲面の古典companionと反標準曲線上の線束による貼合せは、Rainsの [Theorem 4.30](https://arxiv.org/abs/1907.11301v1) の既知の構図である。本稿では全Artin比較、全nの通常block、指定shadowとの二次・四次差を区別して扱う。内在的点模型と四次計算の包括的新規性は未確認である。
+
+点模型は特異な反標準曲線にも延びる。全ての反標準曲線Eは整なGorenstein種数1曲線で、p₀はその滑らかな点であり、p≠p₀では `N_p=i_*(I_(p/E)⊗O_E(p₀))` となる。各Eの次数0・階数1・捩れなし層はこの形に一意に書け、自明層は射影後に共通のN_(p₀)となる。Abel対応自体はAltman–Kleiman (1980), Example 8.9(iii)の既知結果である。相対compactified Picard全体の縮約やgerbeの大域同定までは主張しない。
 
 **Kuを固定する全ての標識付き通常Artin変形には、3×3行列による形式正規形を与えた。** 固定blow-down点p_iと三次形式Pについて `μ_P(v)=C(v)+Hess(P)(v)`、`Ψ(P)=P+det Hess(P)/6` とすると、Ku固定ファイバーは `Ψ(P)(p_i)=0` の原点での完成であり、Ψによってp_iを通る三次形式の形式空間と同型になる。Auroux–Katzarkov–Orlovの既知の有限代数模型を非被約Artin基底へ移し、テンソルsliceとAbel Hochschild比較から全称性を証明した。反標準heartを任意の有限代数に仮定していない。この代数の四項Koszul解消から、全次数の反標準乗法を計算する有限複体を構成した。一次部分は `B₁≅T_P Z_p=(dΨ_P)⁻¹L_p` であり、生成元の二次補正を明示する。通常のPoisson方向Qに対応する行列入力は `μ=C+(h/6)Hess(Q) mod h³` である。次数2への全順序積の閉性を有理数上で検算し、次数2複体の階数・一次交換子は明記した有限体上で確認した。
 

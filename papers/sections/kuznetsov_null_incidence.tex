@@ -1,0 +1,609 @@
+% !TeX root = ../nc-del-pezzo.tex
+\section{二次零方向のincidenceの節点と二つの幾何的枝}
+\label{sec:ku-null-incidence-node}
+
+本節は，短い零方向例の近くで，二次差の零方向を持つ曲面自体が
+どのように変わるかを記述する。
+一つの固定曲面上の同時固定環と，曲面を動かした二次零条件のincidenceは別の空間である。
+以下では後者を局所的に決定する。
+係数比較と形式座標変換の証明を与え，具体的な局所結果の包括的新規性は未確認とする。
+
+\subsection{線型ベクトル場による零条件の表示}
+
+$k$ を標数零の体とし，
+\[
+ F=z^2/2+y^3/3+A(x,u)y+B(x,u),\qquad
+ A=\sum_{i=0}^4a_i x^iu^{4-i},\quad
+ B=\sum_{i=0}^6b_i x^iu^{6-i}
+\]
+とする。滑らかな曲面の係数空間を $\mathcal S$ と書き，方向直線を
+$[D]=[\partial_x]$ に固定する。
+二次差 $\delta_2(D,D)=0$ の零スキームを $\mathcal N\subset\mathcal S$ とする。
+
+\begin{lemma}[二次零incidenceの有限方程式]
+\label{lem:ku-null-incidence-syzygy}
+$\mathcal N$ は，一意な線型ベクトル場
+\[
+ V=(px+qu)\partial_x+(rx+su)\partial_u
+\]
+を補って定めた次のincidenceと同型である：
+\begin{equation}\label{eq:ku-null-incidence-syzygy}
+          V(A)=2B_{xx},\qquad
+          V(B)=-2AA_{xx}-A_x^2.
+\end{equation}
+これは16個の変数に対する12個の係数方程式である。
+\end{lemma}
+\begin{proof}
+式\eqref{eq:ku-d1-reduced-jacobian}の表示では，重み六のJacobian商は
+\[
+ W=\frac{y\Sym^4\langle x,u\rangle\oplus\Sym^6\langle x,u\rangle}
+ {\{V(A)y+V(B):V\in\mathfrak{gl}_2\}}
+\]
+である。定理\ref{thm:ku-surface-hessian-formula}の式から，
+$8\delta_2(D,D)$ の代表元は
+$2yB_{xx}-2AA_{xx}-A_x^2$ となるので，零条件は表示した二式に等しい。
+滑らかな係数上ではJacobian関係の四列は一次独立であり，その像は局所直和因子である。
+従って $V$ は一意であり，非零の四次小行列式を可逆にした各開上では，
+$V$ の係数は $A,B$ の正則関数として一意に解ける。
+この議論は零スキームのscheme構造も同定する。
+\end{proof}
+
+短い例を $P\in\mathcal N$ と書く。すなわち
+\[
+ (A_0,B_0,V_0)=
+ \left(x^3u-21u^4,\ x^6/60-7x^3u^3+42u^6,\ x\partial_u\right).
+\]
+$P$ は $\mathbb Q$ 上定義される。以下の定理では $\mathcal N$ をこの $\mathbb Q$ 上の係数模型として取る。
+
+\begin{theorem}[短い例の二次零incidenceは横断的な節点を持つ]
+\label{thm:ku-null-incidence-node}
+$P$ における二次零incidenceの完備局所環は
+\begin{equation}\label{eq:ku-null-incidence-rational-node}
+ \widehat{\mathcal O}_{\mathcal N,P}
+ \simeq
+ \frac{\mathbb Q[[t_1,t_2,t_3,v,q]]}
+ {536400v^2+7080vq+77q^2}
+\end{equation}
+である。従って次元は四，埋込み次元は五であり，
+方向直線を保つ座標変更の三次元軌道に横断的な形式sliceは通常二重点である。
+二つの幾何的形式枝の分裂体は
+$\mathbb Q(\sqrt{-222})$ であり，複素数上では
+\begin{equation}\label{eq:ku-null-incidence-complex-node}
+ \widehat{\mathcal O}_{\mathcal N_{\mathbb C},P}
+ \simeq \mathbb C[[t_1,t_2,t_3,\xi,\upsilon]]/(\xi\upsilon).
+\end{equation}
+特に $P$ の近くには，互いに異なる二つの形式的な曲面moduli方向がある。
+これは零条件を持つ曲面全体の大域的既約成分の分類ではない。
+\end{theorem}
+
+\begin{proof}
+方向直線を保つ座標群を
+\[
+ H=\left\{M=\begin{pmatrix}\alpha&\beta\\0&\gamma\end{pmatrix}:
+            \alpha\gamma\ne0\right\}
+\]
+とする。$A'=A\circ M$，$B'=B\circ M$ とし，$V$ の係数行列を $N$ と書く。
+式\eqref{eq:ku-null-incidence-syzygy}を保つ変換は
+\begin{equation}\label{eq:ku-null-incidence-group}
+                       N'=\alpha^2 M^{-1}NM
+\end{equation}
+である。$\partial_x(f\circ M)=\alpha(\partial_xf)\circ M$ となるため，
+$\alpha^2$ が必要である。
+短い例の軌道では，$N'$ の成分と変換後の $x^3u$ 係数について
+\[
+       (r',s',a'_3)=(\alpha^3/\gamma,
+                     \alpha^2\beta/\gamma,\alpha^3\gamma)
+\]
+となる。恒等元におけるこの三成分のJacobian行列は
+\[
+ \begin{pmatrix}3&0&-1\\0&1&0\\3&0&1\end{pmatrix},
+ \qquad\det=6.
+\]
+このsliceは全次数で直接取れる。一般の点で $K=ra_3-4sa_4$ と置く。
+$rK\ne0$ の開上で
+\[
+       \alpha^6=K^{-1},\qquad
+       \gamma=\alpha^3r,\qquad \beta=-\alpha^3s
+\]
+とすれば，式\eqref{eq:ku-null-incidence-group}により
+\begin{equation}\label{eq:ku-null-incidence-slice}
+                    r'=1,\qquad s'=0,\qquad a'_3=1
+\end{equation}
+となる。六乗根の選択はétaleであり，$P$ の完成では
+$\alpha\equiv1$ となる根を一意に選べる。
+従ってsliceと $H$ の作用写像は，この点で形式的な同型を与える。
+incidenceの滑らかさを仮定したslice定理は不要である。
+六つの根の差は $\mu_6$ であり，sliceを保つ行列は正確に
+$\operatorname{diag}(\alpha,\alpha^3)$，$\alpha^6=1$ である。
+
+slice上で $v=a_4$ とする。
+式\eqref{eq:ku-null-incidence-syzygy}の十二個の係数方程式のうち十個を，
+次の順序で厳密に消去できる：
+\begin{equation}\label{eq:ku-null-incidence-elimination}
+\begin{aligned}
+ a_2&=-8p^2v-\tfrac72p-2qv-800v^2,\\
+ b_6&=(1+4vp)/60,\qquad b_5=(2a_2+3p+4vq)/40,\\
+ a_1&=-240v-\tfrac23a_2p-q-20pb_5-24qb_6,\\
+ b_4&=(3a_1+2a_2p+3q)/24,\\
+ a_0&=-21-44a_2v-(a_1p+2a_2q)/4-4pb_4-5qb_5,\\
+ b_3&=(4a_0+a_1p+2a_2q)/12,\qquad b_2=a_1q/4,\\
+ b_1&=-(24a_0v+18a_1+8a_2^2+2pb_2+3qb_3)/5,\\
+ b_0&=-(12a_0+8a_1a_2+pb_1+2qb_2)/6.
+\end{aligned}
+\end{equation}
+これらは局所近似でなく，$\mathbb Q[v,q,p]$ 上の多項式の再帰表示である。
+残る二式は
+\begin{equation}\label{eq:ku-null-incidence-two-equations}
+ \begin{aligned}
+ E&=32a_1v+28a_2+4b_2+3pb_3+4qb_4=0,\\
+ G&=4a_0a_2+a_1^2+qb_1=0.
+ \end{aligned}
+\end{equation}
+この表示を直接展開すると，$(v,q,p)$ の通常全次数について
+\[
+ \begin{aligned}
+ E&=-119p-\tfrac85(q+100v)(q+188v)+O((v,q,p)^3),\\
+ G&=294p+\tfrac{56}5q^2+\tfrac{9024}5qv+124800v^2
+                               +O((v,q,p)^3).
+ \end{aligned}
+\]
+$E_p(0)=-119\ne0$ なので，$E=0$ は一意な形式級数
+\[
+       p=-\frac8{595}(q+100v)(q+188v)+O((v,q)^3)
+\]
+を定める。これを $G$ へ代入した残る方程式 $g(v,q)=0$ の二次項は
+\begin{equation}\label{eq:ku-null-incidence-node-quadratic}
+       g_2(v,q)=\frac8{85}(536400v^2+7080vq+77q^2).
+\end{equation}
+括弧内のHessian行列式は $115084800\ne0$ である。
+
+ここで二変数の形式Morse補題を直接用いる。
+通常二重点と分裂体の一般的な記述は\cite[Tag~0C46, Lemma~53.19.3, Remark~53.19.8]{StacksProject}を参照。
+非退化な二次形式 $Q$ の偏微分は一次式の基底をなすから，
+三次以上の各斉次誤差は $dQ$ に適当な斉次座標補正を代入したものとして書ける。
+次数を上げながら消去し，形式位相で合成すれば，$\mathbb Q$ 上の形式座標変換により
+$g$ はその二次部分となる。定数 $8/85$ を除き，群の三変数を戻すと
+式\eqref{eq:ku-null-incidence-rational-node}を得る。
+最後に二次形式の判別式は
+\[
+        7080^2-4\cdot536400\cdot77=-115084800=720^2(-222)
+\]
+なので，二枝とその分裂体が従う。
+\end{proof}
+
+\begin{corollary}[実形式変形の局所剛性]
+\label{cor:ku-null-incidence-real-rigidity}
+実数上で短い例を特殊ファイバーとする二次零方向付き曲面の形式曲線は，
+形式的な座標変更により定数族となる。
+同じ主張は $\mathbb Q$ 上でも成り立つ。
+\end{corollary}
+\begin{proof}
+二次形式 $536400v^2+7080vq+77q^2$ は実数上正定値である。
+$\mathbb R[[h]]$ の少なくとも一方が非零である二つの級数を代入すると，最小次数の非零係数で
+この正定値形式を零にすることが必要となり，矛盾する。
+従って形式曲線のslice成分は定数であり，群方向だけが残る。
+slice規格化の六乗根は定数項一の根を選べば $\mathbb Q[[h]]$ 上にあり，
+形式Morse変換も $\mathbb Q$ 上で定義できる。
+$\mathbb Q[[h]]\hookrightarrow\mathbb R[[h]]$ の単射性からslice成分は既に
+$\mathbb Q$ 上で零であり，必要な群方向の座標変更も $\mathbb Q$ 上で得られる。
+\end{proof}
+
+
+\begin{corollary}[方向直線付き局所商と粗節点]
+\label{cor:ku-null-incidence-quotient-node}
+上の座標群 $H$ による商を考える。
+$P$ のstabilizerは $\mu_6$ であり，slice上の作用は
+\[
+             (v,q,p)\longmapsto
+             (\alpha^4v,\alpha^4q,\alpha^2p),\qquad\alpha^6=1
+\]
+となる。$\mu_2$ はsliceに自明に作用し，商 $\mu_3$ は二つの幾何的枝をそれぞれ保ち，
+各枝の接空間に同じ非自明指標で作用する。
+方向直線付き対のこの座標表示の形式局所商は
+\[
+ \left[\operatorname{Spf}
+        \mathbb Q[[S,T]]/(S^2+222T^2)\,/\,\mu_6\right]
+\]
+であり，その粗形式環は
+\begin{equation}\label{eq:ku-null-incidence-coarse-node}
+           \mathbb Q[[U,W]]/(W^2+222U^2).
+\end{equation}
+従って複素数上の粗形式環も節点である。
+分裂体上の各枝では，粗射の分岐指数は三となる。
+\end{corollary}
+\begin{proof}
+前証明の全次数の規格化により，$rK\ne0$ の開上の座標商は
+sliceの $\mu_6$ 商で表示される。作用の式は
+$M=\operatorname{diag}(\alpha,\alpha^3)$ と
+式\eqref{eq:ku-null-incidence-group}から直接従う。
+$E,G$ は，$(v,q,p)$ にそれぞれ $\mu_3$ の重み $(1,1,2)$ を付けると
+重み二の半不変式である。従って $p$ の形式的消去後の $g(v,q)$ は重み二であり，
+各非零斉次項の通常次数は二を法三として合同となる。
+前証明の形式Morse補正を重み一の座標補正で選べるので，同変な形式座標が得られる。
+
+$S=77q+3540v$，$T=360v$ と置けば
+\[
+     77(536400v^2+7080vq+77q^2)=S^2+222T^2.
+\]
+$\mu_3$ は $S,T$ に同じ重み一で作用し，二本の直線をそれぞれ保つ。
+$S^2=-222T^2$ で簡約すると，不変級数は
+$U=T^3$ と $W=ST^2$ で生成され，唯一の関係は $W^2=-222U^2$ である。
+分裂体上で各枝を $T$ により座標化すれば，粗射は $T\mapsto T^3$ となる。
+\end{proof}
+
+\begin{corollary}[二枝を与える明示的な代数曲線族]
+\label{cor:ku-null-incidence-algebraic-branches}
+$K=\mathbb Q(\sqrt{-222})$ とし，
+\[
+ \kappa_\pm=\frac{-3540\pm360\sqrt{-222}}{77},\qquad
+ \lambda_\pm=-\frac8{595}(\kappa_\pm+100)(\kappa_\pm+188)
+\]
+と置く。式\eqref{eq:ku-null-incidence-two-equations}に
+$q=kv$，$p=\ell v^2$ を代入した多項式
+\[
+ \widetilde E(v,k,\ell)=E(v,kv,\ell v^2)/v^2,\qquad
+ \widetilde G(v,k,\ell)=G(v,kv,\ell v^2)/v^2
+\]
+は $v=0$ にも正則である。
+$\widetilde E=\widetilde G=0$ は，
+$(v,k,\ell)=(0,\kappa_\pm,\lambda_\pm)$ のそれぞれで滑らかな曲線を定め，
+$v$ は局所座標となる。式\eqref{eq:ku-null-incidence-elimination}による係数の復元は，
+二次零方向を持つ滑らかな曲面の二つの代数族を与える。
+その二つの形式芽は前定理の二つの幾何的枝に一致する。
+\end{corollary}
+\begin{proof}
+$E,G$ の全単項式の重み付き次数は，$v,q,p$ の重みを $(1,1,2)$ としたとき
+二以上なので，表示した商は多項式である。
+$v=0$ では
+\[
+ \widetilde E=-119\ell-\tfrac85(k+100)(k+188),\qquad
+ \widetilde G=294\ell+\tfrac{56}5k^2+\tfrac{9024}5k+124800.
+\]
+従って二つの指定点で両式は零となる。
+$(\ell,k)$ に関するJacobian行列式は
+\[
+             -\frac{112}{5}(77k+3540)
+                       =\mp8064\sqrt{-222}\ne0
+\]
+であるから，二曲線はこの点で滑らかで，$v$ への射はétaleとなる。
+曲面の滑らかさは短い例の近くで開条件である。
+各族のslice接方向 $(v,q)=(v,\kappa_\pm v)+O(v^2)$ は相異なり非零なので，
+二つの幾何的枝を与える。
+\end{proof}
+
+\begin{remark}[半単純syzygyへ移る二枝]
+\label{rem:ku-null-incidence-semisimple-branches}
+明示族のsyzygy行列は $N=\left(\begin{smallmatrix}p&q\\1&0\end{smallmatrix}\right)$ であり，
+\[
+        (\operatorname{tr}N)^2-4\det N
+          =p^2+4q=v(4k+\ell^2v^3).
+\]
+$\kappa_\pm\ne0$ なので，この判別式は各枝の原点で単純零となる。
+従って短い点では非零nilpotentであったsyzygyは，
+各枝の一般点で正則半単純となり，固有線を区別する二重被覆は原点で分岐する。
+これは二次零incidenceを半単純部分とnilpotent境界へ分けて調べるための入力であり，
+その大域的分類を与えるものではない。
+\end{remark}
+
+\begin{remark}[有限計算の確認範囲]
+\label{rem:ku-null-incidence-verification}
+\path{computations/verify_kuznetsov_null_node.py} は，十二係数式，短い例での
+Jacobian階数十一と非零小行列式 $-18289152000$，群sliceの行列式六，
+十式の厳密消去，残る二次形式と判別式を有理数上で検算する。
+この検算は二次零incidenceの局所構造を対象とし，実際の非可換四次障害の再計算ではない。
+二次零incidenceの局所枝の存在と，その曲面上の同時固定形式曲線の存在は区別する。
+\end{remark}
+
+\subsection{三次巡回対称な零方向対の軌道一意性}
+\label{subsec:ku-cyclic-null-orbit}
+
+次の命題では二次差を実際の $\mathcal H_1$ に固定する。
+補助候補 $\mathcal H_1+s\mathcal R_1$ の係数 $s$ を変える族とは区別する。
+
+\begin{proposition}\label{prop:ku-cyclic-null-single-orbit}
+複素数体上で，
+\[
+ A=\alpha x^3u+\beta u^4,\qquad
+ B=\gamma x^6+\delta x^3u^3+\varepsilon u^6,
+ \qquad F=z^2/2+y^3/3+Ay+B
+\]
+が滑らかな次数一 del Pezzo 曲面 $X$ を定めるとする。
+このとき $\mathcal H_{1,X}(\partial_x)=0$ であるための必要十分条件は，
+ある $c\ne0$ によって
+\begin{equation}\label{eq:ku-cyclic-null-two-parameters}
+ \alpha\ne0,\qquad
+ \beta=-\frac{21\alpha^2}{c^2},\quad
+ \gamma=\frac{c\alpha}{60},\quad
+ \delta=-\frac{7\alpha^2}{c},\quad
+ \varepsilon=\frac{42\alpha^3}{c^3}
+\end{equation}
+と書けることである。
+この滑らかな零locusは係数空間内で $\mathbb G_m^2$ と同型であり，
+全ての対 $(X,[\partial_x])$ は短い零方向対と同型である。
+従って全ての対の標識付き同時固定環は
+\[
+                \C[[a,b]]/(ab,b^2,a^4)
+\]
+であり，長さは五である。
+
+短い対の方向を保つ自己同型群は
+\[
+ \mu_6=\{\operatorname{diag}(s,s^{-3}):s^6=1\}
+\]
+である。ここで $s=-1$ はBertini対合，$s^3=1$ は表示した三次巡回作用に対応する。
+\end{proposition}
+\begin{proof}
+$\gamma=0$ なら $(x:u:y:z)=(1:0:0:0)$ は $X$ の特異点になるので，
+滑らかさから $\gamma\ne0$ である。
+$y^2=-A$ によって簡約したJacobian商では，
+\[
+ 8\mathcal H_1(\partial_x)
+ =60\gamma yx^4+12\delta yxu^3
+   -21\alpha^2x^4u^2-12\alpha\beta xu^5.
+\]
+これは $x\mapsto\zeta x$ に関して一つの指標に属する。
+同じ指標の線型座標導分は $x\partial_u$ だけなので，
+Jacobian商で零となる条件は，ある $c$ に対する
+\[
+ 8\mathcal H_1(\partial_x)=c xF_u
+\]
+という多項式恒等式である。
+$x^4y$ の係数から $60\gamma=c\alpha$ となり，$\alpha c\ne0$ を得る。
+残る係数比較は
+\[
+        3\delta=c\beta,\qquad
+        -21\alpha^2=3c\delta,\qquad
+        -2\alpha\beta=c\varepsilon
+\]
+であり，式\eqref{eq:ku-cyclic-null-two-parameters}と同値である。
+逆向きも同じ恒等式で確認できる。
+$c=60\gamma/\alpha$ は正則に回収できるため，これは係数零locusの
+schemeとしての表示も与える。
+
+$s,t\ne0$ に対して短い式へ $(x,u)\mapsto(sx,tu)$ を代入すると，
+\[
+ \alpha=s^3t,\qquad c=s^3/t
+\]
+で式\eqref{eq:ku-cyclic-null-two-parameters}を得る。
+このtorus準同型の指数行列の行列式は $-6$ であり，代数閉体上で全射である。
+従って全ての式は短い滑らかな曲面と同型であり，方向の直線も保存する。
+四次非消滅と固定環の主張は定理\ref{thm:ku-short-null-length-five}を移して得る。
+
+自己同型について，反標準環の次数一部分から $x,u$ の線型変更を得る。
+$z^2$ と $y^3$ の係数を固定し，$z$ に関する一次項と $y^2$ 項がないことを使うと，
+$y,z$ の平行移動は零であり，重み付きスカラーを除いて $y,z$ を固定できる。
+方向 $[\partial_x]$ を保つ行列は
+\[
+ M=\begin{pmatrix}s&b\\0&t\end{pmatrix}
+\]
+である。短い $A$ の $x^2u^2$ 係数から $b=0$，
+$x^3u$ 係数から $s^3t=1$，$B$ の $x^6$ 係数から $s^6=1$ を得る。
+これらの条件で残る全係数も保存される。
+$t=s^{-3}$ なので表示した $\mu_6$ が全自己同型群である。
+$s=-1$ の変換 $(x,u,y,z)\mapsto(-x,-u,y,z)$ は，
+重み付き射影スカラーを使うと $(x,u,y,z)\mapsto(x,u,y,-z)$ と同じである。
+\end{proof}
+
+
+\subsection{四次障害の族化と長さ五の開条件}
+\label{subsec:ku-quartic-relative}
+
+ここでは古典曲面の族を動かす。
+議論は標識を合わせた有限型の\'{e}tale chart上で行い，
+古典stackへのcompanionの大域降下を仮定しない。
+次の純代数的補題は，特異または非被約な係数環にも適用できる。
+
+\begin{lemma}[長さ五の相対正規形]
+\label{lem:ku-relative-length-five-normal-form}
+$R$ を $\mathbb Q$-代数，$W$ を有限階数の自由 $R$-加群とする。
+偶形式写像
+\[
+ \eta\in W\otimes_R R[[a,b]],\qquad
+ \eta(0)=0,\qquad \eta(-a,-b)=\eta(a,b),\qquad
+ \eta_2=abU+b^2V
+\]
+を考え，$U,V$ は $W$ の階数二の直和因子を張ると仮定する。
+$\overline\eta_4(1,0)$ を四次部分の
+$W/(RU+RV)$ における像とする。
+このベクトルのある $R$-線型成分が単元なら，
+奇な形式座標変換とイデアルの生成元の変更により
+\[
+ \frac{R[[a,b]]}{(\ell(\eta):\ell\in W^*)}
+       \simeq \frac{R[[a,b]]}{(ab,b^2,a^4)}.
+\]
+特に右辺は $R$ 上自由で，基底は $1,a,a^2,a^3,b$ である。
+この結論に $R$ の被約性・整域性・正則性は必要ない。
+\end{lemma}
+\begin{proof}
+$W=RU\oplus RV\oplus P$ と分裂し，
+$P^*$ の有限個の生成元を選ぶ。
+仮定の単元を与える線型形式もその生成元集合へ加える。
+最初の二つの直和成分への射影と，これらの $P^*$ の元で成分を取れば，生成元は
+\[
+ f=ab+O((a,b)^4),\quad
+ g=b^2+O((a,b)^4),\quad
+ h_j=O((a,b)^4)
+\]
+となり，全て偶である。
+$f$ の次数 $2k$ の誤差は $av_{2k-1}+bu_{2k-1}$ と書ける。
+この二項を次数 $2k-1$ の奇座標補正で消す操作を順に行えば，
+$(a,b)$-進収束する奇な形式自己同型によって $f=ab$ となる。
+各操作は係数環の元を割る必要がなく，$R$ 上で定義される。
+
+$(ab)$ を法として
+\[
+ g=A(a)+b^2u(b^2),\qquad
+ h_j=C_j(a)+b^4v_j(b^2),\qquad
+ A,C_j\in a^4R[[a^2]],\quad u(0)=1
+\]
+と書ける。
+単元平方根の二項級数を用いる $b'=b\sqrt{u(b^2)}$ は
+$(ab)$ を保ち，$g=b'^2+A(a)$ とする。
+$A$ は $a$ で割れるため
+\[
+ b'^4=b'^2g-b'^2A(a)\in(ab',g).
+\]
+従って全ての $h_j$ は $C_j(a)$ に置き換えられる。
+初めの四次の横断成分の単元条件は，
+この表示のある $C_j$ が $a^4$ と単元の積であることを意味する。
+その理由は，奇座標補正による四次の変化が二次像 $RU+RV$ に入り，
+$g$ の利用による生成元の変更も同じ像だけを変えるからである。
+従って $a^4$ が生成イデアルへ入り，$A$ と他の全ての $C_j$ は冗長になる。
+残るイデアルは $(ab',b'^2,a^4)$ である。
+このmonicな単項式表示は，任意の $R$ について表示した五元を自由基底とする。
+\end{proof}
+
+相対的な設定を明記する。
+$S$ を複素有限型スキームとし，$S$ 上の滑らかな相対二次元形式スキーム
+$\mathfrak P$ と零切断，滑らかな相対形式スキーム $\mathfrak Q$ と零切断を取る。
+それらは有限型スキームの切断に沿う完成であると仮定する。
+写像 $\eta:\mathfrak P\to\mathfrak Q$ は零切断を保ち，
+相対一次微分は零であるとする。
+さらに零切断を固定する対合 $\sigma$ があり，
+相対接束 $E$ に $-1$ で作用し，$\eta\sigma=\eta$ と仮定する。
+必要なのはこのデータの四次までの代数的jetだけである。
+標的の相対接束を $W$ とすると，二次微分は
+\[
+ q:\operatorname{Sym}^2E\longrightarrow W
+\]
+を与える。
+
+$\mathcal N^{(2)}\subset\mathbb P_S(E)$ を，
+tautological line $\mathcal L$ に対して
+$q|_{\operatorname{Sym}^2\mathcal L}=0$ であり，$q$ の階数が二である部分とする。
+定階数条件は，局所行列の全ての三次小行列式が零となる閉条件と，
+少なくとも一つの二次小行列式が可逆となる開条件をschemeとして課す。
+従ってこれは零スキームに定階数条件を課した局所閉スキームであり，
+幾何学的点での階数だけを条件にしてはいない。
+その上で
+\[
+ \mathcal W_2=\operatorname{im}q,\qquad
+ \mathcal M=\operatorname{im}
+ \bigl(\mathcal L\otimes(E/\mathcal L)\longrightarrow W\bigr)
+\]
+はそれぞれ階数二，一の部分束である。
+実際 $\ker q=\operatorname{Sym}^2\mathcal L$ であり，
+$q$ は $\operatorname{Sym}^2E/\operatorname{Sym}^2\mathcal L$ を
+$\mathcal W_2$ と同定する。これは非被約基底上でも定階数条件から従う。
+
+\begin{proposition}[代数的な四次障害切断]
+\label{prop:ku-quartic-algebraic-section}
+上の設定で，四次までのjetは自然な正則切断
+\[
+ \mathfrak o_4\in
+ \Gamma\bigl(\mathcal N^{(2)},
+       (\mathcal L^*)^{\otimes4}\otimes(W/\mathcal M)\bigr)
+\]
+を定める。
+その $W/\mathcal W_2$ への像を $\overline{\mathfrak o}_4$ と置く。
+開部分
+\[
+ \mathcal N^{(5)}=
+    \mathcal N^{(2)}\setminus Z(\overline{\mathfrak o}_4)
+\]
+上では，$\eta=0$ の相対形式スキームは局所的に
+\[
+ \operatorname{Spf}
+  \bigl(\OO_{\mathcal N^{(5)}}[[a,b]]/(ab,b^2,a^4)\bigr)
+\]
+となる。従ってこれは実際には長さ五の有限平坦族で，
+零切断の四乗イデアルにより消える。
+\end{proposition}
+\begin{proof}
+相対パラメータ $u_i$ を $p_i=(u_i-\sigma u_i)/2$ で置き換えると，
+相対一次部分は保たれ，奇な形式座標になる。
+この操作は四次jet上でも代数的に行える。
+標的の座標を選んで $\eta=q+\eta_4+O(p^6)$ と書く。
+$\eta_4|_{\mathcal L}$ を $W/\mathcal M$ へ射影して局所切断を定める。
+
+線型部分を固定した奇source変更は四次項を $dq(\psi_3)$ だけ変える。
+$\mathcal L$ 上では $q|_{\mathcal L^2}=0$ なので，この変化は $\mathcal M$ に入る。
+target変更の非線型部分の四次寄与は二次式の二次式であり，
+$\mathcal L$ 上で零となる。
+線型部分の変更は表示した束の自然な変換則に一致する。
+従って局所切断は貼り合わさる。
+四次jetの全ての係数は正則だから，得た切断も正則である。
+
+$\overline{\mathfrak o}_4$ が非零となる点の近傍では，
+束を自明化し，その一成分を単元にできる。
+$\mathcal L$ に適合する基底を取ると二次式は $abU+b^2V$ で，
+$U,V$ は部分束 $\mathcal W_2$ の基底となる。
+前補題を適用すれば相対正規形と有限平坦性を得る。
+表示環では $(a,b)^4=0$ なので，完成だけに存在する無限小族ではなく，
+有限次数の切断近傍に含まれる有限スキームである。
+\end{proof}
+
+\begin{corollary}[短い零方向を含む開部分への伝播]
+\label{cor:ku-short-length-five-open}
+次数1の古典曲面とPoisson方向の二次零incidenceを，
+標識を合わせた有限型の\'{e}tale chart上で考える。
+短い零方向の点を $s_0$ とする。
+そのrank二部分には $s_0$ を含む開近傍があり，
+Kuとshadowの標識付き同時固定形式スキームは，
+この開近傍上で長さ五の有限平坦族となる。
+従って $s_0$ を通る各既約成分上で，長さ五は稠密開で成立する。
+\end{corollary}
+\begin{proof}
+定理\ref{thm:surface-ku-etale-companion}により，有限型\'{e}tale chart上で
+滑らかなcompanion射を取れる。
+古典零切断上のcompanion射は\'{e}taleなので，まずその古典chartを基底とする
+基底変更により零切断を取る。次にshadowを同じ古典chartへ持ち上げる。
+零切断上では両射を恒等に合わせる。
+companionを基底射とし，shadowを零切断のグラフの形式近傍へ写すと，
+前命題の相対設定を得る。
+その相対一次微分の消滅は
+式\eqref{eq:surface-ku-shadow-first-order}による。
+Bertini対合は古典族全体の自己同型であり，
+このchartの零切断上で，\'{e}tale groupoidの自己矢の切断を与える。
+groupoidのsourceが\'{e}taleであることにより，この矢は零切断の各有限厚化へ
+一意に持ち上がり，完成上の対合を与える。
+companionの形式的自然性と，古典変形上ではBertiniが恒等作用を持つことから，
+この対合はcompanionを基底射として保つ。
+shadowも自然であり，命題\ref{prop:surface-ku-parity}の議論により
+同じ対合に不変である。
+従って前命題の相対的な偶性が成立する。
+\'{e}tale chart上の四次までの近傍は有限型であり，
+有限次数のパラメータ選択と対合による平均化は正則に行える。
+この構成は任意の非可換点における古典stackへの大域降下を必要としない。
+
+短い点では命題\ref{prop:ku-short-null-quadratic-rank}により二次階数は二で，
+定理\ref{thm:ku-short-null-length-five}の証明により
+$\overline{\mathfrak o}_4(s_0)\ne0$ である。
+全零incidence上で $q$ は階数二の束
+$\operatorname{Sym}^2E/\operatorname{Sym}^2\mathcal L$ を通るので，三次小行列式は恒等的に零である。
+$s_0$ で非零な二次小行列式を可逆にすれば，rank二条件は単なる開縮小となり，
+横断節点に追加の閉方程式を課さない。
+前命題の開集合を取ればよい。
+各既約成分との交わりは $s_0$ を含む非空開であるため稠密となる。
+\end{proof}
+
+定理\ref{thm:ku-null-incidence-node}と系\ref{cor:ku-null-incidence-algebraic-branches}は，
+この $s_0$ を通る二つの複素形式枝と，それらを実現する代数曲線族を与える。
+前系の開集合を各曲線へ引き戻すと，原点を含む非空開上で同時固定環は全て長さ五となる。
+座標群で割ったsliceの方向は非零なので，これらは古典曲面と方向の非自明な族である。
+曲面を動かすこの二枝と，各曲面上でKuとshadowを固定する非可換形式曲線とは別であり，
+後者はこの開上では存在しない。
+また，二次階数が落ちる境界や，四次切断の零点での長さは本命題からは決まらない。
+
+\begin{corollary}[節点完成上の長さ五の相対固定環]
+\label{cor:ku-null-node-relative-fixed-ring}
+短い点における標識付き横断sliceの複素完備局所環を
+$R=\C[[\xi,\upsilon]]/(\xi\upsilon)$ とする。
+この古典曲面族上でKuとshadowを各基底点の古典曲面へ固定する相対形式環は，
+適切な相対形式座標の下で
+\[
+ \frac{R[[a,b]]}{(ab,b^2,a^4)}
+ \simeq
+ \frac{\C[[\xi,\upsilon,a,b]]}{(\xi\upsilon,ab,b^2,a^4)}
+\]
+となる。これは $R$ 上自由階数五である。
+古典基底の節点の二枝と，固定した曲面上の非可換変形方向とは区別する。
+この表示を有限自己同型群で割った粗ファイバーの長さは，ここでは主張しない。
+\end{corollary}
+\begin{proof}
+定理\ref{thm:ku-null-incidence-node}の横断sliceに
+系\ref{cor:ku-short-length-five-open}の有限型chartを引き戻す。
+特殊ファイバーの標識を固定して完成すれば，\'{e}tale持上げは一意である。
+四次の横断成分は閉点で非零なので $R$ 上のある線型成分が単元となる。
+補題\ref{lem:ku-relative-length-five-normal-form}を適用する。
+\end{proof}

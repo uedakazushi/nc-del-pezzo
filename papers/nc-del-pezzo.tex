@@ -42,10 +42,10 @@
 \newcommand{\Perf}{\operatorname{Perf}}
 \newcommand{\rank}{\operatorname{rank}}
 \newcommand{\HH}{\operatorname{HH}}
-\newcommand{\Version}{0.27}
+\newcommand{\Version}{0.28}
 \title{次数1・2の非可換del Pezzo多様体\texorpdfstring{\\}{ }構造対象付き変形とモジュライの局所構造}
 \author{}
-\date{2026年11月29日\quad v\Version\quad 公表用研究稿}
+\date{2026年11月30日\quad v\Version\quad 公表用研究稿}
 \hypersetup{pdftitle={次数1・2の非可換del Pezzo多様体：構造対象付き変形とモジュライの局所構造},pdfauthor={}}
 \begin{document}
 \maketitle
@@ -138,8 +138,13 @@ Fermat点では二変数または三変数の各二乗を零とする環とな�
 短い零方向例では，標識付きblow-downから実際の四次障害を計算し，
 良い還元による持上げを経て，非零障害と厳密固定環
 $\C[[a,b]]/(ab,b^2,a^4)$，長さ五を証明する。
+この例の近くの二次零方向のincidenceは，三次元の座標軌道に横断的な節点を持ち，
+二枝の分裂体は $\mathbb Q(\sqrt{-222})$ である。
+二つの代数曲線族を明示し，四次障害の代数的切断により，
+原点を含む開上で同時固定環が長さ五の有限平坦族となることを示す。
 次数1曲面のKu固定形式ファイバーには，反標準基点での曲面の完成と
 点の理想層による内在的貼合せ模型も与える。
+点表示は特異な反標準曲線上の階数一torsion-free層まで含む。
 高次の一般復元式，高次元の一般係数公式と大域的な古典stackへの降下は残る。
 \end{abstract}
 \clearpage
@@ -723,7 +728,19 @@ $h$ 方向の同時解消を仮定していない。
 固定曲面への算術的持上げによりその非消滅を証明し，
 厳密固定環 $\C[[a,b]]/(ab,b^2,a^4)$，長さ五を得る。
 従ってこの例には非定数の形式固定曲線がない。
-標数零の四次値の閉式と，一般の零二次locus上の分類は未決定である。
+第\ref{sec:ku-null-incidence-node}節では，この例を含む二次零incidenceを局所的に決定する。
+座標群の三次元軌道に横断的なsliceの完備局所環は
+\[
+       \mathbb Q[[S,T]]/(S^2+222T^2)
+\]
+であり，二つの複素形式枝を $\mathbb Q(\sqrt{-222})$ 上の代数曲線族で実現する。
+残余群 $\mu_6$ の有効な $\mu_3$ は両枝を保ち，各枝の粗射は三次分岐する。
+二次階数二の零incidence上で，補正を許した四次障害は自然な正則切断となる。
+その二次像による商への像が非零である開上では，相対同時固定環は
+$R[[a,b]]/(ab,b^2,a^4)$，$R$ 上自由階数五である。
+短い点がこの開へ入るので，二つの古典変形族の原点を含む開上で長さ五が続く。
+この二枝は古典曲面と方向を動かすもので，各固定曲面上の非可換固定曲線は存在しない。
+標数零の四次値の閉式，この開の外の四次消滅locusと全零incidenceの大域分類は未決定である。
 候補直線全体の一般階数と零方向の例は，
 第\ref{sec:kuznetsov-hessian-counterexample}・\ref{sec:ku-d1-candidate-geometry}節に保持する。
 Hessian小行列式のJacobian商での研究には\cite{DimcaSticlaru2015}の既存の枠組みがあり，
@@ -912,6 +929,12 @@ $\OO^\perp$ の同値と $q$ による貼合せを記述する。
 特に古典companionと指定Poisson shadowの二次・四次の差を計算する。
 次数1曲面の貼合せ対象を基点での点の理想層の変形として表示する
 第\ref{sec:ku-intrinsic-point-gluing}節も，Rainsの既知模型との関係を明示する。
+特異な整反標準曲線を含む点表示では，階数一捩れなし層を用いる。
+曲線とそのcompactified Picardを結ぶ種数一のAbel対応自体は
+Altman--Kleiman\cite[Example~8.9(iii), pp.~109--110]{AltmanKleiman1980}の既知結果である。
+本稿の命題\ref{prop:ku-point-gluing-integral-fibres}は，この表示と
+$N_p=S_{\operatorname{Ku}}^{-1}(I_p)[2]$ を結び，自明層の右射影が曲線によらず同じ貼合せ対象となることを示す。
+相対compactified Picardの大域縮約やgerbe全体の同定は主張しない。
 
 Abdelgadir--Okawa--Uedaの三次曲面のコンパクトモジュライ\cite{AOU2024}は、
 例外集合に付随するquiverの関係式を標識したGIT問題である。
@@ -1224,6 +1247,7 @@ $(-(n-1))[n]$ と長さ $n+5$（次数1），$n+3$（次数2）のcompact生成�
 \input{sections/kuznetsov_null_higher}
 \input{sections/kuznetsov_short_blowdown}
 \input{sections/kuznetsov_short_fourth}
+\input{sections/kuznetsov_null_incidence}
 \input{sections/shadow_top_inverse}
 \input{sections/degree_two_shadow_degree}
 \input{sections/degree_one_shadow_degree}
@@ -1297,7 +1321,10 @@ affine有限表示であることも与える。
 定理\ref{thm:ku-short-null-length-five}により四次障害は非零であり，
 同時固定環は長さ五と決まった。
 この一例に六次以降の固定曲線を探す必要はない。
-次は，二次零locusに沿う四次障害の消滅を相対的に調べる。
+第\ref{sec:ku-null-incidence-node}節で二次零locusの節点と二つの代数曲線族を求め，
+その原点を含む開上では長さ五の有限平坦族を得た。
+次は，明示した二式 $E=G=0$ の正規化と境界を調べ，
+四次障害が実際に消える点の有無を決める。
 第\ref{sec:ku-point-gluing-mf-input}節の有限点入力には，
 内部次数窓・mutation・Poisson尺度・合成を保持する比較がなお必要である。
 二次公式，巡回族，反標準楕円曲線の周期だけでは，

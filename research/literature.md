@@ -1,6 +1,6 @@
 # 文献・依存関係・新規性の範囲
 
-2026-11-29（JST） / v0.27。完全な書誌は [references.bib](../references.bib)。以下は使用する一次資料の具体的な箇所、現行論文での適用とその限界を示す。外部論文のPDFは収録しない。
+2026-11-30（JST） / v0.28。完全な書誌は [references.bib](../references.bib)。以下は使用する一次資料の具体的な箇所、現行論文での適用とその限界を示す。外部論文のPDFは収録しない。
 
 ## 1. 他研究からの数学的入力
 
@@ -31,7 +31,7 @@
 
 ### nc-cubic（残余圏の認識・次数1三様体との実比較）
 
-固定入力は [commit eae13561a7c92c367ba6aa3983e743ea1e2b8cdf](https://github.com/uedakazushi/nc-cubic/tree/eae13561a7c92c367ba6aa3983e743ea1e2b8cdf)、主原稿v95。2026-11-29にmainのREADMEも再確認し、現行表示がv95であることを照合した。上の `nc-cubic-threefold` とは別研究である。本研究との直接の接点は、滑らかな次数1 del Pezzo三様体 `Y=V(s²+w³+wB₄(v)+B₆(v))⊂P(1,1,1,2,3)` の通常例外対の残余圏であり、本稿のn=3、d=1に一致する。
+固定入力は [commit eae13561a7c92c367ba6aa3983e743ea1e2b8cdf](https://github.com/uedakazushi/nc-cubic/tree/eae13561a7c92c367ba6aa3983e743ea1e2b8cdf)、主原稿v95。2026-11-30にmainとこの固定commitを比較し、同一であることを照合した。上の `nc-cubic-threefold` とは別研究である。本研究との直接の接点は、滑らかな次数1 del Pezzo三様体 `Y=V(s²+w³+wB₄(v)+B₆(v))⊂P(1,1,1,2,3)` の通常例外対の残余圏であり、本稿のn=3、d=1に一致する。
 
 | 固定ソースと定理ラベル | 確認した内容 | 本研究への使用範囲・不足する入力 |
 |---|---|---|
@@ -184,7 +184,15 @@ Devriendt–Friedman–Reinke–Sturmfels, *The two lives of the Grassmannian*, 
 
 `kuznetsov_null_higher.tex` の三型正規形は、二次イデアル `(ab,b²)` を持つ偶形式写像の局所可換代数の議論であり、一般の分類としての新規性を主張しない。奇な形式Morse正規化と一変数級数の消去で証明し、既存の特異点分類表へ未確認の帰属をしていない。短い曲面の二次階数2・μ3指標次元(3,2,3)・四次商の汎関数 `Λ=2c_(x²u⁴)−210c_(x⁵u)+21c_(yx²u²)` は本稿の直接計算である。
 
-`kuznetsov_shadow_extraction.tex` の一般r+2精度補題は、Jordan積の結合子が二重交換子となる恒等式から証明する。四次核の回収には生成元を二次まで非可換正規化すれば足り、可換方程式の逐次exp補正を含めて `−Λ(G₄)` を抽出する。これは実四次値を評価した結果ではない。同じ二次テンソル・偶性・μ3・滑らかなretractionを持つ長さ5/8/無限長の形式模型があるので、これらの入力だけで実際の全高次消滅は決まらない。実曲面の標識付きblow-downとQ、真の高次乗法または内在的周期の高次jetが次に必要である。
+`kuznetsov_shadow_extraction.tex` の一般r+2精度補題は、Jordan積の結合子が二重交換子となる恒等式から証明する。四次核の回収には生成元を二次まで非可換正規化すれば足り、可換方程式の逐次exp補正を含めて `−Λ(G₄)` を抽出する。同じ二次テンソル・偶性・μ3・滑らかなretractionを持つ長さ5/8/無限長の形式模型があるため、これらの構造だけで実四次値は決まらない。短い例の非消滅は `kuznetsov_short_fourth.tex` の実orbit計算と標数0への持上げによる独立の入力である。
+
+`kuznetsov_null_incidence.tex` の節点は、全係数の二次零条件・線型syzygy・明示群sliceの有理数計算から得る。形式Morse補題と非分裂節点の二次形式による分類は既知であり、[Stacks Tag 0C46](https://stacks.math.columbia.edu/tag/0C46), Lemma 53.19.3とRemark 53.19.8を2026-11-30に一次本文で確認した。本稿の具体的内容は二次形式S²+222T²、分裂体Q(√−222)、残余μ₆作用、二代数分枝の明示式である。相対四次切断は本稿の有限型étale companionと有限jetから構成し、rank 2零incidenceの非零開上で長さ5を族にする。有限型chart上の局所構成を未証明の大域stack降下へ読み替えない。この特定incidence・相対固定環の包括的な新規性調査は未完了である。
+
+### 整な種数1曲線のAbel対応と点模型
+
+Altman–Kleiman, *Compactifying the Picard scheme*, Advances in Mathematics **35** (1980), 50–112, DOI [10.1016/0001-8708(80)90043-2](https://doi.org/10.1016/0001-8708(80)90043-2)。**Example 8.9(iii), pp.109–110**を2026-11-30に著者提供の[原論文](https://www.academia.edu/8352692/Compactifying_the_Picard_scheme)で確認した。平坦・有限表示・局所射影的で幾何学的に整な種数1ファイバーを持つ族では、第1 Abel射が次数−1のcompactified Picardと同型となる。滑らかな基点で捩れば次数0となる。このAbel対応の新規性を主張しない。
+
+本稿の `prop:ku-point-gluing-integral-fibres` は、次数1 del Pezzoの全反標準曲線の整性と基点の滑らかさを確認し、上の対応を `N_p=T(I_p)` と結ぶ。個々の層の証明にはχ(q(−p₀))=−1、H⁰=0とcoherent Serre双対を用いる。[Stacks Tag 0BS2](https://stacks.math.columbia.edu/tag/0BS2), Lemma 53.4.1(5)を同日に確認した。非局所自由な階数1捩れなし層にも適用するため、ベクトル束だけのRiemann–Rochを代用しない。特異点を含むp≠p₀の式と、自明層の右射影が共通のN₀になることを証明するが、相対compactified Picardの大域縮約・gerbeの全同定は含まない。
 
 ### 逆被覆の分岐とモノドロミー
 

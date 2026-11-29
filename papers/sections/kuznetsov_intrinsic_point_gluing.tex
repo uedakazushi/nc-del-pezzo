@@ -62,11 +62,12 @@ traceの非零スカラーの選択は表示の同型を変えるだけである
 \(X\) 上のperfect対象の族となる。次が成り立つ。
 \begin{enumerate}
 \item \(N_{p_0}\simeq N_0=j^!\OO_X\) である。
-\item \(p\ne p_0\) を通る反標準曲線 \(E_p\) が滑らかなら，
+\item \(p\ne p_0\) を通る反標準曲線 \(E_p\) は一意であり，
       \(i_p:E_p\hookrightarrow X\) に対して
       \[
-       N_p\simeq (i_p)_*\OO_{E_p}(p_0-p).
+       N_p\simeq(i_p)_*\bigl(I_{p/E_p}\otimes\OO_{E_p}(p_0)\bigr).
       \]
+      \(E_p\) が滑らかな場合には \((i_p)_*\OO_{E_p}(p_0-p)\) となる。
 \item \(\operatorname{Ext}^i_{\mathcal K}(N_p,N_p)=0\) for \(i<0\) および \(i=2\)，
       \(\operatorname{End}_{\mathcal K}(N_p)=\C\)，
       \[
@@ -97,16 +98,8 @@ perfect性と基底変更を保つ。従って \(N_p\) は上記の族を定め�
 \(H^1(I_{p_0}L)=\C\) も含む\emph{全導来evaluation}を使っている。
 \(\OO_X^{\oplus2}\to I_{p_0}L\) の通常のcokernelだけでは \(N_0\) を得ない。
 
-\(p\ne p_0\) では，評価
-\(H^0(L)\to L|_p\) は全射で，その核は一次元である。
-従って \(H^{>0}(I_pL)=0\) であり，その非零切断の零因子は一意な \(E_p\) となる。
-切断のexact列は
-\[
- 0\longrightarrow\OO_X\longrightarrow I_pL
-       \longrightarrow(i_p)_*\bigl(L|_{E_p}(-p)\bigr)\longrightarrow0.
-\]
-反標準pencilのもう一つの切断を \(E_p\) へ制限すると
-\(L|_{E_p}\simeq\OO_{E_p}(p_0)\) である。これが第二の式を与える。
+第二主張は，特異な反標準曲線も含める
+命題\ref{prop:ku-point-gluing-integral-fibres}のevaluation列から従う。
 
 \(T\) は \(\mathcal K\) の自己同値で，包含 \(j\) は充満だから，
 自己Extは \(I_p\) の自己Extに一致する。
@@ -121,6 +114,85 @@ perfect性と基底変更を保つ。従って \(N_p\) は上記の族を定め�
 \(\operatorname{End}(I_p)=H^0(\OO_X)=\C\) であり，
 負次数のExtも零なので残りが従う。
 \end{proof}
+
+\subsection{特異反標準曲線上の点表示}
+
+\begin{proposition}[特異な反標準曲線も含む点表示]
+\label{prop:ku-point-gluing-integral-fibres}
+滑らかな次数1 del Pezzo曲面 $X$ の反標準pencilの基点を $p_0$ とする。
+全ての反標準曲線 $E$ はintegralなGorenstein曲線で，
+$\omega_E\simeq\OO_E$，$p_a(E)=1$ であり，$p_0$ はその滑らかな点である。
+任意の $p\ne p_0$ に対し，$p$ を通る唯一の反標準曲線を $E_p$ とすれば
+\[
+ N_p\simeq (i_p)_*
+  \bigl(I_{p/E_p}\otimes\OO_{E_p}(p_0)\bigr).
+\]
+従ってこの表示は $p$ が $E_p$ の特異点でも成立する。
+
+さらに，固定した $E$ 上の次数零の階数一torsion-free層 $q$ は，
+一意な点 $p\in E$ に対して
+$q\simeq I_{p/E}(p_0)$ と書ける。
+$q\simeq\OO_E$ と $p=p_0$ は同値である。
+非自明な $q$ は $H^*(E,q)=0$ を満たし，
+そのpushforwardは上の $N_p$ である。
+一方，$q=\OO_E$ では，貼合せを表す右射影は
+\[
+                      j^!(i_*\OO_E)\simeq N_0
+\]
+であり，$E$ の選択によらない。
+\end{proposition}
+\begin{proof}
+$L=-K_X$ はampleで $L\cdot E=1$ である。
+もし $E$ が複数成分または非被約成分を持てば，
+各既約成分と $L$ の交点数が正整数であることに反する。
+従って $E$ はintegralである。
+Cartier因子のadjunctionによりGorensteinで $\omega_E\simeq\OO_E$，
+算術種数は一となる。
+反標準pencilの二切断の共通零スキームは交点数 $L^2=1$ の基点 $p_0$ であり，
+そのidealは $p_0$ の極大idealである。
+従って二切断は $p_0$ で正則パラメータ系を与えるから，
+任意の非零線型結合が定める $E$ は $p_0$ で滑らかである。
+
+$p\ne p_0$ では $H^0(I_pL)$ は一次元，$H^{>0}(I_pL)=0$ である。
+その切断から
+\[
+ 0\longrightarrow\OO_X\longrightarrow I_pL
+   \longrightarrow i_*(I_{p/E_p}\otimes L|_{E_p})\longrightarrow0
+\]
+を得る。このexact列は $E_p$ の滑らかさを必要としない。
+また $L|_{E_p}=\OO_{E_p}(p_0)$ である。
+左mutationの定義から最初の表示が従う。
+
+階数一torsion-free層の次数は $\deg q=\chi(q)-\chi(\OO_E)$ とする。
+次数零の $q$ は滑らかな点 $p_0$ で局所自由なので，
+$q(-p_0)$ のEuler標数と次数は $-1$ となる。
+従って $q(-p_0)$ は非零切断を持たない。
+実際，非零切断があればintegral性とtorsion-free性から
+$\OO_E\hookrightarrow q(-p_0)$ となり，余核の長さが $-1$ となって矛盾する。
+$h^1(q(-p_0))=1$ であり，Gorenstein曲線のSerre双対性
+\cite[Tag~0BS2, Lemma~53.4.1(5)]{StacksProject}から
+\[
+             \dim\operatorname{Hom}_E(q,\OO_E(p_0))=1
+\]
+である。非零射は単射で，余核は長さ一の層 $k(p)$ となる。
+従って $q=I_{p/E}(p_0)$ であり，射の一意性から $p$ も一意である。
+$p=p_0$ なら明らかに $q=\OO_E$ で，逆もこの一意性から従う。
+
+次数零の非自明な $q$ に非零切断があれば，
+$\OO_E\hookrightarrow q$ の余核の長さが零となり $q=\OO_E$ となって矛盾する。
+従って $H^0(E,q)=0$，$\chi(q)=0$ から $H^1(E,q)=0$ である。
+最後に $\omega_X\to\OO_X\to i_*\OO_E$ という三角へ $j^!$ を適用する。
+$\mathcal K={}^{\perp}\omega_X$ より $j^!\omega_X=0$ なので，
+$j^!i_*\OO_E=j^!\OO_X=N_0$ となる。
+\end{proof}
+
+この命題は，Rainsの反標準曲線と次数零線束による貼合せを，
+点表示へ移す際の特異曲線上の補完である。
+次数零層の点表示自体は，種数一曲線の古典的なAbel対応
+\cite[Example~(8.9)(iii), pp.~109--110]{AltmanKleiman1980}であり，新規性を主張しない。
+同文献の次数 $-1$ のAbel同型に $\OO_E(p_0)$ をtensorしたものが本表示である。
+相対compactified Picard空間から対象モジュライへの射を完全に同定するには，
+族のスカラーgerbeと射影関手の比較を別に扱う必要がある。
 
 \subsection{標識付き形式変形}
 

@@ -1,0 +1,567 @@
+% !TeX root = ../nc-del-pezzo.tex
+% 2026-11-30 JST / v0.30
+\section{二次零曲線の内在性と種数九の正規化}
+\label{sec:ku-null-curve}
+
+本節では，次数一曲面の全二次零方向を持つ例外集合を曲面自身の条件として同定し，
+その一変数の商関数体を明示する．標数零で考え，幾何点を数えるときは代数閉包へ移る．
+第\ref{sec:ku-null-global}節の大域整性と軌道分類，
+第\ref{sec:ku-null-incidence-node}節の相対四次切断を入力とする．
+二次階数には有理数体上の飽和計算を使い，種数と正規化には小さい多項式の恒等式と
+局所通常二重点の解析を使う．これらを形式証明器の検証とは扱わない．
+
+\subsection{全零incidence上の定階数と零方向の内在性}
+\label{subsec:ku-null-global-rank}
+
+\begin{lemma}[二つの小行列式による飽和計算]
+\label{lem:ku-null-rank-saturation}
+重み付きslice~\eqref{eq:ku-null-weighted-elimination}の係数を用い，
+$F=z^2/2+y^3/3+Ay+B$ とする。次数六の剰余表示において
+\[
+ \begin{split}
+  H_{xu}&=4yB_{xu}-4AA_{xu}-2A_xA_u,\\
+  H_{uu}&=2yB_{uu}-2AA_{uu}-A_u^2
+ \end{split}
+\]
+と置き，列 $xF_x,uF_x,xF_u,uF_u,H_{xu},H_{uu}$ の係数行列を $M$ とする。
+行の順は
+\[
+ u^6,xu^5,\ldots,x^6,\quad yu^4,yxu^3,\ldots,yx^4
+\]
+であり，行番号を零から数える。
+$I_1=(4,5,6,9,10,11)$，$I_2=(3,4,5,6,10,11)$ とし，
+\[
+ C=(c+4pv)^2+1600v^3,\qquad
+ D_i=\operatorname{prim}_{\mathbb Z}\bigl(\det M_{I_i}/C^2\bigr)
+\]
+と置く。ここで $\operatorname{prim}_{\mathbb Z}$ は分母と整数係数の最大公約数を除く操作で，
+符号は任意に固定する。両商は多項式であり，$D_1,D_2$ の重みはそれぞれ十四，十六である。
+$p=1$ とした $\mathbb Q[q,v,c]$ において
+\begin{equation}\label{eq:ku-null-rank-saturation}
+ (E,G,D_1,D_2):C^\infty=(1),\qquad
+ C^7\in(E,G,D_1,D_2).
+\end{equation}
+\end{lemma}
+\begin{proof}
+これは実際の二次tensorから入力を再構成して行う，有理数体上の厳密な計算補題である。
+検証用プログラム
+\texttt{computations/verify\_kuznetsov\_null\_rank.py} は
+既存の係数再帰から $M$ を作り，二つの行列式の $C^2$ による整除と重みをSymPyで確認する。
+その後，$p=1$ の四つの多項式の原始整数倍を
+Singular~4.4.1\cite{Singular2025}の次数逆辞書式順序の環 $\mathbb Q[q,v,c]$ に渡し，
+\begin{verbatim}
+list L=sat_with_exp(I,ideal(C));
+ideal B=std(L[1]);
+size(B)==1 && B[1]==1 && L[2]==7;
+\end{verbatim}
+が真となることを確認する。
+ここで $I=(E,G,D_1,D_2)$ である。
+\texttt{sat\_with\_exp} の第二成分は
+$I:C^n=I:C^{n+1}$ となる最小の $n$ なので，
+出力は式\eqref{eq:ku-null-rank-saturation}の両主張を与える。
+有限体での標本検査ではなく，$\mathbb Q$ 上のイデアル計算である。
+大きな展開済みB\'ezout係数は保存せず，小さな生成・再検証コードを証明資産とする。
+形式証明器による検証を主張しているわけではない。
+\end{proof}
+
+\begin{theorem}[滑らかな全零方向対での二次階数]
+\label{thm:ku-null-global-rank-two}
+標数零の体上の滑らかな次数一del Pezzo曲面について，
+実際のKu--shadow二次差が零となる非零Poisson方向 $D$ が存在すれば，
+二次差の写像 $Q$ の階数は常に二であり，
+\[
+             \ker Q=\operatorname{Sym}^2\langle D\rangle .
+\]
+特に $D$ に沿う座標を $a$，横断座標を $b$ とすれば，
+二次イデアルは全ての零方向対で $(ab,b^2)$ となる。
+\end{theorem}
+\begin{proof}
+代数閉包へ移ってよい。
+零方向条件により $Q(D^2)=0$ なので階数の上限は二である。
+$r=0$ の二軌道は命題\ref{prop:ku-null-rzero-two-orbits}で階数二と判定済みである。
+$r\ne0$ では $r=1,s=0$ と規格化する。
+$p\ne0$ なら残余重み付き作用によりさらに $p=1$ とできる。
+滑らかさから $C\ne0$ である。
+もし $M$ の階数が六未満なら，上の二つの小行列式がともに零となり，
+$D_1=D_2=0$ となる。
+しかし $E=G=0$ と補題\ref{lem:ku-null-rank-saturation}を合わせると $C^7=0$ となり矛盾する。
+従って $M$ の階数は六である。
+Jacobian関係の四列は滑らかな曲面上で独立であるため，商での二次階数は二となる。
+
+残る $p=0$ は系\ref{cor:ku-null-global-trace-five}の五軌道である。
+短い軌道は命題\ref{prop:ku-short-null-quadratic-rank}，
+$c=0$ の三軌道は命題\ref{prop:ku-null-Kzero-nine-orbits}で既に判定されている。
+最後の有理半単純型
+\[
+ t=23/29760,\qquad(p,q,v,c)=(0,188t,-t,t)
+\]
+における $M$ の初めの四列，五列，全六列の階数は，
+同じ検証コードにより $\mathbb Q$ 上でそれぞれ $4,5,6$ である。
+以上で全ての軌道を尽くす。
+核は一次元で $D^2$ を含むので上記の等式を得る。
+混合列と横断二乗列は商で独立であり，二次イデアルの表示も従う。
+\end{proof}
+
+\begin{corollary}[零方向の忘却は閉埋込み]
+\label{cor:ku-null-direction-closed-immersion}
+$\mathcal S$ を滑らかな次数一Weierstrass曲面の十二次元係数空間とし，
+$\mathcal Z\subset\mathcal S\times\mathbb P^1$ を射影二次零方向のincidenceとする。
+方向忘却 $\mathcal Z\to\mathcal S$ は閉埋込みである。
+従って二次零方向が存在する曲面では，その方向は曲面から一意に，かつ族においても復元される。
+その像 $\mathcal T\subset\mathcal S$ は幾何学的に整な五次元局所完全交叉で，余次元は七である。
+\end{corollary}
+\begin{proof}
+$\mathcal E$ を二次元方向束，$\mathcal W$ を階数八のJacobi商束とし，
+$Q:\operatorname{Sym}^2\mathcal E\to\mathcal W$ を二次差とする。
+まず $\mathcal S$ 上の全ての幾何点で $\operatorname{rank}Q\ge2$ である。
+実際，階数一以下なら，代数閉体上の二変数同次二次式が射影零点を持つことから
+二次零方向が存在し，定理\ref{thm:ku-null-global-rank-two}に矛盾する。
+
+$\mathcal Y\subset\mathcal S$ を $Q$ の三次小行列式で定める閉部分スキームとする。
+階数二以上という開条件は全空間で成立するので，
+$Q|_{\mathcal Y}$ は任意の基底変更後にも定階数二となり，その核は直和因子である直線束である。
+よって射
+\[
+ \kappa:\mathcal Y\longrightarrow\mathbb P(\operatorname{Sym}^2\mathcal E)
+\]
+が定まる。二次Veronese閉埋込みを
+$\nu:\mathbb P(\mathcal E)\hookrightarrow\mathbb P(\operatorname{Sym}^2\mathcal E)$ とすると，
+\[
+ \mathcal Z
+ =\mathcal Y\mathbin{\times}_{\mathbb P(\operatorname{Sym}^2\mathcal E)}
+                \mathbb P(\mathcal E)
+\]
+がスキームとして成立する。
+実際，任意の基底上で $Q$ が方向直線の二乗を殺せば三次小行列式も零となり，
+その二乗直線は $\ker Q$ と等しい。逆は定義から従う。
+従って方向忘却は二つの閉埋込みの合成である。
+
+Jacobian関係の四列は滑らかな係数空間上で階数四の直和因子を張るので，
+$Q(D^2)=0$ と補助syzygy $V$ の存在は任意の基底上で同値であり，
+$V$ は一意に正則に回収される。
+方向を固定したincidenceを $\mathcal N$，その方向を保つ群を $H$ とすると，
+$\mathcal Z\simeq\mathrm{GL}_2\times^H\mathcal N$ である。
+定理\ref{thm:ku-null-global-integral}の幾何学的整性と局所完全交叉性は
+この滑らかな局所表示を通じて $\mathcal Z$ に移り，
+その次元は $4+(4-3)=5$ となる。
+閉埋込みである方向忘却により，像 $\mathcal T$ も同じ性質を持つ。
+滑らかな十二次元空間内の五次元局所完全交叉なので，余次元は七である。
+\end{proof}
+
+\subsection{重み付き商の七次平面模型}
+\label{subsec:ku-null-septic}
+
+$r=1,s=0$ のsliceと $E,G$ は式\eqref{eq:ku-null-weighted-elimination}を用いる．
+重みは $(p,q,v,c)=(1,2,2,3)$ である．$c$ を消去すると
+\begin{equation}\label{eq:ku-null-septic-resultant}
+\begin{split}
+\operatorname{Res}_c(E,G)
+={}&-\frac7{202500}\,p v(p^2+144v)\\
+&\quad\cdot\bigl((q+100v)^2+100p^2v\bigr)R(p^2,q,v)
+\end{split}
+\end{equation}
+となる．ここで $R(a,q,v)$ は有理係数の斉次七次式である．
+この正規化での $R$ は，後述の式\eqref{eq:null-normalization-identity}によっても
+小さい五つの多項式から一意に再構成できる．
+
+\begin{lemma}[商関数体と絶対既約性]
+\label{lem:ku-null-septic-field}
+$R$ は絶対既約であり，$\Gamma=V(R)\subset\mathbb P^2_{[a:q:v]}$ の関数体は
+方向保存群で割った二次零incidenceの不変関数体と同型である．
+定理\ref{thm:ku-null-global-rank-two}により，この関数体は二次零方向を忘れた
+例外曲面の一変数の不変関数体でもある．
+\end{lemma}
+\begin{proof}
+$p\ne0$ で重み付き作用を使って $p=1$ とする．このとき $q,v,c$ は，
+規格化前の $q/p^2,v/p^2,c/p^3$ を意味する．
+一次部分終結式から
+\[
+c=h(q,v)=-4vJ(q,v)/D(q,v)
+\]
+を得る．$D,J$ は式\eqref{eq:null-kummer-h}で定める四次式である．
+この式を $E,G$ に代入した分子は $R(1,q,v)$ で割り切れ，
+$D$ および $(h+4v)^2+1600v^3$ はその関数体で非零である．
+これらの恒等式は \texttt{verify\_kuznetsov\_null\_curve.py} が確認する．
+従って，この主成分と元のsliceは稠密開で互いに復元される．
+第\ref{sec:ku-null-global}節の整性と補集合の有限軌道性により，これが全体の不変関数体である．
+
+絶対既約性も小さい証明書で直接確認できる．$R(1,q,v)$ の $v$ 次数は七で，
+最高係数は非零の定数である．$q=1$ とし，整数の原始部分を法十七でmonicにすると
+\[
+f(v)=v^7+7v^6-8v^5-8v^4+7v-8
+\]
+を得る．$v^{17^7}\equiv v\pmod f$ と $\gcd(f,v^{17}-v)=1$ は
+有限体上の厳密な剰余計算で確認できる．七が素数なので，これらは $f$ の既約性を与える．
+最高係数が定数であることとGaussの補題から $R(1,q,v)$ は $\mathbb Q$ 上既約である．
+一方，$(q,v)=(2,0)$ はその有理点で，$R_q(1,2,0)=-2677506300\ne0$ である．
+有理数上既約な曲線の幾何的成分はGalois群に推移的に置換されるが，
+有理滑らかな点を通る成分は一つしかない．その成分はGalois不変なので，
+幾何的成分は一つである．標数零ゆえ幾何的被約性も従い，絶対既約性を得る．
+\end{proof}
+
+以下の $K_2,T_3,\alpha_3,\beta_2,\gamma_1$ は七次曲線の補助式であり，
+曲面のWeierstrass係数 $A,B$ や境界因子 $C$ とは区別する．
+
+\subsection{平面七次曲線の正規化を与える行列表示}
+
+以下では $R(a,q,v)$ を $\operatorname{Res}_c(E,G)$ の既約七次因子とし，
+$a=p^2$ を通常の次数 $1$ を持つ変数として扱う．
+原点を除く重み付き商の $p\ne0$ 開集合は $R(1,q,v)=0$ と双有理である．
+ここで扱う種数はこの商曲線の幾何種数であり，$c=1$ 切片の種数とは異なる．
+
+\begin{proposition}[一つの次数 $2$ の生成元による正規化]
+\label{prop:null-explicit-normalization}
+平面曲線 $\Gamma=V(R)\subset\mathbb P^2_{a,q,v}$ の特異点は，次の
+滑らかな二次曲線 $K_2=0$ と三次曲線 $T_3=0$ の横断的な交点六点である：
+\begin{align*}
+K_2={}&13824q^2-10119168qv-661862400v^2
+       -542748aq-5598560av+321865a^2,\\
+T_3={}&11726878408704qv^2+717850159349760v^3
+       +837468223488aqv+24633781671936av^2\\
+   &\qquad+15163945260a^2q-168699598880a^2v-9132098981a^3.
+\end{align*}
+これらはすべて通常二重点であり，直線 $a=0$ 上には特異点を持たない．
+
+次数 $3,2,1$ の斉次式 $\alpha_3,\beta_2,\gamma_1$ を以下で定める：
+\begin{align*}
+\alpha_3=2\bigl(&306561024q^3+688724508672q^2v+18947181312aq^2
+          -509091267870720qv^2\\
+ &-42713835402240aqv-866717728095a^2q
+          -61668960082329600v^3\\
+ &-2581377883315200av^2-10585290798200a^2v
+          +439384058200a^3\bigr),\\
+\beta_2=25\bigl(&138240q^2-792576qv-1642848aq
+          -4986132480v^2-111068800av+529595a^2\bigr),\\
+\gamma_1={}&125(6q-80v-5a).
+\end{align*}
+これらは恒等式
+\begin{equation}\label{eq:null-normalization-identity}
+\alpha_3K_2^2+\beta_2K_2T_3+\gamma_1T_3^2=-2^{19}3^8R
+\end{equation}
+を満たす．重み付き射影空間 $\mathbb P(1,1,1,2)_{a,q,v,\theta}$ 内の曲線
+\begin{equation}\label{eq:null-normalization-equations}
+\widetilde\Gamma:
+\quad K_2\theta-\gamma_1T_3=0,\qquad
+T_3\theta+\alpha_3K_2+\beta_2T_3=0,\qquad
+\theta^2+\beta_2\theta+\alpha_3\gamma_1=0
+\end{equation}
+は滑らかであり，$[a:q:v:\theta]\mapsto[a:q:v]$ は $\Gamma$ の正規化である．
+従って $g(\widetilde\Gamma)=9$ である．
+\end{proposition}
+
+\begin{proof}
+係数恒等式と次の有限個の有理数体上の計算は，
+\texttt{verify\_kuznetsov\_null\_curve.py} で再現できる．
+まず $a=1$ 上で
+\[
+(R,R_q,R_v)=(K_2,T_3),\qquad
+(K_2,T_3,\gamma_1)=(1),\qquad (K_2,T_3,\beta_2^2-4\alpha_3\gamma_1)=(1)
+\]
+である．$\operatorname{Res}_q(K_2,T_3)$ の原始部分は平方因子を持たない六次式であり，
+$K_2,T_3$ は無限遠に共通零点を持たない．また $K_2,T_3$ のヤコビアン行列式は
+この六点上で消えない．従って $(K_2,T_3)$ は六つの幾何学的点を定め，そこで
+$K_2,T_3$ は局所座標となる．恒等式 \eqref{eq:null-normalization-identity} の
+二次主要部の判別式が $\beta_2^2-4\alpha_3\gamma_1$ であることから，六点は通常二重点である．
+$a=0$ 上では $R,R_a,R_q$ の共通零点が存在しないことを別に確認する．
+
+式 \eqref{eq:null-normalization-equations} は $\theta$ のモニック二次式を含むので，
+射は有限である．さらに $K_2\ne0$ 上では $\theta=\gamma_1T_3/K_2$，$T_3\ne0$ 上では
+$\theta=-\alpha_3K_2/T_3-\beta_2$ であり，射は六つの二重点の外側で同型である．
+各二重点では $\gamma_1$ が単元であり，$t=\theta/\gamma_1$ とおくと局所方程式は
+\[
+T_3=K_2t,\qquad \alpha_3+\beta_2t+\gamma_1t^2=0
+\]
+となる．$\beta_2^2-4\alpha_3\gamma_1$ が単元なので $K_2=0$ 上の二根は異なり，
+二つの枝は滑らかに分離される．したがって
+$\widetilde\Gamma$ は滑らかであり，上の有限双有理射は正規化である．
+なお $a=q=v=0$ では第三式が $\theta^2=0$ となるため，
+$\widetilde\Gamma$ は重み付き射影空間の特異頂点を通らない．
+
+七次平面曲線の算術種数は $15$，各通常二重点の $\delta$ 不変量は $1$ であるから，
+$g(\widetilde\Gamma)=15-6=9$ を得る．
+行列表示からも同じ結論が得られる．実際，三つの定義式は
+\[
+\begin{pmatrix}
+-\theta-\beta_2&\alpha_3\\
+-\gamma_1&-\theta\\
+K_2&T_3
+\end{pmatrix}
+\]
+の二次小行列式である．関係式の次数は $4,4,5$ である．$S=\mathbb Q[a,q,v]$ とおく．
+まず第一，第二式から $-2^{19}3^8R$ が生成され，第三式は $\theta$ に関してmonicであるから，
+この斉次環は $S/(R)$ 上有限である．$K_2\ne0$ 上で同型なので次元は二であり，
+二次小行列式のイデアルの高さは二となる．従ってHilbert--Burchの完全列
+\cite[Theorem~2.2]{EisenbudSidman2004}が適用でき，
+斉次環はCohen--Macaulayで埋込み成分を持たない．
+重み一の座標のいずれかが非零である錐の開集合は上記の滑らかな曲線上の
+$\mathbb G_m$-束であり，錐の頂点以外は正則である．
+従って $R_1,S_2$ により斉次環そのものも正規である
+\cite[Tag~031R]{StacksProject}．二つの関係の次数は $6,7$ なので，斉次座標環の Hilbert 級数は
+\[
+\frac{1-2t^4-t^5+t^6+t^7}{(1-t)^3(1-t^2)}
+ =\frac{1+t+2t^2+2t^3+t^4}{(1-t)^2}.
+\]
+従って Hilbert 多項式は $7n-8$ であり，再び種数 $9$ を得る．
+\end{proof}
+
+\begin{remark}[導手と正則微分]
+正規化の導手は六点のイデアル $(K_2,T_3)$ である．
+$S=\mathbb Q[a,q,v]$，$A_0=S/(R)$，$\widetilde A_0$ を上記の斉次環とすると，
+\[
+0\longrightarrow A_0\longrightarrow\widetilde A_0
+ \longrightarrow (S/(K_2,T_3))(-2)\longrightarrow0
+\]
+が成り立つ．商は新しい次数 $2$ の元 $\theta$ の類によって生成され，$K_2,T_3$ はその類を消す．
+上記 Hilbert 級数と $S/(K_2,T_3)$ の完全交叉の Hilbert 級数を比較すると，
+これ以外の関係が存在しないことが分かり，完全列と導手の記述が従う．
+
+平面曲線の双対化層は $\mathcal O_\Gamma(4)$ であり，
+節点の両枝の留数を零にする条件は，その四次式が六点で消えることである．
+六点のイデアルは $(K_2,T_3)$，最初のsyzygyは次数五なので，
+次の九つの四次式は一次独立であり，正規化上の正則微分の基底を与える：
+\[
+K_2\{a^2,aq,av,q^2,qv,v^2\},\qquad T_3\{a,q,v\}.
+\]
+$a=1$ 上では，これらに $dq/R_v$ を掛けたものが正則微分の基底となる．
+
+\end{remark}
+
+\subsection{弱三次曲面上の模型}
+\label{subsec:ku-null-weak-cubic}
+
+\begin{proposition}[一節点を持つ三次式二本の完全交叉]
+\label{prop:ku-null-cubic-intersection}
+$K_2=T_3=0$ の六点で $\mathbb P^2$ を吹き上げた曲面を $Y$ とする．
+$Y$ は次数三の弱del Pezzo曲面であり，$\widetilde\Gamma$ の類は
+$7H-2\sum_{i=1}^6E_i$ である．その反標準像は $\mathbb P^3$ 内の完全交叉
+\begin{equation}\label{eq:ku-null-two-cubics}
+\begin{cases}
+K_2(X_0,X_1,X_2)X_3-T_3(X_0,X_1,X_2)=0,\\
+\alpha_3(X_0,X_1,X_2)+\beta_2(X_0,X_1,X_2)X_3
+                    +\gamma_1(X_0,X_1,X_2)X_3^2=0
+\end{cases}
+\end{equation}
+である．この次数九の曲線は $[0:0:0:1]$ に一つだけ通常二重点を持ち，
+他では滑らかである．
+\end{proposition}
+\begin{proof}
+六点は滑らかな二次曲線上の相異なる点なので，三点が一直線上に並ぶことはない．
+六点を通る三次式は $aK_2,qK_2,vK_2,T_3$ で張られ，
+基点での $K_2,T_3$ の横断性から，一度の吹上げで基点は解消される．
+従って $-K_Y=3H-\sum E_i$ は大域生成かつ自己交点三である．
+その写像は，二次曲線の狭義変換 $Q=2H-\sum E_i$ 以外では同型となり，
+$Q^2=-2$ を第一の三次曲面の点 $[0:0:0:1]$ へ縮約する．
+この三次曲面は，その点では非退化二次式 $K_2$ を接錐に持つ $A_1$ 特異点である．
+他の点では，$K_2\ne0$ なら平面への射影が局所同型であり，
+$K_2=T_3=0$ なら両勾配の独立性から滑らかである．
+
+六つの通常二重点を一度吹き上げると七次曲線の狭義変換は滑らかになる．
+その類は $7H-2\sum E_i$，自己交点は二十五，$K_Y$ との交点は $-9$ である．
+恒等式\eqref{eq:null-normalization-identity}により反標準像は二番目の三次式にも含まれる．
+第一の三次曲面は整で第二式はその定数倍でないので完全交叉であり，
+像の次数 $(-K_Y)\cdot\widetilde\Gamma=9$ と一致するから，余分な曲線成分はない．
+
+$Q$ と狭義変換の交点は $K_2=\gamma_1=0$ の二点である．
+$a=1$ 上でそれらは
+\[
+6q-80v-5=0,\qquad 5883904v^2+155264v+895=0
+\]
+で与えられる．この二次式は分離的で六つの基点とも交わらない．
+縮約点における第二式の一次部分は $\gamma_1$ であり，
+第一式の二次部分 $K_2$ の $\gamma_1=0$ への制限は異なる二直線に分かれる．
+従って像の特異点は通常二重点である．その外では写像が同型なので他の特異点はない．
+完全交叉の算術種数は十であり，正規化の種数九とも一致する．
+\end{proof}
+
+この三次曲面は，二次零条件の係数消去から得られた古典的な補助曲面である．
+nc-cubicの三重積Torelliを適用した圏同値の構成を意味しない．
+この完全交叉模型の節点も，第\ref{sec:ku-null-incidence-node}節の短い例における
+零incidenceの節点と同一視しない．
+
+\subsection{重みの規格化が与える三重被覆}
+\label{subsec:null-kummer-cover}
+
+引き続き標数零の代数閉体上で考える．
+\begin{proposition}
+\label{prop:null-kummer-genus}
+関数 $h=c/p^3\in k(\widetilde\Gamma)$ の零因子は相異なる十点の和であり、
+極因子は、相異なる六点を用いて
+\[
+ (h)_\infty=3T+2U_1+2U_2+W_1+W_2+W_3
+\]
+と書ける。従って $c=1$ slice の射影正規化は
+$\widetilde\Gamma$ の連結な巡回三重被覆であり、分岐点は十五点、種数は $40$ である。
+\end{proposition}
+
+\begin{proof}
+$p=1$ と置いた $E,G$ の $c$ に関する一次部分終結式を
+\[
+ -\frac7{2700}\bigl(D(q,v)c+4vJ(q,v)\bigr)
+\]
+と書く。$D,J$ はいずれも総次数四の多項式である。
+それぞれの斉次化を $D_4(a,q,v),J_4(a,q,v)$ と書けば
+\begin{equation}
+\label{eq:null-kummer-h}
+ h=-\frac{4vJ_4}{aD_4}.
+\end{equation}
+この関数を $E(1,q,v,c),G(1,q,v,c)$ に代入した分子はいずれも
+$R(1,q,v)$ で割り切れる。
+また $E(1,q,v,c)$ の $c^2$ 係数は定数 $-119$ である。
+従って $h$ はアフィン座標環上整であり、
+正規化上で $a\ne0$ の点に極を持たない。
+これは七次曲線のアフィン節点の二枝についても成り立つ。
+
+無限遠の計算には
+\begin{align*}
+ Q_2(t)&=77t^2+7080t+536400,\\
+ P_3(t)&=3t^3+944t^2+143600t+4400000
+\end{align*}
+を用いる。直接の係数計算で
+\begin{align*}
+ R(0,t,1)&=-147456(t+188)^2 Q_2(t)P_3(t),\\
+ D_4(0,t,1)&=6912(t+100)(t+188)Q_2(t)
+\end{align*}
+を得る。
+$(t+188)Q_2P_3$ は分離的であり、$J_4(0,t,1)$ と互いに素である。
+従って無限遠点は
+$T=[0:-188:1]$、$Q_2$ の二根に対応する $U_1,U_2$、
+$P_3$ の三根に対応する $W_1,W_2,W_3$ の六点である。
+これらは全て $\Gamma$ の滑らかな点である。
+
+$T$ では $R_a\ne0$, $R_q=0$, $R_{qq}\ne0$ であるから
+$q+188$ を局所座標に取ると $a$ の位数は二である。
+また $(D_4)_q(T)\ne0$ より $D_4$ の位数は一である。
+従って \eqref{eq:null-kummer-h} の極の位数は三である。
+$U_i$ では $a$ が局所座標であり、
+\[
+ \gcd\bigl(Q_2(t),
+  ((D_4)_a R_q-(D_4)_qR_a)(0,t,1)\bigr)=1
+\]
+より $D_4$ の位数は一である。
+従って極の位数は二である。
+$W_i$ では $a$ の位数が一、$D_4$ が単元であるから、極は単純である。
+これで極因子とその次数十が得られた。
+
+零因子を記述する。既出の $c=0,p=1$ の六点は
+\[
+ R_6(v)=0,\qquad q=-\frac{J_6(v)}{L_6(v)}
+\]
+で与えられ、ここで
+\begin{align*}
+ R_6(v)={}&628800914718720v^6-547850531307520v^5
+       -20300773984256v^4\\
+ &-272770360576v^3-1589883936v^2-3356892v+243,\\
+ L_6(v)={}&118206581760v^3+3063135040v^2+25941392v+71307,\\
+ J_6(v)={}&10(100v+1)(4484183040v^3+48383680v^2-107632v-1431).
+\end{align*}
+$R_6$ は分離的であり、その六点で $D\ne0$、$R_q\ne0$ である。
+また $vJ=0$ であり、$v$ に関する曲線上の微分の分子
+\[
+ (vJ)_vR_q-(vJ)_qR_v
+\]
+は六点のいずれでも非零である。
+従ってこれらは $h$ の相異なる単純零点である。
+
+さらにアフィン平面の四点
+\[
+ (q,v)=\left(\frac5{16},0\right),\quad
+        \left(\frac34,0\right),\quad (2,0),\quad
+        \left(0,-\frac1{100}\right)
+\]
+も零点である。
+各点で $D R_q\ne0$ であり、$v$ を局所座標として計算した
+$\mathrm dh/\mathrm dv$ は、この順に
+\[
+ -3,\qquad -4,\qquad -\frac{48}{7},\qquad
+ \frac{213200}{106607}
+\]
+となるから、全て単純である。
+これらの四点も射影正規化上の因子計算に含める必要がある。
+十個の単純零点が得られ、極因子の次数が十なので、他の零点はない。
+
+$c=1$ と規格化した slice では、$p=1$ 商座標からの移行は
+\[
+ p_{\mathrm{slice}}^3=h^{-1},\qquad
+ q_{\mathrm{slice}}=p_{\mathrm{slice}}^2q,\qquad
+ v_{\mathrm{slice}}=p_{\mathrm{slice}}^2v
+\]
+で与えられる。
+従って関数体は $k(\widetilde\Gamma)(h^{-1/3})$ である。
+$h$ は単純零点を持つので三乗ではなく、被覆は連結である。
+局所的に $h=t^m u$ と書き、単元 $u$ の三乗根を取ると、
+分岐指数は $3/\gcd(3,m)$ である。
+十個の零点および五個の極で指数三に分岐し、
+位数三の極 $T$ では不分岐となる。
+Riemann--Hurwitz 公式\cite[Tag~0C1B]{StacksProject}より
+\[
+ 2g-2=3\bigl(2\cdot9-2\bigr)+15(3-1)=78,
+\]
+すなわち $g=40$ である。
+\end{proof}
+
+\begin{remark}
+種数九は重み付き商の関数体の種数であり、種数四十は
+$c=1$ 規格化による三重被覆の種数である。
+この二つを同一視してはいけない。
+上記の割切り、互いに素性、微分値は
+\texttt{verify\_kuznetsov\_null\_cover.py} の有理数上の厳密計算で確認できる。
+同スクリプトは基底曲線の種数九を入力として使用し、その証明を代替しない。
+\end{remark}
+
+\subsection{四次障害へ残る問題の集約}
+\label{subsec:ku-null-finite-exceptions}
+
+\begin{corollary}[長さ五を外れる曲面の有限性]
+\label{cor:ku-null-finitely-many-exceptions}
+複素数上で，二次零方向を持つ滑らかな次数一曲面のうち，
+標識付き同時固定環が $\C[[a,b]]/(ab,b^2,a^4)$ となることを
+既存の四次非消滅開で保証できない曲面は，有限個の幾何学的同型類に限られる．
+二次階数低下による例外は存在しない．
+\end{corollary}
+\begin{proof}
+定理\ref{thm:ku-null-global-rank-two}により，全零incidenceで階数は二である．
+命題\ref{prop:ku-quartic-algebraic-section}の四次切断のうち，
+二次像全体による商への像 $\overline{o}_4$ が非零となる条件は
+標識付きchartの重なりと座標群で不変である．
+短い点で非零なので，この条件は $H$-不変な稠密開 $\mathcal N^{(5)}$ を与える．
+主開 $rK\ne0$ では $c=1$ の幾何的に整な有限型曲線sliceと $H$ の作用により
+全ての軌道が表される．その曲線上で上記の開の補集合は有限集合である．
+残る $rK=0$ も十一軌道だけなので，$\mathcal N\setminus\mathcal N^{(5)}$ の軌道数は有限である．
+系\ref{cor:ku-null-direction-closed-immersion}により方向は曲面から一意に決まり，
+曲面の幾何学的同型類についての結論を得る．
+\end{proof}
+
+種数九の正規化，導手，正則微分の基底は，$\overline{o}_4$ を曲線上の有理的な
+束の切断として計算するための有限な入力となる．
+現段階ではその零点数・零点の所在・消滅位数は決定していない．
+特に $o_4$ 自身の非零性だけでは不十分であり，二次像全体による商への像を使う必要がある．
+零点での六次以降と，非定数の形式固定曲線の有無も未決定である．
+上の種数と有限性を，粗NCファイバーの長さや全NCモジュライの成分分類とは同一視しない．
+
+\begin{corollary}[同型類が変化する族の基底種数]
+\label{cor:ku-null-base-genus}
+$B$ を複素数上の滑らかな射影整曲線とする．その非空開上の滑らかな次数一曲面族が，
+一般ファイバーで二次零方向を持ち，幾何学的同型類として非定数であるとする．
+このとき商曲線の正規化への射 $B\to\widetilde\Gamma$ が定まり，
+その次数を $d$ とすると
+\[
+                         g(B)-1\ge8d.
+\]
+特に，有理曲線の非空開上のそのような族は一般ファイバーの幾何学的同型類が一定である．
+基底種数の下限九は達成される．
+\end{corollary}
+\begin{proof}
+系\ref{cor:ku-null-direction-closed-immersion}により零方向は族から復元される．
+主開 $rK\ne0$ の外側とtrace零locusは有限個の軌道なので，
+非定数族の一般点は $p\ne0$ の主chartに入る．
+補題\ref{lem:ku-null-septic-field}の重み零の係数不変量は，表示や局所自明化によらず
+$B\dashrightarrow\Gamma$ を与える．その写像が定数なら一般曲面も同型なので，写像は非定数である．
+正規化の普遍性と滑らかな射影曲線間の有理写像の延長により，有限射
+$B\to\widetilde\Gamma$ を得る．標数零のRiemann--Hurwitzより
+$2g(B)-2=16d+\deg\operatorname{Ram}\ge16d$ となる．
+ここで使ったのは明示的な不変関数体であり，大域粗モジュライ空間の存在ではない．
+逆に $B=\widetilde\Gamma$ とし，一般点上で $p=r=1,s=0,c=h(q,v)$ を
+式\eqref{eq:ku-null-weighted-elimination}へ代入すれば曲面族を得る．
+双有理対応と元の滑らかな非空開から，適当な非空開へ縮めれば全ファイバーが滑らかとなる．
+その商写像は次数一なので，種数九の基底上で同型類が変化する族が実際に存在する．
+\end{proof}

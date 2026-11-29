@@ -1,6 +1,6 @@
 # 文献・依存関係・新規性の範囲
 
-2026-11-30（JST） / v0.29。完全な書誌は [references.bib](../references.bib)。以下は使用する一次資料の具体的な箇所、現行論文での適用とその限界を示す。外部論文のPDFは収録しない。
+2026-11-30（JST） / v0.30。完全な書誌は [references.bib](../references.bib)。以下は使用する一次資料の具体的な箇所、現行論文での適用とその限界を示す。外部論文のPDFは収録しない。
 
 ## 1. 他研究からの数学的入力
 
@@ -410,6 +410,14 @@ BWB消滅で規格化中心のtorsorを自明化する。局所中心が存在�
 [Stacks Tag 0BDI](https://stacks.math.columbia.edu/tag/0BDI)、Lemma 36.31.1はpseudo-coherent複体のファイバーコホモロジー次元の上半連続性と基底変更を与える。[Tag 0BCD](https://stacks.math.columbia.edu/tag/0BCD)、Lemma 15.77.7はperfect複体をある点のファイバーBetti数と同じ階数の有限自由模型で表せることを述べる。両本文を確認した。
 
 `prop:simultaneous-hochschild-rigid-open` はsmooth properな有限窓dg模型の対角を使い、Hochschild複体が係数perfectで任意基底変更に可換することを直接証明する。単位のconeのTor振幅下界を2へ開化することで、非平坦基底でもHHの負次数消滅・HH⁰=基底・HH¹消滅を得る。可換点の入力は既存のHKR・Kodaira消滅・PoissonDP補題8.7である。nc点の対角Artin剛性には既存の `lem:diagonal-bimodule-rigidity` を適用する。一般のAbel変形とdg Hochschildの比較を追加仮定なしに結論していない。
+
+## 二次零曲線の計算代数と古典的正規化
+
+Hilbert–Burchは [Eisenbud–Sidman, Lectures on the Geometry of Syzygies, Theorem 2.2, p.126](https://eisenbud.github.io/papers/pdfs/2004-003.pdf) の著者公開稿を確認した。本稿では3×2行列の2次minor idealが高さ2であることを先に証明してから自由分解を適用する。重み付き次数の違いは自由加群のshiftに反映する。
+
+2026-11-30に [Singular 4.4.1のsat_with_exp公式説明](https://www.singular.uni-kl.de/web/cmd/elim/sat-with-exp-04880da7.html) を確認した。返り値は飽和idealと安定する最小指数である。本稿はQQ上で指数7と単位idealを得てC⁷のideal包含を使う。[normal.libのgenus](https://www.singular.uni-kl.de/Manual/latest/sing_1476.htm) は射影閉包の算術種数からδを引く関数で、独立の予備計算にも使ったが、種数9の本証明は六通常二重点の分類と明示的な行列正規化に置く。
+
+三重被覆の種数40には [Stacks, Section 53.12, Tag 0C1B](https://stacks.math.columbia.edu/tag/0C1B) の標数0のRiemann–Hurwitzを使う。正規化の有限性、通常二重点のδ=1、平面曲線の随伴四次式、Hilbert–Burch、弱三次曲面の反標準写像は既知の古典的原理である。本稿の計算対象は実際のKu–shadow二次差が定める特定の係数曲線であり、これらの原理を新規結果としない。係数の恒等式、6節点、種数9/40、全rank2と方向忘却の同定についての包括的優先権は未確認。弱三次曲面という補助模型をnc-cubicの三重積Torelliによる圏同値と扱わない。
 
 ## 6. 公表前に残る研究・文献上の課題
 

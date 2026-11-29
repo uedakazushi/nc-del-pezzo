@@ -12,6 +12,9 @@ verify:
 	python3 computations/verify_kuznetsov_null_node.py
 	python3 computations/verify_kuznetsov_null_global.py
 	python3 computations/verify_kuznetsov_null_boundary.py
+	python3 computations/verify_kuznetsov_null_curve.py
+	python3 computations/verify_kuznetsov_null_cover.py
+	python3 computations/verify_kuznetsov_null_rank.py
 	python3 computations/verify_kuznetsov_short_blowdown.py computations/certificates/ku_short_blowdown_p123001.json
 	python3 computations/verify_kuznetsov_normal_form.py
 	python3 computations/verify_kuznetsov_short_fourth.py

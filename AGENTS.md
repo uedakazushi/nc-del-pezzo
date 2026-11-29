@@ -1,6 +1,6 @@
 # 研究作業指示 — 次数1・2の非可換del Pezzo多様体
 
-2026-11-30（JST） / v0.29
+2026-11-30（JST） / v0.30
 
 ## 入口と対象
 
@@ -36,7 +36,7 @@
 
 17. 短い零方向を通る二次零incidenceの横断sliceは `Q[[S,T]]/(S²+222T²)`、Q(√−222)上に二つの代数分枝を持つ。この二つの形式枝は、大域的には一つの幾何的既約成分に属する。残余μ₆のμ₂核と有効μ₃作用を保持し、実数上の非定数形式弧の不存在をArtin変形の不存在と取り違えない。rank 2をscheme論的に課したincidence上の四次切断により、節点を含む開集合で標識付き相対固定環は `R[[a,b]]/(ab,b²,a⁴)`、自由階数5となる。古典基底を動かす二分枝と各固定曲面のNC同時固定曲線は別であり、粗NCファイバー長は主張しない。`verify_kuznetsov_null_node.py` は有理数での係数・群作用・節点検算で、新しい実NC四次計算ではない。点模型の特異反標準曲線への拡張ではcoherent Serre双対を使い、非局所自由層にベクトル束のRiemann–Rochを直接適用しない。Abel対応はAltman–Kleiman (1980)の既知結果である。
 
-18. 滑らかな次数1曲面の全二次零incidence N は幾何的に整な4次元局所完全交叉で、方向保存群Hによる商stackは1次元である。rK≠0のsliceはC≠0上で絶対既約なP(p,v,1)=0へ有限双有理、rK=0の滑らかな補集合は2+3+6の11個のH軌道に尽きる。Nの稠密開で標識付き相対固定環の長さは5となる。全NCモジュライの既約性や大域粗空間の存在をこの計算から主張しない。正規化・種数・二次階数低下点・四次消滅点は未決定。証明は `kuznetsov_null_global.tex`、厳密検算は `verify_kuznetsov_null_global.py` と `verify_kuznetsov_null_boundary.py`。
+18. 滑らかな次数1曲面の全二次零incidence N は幾何的に整な4次元局所完全交叉で、方向保存群Hによる商stackは1次元である。rK≠0のsliceはC≠0上で絶対既約なP(p,v,1)=0へ有限双有理、rK=0の滑らかな補集合は2+3+6の11個のH軌道に尽きる。Nの稠密開で標識付き相対固定環の長さは5となる。全NCモジュライの既約性や大域粗空間の存在をこの計算から主張しない。全二次零対で階数2を証明し、方向忘却は閉埋込みとなる。商関数体の平面7次模型は6節点を持ち、正規化の種数9、c=1切片の種数40と決定した。明示的正規化と導手は `kuznetsov_null_curve.tex`、厳密検算は `verify_kuznetsov_null_curve.py`・`verify_kuznetsov_null_cover.py`・`verify_kuznetsov_null_rank.py`。rank checkerはSingular 4.4.1を要する。長さ5を外れ得る曲面は有限個の同型類に限られるが、四次切断の二次像全体による商への像の零点と高次固定環は未決定。証明は `kuznetsov_null_global.tex`、厳密検算は `verify_kuznetsov_null_global.py` と `verify_kuznetsov_null_boundary.py`。
 
 ## 共同研究の運用
 

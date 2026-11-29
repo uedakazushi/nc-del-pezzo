@@ -1,6 +1,6 @@
 # 研究方針：次数1・2の非可換del Pezzo n-fold
 
-**2026-11-29（JST） / v0.23。再開時に最初に読む。**
+**2026-11-29（JST） / v0.24。再開時に最初に読む。**
 
 正本は [uedakazushi/nc-del-pezzo](https://github.com/uedakazushi/nc-del-pezzo) のmain。本共同研究の入口は [research-hub-okawa](https://github.com/uedakazushi/research-hub-okawa)。続いて [研究ノート](research/research_notes.md)、[主原稿](papers/nc-del-pezzo.tex)、[再現手順](docs/reproduction.md) を読む。
 
@@ -55,9 +55,13 @@ Uの全幾何学的点で全Abel Artin変形を同じ族が実現する。Abel H
 
 方針上の障害として、滑らかなPoisson零因子を固定する古典変形F+tR₁(D)は、全ての有限の幾何学的Poisson群の奇数filtered flat周期に見えないことを証明した。非零変形類は内在的Bertini周期なら検出できる。従って有限Poisson群を増やす周期計算から、内在的周期・反標準環・HS積を直接計算する方向へ重点を置く。元の保存性と一般全枝分離は解決済みであり、一般二次差・高次復元と境界・全成分の課題を保持する。包括的な優先権は未確認である。
 
-高次元の残余圏の比較では、`nc-cubic` v95の反例、周期付き生成対象による認識、次数1 del Pezzo三様体の被覆対合を保つ形式変形を入力候補とする。これはO-marked Abel圏の枠組みを参照した `nc-cubic-threefold` とは別の研究である。特にn=3,d=1では、通常のKuの35次元形式変形の中で古典的な34次元部分を識別できるため、本研究のAbel Poisson変形がその法方向に写るかを最初に調べる。曲面の全Artin古典復元を高次元へ延長したとは扱わず、通常blockの構成・降下と自然な接写像を別々に確認する。固定版・具体的な定理・未確認点はEと研究ノートに記す。
+全次元の通常残余圏について、全Abel Artin変形から古典del Pezzo変形への自然な形式retractionを得た。通常Kuは `⟨O,…,O(n−2)⟩^perp` である。rotation固定HH²は幾何KSの像と一致し、HH²の余分な1次元はn=3だけに現れる。既に存在する同値双加群のHH¹剛性を使って持上げ障害を固定部分に入れ、幾何パラメータで消す。Ku固定形式ファイバーはd1でAhat^n、d2でPlücker錐Gr(2,n+1)の頂点完備化となる。n≠3ではcompact generator付きsmooth properな通常Artin圏変形は全て古典的である。
+
+通常次数付き表示の全O同値認識によりfull DM零近傍で例外blockと射影を降下し、全nでétale局所的な古典族と相対Morita同値を得る。古典基底への局所射は平坦で相対次元n・2n−1、d1およびd2曲面では滑らかである。古典stackへの大域降下と比較核の貼合せは残る。三様体ではPoisson制限そのものが零であり、κ_Yは零。d1のR³≃τ[1]とnc-cubic v95の三重積ideal (λ)から、偶符号族の非零λ方向・分岐弧はnc del Pezzoからの通常Kuで実現しない。新規性は未確定であり、三様体のinfinitesimal categorical Torelli等の既知結果と区別する。
 
 ## C. 主要到達点と確実性
+
+**通常Kuの全次元復元。** `thm:rotation-hochschild-general`、`thm:geometric-ks-rotation-fixed`、`thm:usual-ku-formal-companion`、`cor:usual-ku-formal-fibres`、`thm:usual-ku-etale-companion`。全n≥2、d=1,2、通常Artin基底・smooth proper圏・特殊ファイバー標識の下で本文に証明を置き、独立AI点検を行った。三様体の通常Hochschild制限は `thm:threefold-poisson-restriction-zero`。実双加群の構成とその同型類の一意性を扱い、スカラー2自己同型を消した群oid同値とは扱わない。計算の確認範囲は `verify_rotation_deformations.py` と再現手順を参照する。
 
 | 主張 | 状態・仮定 | 証明の所在 |
 |---|---|---|
@@ -170,13 +174,13 @@ Uの全幾何学的点で全Abel Artin変形を同じ族が実現する。Abel H
 
 ## D. 未解決の核心と次の一手
 
-**高次元Kuの並行課題。** n=3,d=1を最初の比較対象とする。選択したAS表示・基本シフト上で例外対 `(O,O(1))` をArtin基底へ持ち上げ、通常の残余圏への制限から
-`κ_Y:H⁰(Λ²T_Y)→HH²(Ku(Y))/im H¹(T_Y)≅HH²(Ku(Y))⁻≅C`
-を計算する。末尾の同定には `nc-cubic` の `nft:thm:deck-formal` を入力とし、被覆対合と特殊ファイバーの標識を固定する。κ_Yの階数は未計算であり、次元差だけで非零と結論しない。非零なら指定標識の下で古典次数1三様体のKuによる幾何化の一次障害を得る。零でも高次の対合持上げは別問題で、無標識の任意同値へ移すには自己同値による共役の制御が必要である。研究ノートの既存のnormal複体・α¹/α²の候補を再開先とし、基本シフトとblockの全O同値への降下を別に確認する。以下の曲面の二次差計算と並行し、三次五様体との一般の比較核を既成結果としない。
+**優先目標：Kuが保持する古典幾何と、ambientの非可換性を担う貼合せの分離。** 全nの形式・étale局所古典復元を基礎に、残余圏を固定して動くn次元／Plücker錐のパラメータが、例外blockとKuの貼合せにどう記録されるかを具体化する。これが、既存のPoisson shadowと新しい古典companionの差、Poisson比較の5・4枚を残余圏で区別する問題へつながる。全nの存在証明を繰り返すより、実際の復元射の計算と相対比較核の構造を優先する。
+
+最初の実行課題は下の曲面Ku固定正規形の乗法計算を完了し、既知の非零二次差を一般係数へ広げること。高次元ではn=3,d=1の相対rotationと比較核を用い、古典companionとshadowの最初の非零差を一つの明示族で求める。κ_Y=0は解決済みであり、三様体の余分1方向をambient Poisson方向で実現しようとはしない。一般の大域古典Torelli・stack降下は別に文献の適用条件を確認する。
 
 両次数の一般次数5・4と一般モノドロミーS₅・S₄は、全lower、規格化中心torsor、全同値商を経た結果である。有限族のCasimir係数に余分な分枝があっても全同値群oidで同一視される。次数1のy正規化と全座標商の比較も完了し、係数次数だけからの推測ではない。自由語中心証明書、逆式、S₃同変性、Sylvester判別式と有限体Bézout証明書を再現資産として保持する。
 
-0. **優先：Ku固定正規形の反標準環を関係次数まで計算する。** `thm:ku-orbit-degree-one-tangent` と `cor:ku-orbit-generator-second-jet` の一次生成元、`prop:ku-orbit-finite-products` のtensor複体を入口とする。通常のPoisson方向Qには `P=Ψ⁻¹(hQ/6)`、`μ=C+(h/6)Hess(Q) mod h³` を使う。既存checkerは次数2への全順序積の閉性を有理数上で確認済みである。次は小複体への縮約を保ちながらB₂の積を商基底へ射影し、次数2で新しい重み2生成元、次数1で重み2・3生成元を選び、次数4・6まで進める。右加群の積とコードの経路wordの連結順は逆であることを保持する。
+0. **具体的な第一課題：曲面Ku固定正規形の反標準環を関係次数まで計算する。** `thm:ku-orbit-degree-one-tangent` と `cor:ku-orbit-generator-second-jet` の一次生成元、`prop:ku-orbit-finite-products` のtensor複体を入口とする。通常のPoisson方向Qには `P=Ψ⁻¹(hQ/6)`、`μ=C+(h/6)Hess(Q) mod h³` を使う。既存checkerは次数2への全順序積の閉性を有理数上で確認済みである。次は小複体への縮約を保ちながらB₂の積を商基底へ射影し、次数2で新しい重み2生成元、次数1で重み2・3生成元を選び、次数4・6まで進める。右加群の積とコードの経路wordの連結順は逆であることを保持する。
 
    生成元は本稿の中心商正規形へ移し、その比較も証明書に含める。任意liftをそのまま完全対称化して既存shadowと呼ばない。正規化後は `prop:ku-shadow-single-kernel` の22×23／21×22行列を作り、`extract_shadow_jet.py` に渡す。同じ古典行列で三回解き、F+hf₁+h²f₂、f₁=vFから `δ₂=−[f₂−v(f₁)/2]` を得る。全tensorは次数1で三ray、次数2で六rayをpolarizeして求める。既知PBW二例による回収検算と一般Ku固定族の計算は区別する。
 
@@ -193,21 +197,4 @@ Uの全幾何学的点で全Abel Artin変形を同じ族が実現する。Abel H
 
 ## E. 依存・再開・検証
 
-- 高次元Kuの認識と障害：`nc-cubic` main `eae13561a7c92c367ba6aa3983e743ea1e2b8cdf`、研究方針・主稿v95。`nft:thm:triple-kernel` は可換三次五様体・古典次数1三様体・指定偶符号残余圏の合併内の完全不変量、`nft:thm:deck-formal` は標識付きArtin変形の35次元hullと34次元幾何的因子、`cog:thm:recognition` は周期整合・外積型の厚生成対象・Massey三次からの実比較を扱う。`vbm:thm:semistable-pair` は指定二成分への実核で、全四成分への延長と一般ファイバーの比較は未完である。定理文・指定証明の構造を確認した未公表研究稿であり、全原典の独立再監査ではない。本稿の曲面定理の証明には使わず、n=3,d=1の接写像と通常blockの研究方針に用いる。
-- 相対Poisson錐・商・自己同型：`poisson-del-pezzo` main `4834ea4f3e13bff4d6c5793cec9b169d8f1ad56f`、主原稿v1.4の定理7.3・8.8・9.2、補題8.7、注意8.5、命題9.4。古典対角の有限性には定理9.2とLunaのaffine作用の結果を使用する。粗shadowの厳密な平坦点集合は定理9.6、各固定古典模型上の一般Poisson自己同型の自明性は命題9.5に依存する。錐の局所完全交叉判定・零切断解消・discrepancyは補題10.1・定理10.3・命題10.4を使用し、固定commitの本文と証明を確認した。
-- O-marked枠組み：`nc-cubic-threefold` の固定入力commit `6c35d2c84671c2538e61836a6bf3a511392eacce`（旧主原稿v22）。現行の主原稿は `papers/nc-cubic-threefold.tex`（v23）。三次三様体固有の次数一生成・指数2・残余圏の結論を無条件に輸入しない。
-- 曲面の残余圏：Kuznetsov 0904.4330 Theorem 8.5、Orlovのblow-up公式、Toën–Vaquié Theorem 3.6 / Corollaries 3.15・3.17・3.21–3.24、Perry Lemma 4.15(4)。古典Torelliは Lin–Rampazzo–Zhang 2609.10344v1 Theorem 1.2、内在的対合と分岐曲線の同変周期は同論文Proposition 4.1・Theorem 4.2、周期微分はLandesman 1911.02187v1 Theorem 4.3。主証明は `kuznetsov_surface.tex`、`kuznetsov_relative.tex`、`kuznetsov_shadow_obstruction.tex`、`kuznetsov_cyclic_fibres.tex`、`kuznetsov_intrinsic_period.tex`。相対同変周期にはKeller、Elagin、Sheridan、Tuを用いる。これらの曲面結果を高次元へ自動的に移さない。
-- 普遍Jacobian加群とHessian候補：`kuznetsov_hessian_rigidity.tex` と `kuznetsov_hessian_counterexample.tex`。Dimca–Sticlaru (2015) の式(1.2)・Remark 3.3(iii) はHessian minorsとJacobian商の既知の枠組み、Gurevich–Howe 2105.11520 Proposition 3.2.1 は複素GLのPieri則に用いる。これらを実際のカテゴリー的二次差の一般Hessian公式の出典とはしない。
-- 有限Poisson群の周期限界：`kuznetsov_poisson_symmetry_obstruction.tex`。Baranovsky math/0206256v2 Theorem 1・Proposition 4、Tabuada–Van den Bergh (2018) Theorem 1.1・Corollary 1.5(ii)・Example 1.11を用い、相対traceと導来Nakayamaで相対化する。接続にはSheridan・Tuを使い、代数曲線上の族の形式完成に限定する。
-- Ku固定の全Artin正規形：`kuznetsov_gluing_normal_form.tex`。AKO (2006) Theorem 2.5・§§2.1,2.3の既知模型とLowen–Van den Berghの自然なHH²比較が入力。AKOの反標準heartの存在を無条件には引用しない。
-- 一般節点判定：`kuznetsov_nodal_extension.tex`。Poonen–Stoll arXiv:2510.14434v1 §2・Propositions 5.1–5.2・Theorem 1.1、Stacks 0AVB。d1候補の族・一般階数は`kuznetsov_degree_one_candidate_geometry.tex`。
-- 一次資料・具体的な適用条件・優先権未確認点は [文献と依存](research/literature.md)。証明の重複は研究ノートへ置かない。
-- 有限正規化と零切断上の分枝の主証明は `papers/sections/finite_normalization_boundary.tex`。有限性・開埋込み・DVR特殊化はStacksの03GR・02LR・054F、形式分裂は0ALJ・09ZLの一次本文で仮定を確認した。次数1の正則不変量には上記PoissonDP固定commitの全群作用とaffine粗商を用いる。
-- `make verify` はn=2,…,8のHilbert/monic基底・Euler差分・二次障害・符号粗商の接空間次元と、分離型の全係数PBW overlap・中心交換子・内部次数・補助次数を検査する。さらに三次Sklyanin中心元の自由代数内の九項証明書、パラメータ置換と可換極限を厳密計算する。分離型とSklyanin中心の検算はhの有限jetではない。`verify_elliptic_curve.py` はpoint curveの行列式、blowup、分母を払ったshiftの恒等式を厳密検算し、σ⁴の非自明性だけは明示したmod h²計算で確認する。`verify_degree_one_top.py` はWeierstrassからStephensonへの変数変換、関係式のイデアル、AS開多項式、cyclic syzygyを有理係数の自由代数で厳密に検算する。`verify_degree_one_curve.py` は解消曲線の両chart・無限遠因子・shiftと関係式を全係数の恒等式で検算し、σ⁶の非自明性だけmod h²を使う。一般の証明を有限次元の数値例で代替していない。
-- `verify_degree_one_center_jet.py` は独立な全係数上で4次補正の三つの交換子がmod h⁶で零となること、内部次数6と完全対称化のz²規格化を厳密に検証する。この有限jet証明書に、論文のH¹消滅と有限余核の議論を組み合わせて全中心元を得る。
-- `verify_poisson_shadow.py` はFの1階・2階jetを独立変数とし、n=2,…,6でJacobian括弧のJacobiatorとPlücker関係による表示を厳密に検算する。一般n・任意基底の証明は主原稿の添字計算と全同値の変換則に置き、有限個の検算で置き換えない。
-- `verify_degree_two_gorenstein_curve.py` と `verify_degree_one_integral_curve.py` は全独立係数のpoint行列・blowup・分母を払ったshiftと関係式を厳密検算する。d2の非被約ribbon、d1の尖点を除外しない。σ⁴・σ⁶の非自明性だけは明示したmod h²の検査である。強・積Noether性、相対CY・tails・smoothnessは論文の証明により、これらの計算だけから推論しない。
-- 両shadow計算は中心の自由語証明書と逆有理式に加え、Sylvester判別式・有限体Bézout証明書を厳密検算する。次数1はdepressionとh尺度変更、次数2はnormalizer商S₃、全係数同変性、Lie行列式と符号二次体の反不変式も確認する。全モジュライの次数5・4とモノドロミーには、論文の中心torsor・共通開・全同値群oid・単純分岐の証明を別に用いる。
-- 曲面の周期・対称性の4本は `verify_kuznetsov_quadratic_symmetry.py`、`verify_degree_one_period_quadratic.py`、`verify_degree_one_period_fibres.py`、`verify_degree_two_period.py`。有限群指標、二次jetとmarked座標変換、五次・四次ファイバー上のj非降下を標準ライブラリの有理数演算で検算する。候補の新しい2本 `verify_degree_two_hessian_rigidity.py`、`verify_degree_one_hessian_counterexample.py` はKlein階数6、catalecticant、d1の厳密syzygy・平方因子不存在・共変式分類を検算する。本文の同変周期・内在的固定曲線・Torelliの証明や実際のδ₂の一般式を計算で代替しない。
-- 新しい有限証明書は `verify_degree_one_exceptional_null.py`、`verify_kuznetsov_gluing_poisson_scale.py`、`verify_kuznetsov_orbit_compute.py --full`、`extract_shadow_jet.py --self-check`。既存の候補族・gluing正規形のcheckerと合わせて使う。orbitの次数2全複体の階数・一次交換子はF_1000003上、それ以外の新しい恒等式とcocycle閉性は有理数または明記した二次体上で確認する。一般の圏論的主張や実際のδ₂の延長・係数決定を機械的に証明するものではない。
-- 組版・PDF確認の実施状況と環境は [再現手順](docs/reproduction.md)。生成・証明点検・計算・組版・GitHub反映・hub更新はそれぞれ確認する。
+- 通常Kuの全次元復元：BFK Theorem 5.39の一般sector公式とそのKoszul証明、Orlov Theorem 2.5とCăldăraru–Tuのdg比較、Tu (1986)のweighted residue・socle完全対、Calaque–Rossi–Van den Bergh Theorem 1.4のcap互換を使用。固定部分・幾何KS・実比較核の証明は `kuznetsov_rotation_deformations.tex`、full block降下・étale代数化は `kuznetsov_standard_relative.tex`。n=3以外でもHH³が消えるとは仮定しない。

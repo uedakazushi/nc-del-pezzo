@@ -42,7 +42,7 @@
 \newcommand{\Perf}{\operatorname{Perf}}
 \newcommand{\rank}{\operatorname{rank}}
 \newcommand{\HH}{\operatorname{HH}}
-\newcommand{\Version}{0.23}
+\newcommand{\Version}{0.24}
 \title{次数1・2の非可換del Pezzo多様体\texorpdfstring{\\}{ }構造対象付き変形とモジュライの局所構造}
 \author{}
 \date{2026年11月29日\quad v\Version\quad 公表用研究稿}
@@ -93,9 +93,18 @@ Galois閉包の次数は120，24となる。符号二次体も明示する。
 次数2では接線判別因子の符号捩れにより，零切断の各点上に欠落分岐点がある。
 構成近傍の外側の対象と全既約成分数は未解決である。
 
-曲面では構造対象の右直交を相対的に構成し，その通常Artin変形を古典曲面の変形で復元する。
-可換零切断の開近傍で\'{e}tale局所的な古典曲面族と残余圏のMorita同値を得る。
-古典Torelliを入力として，残余圏から定まる古典粗モジュライへの射を構成する。
+全次元で通常例外blockの右直交を構成し，全Abel Artin変形の通常残余圏を
+古典del Pezzo族の残余圏として復元する。
+rotation固定の $HH^2$ は幾何的接空間と一致し，余分な一次元は三様体の場合だけに現れる。
+実同値双加群の持上げ障害を固定部分へ制限することで，古典変形への自然な形式retractionを得る。
+残余圏を固定した形式ファイバーは次数1で $n$ 次元形式円板，
+次数2で $\Gr(2,n+1)$ 錐の頂点完備化である。
+三次元以外では，compact generatorを持つsmooth properな通常Artin圏変形は全て古典的である。
+全同値に対するblockの降下と同値核のモジュライにより，
+可換零切断の開近傍で\'{e}tale局所的な古典族と相対Morita同値を得る。
+次数1三様体ではnc-cubicの三重積の判別idealを用い，指定偶符号族の非零横断方向を排除する。
+
+曲面では古典Torelliを入力として，残余圏から定まる古典粗モジュライへの射を構成する。
 有限巡回群で同変化した残余圏の楕円Hodge周期を用い，両次数の巡回対称族で
 shadowとの二次差が活性Hessian行列式の $1/8$ のJacobian類となることを計算する。
 これは非零であり，shadowは残余圏を一般には保存しない。
@@ -126,8 +135,10 @@ Fermat点では二変数または三変数の各二乗を零とする環とな�
 重み付き生成元を持つ本件では次数一生成や二次包絡をそのまま仮定しない。
 残余圏の高次元での比較には，別稿\cite{NCCubicRealization2026}の
 可換実現の障害・生成対象による認識と，次数1三様体の被覆対合を保つ形式変形が関係する。
-本稿の曲面の古典復元はこれらに依存せず，高次元の通常例外blockへの移行は
-第\ref{sec:ku-threefold-cubic-comparison}節で仮定と未解決の接写像を区別する。
+本稿では全 $n\ge2$ で通常残余圏の全Artin古典復元と\'{e}tale局所幾何化を証明する。
+rotationが幾何的変形を識別し，三様体にだけある余分な一次元を排除する。
+次数1三様体ではこの結果と別稿の三重積の判別を組み合わせ，
+偶符号族の横断方向がambientのAbel変形から来ないことを示す。
 
 \subsection{中心となる形式局所結果}
 $b_{n,d}$ を通常のdel Pezzoモジュライの次元とし、
@@ -427,6 +438,56 @@ $\Theta$ は開埋込みでなく，非空Zariski開へ縮めても開埋込み�
 五次逆方程式の六つの単純有限分岐から対称群モノドロミーを得る。
 次数2の符号二次体では，normalizerの符号による捩れも追う。
 
+\subsection{全次元の通常残余圏と非可換変形のファイバー}
+通常残余圏を
+$\mathcal K_Y=\langle\OO_Y,\OO_Y(H),\ldots,\OO_Y((n-2)H)\rangle^\perp$
+とする。次の定理は，非可換ambientの変形と残余圏の変形の差を記述する。
+\begin{theorem}[通常残余圏の古典復元]
+\label{thm:main-usual-ku}
+$n\ge2$，$d=1,2$，$Y$ を滑らかな古典del Pezzo多様体とする。
+\begin{enumerate}
+\item $HH^{<0}(\mathcal K_Y)=HH^1(\mathcal K_Y)=0$，$HH^0(\mathcal K_Y)=\C$ であり，
+ rotation $R=L_{\OO_Y}(H)$ について
+ \[
+ H^1(Y,T_Y)\xrightarrow{\sim}HH^2(\mathcal K_Y)^{R=1}
+ \]
+ となる。$HH^2$ は $n\ne3$ ではこの固定部分だけであり，
+ $n=3$ では $R=-1$ の一次元が加わる。
+\item 全構造対象付きAbel Artin変形の通常残余圏は，
+ 一意なframed古典変形の通常残余圏として実Morita同値で復元される。
+ この対応は自然な形式retraction $\widehat\rho_Y:\Def_Y^{\OO}\to\Def_Y$ である。
+ $n\ne3$ ではcompact generatorを持つsmooth properな通常Artin圏変形の全てが古典的である。
+\item 形式局所環は，$\widehat\rho_Y$ を構造射とする古典形式環上で
+ \[
+ d=1:\ S_Y[[D_1,\ldots,D_n]],\qquad
+ d=2:\ S_Y[[p_{ij}]]/(q_{ijk\ell})
+ \]
+ と書ける。Hochschild制限の核は全 $n$ で純Poisson部分 $H^0(\Lambda^2T_Y)$ である。
+ 次数2のKu固定ファイバーは次元 $2n-1$，頂点の接空間次元 $n(n+1)/2$ を持つ。
+\item 全可換零切断を含むfullなDM開近傍上で通常blockと残余射影は降下する。
+ 各可換点の\'{e}tale近傍には古典族と実際の相対同値核があり，
+ 古典基底への局所射は平坦で相対次元 $n$ または $2n-1$ となる。
+ 次数1および次数2の曲面では滑らかである。
+\end{enumerate}
+一意性は特殊ファイバーを固定した同値類関手に関するものであり，
+同値核のスカラー2自己同型や大域的貼合せを消してはいない。
+\end{theorem}
+\begin{proof}
+定理\ref{thm:rotation-hochschild-general}，\ref{thm:geometric-ks-rotation-fixed}，
+\ref{thm:usual-ku-formal-companion}と系\ref{cor:usual-ku-formal-fibres}を用いる。
+有限型の主張は命題\ref{prop:usual-block-full-descent}と
+定理\ref{thm:usual-ku-etale-companion}で証明する。
+\end{proof}
+
+次数1三様体では $R^3\simeq\tau[1]$ によって被覆対合も持ち上がる。
+\cite[\texttt{nft:cor:reduced-product-divisor}]{NCCubicRealization2026}の
+三重積の最大小行列式ideal $(\lambda)$ と合わせると，
+指定偶符号族の $\lambda\ne0$ のArtin方向はこのambient Abel変形の通常Kuでは実現しない
+（系\ref{cor:degree-one-threefold-no-even-sign-transverse}）。
+この排除は同値に対合標識の保存を要求せず，$\lambda=t^k$ の分岐弧も含む。
+一方，残余圏から復元する古典族と，中心方程式の対称化から得るshadowの
+高次の一致は結論していない。以下の曲面の場合には，その差を具体的に計算できる。
+
 \subsection{曲面のKuznetsov成分と古典曲面の復元}
 曲面では $\operatorname{Ku}(X)=\OO_X^\perp$ とする。
 構造対象の相対右直交は全 $\OO$ 保存同値に降下する。
@@ -628,6 +689,22 @@ $\Delta=u^3-27v^2$ は活性直線への四次式の制限が重根を持つ条�
 また形式分裂はZariski開上での切断の存在を意味しない。
 
 \subsection{先行研究と本稿の範囲}
+通常残余圏の計算では，Orlovのgraded singularity比較
+\cite[Theorem~2.5]{OrlovSingularities2009}とそのdg版\cite{CaldararuTu2013}，
+Ballard--Favero--Katzarkovの同変因子分解のsector公式\cite[Theorem~5.39]{BFK2014Kernels}を使う。
+内部シフトのcohomologyへの共役作用は誘導対角核で直接計算し，
+重み付き窓とmutationの対応も評価三角から確認する。
+幾何的KSの単射性にはTuのweighted residueと完全対\cite{Tu1986WeightedTorelli}，
+Todd補正付きcap互換\cite[Theorem~1.4]{CalaqueRossiVdB2012}を用いる。
+三様体のinfinitesimal categorical Torelliは\cite{JLLZ2023}の既知の結果であり，
+本稿の新規主張として扱わない。
+またLin--Rennemo--Zhang\cite{LinRennemoZhang2024}はHochschild--Serre代数から
+重み付き超曲面のIVHSを回収し，Veronese二重錐等の古典Torelliを扱う。
+本稿で区別して扱うのは，構造対象だけを標識した全Abel変形からの残余操作，
+rotationの持上げ，実比較核の固定障害による全Artin復元，
+およびKu固定の形式円板・Pl\"ucker錐と全同値に対する局所降下である。
+これらの組合せの包括的な優先権確認は未了である。
+
 Lowenのalgebroidによる全Abel変形の比較\cite[Theorems 3.14, 3.26]{Lowen2008}と、
 Yekutieliのtwisted quantization\cite[Corollaries 7.5, 11.2]{Yekutieli2015}を用いる。
 後者のPoisson変形では、可換積自体も変化する。
@@ -978,7 +1055,9 @@ $(-(n-1))[n]$ と長さ $n+5$（次数1），$n+3$（次数2）のcompact生成�
 \input{sections/separated_coarse_moduli}
 \input{sections/poisson_shadow_comparison}
 \input{sections/kuznetsov_surface}
+\input{sections/kuznetsov_rotation_deformations}
 \input{sections/kuznetsov_relative}
+\input{sections/kuznetsov_standard_relative}
 \input{sections/kuznetsov_shadow_obstruction}
 \input{sections/kuznetsov_cyclic_fibres}
 \input{sections/kuznetsov_intrinsic_period}
@@ -1043,6 +1122,10 @@ affine有限表示であることも与える。
       全方向族・全同値・全点Artin比較・Poisson比較を組み合わせた本稿の成果との関係を詰める。
       包括的な新規性確認は未了であり，公表時には主結果のまとまりに応じて構成を整理する。
 \end{enumerate}
+通常残余圏の全次元の形式・\'{e}tale局所復元は
+第\ref{sec:usual-ku-formal-companion}・\ref{sec:kuznetsov-standard-relative}節で得た。
+次の目標は，Kuを固定した非可換方向を例外blockとの貼合せに記述し，
+古典companionとshadowの差を計算することである。
 曲面の残余圏については，第\ref{sec:kuznetsov-surface}・\ref{sec:kuznetsov-relative}節で
 相対構成，通常Artin変形の古典的復元，\'{e}tale局所幾何化と粗射を得た。
 第\ref{sec:kuznetsov-shadow-obstruction}・\ref{sec:kuznetsov-cyclic-fibres}節では，

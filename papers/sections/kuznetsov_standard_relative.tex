@@ -1,0 +1,233 @@
+% !TeX root = ../nc-del-pezzo.tex
+% 2026-11-29 / v0.24
+
+\section{通常例外blockの降下と残余圏の局所幾何化}
+\label{sec:kuznetsov-standard-relative}
+
+\subsection{全例外blockの有限型近傍への降下}
+\label{sec:usual-ku-relative-descent}
+
+Artin局所環上の持上げだけでは，任意基底上の全同値による降下は従わない。
+ここでは系\ref{cor:zero-neighborhood-full-graded-recognition}の
+通常次数付き表示の認識を用いる。
+
+\begin{proposition}[通常残余圏の相対構成と全同値による降下]
+\label{prop:usual-block-full-descent}
+全 $n\ge2$，$d=1,2$ について，$\mathfrak U_{n,d}$ には
+全可換零切断を含む開部分スタック $\mathfrak U^{\mathrm{blk}}_{n,d}$ が存在し，
+その上で通常残余圏
+\[
+ \operatorname{Ku}(\mathcal Q/T)
+   =\langle\OO,\OO(1),\ldots,\OO(n-2)\rangle^\perp
+\]
+がsmooth properな相対dg圏として定義される。
+右辺の対象は通常次数付き表示を持つ局所chartで読む。
+この圏，その許容射影，および局所的な有限生成元によるMorita表示は基底変更に両立する。
+圏と射影は，表示や基本シフトの標識を追加せず，
+全構造対象保存Abel同値について降下する。
+特に，許された任意の非被約基底上でもこの降下が成り立つ。
+\end{proposition}
+\begin{proof}
+$r=n-1$ と置く。通常次数付き表示のchart $W_d$ 上で
+$E_i=\OO(i)$ $(0\le i\le r-1)$ を取る。
+定理\ref{thm:simultaneous-relative-tails}と
+定理\ref{thm:simultaneous-smooth-ncdp-open}により，以下の有限個の複体は
+係数上perfectで，導来基底変更と両立する：
+\[
+ R\Hom(E_j,E_i)\quad(j>i),\qquad
+ \operatorname{Cone}\bigl(\OO_{W_d}\longrightarrow R\Hom(E_i,E_i)\bigr).
+\]
+全てが非輪状となる条件は開である。
+可換点では $H^{>0}(Y,\OO_Y)=0$，および
+$0<j-i<r$ に対する $R\Gamma(Y,\OO_Y((i-j)H))=0$ から，この条件を満たす。
+後者は $\OO_Y((i-j)H)=\omega_Y((r+i-j)H)$ にKodaira消滅を適用し，
+次数零を豊富性で除けばよい。従ってこの開部分は全可換零切断を含む。
+
+その上で $E_0,\ldots,E_{r-1}$ は相対例外blockであり，
+通常残余圏への左随伴射影は
+\begin{equation}\label{eq:usual-ku-relative-projector}
+ P_T=L_{E_0}L_{E_1}\cdots L_{E_{r-1}},\qquad
+ L_E(F)=\operatorname{Cone}\bigl(R\Hom(E,F)\otimes^L E\longrightarrow F\bigr)
+\end{equation}
+である。smooth proper性，許容性，および基底変更は
+定理\ref{thm:relative-structure-orthogonal}の証明を有限回適用して得る。
+同定理と同じ有限窓の生成元に $P_T$ を施せば，
+\[
+ G_T=P_T\!\left(\bigoplus_{j=0}^{l-1}\OO(j)\right),\qquad
+ l=\begin{cases}n+5&d=1,\\n+3&d=2\end{cases}
+\]
+が残余圏を生成する。従って局所的には $R\End(G_T)$ による
+smooth properなdg代数のMorita表示を持つ。
+
+降下を確認する。系\ref{cor:zero-neighborhood-full-graded-recognition}により，
+任意基底上の全構造対象保存同値はfppf局所的に通常次数付き同型で表される。
+そのような同型は各 $E_i$ を対応する $E'_i$ へ運ぶ。
+次数付き同型のスカラーによる曖昧さのため，基底上に戻すと
+$E'_i\otimes M_i$ という線束の捻りが生じ得るが，
+\[
+ R\Hom(E'_i\otimes M_i,F)\otimes(E'_i\otimes M_i)
+   \simeq R\Hom(E'_i,F)\otimes E'_i
+\]
+は評価写像と両立する標準同型である。
+従って $\langle E_i\otimes\Perf(T)\rangle$，そのmutation，および
+式\eqref{eq:usual-ku-relative-projector}はこの曖昧さに依存しない。
+相対例外条件もこの線束の捻りを保つため，全同値について不変である。
+
+得られた対象開の全群oidによる商を $\mathfrak U^{\mathrm{blk}}_{n,d}$ とする。
+定理\ref{thm:zero-neighborhood-full-dm}により，これは
+$\mathfrak U_{n,d}$ の開部分スタックである。
+重なり上のambient同値は上記の右直交を保つので，その制限は
+ambientの合成と高次の整合性をそのまま継承する。
+これにより相対圏と射影が降下する。
+個々の $\OO(i)$ や基本シフトそのものの大域的な選択は用いていない。
+任意の導来係数環へのtensor基底変更も射影の有限cone表示により定義されるが，
+その場合にAbel圏を別途構成したという主張ではない。
+\end{proof}
+
+\subsection{全次元における通常残余圏の\'{e}tale局所古典復元}
+\label{sec:usual-ku-etale-companion}
+
+\begin{theorem}[実際の相対同値核による\'{e}tale局所古典復元]
+\label{thm:usual-ku-etale-companion}
+$n\ge2$，$d=1,2$ とし，$x=[Y]$ を
+$\mathfrak U^{\mathrm{blk}}_{n,d}$ の任意の可換点とする。
+次のデータを取れる：
+\begin{enumerate}
+ \item $x$ を持ち上げる点 $t$ を持つ\'{e}tale射
+       $T\longrightarrow\mathfrak U^{\mathrm{blk}}_{n,d}$。
+ \item 古典点 $[Y]$ を持ち上げる点 $v$ を持つ滑らかなスキームからの
+       \'{e}tale chart $V\to\mathcal D_{n,d}$ と，$t$ を $v$ に送る射
+       $\rho_T:T\to V$。
+ \item $V$ 上の古典族を $Y_V\to V$ としたときの，perfect bimoduleによる
+       実際の相対Morita同値
+       \begin{equation}\label{eq:usual-ku-relative-companion}
+        \operatorname{Ku}(\mathcal Q_T/T)
+          \simeq\operatorname{Ku}(Y_V\times_VT/T).
+       \end{equation}
+       特殊ファイバーの同値は $\operatorname{Ku}(Y)$ の恒等に選べる。
+\end{enumerate}
+$T$ を $t$ の近傍に縮めれば，$\rho_T$ は平坦で相対次元
+\[
+ c_{n,d}=\begin{cases}n&d=1,\\2n-1&d=2\end{cases}
+\]
+を持つ。その $t,v$ における形式完成は
+系\ref{cor:usual-ku-formal-fibres}の形式積射と一致する。
+次数1，および次数2の $n=2$ では $\rho_T$ は滑らかに取れる。
+次数2の $n\ge3$ では $t$ で滑らかではなく，
+その点での相対形式ファイバーは
+$\operatorname{Cone}\operatorname{Gr}(2,n+1)$ の頂点での完成である。
+\end{theorem}
+\begin{proof}
+$x$ の\'{e}tale chart $W\to\mathfrak U^{\mathrm{blk}}_{n,d}$ と，
+古典点の\'{e}tale chart $V\to\mathcal D_{n,d}$ を取り，指定点を $w,v$ とする。
+通常次数付き表示のatlasは滑らかなので，必要ならさらに\'{e}tale局所化し，
+$W$ をこのatlasへ持ち上げる。両chartをaffineな近傍へ縮める。
+命題\ref{prop:usual-block-full-descent}により，$W,V$ 上の通常残余圏は
+有限生成元を持つsmooth properな相対dg圏である。
+$W\times V$ 上でそれらを表すdg代数を $\mathcal A_W,\mathcal A_V$ とし，
+$\mathcal A_W^{\mathrm{op}}\otimes\mathcal A_V$ のperfect bimoduleのモジュライを考える。
+To\"en--Vaqui\'e\cite[Theorem~3.6, Corollary~3.15]{ToenVaquie2007}
+により，これは局所有限表示の局所幾何的stackである。
+同値核をなす条件は開である。
+実際，右随伴との単位・余単位を有限生成元上で検査すると，
+係数上perfectな有限個のconeの消滅に帰着する
+\cite[Lemma~3.25, Corollary~3.24の証明]{ToenVaquie2007}。
+
+$\mathcal K=\operatorname{Ku}(Y)$ とし，$(w,v)$ 上の恒等同値の核を $K$ とする。
+定理\ref{thm:rotation-hochschild-general}により
+\[
+ \Ext^{<0}(K,K)=0,\qquad\End(K)=\C,\qquad\Ext^1(K,K)=0,
+ \qquad\Ext^2(K,K)=\HH^2(\mathcal K).
+\]
+負のExt消滅と単純性が成り立つ開部分へ制限する。
+\cite[Corollaries~3.21--3.22]{ToenVaquie2007}により，
+この単純な同値核のstack $\mathcal E$ はArtin stackであり，
+その\'{e}tale同型類層 $E$ は局所有限表示の代数空間である。
+$\mathcal E\to E$ は\'{e}tale局所的に自明な $\Gm$-gerbeである。
+恒等核が定める点を $e\in E$ とする。
+
+射 $E\to W$ が $e$ で形式的\'{e}taleであることを，指定された核の持上げで示す。
+$A'\twoheadrightarrow A$ を剰余体 $\C$ の局所Artin環の小拡大とし，
+核 $I$ は $\mathfrak m_{A'}I=0$ を満たすとする。
+$e$ を還元に持つ $E(A)$ の点と，その $W$-成分の $A'$ への持上げを固定する。
+局所Artin環はstrictly henselianなので，この点上のgerbeは中立化する。
+従って指定された点を，二つの相対残余圏の間の実際の同値核 $P_A$ で表せる。
+$V$ は滑らかだから，まずその $V$-成分の任意の持上げを選ぶ。
+
+両側の $A'$ 上の残余圏には，命題\ref{prop:usual-ku-artin-rotation}による
+古典rotation $\mathsf R_0$ の自己同値としての持上げが存在する。
+その合成により $P_A$ を共役すると，特殊ファイバーは再び恒等核となる。
+補題\ref{lem:two-category-kernel-rigidity}によって，この共役核と $P_A$ の間には
+特殊ファイバー上の標準同型を持ち上げる同型がある。
+従って，核の持上げ障害の自然性から
+\begin{equation}\label{eq:usual-ku-etale-fixed-obstruction}
+ o(P_A)\in\HH^2(\mathcal K)^{\mathsf R_{0,*}}\otimes_\C I
+\end{equation}
+となる。ここで指定したrotation同士を核が厳密に結ぶことや，
+rotationの周期関係のcoherenceを仮定する必要はない。
+
+$V$-成分の持上げを $a\in H^1(Y,T_Y)\otimes I$ だけ変更すると，
+障害は幾何的KSの像だけ変わる。
+定理\ref{thm:geometric-ks-rotation-fixed}の同型
+\[
+ H^1(Y,T_Y)\xrightarrow{\sim}\HH^2(\mathcal K)^{\mathsf R_{0,*}}
+\]
+により，障害を消す補正は一意に存在する。
+補正後の核の持上げも $\HH^1(\mathcal K)=0$ により同型類として一意である。
+これは補題\ref{lem:autoequivalence-fixed-formal-reconstruction}の小拡大の議論を，
+今ここで指定された $P_A$ に適用したものである。
+持ち上げた核が同値であることは，単位・余単位のconeへの導来Nakayamaから従う。
+残るスカラー自己同型は $E$ では既に除かれており，
+Artin局所基底上の線束の捻りも同型類を変えない。
+従って $E\to W$ は $e$ で形式的\'{e}taleである。
+特に $n=3$ で余分な一次元のHochschild方向があっても，
+式\eqref{eq:usual-ku-etale-fixed-obstruction}によりその方向の障害は生じない。
+
+局所有限表示性とArtin持上げ判定から，$E\to W$ は $e$ で\'{e}taleである。
+その\'{e}tale開近傍へ制限し，さらに\'{e}tale局所化してgerbeを自明化すれば，
+実際の普遍同値核を取れる。
+これをscheme $T$ で\'{e}tale被覆すると，$T\to W$ は\'{e}taleであり，
+$E\to V$ との合成が所望の $\rho_T$ と相対同値を与える。
+特殊ファイバーの核は恒等核に同定しておく。
+この構成は全dg圏のモジュライの代数スタック性を仮定していない。
+
+$t,v$ における形式完成は，指定した恒等核と古典パラメータの一意性から，
+定理\ref{thm:usual-ku-formal-companion}の $\widehat\rho_Y$ と一致する。
+系\ref{cor:usual-ku-formal-fibres}により，完備局所環の構造射は
+$S_Y$ から $S_Y[[D]]$，または $S_Y[[p]]/(\text{Pl\"ucker関係})$ への包含である。
+これらは $S_Y$ 上平坦なので，局所環の忠実平坦な完備化によって
+$\rho_T$ は $t$ で平坦と分かる。
+有限表示射の平坦locusの開性により，$T$ を縮めて全体で平坦にできる。
+定理\ref{thm:zero-neighborhood-full-dm}の次元式と，
+$V$ の滑らかさから相対次元は $c_{n,d}$ である。
+より具体的には，形式局所模型はCohen--Macaulayかつ純次元
+$b_{n,d}+c_{n,d}$ なので，そのような近傍に縮め，平坦射の次元公式を適用できる。
+
+$d=1$，または $d=2,n=2$ では形式ファイバーが形式円板だから，
+有限表示の滑らかさの判定とその開性により $\rho_T$ を滑らかに取れる。
+$d=2,n\ge3$ では相対ファイバーの完成の次元は $2n-1$，
+接空間次元は $n(n+1)/2>2n-1$ であり，$t$ で滑らかではない。
+\end{proof}
+
+\begin{corollary}[全可換零切断を含む古典幾何化の開近傍]
+\label{cor:usual-ku-geometric-open}
+$\mathfrak U^{\mathrm{blk}}_{n,d}$ には全可換零切断を含む開部分
+$\mathfrak U^{\mathrm{Ku\text{-}geom}}_{n,d}$ があり，
+その上で通常残余圏は\'{e}tale局所的に滑らかな古典del Pezzo族の
+通常残余圏と相対Morita同値である。
+特にこの開部分の全ての複素点の通常残余圏は，ある滑らかな古典del Pezzo $n$-foldの
+通常残余圏とMorita同値である。
+\end{corollary}
+\begin{proof}
+前定理の\'{e}tale射の開像を，全ての可換点について合わせればよい。
+\end{proof}
+
+\begin{remark}[局所復元と大域的降下の区別]
+この結果が与えるのは，\'{e}tale近傍上の古典族と実際の相対同値核である。
+異なる近傍で得た古典族の大域的な貼合せ，
+古典粗モジュライへの標準的な射，および相対同値核の大域的降下は含まない。
+それらには，標識を忘れた古典族の一意性や重なり上の整合性について追加の入力が要る。
+$n=2$ では既存の曲面の\'{e}tale復元と，恒等核を固定した形式完成上で一致する。
+また，ここで復元した古典パラメータと中心関係の対称化によるshadowとの
+高次の一致は，この幾何化からは結論しない。
+\end{remark}

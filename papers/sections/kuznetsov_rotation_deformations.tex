@@ -1,0 +1,1338 @@
+% !TeX root = ../nc-del-pezzo.tex
+% 2026-11-29 / v0.24
+
+\section{全次元の rotation と幾何的 Kodaira--Spencer 部分}
+\label{sec:rotation-hochschild-general}
+
+本節では $Y$ を次元 $n\ge2$，次数 $d\in\{1,2\}$ の滑らかな複素
+del Pezzo 多様体とし，$-K_Y=(n-1)H$ とする。
+扱う残余圏は標準例外列の\emph{全体}の右直交
+\begin{equation}\label{eq:general-ku-full-block}
+ \mathcal K_Y
+ =\langle\mathcal O_Y,\mathcal O_Y(H),\ldots,
+                  \mathcal O_Y((n-2)H)\rangle^\perp
+ \subset\operatorname{Perf}(Y)
+\end{equation}
+である。右直交の規約は
+$R\operatorname{Hom}(\mathcal O_Y(jH),E)=0$ である。
+全ての圏には標準 dg enhancement を用いる。
+本節のhomologyは $HH_m(Y)=\bigoplus_{p-q=m}H^q(Y,\Omega_Y^p)$
+というhomological indexingで書く。引用文献のcohomologicalな添字とは符号を反転する。
+
+基本偏極の切断環を $A=S/(F)$ と書き，方程式を次の形に規格化する。
+\begin{equation}\label{eq:general-weighted-equations}
+\begin{array}{c|c|c|c}
+ d&F&\text{変数の重み}&h=\deg F\\ \hline
+ 1&s^2+w^3+wB_4(v)+B_6(v)&(1^n,2,3)&6\\
+ 2&z^2+f_4(x)&(1^{n+1},2)&4
+\end{array}
+\end{equation}
+ここで $v=(v_1,\ldots,v_n)$，$x=(x_1,\ldots,x_{n+1})$ である。
+重みの和を $W$，Fano 指数を $r$ と書く。従って
+\begin{equation}\label{eq:general-weight-sums}
+ W=\begin{cases}n+5&(d=1),\\n+3&(d=2),\end{cases}
+ \qquad r=W-h=n-1.
+\end{equation}
+次数 $d$，方程式の重み $h$，重みの和 $W$ は区別する。
+Jacobian 環を
+\[
+ \mathcal J=\operatorname{Jac}(F)=S/(\partial F)
+\]
+とし，その重み $a$ の部分を $\mathcal J_a$ と書く。
+以下で定める自己同値 $R$ の作用は
+Hochschild \emph{cohomology} に対する共役作用である。
+
+\subsection{重み付き窓と共役作用}
+
+\begin{lemma}[重み付き窓における内部シフト]
+\label{lem:weighted-window-rotation-general}
+古典的な窓同値
+\[
+ \Psi:\mathcal K_Y\xrightarrow{\sim}
+      D_{\mathrm{sg}}^{\mathrm{gr}}(A)
+      \simeq\operatorname{MF}^{\mathbf Z}(F)
+\]
+の下で
+\begin{equation}\label{eq:weighted-window-rotation-general}
+ R=\mathbf L_{\mathcal O_Y}\circ(-\otimes\mathcal O_Y(H))
+     \quad\longleftrightarrow\quad J=(1).
+\end{equation}
+特に $R$ は自己同値であり，$R^h\simeq[2]$ である。
+\end{lemma}
+
+\begin{proof}
+Orlov の Gorenstein 環の窓定理
+\cite[Theorem~2.5]{OrlovSingularities2009}を $A$ に適用する。
+dg 化は \cite[Theorem~1.19 and Section~5]{CaldararuTu2013}，
+重み付き同変表示は \cite[Theorem~6.13]{BFK2014Kernels}による。
+窓の添字を明示すると，BFK の $\Phi=\Phi_1$ の像は
+\[
+ D^b(Y)=
+ \langle\mathcal O_Y(-rH),\ldots,\mathcal O_Y(-H),
+                         \Phi(D_{\mathrm{sg}}^{\mathrm{gr}}(A))\rangle
+\]
+の末尾の成分である。
+この成分は負の例外列の\emph{左}直交であるが，Serre 関手
+$S_Y=(-rH)[n]$ により
+\[
+ R\operatorname{Hom}(E,\mathcal O_Y(kH))=0
+ \quad\Longleftrightarrow\quad
+ R\operatorname{Hom}(\mathcal O_Y((k+r)H),E)=0
+ \qquad(-r\le k\le-1).
+\]
+従ってその像は式\eqref{eq:general-ku-full-block}の $\mathcal K_Y$ と一致する。
+
+$q:D^b(\operatorname{gr} A)\to D_{\mathrm{sg}}^{\mathrm{gr}}(A)$ を商関手とする。
+上の窓の逆関手は
+$qR\Gamma_{\ge1}$ である
+\cite[proof of Theorem~6.13, p.~92]{BFK2014Kernels}。
+ここで $R\Gamma_{\ge a}(E)$ は次数 $m\ge a$ の成分が
+$R\Gamma(Y,E(mH))$ である導来切断加群を表す。
+$E\in\mathcal K_Y$ なら $R\Gamma(Y,E)=0$ なので
+\begin{equation}\label{eq:weighted-window-inverse}
+ \Psi(E)=qR\Gamma_{\ge0}(E)
+          \simeq qR\Gamma_{\ge1}(E).
+\end{equation}
+
+まず $R$ が $\mathcal K_Y$ を保つことを確認する。
+$1\le j\le r-1$ に対して
+$R\operatorname{Hom}(\mathcal O_Y(jH),E(H))=0$ である。
+また $R\Gamma(Y,\mathcal O_Y(-jH))=0$ である。
+後者は $\mathcal O_Y(-jH)=K_Y\otimes\mathcal O_Y((r-j)H)$
+への Kodaira 消滅と負の豊富次数の切断の消滅から従う。
+従って評価三角
+\begin{equation}\label{eq:weighted-window-evaluation}
+ R\Gamma(Y,E(H))\otimes\mathcal O_Y
+       \longrightarrow E(H)\longrightarrow R(E)
+\end{equation}
+の第三項は $j\ge1$ の直交条件を保ち，$j=0$ の条件は左変異の定義から従う。
+
+次数シフトを $M(1)_m=M_{m+1}$ とする。
+$R\Gamma_{\ge0}(E)(1)$ の新しい次数 $-1$ の成分は
+$R\Gamma(Y,E)=0$ なので，自然な準同型
+\[
+ R\Gamma_{\ge0}(E(H))\simeq R\Gamma_{\ge0}(E)(1)
+\]
+を得る。
+一方，正次数の切断とその高次コホモロジーの消滅から
+$R\Gamma_{\ge0}(\mathcal O_Y)=A$ であり，$q(A)=0$ である。
+式\eqref{eq:weighted-window-evaluation}へ
+$qR\Gamma_{\ge0}$ を施せば
+\[
+ \Psi(R(E))\simeq\Psi(E)(1)
+\]
+を得る。評価，切断，商関手から構成した同型なので dg 関手の自然同型である。
+この議論は $A$ が重み一の変数だけで生成されることを使わない。
+最後に行列因子分解の $(h)\simeq[2]$ を移せばよい。
+\end{proof}
+
+\begin{lemma}[指標 twist による cohomological conjugation]
+\label{lem:character-sector-conjugation-general}
+$G=\mathbf G_m$ が $\mathbf A^N$ に正の重みで作用し，
+$F$ が重み $h$ の多項式で，その臨界軌跡が原点だけであるとする。
+指標 $\chi(t)=t$ による twist $J=(1)$ は，
+BFK の $g\in\mu_h$ に対応する Hochschild cohomology の sector に
+$\chi(g)$ として作用する。
+ここでは下記の誘導模型の剰余類 $(g,1)$ で sector を添字付ける。
+剰余類 $(1,g)$ を用いる逆の添字規約では固有値は $\chi(g)^{-1}$ になる。
+従って固定部分が恒等 sector であることと，$g=-1$ の固有値が $-1$ であることは，
+この規約によらない。
+\end{lemma}
+
+\begin{proof}
+$G'=G\times_{t\mapsto t^h}G$，$D=\Delta G$ と置く。
+恒等関手の核は
+\[
+ \nabla=\operatorname{Ind}_{D}^{G'}\Delta_*\mathcal O_{\mathbf A^N}
+\]
+であり，$HH^j$ は $\operatorname{Hom}(\nabla,\nabla[j])$ である
+\cite[Section~5.2, Lemma~5.24]{BFK2014Kernels}。
+以下の核と射は全て対応する因子分解圏内で解釈する。
+通常のグラフの層だけを取って導来情報を捨てるものではない。
+
+核の二因子を源，終域の順に取ると，$J\circ(-)\circ J^{-1}$ は
+\[
+ q(g_1,g_2)=\chi(g_2)\chi(g_1)^{-1}
+\]
+による twist である。$q|_D=1$ なので，誘導核の標準同型
+$\nabla(q)\simeq\nabla$ が存在する。
+この同型の係数を明示するため，有限商
+$G'/D\simeq\mu_h$ の代表元を $h_g=(g,1)$ とする。
+誘導模型の $h_g$ に対応する成分上で，同型は
+$q(h_g)^{-1}=\chi(g)$ 倍である。
+実際，誘導模型の記号 $h\otimes v$ に
+$q(h)^{-1}$ を掛ければ，twist 後の作用の係数 $q(a)$ は
+$q(a)q(ah)^{-1}=q(h)^{-1}$ により相殺される。
+
+有限商なので誘導と制限の随伴を使って
+\[
+ \operatorname{Hom}_{G'}(\nabla,\nabla[j])
+ \simeq\bigoplus_{g\in\mu_h}
+ \operatorname{Hom}_{D}
+   (\Delta_*\mathcal O_{\mathbf A^N},\mathcal O_{\Gamma_g}[j])
+\]
+と計算できる。
+右辺の源は恒等成分で係数が $1$，終域の $g$ 成分の係数が
+$\chi(g)$ であるから，共役の作用は $\chi(g)$ 倍となる。
+BFK の対角への導来引戻しと固定部分の Koszul 複体への置換は
+このスカラー作用と両立する。
+従って Jacobian 環による sector 表示にも同じ作用が残る。
+
+これは cohomology の自己射の共役を直接計算したものである。
+BFK の定理~6.5 にある homology への押出しを，
+cohomology の公式として流用してはいない。
+\end{proof}
+
+\subsection{全次元の低次 Hochschild 群}
+
+\begin{theorem}[低次数と rotation 固定部分]
+\label{thm:rotation-hochschild-general}
+全ての $n\ge2$ と $d\in\{1,2\}$ に対し
+\begin{equation}\label{eq:general-hh-low-vanishing}
+ HH^j(\mathcal K_Y)=0\quad(j<0),\qquad
+ HH^0(\mathcal K_Y)=\mathbf C,\qquad HH^1(\mathcal K_Y)=0.
+\end{equation}
+さらに
+\begin{equation}\label{eq:general-hh-two-split}
+ HH^2(\mathcal K_Y)=
+ \begin{cases}
+  \mathcal J_h\oplus L_Y,&n=3,\\
+  \mathcal J_h,&n\ne3,
+ \end{cases}
+ \qquad \dim L_Y=1,
+\end{equation}
+である。$\mathcal J_h$ は恒等 sector，$L_Y$ は $g=-1$ の sector であり，
+$R$ は前者に $+1$，後者に $-1$ として作用する。特に
+\begin{equation}\label{eq:general-hh-two-fixed}
+ HH^2(\mathcal K_Y)^{R=1}=\mathcal J_h.
+\end{equation}
+その次元 $b_{n,d}$ は
+\begin{equation}\label{eq:general-jacobian-dimension}
+ b_{n,1}=\binom{n+5}{6}+\binom{n+3}{4}-n^2,
+ \qquad
+ b_{n,2}=\binom{n+4}{4}-(n+1)^2.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+各 $g\in\mu_h$ について，固定多項式を $F_g$，動かす変数の数を $c_g$，
+動かす変数の重みの和を $b_g$ とする。
+BFK の定理~5.39 の一般 Koszul 表示とその証明
+\cite[pp.~82--84]{BFK2014Kernels}を使う。
+今回の固定多項式は全て孤立臨界点を持つので，
+Jacobian Koszul 複体のコホモロジーは次数零だけである。
+従って，内部 twist が零である $HH^j$ への $g$ sector の寄与は
+\begin{equation}\label{eq:general-sector-formula}
+ \begin{cases}
+ \operatorname{Jac}(F_g)_{\nu_g(j)},
+       &j-c_g\in2\mathbf Z,\\
+ 0,&j-c_g\notin2\mathbf Z,
+ \end{cases}
+ \qquad
+ \nu_g(j)=b_g+\dfrac h2(j-c_g).
+\end{equation}
+負の重みの成分は零とする。固定変数がない場合は
+$\operatorname{Jac}(F_g)=\mathbf C$ を重み零に置く。
+ここで $c_g$ は cohomological shift，$b_g$ は動く法方向の行列式因子から来る。
+特に，$j-c_g$ の偶奇条件を落としてはならない。
+
+両次数の全 sector は次の通りである。
+位数三または四または六の行は，その位数を持つ二つの根それぞれについての表示である。
+\begin{equation}\label{eq:general-sector-table}
+\begin{array}{c|c|c|c|c|c}
+ d&\operatorname{ord}(g)&c_g&b_g&\nu_g(j)&\operatorname{Jac}(F_g)\\ \hline
+ 1&1&0&0&3j&\mathcal J\\
+ 1&2&n+1&n+3&3j-2n&\mathbf C[w]/(w^2)\\
+ 1&3&n+1&n+2&3j-2n-1&\mathbf C\\
+ 1&6&n+2&n+5&3j-2n-1&\mathbf C\\ \hline
+ 2&1&0&0&2j&\mathcal J\\
+ 2&2&n+1&n+1&2j-n-1&\mathbf C\\
+ 2&4&n+2&n+3&2j-n-1&\mathbf C
+\end{array}
+\end{equation}
+次数一の非恒等固定多項式は順に $w^3$，$s^2$，変数なしである。
+次数二では $z^2$，変数なしである。
+このため表の Koszul コホモロジーの集中は直接にも確認できる。
+
+恒等 sector は $j$ が偶数のときだけ $\mathcal J_{hj/2}$ を与える。
+全ての非恒等 sector は $j\le1$ で要求重みが負になる。
+従って式\eqref{eq:general-hh-low-vanishing}を得る。
+
+$j=2$ とする。次数一の位数二 sector は，要求重みが $6-2n$ であり，
+Jacobian 環の非零重みは $0,2$ である。
+$n=2$ では重み二だが $j-c_g=-1$ が奇数なので寄与しない。
+$n=3$ では重み零で偶奇条件も満たし，一次元を与える。
+$n\ge4$ では重みが負である。
+位数三と六では重み零の条件 $5-2n=0$ に整数解がない。
+次数二の非恒等 sector は要求重み $3-n$ が零でなければならないので，
+$n=3$ だけが候補となる。
+このとき位数二では $c_g=4$ で寄与し，位数四では $c_g=5$ で寄与しない。
+特に $n=2,d=2$ の位数四 sector の要求重みは一であり，寄与はない。
+これで式\eqref{eq:general-hh-two-split}が従う。
+補題\ref{lem:weighted-window-rotation-general}と
+補題\ref{lem:character-sector-conjugation-general}から固有値も従う。
+
+最後に次元を計算する。
+孤立臨界点条件により偏微分は正則列であり，平方変数を消去すると
+\begin{equation}\label{eq:general-jacobian-hilbert}
+ \operatorname{Hilb}_{\mathcal J}(t)=
+ \begin{cases}
+ \displaystyle\frac{(1-t^5)^n(1-t^4)}{(1-t)^n(1-t^2)},&d=1,\\[6pt]
+ (1+t+t^2)^{n+1},&d=2.
+ \end{cases}
+\end{equation}
+次数一の重み六では，$n$ 本の重み五の関係と一本の重み四の関係の間に
+Koszul 関係はまだ現れない。
+重み六の単項式数から $n^2+\binom{n+1}{2}+1$ を引けば
+式\eqref{eq:general-jacobian-dimension}の第一式になる。
+次数二も重み四には三次関係間の Koszul 関係はなく，
+$\binom{n+4}{4}$ から $(n+1)^2$ を引けばよい。
+\end{proof}
+
+\begin{remark}[高い奇数次数の区別]
+\label{rem:general-odd-hochschild-warning}
+式\eqref{eq:general-hh-low-vanishing}を，全ての奇数次数の消滅へ拡張しない。
+例えば $n=4,d=1$ では位数三の二つの sector がそれぞれ
+$HH^3$ に一次元を与える。$n=5,d=2$ では位数四の二つの sector が
+それぞれ $HH^3$ に一次元を与える。
+これらは式\eqref{eq:general-sector-formula}の偶奇と重み零条件から直接従う。
+以下の幾何的 Kodaira--Spencer 写像の証明は高次の奇数消滅を使わない。
+\end{remark}
+
+\subsection{幾何的接空間の同定と検出}
+
+\begin{lemma}[幾何的接空間と重み付き Jacobian 環]
+\label{lem:geometric-tangent-jacobian-general}
+方程式の一次変形 $F+\epsilon G$ の Kodaira--Spencer 類を取る写像は
+\begin{equation}\label{eq:geometric-tangent-jacobian-general}
+ \mathcal J_h\xrightarrow{\sim}H^1(Y,T_Y)
+\end{equation}
+を与える。また $H^0(Y,T_Y)=0$，および $H^i(Y,T_Y)=0$ は $i\ge2$ で成り立つ。
+\end{lemma}
+
+\begin{proof}
+$\mathbb P=\mathbb P(\text{式\eqref{eq:general-weighted-equations}の重み})$ とする。
+次数一の ambient の特異点は重み二，三の各座標点，次数二では重み二の座標点であり，
+正規形の平方項と立方項により $Y$ はこれらを避ける。
+従って $Y$ 上では通常の接束の Euler 列と法束列
+\begin{align}
+ 0&\longrightarrow\mathcal O_Y
+   \longrightarrow\bigoplus_{i=1}^{n+2}\mathcal O_Y(w_iH)
+   \longrightarrow T_{\mathbb P}|_Y\longrightarrow0,
+       \label{eq:weighted-euler-on-y}\\
+ 0&\longrightarrow T_Y\longrightarrow T_{\mathbb P}|_Y
+   \xrightarrow{\ dF\ }\mathcal O_Y(hH)\longrightarrow0
+       \label{eq:weighted-normal-on-y}
+\end{align}
+が完全である。
+Fano 性と Kodaira 消滅により
+$H^{>0}(Y,\mathcal O_Y(aH))=0$ は $a\ge0$ で成り立つ。
+特に Euler 列から $H^{>0}(Y,T_{\mathbb P}|_Y)=0$ を得る。
+法束列から高次消滅と
+\[
+ H^1(Y,T_Y)=\operatorname{coker}
+ \bigl(H^0(T_{\mathbb P}|_Y)\xrightarrow{dF}H^0(\mathcal O_Y(hH))\bigr)
+\]
+が従う。
+
+$H^0(\mathcal O_Y(aH))=A_a$ を使うと，この余核は
+\[
+ S_h\big/\bigl(\mathbf C F+
+             \textstyle\sum_i S_{w_i}\partial_iF\bigr)
+\]
+である。重み付き Euler 恒等式
+$hF=\sum_iw_i u_i\partial_iF$ により $F$ は偏微分のイデアルに入るので，
+これは $\mathcal J_h$ に一致する。
+法束列の連結写像は方程式の一次変形の Kodaira--Spencer 写像であり，
+従って同定は自然である。
+次数零の接束切断については，$\sum a_i\partial_iF=cF$ をEulerベクトル場で補正し，
+$\sum a_i\partial_iF=0$ としてよい。偏微分は正則列で，そのsyzygyはKoszul生成である。
+総重み $h$ のsyzygyに必要な係数の重みは $w_i+w_j-h$ だが，
+異なる変数について $w_i+w_j<h$ である。従ってそのような非零syzygyはなく，
+Eulerベクトル場はEuler列で既に除かれる。よって $H^0(Y,T_Y)=0$ である。
+\end{proof}
+
+\begin{lemma}[残余圏が保持する一つの Hodge 成分による検出]
+\label{lem:weighted-residue-faithful-general}
+$n\ge3$ とし，
+\begin{equation}\label{eq:general-residue-indices}
+ \ell=\left\lceil\frac Wh\right\rceil-1,
+ \qquad a=(\ell+1)h-W
+\end{equation}
+と置く。このとき $0\le a<h$，$m=n-2\ell>0$ であり，
+\[
+ H^{n-\ell,\ell}_{\mathrm{prim}}(Y)\simeq\mathcal J_a,
+ \qquad
+ H^{n-\ell-1,\ell+1}_{\mathrm{prim}}(Y)\simeq\mathcal J_{a+h}.
+\]
+幾何的 Kodaira--Spencer 類の縮約による写像
+\begin{equation}\label{eq:general-residue-faithful}
+ H^1(Y,T_Y)\longrightarrow
+ \operatorname{Hom}\bigl(
+ H^{n-\ell,\ell}_{\mathrm{prim}}(Y),
+ H^{n-\ell-1,\ell+1}_{\mathrm{prim}}(Y)\bigr)
+\end{equation}
+は単射である。
+\end{lemma}
+
+\begin{proof}
+重み付き residue 同型とその変形との両立性は
+\cite[Section~1, Theorem~1.2 and equations~(1.3)--(1.5)]{Tu1986WeightedTorelli}
+による。上記同定と補題\ref{lem:geometric-tangent-jacobian-general}の下で，
+式\eqref{eq:general-residue-faithful}は
+\begin{equation}\label{eq:general-residue-multiplication}
+ \mathcal J_h\longrightarrow
+       \operatorname{Hom}(\mathcal J_a,\mathcal J_{a+h}),
+ \qquad G\longmapsto(P\longmapsto GP)
+\end{equation}
+である。residue の規格化による非零定数は単射性に影響しない。
+
+まず $m>0$ を確認する。
+次数一では $\ell=\lfloor(n+4)/6\rfloor$，次数二では
+$\ell=\lfloor(n+2)/4\rfloor$ であるから，$n\ge3$ に対して
+\[
+ 2\ell\le\frac{n+4}{3}<n\quad(d=1),
+ \qquad
+ 2\ell\le\frac{n+2}{2}<n\quad(d=2).
+\]
+
+次に式\eqref{eq:general-residue-multiplication}の単射性を証明する。
+$\mathcal J$ は零次元完全交叉であり，socle 重みは
+\begin{equation}\label{eq:general-jacobian-socle}
+ M=\sum_i(h-2w_i)
+   =\begin{cases}4n+2&(d=1),\\2n+2&(d=2).
+     \end{cases}
+\end{equation}
+重み付き局所双対性
+\cite[Theorem~2.2]{Tu1986WeightedTorelli}により
+\begin{equation}\label{eq:general-jacobian-perfect-pairing}
+ \mathcal J_h\otimes\mathcal J_{M-h}\longrightarrow
+                    \mathcal J_M\simeq\mathbf C
+\end{equation}
+は完全対である。
+ここでは重み付き環の任意の次数に対する積全射を仮定せず，必要な積
+\begin{equation}\label{eq:general-needed-product-surjection}
+ \mathcal J_a\otimes\mathcal J_{M-h-a}
+                  \longrightarrow\mathcal J_{M-h}
+\end{equation}
+の全射性を直接示す。
+
+次数二では $z$ を消去した後は重み一の変数だけの環である。
+$M-h=2n-2\ge4$，$a\le3$ なので，次数 $M-h$ の各単項式から
+次数 $a$ の因子を取り出せる。従って商環でも
+式\eqref{eq:general-needed-product-surjection}は全射である。
+
+次数一では $s=0$ と
+$\partial_wF=3w^2+B_4(v)=0$ により，$\mathcal J$ の各類は
+$f_0(v)+wf_1(v)$ の形の代表を持つ。
+$L=M-h=4n-4$ と置くと，重み $L$ の代表の単項式は
+$v^\alpha w^\varepsilon$，$\varepsilon\in\{0,1\}$ であり，
+\[
+ |\alpha|=L-2\varepsilon\ge4n-6\ge6>a
+\]
+となる。
+従って $|\beta|=a$ を満たす $\beta\le\alpha$ を選んで
+\[
+ v^\alpha w^\varepsilon
+       =v^\beta\bigl(v^{\alpha-\beta}w^\varepsilon\bigr)
+\]
+と分解できる。これも式\eqref{eq:general-needed-product-surjection}の全射性を与える。
+他の Jacobian 関係が存在しても，上の代表の存在と積の全射性を妨げない。
+
+さて $G\in\mathcal J_h$ が $\mathcal J_a$ を零に掛けるなら，
+式\eqref{eq:general-needed-product-surjection}により
+$G\mathcal J_{M-h}=0$ である。
+式\eqref{eq:general-jacobian-perfect-pairing}の非退化性から $G=0$ となる。
+これは \cite[Proposition~2.3]{Tu1986WeightedTorelli}の議論を，
+今回必要な積の全射性を明示して適用したものである。
+\end{proof}
+
+\begin{theorem}[幾何的 Kodaira--Spencer 像は rotation 固定部分]
+\label{thm:geometric-ks-rotation-fixed}
+幾何的変形から残余圏の変形を取る自然な接写像
+\begin{equation}\label{eq:geometric-ks-rotation-fixed}
+ \kappa_Y^{\mathrm{geom}}:
+ H^1(Y,T_Y)\longrightarrow HH^2(Y)
+          \longrightarrow HH^2(\mathcal K_Y)
+\end{equation}
+は，全ての $n\ge2$，$d\in\{1,2\}$ について単射であり，
+\begin{equation}\label{eq:geometric-ks-rotation-fixed-isomorphism}
+ H^1(Y,T_Y)\xrightarrow{\sim}HH^2(\mathcal K_Y)^{R=1}
+                         =\mathcal J_h
+\end{equation}
+を与える。
+従って $n\ne3$ では幾何的接空間は $HH^2(\mathcal K_Y)$ 全体であり，
+$n=3$ では余次元一の固定部分である。
+\end{theorem}
+
+\begin{proof}
+$n=2$ は既知の曲面の制限写像の計算
+（定理\ref{thm:surface-ku-hochschild}，
+\cite[Theorem~8.5]{KuznetsovHH2009}）による。
+以下では $n\ge3$ とする。
+$i:\mathcal K_Y\hookrightarrow\operatorname{Perf}(Y)$ を包含，
+$\operatorname{res}:HH^\bullet(Y)\to HH^\bullet(\mathcal K_Y)$ を制限とする。
+本節の homology の次数規約は
+\[
+ HH_m(Y)\simeq\bigoplus_{p-q=m}H^q(Y,\Omega_Y^p)
+\]
+である。引用文献で homology を cohomological degree によって表示する箇所では，
+その添字の符号を反転して読む。
+Hochschild homology の加法性
+\cite[Theorem~7.3 and Corollary~7.5]{KuznetsovHH2009}により
+\begin{equation}\label{eq:general-hh-homology-inclusion}
+ i_*:HH_m(\mathcal K_Y)\xrightarrow{\sim}HH_m(Y)
+                      \qquad(m\ne0)
+\end{equation}
+である。実際，取り除いた例外対象の homology は全て次数零に集中する。
+
+包含による homology の写像と cohomology の制限は cap 積に対して
+\begin{equation}\label{eq:general-cap-naturality}
+ i_*\bigl(\operatorname{res}(\xi)\mathbin{\cap}\alpha\bigr)
+        =\xi\mathbin{\cap}i_*(\alpha)
+\end{equation}
+を満たす。この等式は，$\mathcal K_Y$ を full dg 部分圏の模型で取り，
+Hochschild bar 複体を使えば直接確認できる。
+部分圏の対象と射だけからなる鎖へ cochain を代入する操作は，
+先に cochain を制限してから代入する操作と一致する。
+これが式\eqref{eq:general-cap-naturality}であり，
+その後に Morita 不変な模型へ移しても等式は保たれる。
+
+幾何的な $\theta\in H^1(Y,T_Y)$ の $HH^2(Y)$ における類を $\xi_\theta$ とする。
+ここで cap 積と Hodge 成分への縮約を比較する際には Todd 補正を含める。
+Calaque--Rossi--Van den Bergh の定理
+\cite[Theorem~1.4, equation~(1.8)]{CalaqueRossiVdB2012}は
+\[
+ I_{\mathrm{coh}}
+   =\operatorname{HKR}\circ\iota_{\sqrt{\operatorname{td}(Y)}},
+ \qquad
+ I_{\mathrm{hom}}
+   =(\sqrt{\operatorname{td}(Y)}\wedge-)\circ\operatorname{HKR}
+\]
+がそれぞれ polyvector から cohomology，homology から Hodge cohomology への
+代数と加群の両立する同型であることを与える。
+$\theta$ は polyvector 次数一なので，その Todd 補正で現れ得る正次数の項は
+$H^2(Y,\mathcal O_Y)$ に値を持つ一次の縮約だけである。
+これは Fano 消滅で零である。従って
+\begin{equation}\label{eq:general-todd-geometric-class}
+ I_{\mathrm{coh}}(\theta)=\xi_\theta.
+\end{equation}
+よって $\xi_\theta$ の cap 作用は，補正付き $I_{\mathrm{hom}}$ の下で
+$\theta$ による縮約と一致する。
+補正なしの HKR 写像について無条件に加群互換性を仮定してはいない。
+
+$\operatorname{res}(\xi_\theta)=0$ と仮定する。
+補題\ref{lem:weighted-residue-faithful-general}の
+$m=n-2\ell>0$ を用いる。
+任意の $\eta\in H^{n-\ell,\ell}_{\mathrm{prim}}(Y)$ を取り，
+補正付き同型の下で $I_{\mathrm{hom}}(\beta)=\eta$ となる
+$\beta\in HH_m(Y)$ を選ぶ。
+式\eqref{eq:general-hh-homology-inclusion}により $\beta=i_*\alpha$ と書けるから，
+式\eqref{eq:general-cap-naturality}より
+\[
+ \xi_\theta\mathbin{\cap}\beta
+       =i_*\bigl(\operatorname{res}(\xi_\theta)\mathbin{\cap}\alpha\bigr)=0.
+\]
+加群互換性から $\theta\mathbin{\lrcorner}\eta=0$ となる。
+これは全ての $\eta$ に対して成り立つので，
+補題\ref{lem:weighted-residue-faithful-general}から $\theta=0$ である。
+ここでは\emph{源}の homology 次数 $m$ が非零であることだけを使った。
+標的の次数 $m-2$ が零の場合にも，例外成分を含む
+$HH_0(Y)$ で cap の零性を用いれば同じ証明が成立する。
+
+最後に像が固定部分に入ることを確認する。
+補題\ref{lem:geometric-tangent-jacobian-general}により，任意の $\theta$ は
+重み付き方程式の一次変形で実現される。
+その相対行列因子分解圏には内部シフト $(1)$ が存在し，
+窓表示では $R$ の持上げとなる。
+従って標識付き圏変形の接類は $R$ の共役で固定される。
+これは自己同値が一次変形へ持ち上がるとき，その自己同値で共役した
+標識付き変形が元の変形と同型になることからも直接分かる。
+以上で $\kappa_Y^{\mathrm{geom}}$ は固定部分への単射である。
+その源は補題\ref{lem:geometric-tangent-jacobian-general}で $\mathcal J_h$，
+終域は定理\ref{thm:rotation-hochschild-general}で同じ次元の $\mathcal J_h$ である。
+従って式\eqref{eq:geometric-ks-rotation-fixed-isomorphism}は同型である。
+\end{proof}
+
+\begin{remark}[主張の範囲と先行結果]
+\label{rem:rotation-general-scope}
+BFK の sector 公式，重み付き residue と局所双対性，
+Hochschild homology の加法性，補正付き HKR の加群互換性は引用した既知の結果である。
+ここでは重みと偶奇を全次元で評価し，必要な Jacobian 積の全射性を示し，
+自然な幾何的制限写像の像を特定した。
+三様体の幾何的KSの単射性は\cite{JLLZ2023}の既知の結果である。
+この組合せとその全次元への適用の新規性については包括的な文献確認を終えていない。
+
+本節は接空間と実際の自己同値の作用を記述する。
+高次の形式復元には，持上がった rotation と実比較双加群の障害理論を別に適用する。
+高次奇数 Hochschild 群の一律消滅や，全ての抽象的な形式 hull の点が
+実際の圏で実現されるという仮定は，本節の証明に含まれない。
+\end{remark}
+
+\subsection{三様体のHochschild制限とPoisson接方向}
+\label{sec:threefold-poisson-restriction}
+
+本項では $Y$ を次数 $d=1,2$ の滑らかな複素del Pezzo三様体とし，
+$L=\OO_Y(1)$，$V=H^0(Y,L)$，
+$\mathcal C=\langle\OO_Y,L\rangle^\perp$ と置く。
+Kuznetsovの例外対に対するHochschild公式
+\cite[Theorem~8.8]{KuznetsovHH2009}を用い，
+通常の制限写像 $r_Y:HH^2(Y)\to HH^2(\mathcal C)$ の核を同定する。
+同文献Theorem~8.9のHochschild群の次元公式と，本項で扱う制限写像そのものは区別する。
+この同定の包括的な新規性は確認していない。
+
+次の表示と被覆対合を固定する：
+\[
+ \begin{array}{c|c|c}
+ d&Y&\tau\\ \hline
+ 1&V(s^2+w^3+wB_4(v)+B_6(v))\subset\PP(1,1,1,2,3)&s\mapsto-s\\
+ 2&V(s^2+F_4(v))\subset\PP(1,1,1,1,2)&s\mapsto-s.
+ \end{array}
+\]
+$L$ の線型化は $V$ に恒等に作用するものを取り，
+\[
+ W=H^0(Y,L^2)/\operatorname{Sym}^2V,\qquad
+ \ell=H^0(Y,\omega_Y\otimes L^2)
+\]
+と置く。いずれも一次元で，評価により $\omega_Y\simeq L^{-2}\otimes\ell$ である。
+$W$ は $d=1$ では $w$，$d=2$ では $s$ の類で生成される。
+
+\begin{theorem}[両次数の三様体におけるPoisson接方向の消滅]
+\label{thm:threefold-poisson-restriction-zero}
+HKR分解
+\[
+ HH^2(Y)=H^1(Y,T_Y)\oplus H^0(Y,\Lambda^2T_Y)
+\]
+の下で，制限写像 $r_Y$ の核はちょうど $H^0(Y,\Lambda^2T_Y)$ である。
+この空間は $\Lambda^2V\otimes\ell^\vee$ と同型で，
+その次元は $d=1$ で3，$d=2$ で6である。
+さらに $\tau$ と両立する短完全列
+\begin{equation}\label{eq:threefold-restriction-short-exact}
+ 0\longrightarrow H^1(Y,T_Y)
+ \xrightarrow{\ r_Y\ }HH^2(\mathcal C)
+ \longrightarrow W\otimes\ell^\vee\longrightarrow0
+\end{equation}
+がある。左端は $\tau$ 不変で，右端は $d=1$ では反不変，$d=2$ では不変である。
+従って幾何的接空間の像で割った射
+\[
+ \kappa_Y:H^0(Y,\Lambda^2T_Y)\longrightarrow
+ HH^2(\mathcal C)/\operatorname{im}H^1(Y,T_Y)
+\]
+は両次数で零である。
+\end{theorem}
+
+\begin{proof}
+まず重み付きEuler列と法束列から必要な群と対合を計算する。
+周囲の重み付き射影スタックを $\mathcal P$，方程式の次数を $D$ とする。
+$Y$ は $\mathcal P$ の非自明な安定化群を持つ点を避けるので，
+以下の制限は通常の滑らかな三様体上のベクトル束の列である。
+Kodaira消滅とSerre双対により，本項で用いる
+$H^1(Y,L^k)$，$H^2(Y,L^k)$ は消える。
+特に $k=2-D$ の場合も，双対側の $L^{D-4}$ は $L^2$ または $\OO_Y$ なので消える。
+Euler列の $L^2$ 捩りに大域切断を取ると，
+その非零部分の写像は
+\[
+ V\otimes V\oplus\C\longrightarrow
+ \operatorname{Sym}^2V\oplus\C,
+ \qquad (a,b)\longmapsto(\operatorname{sym}(a),2b)
+\]
+となる。最後の $\C$ は重み2の座標に対応する。
+従って
+\[
+ H^0(Y,\Omega^1_{\mathcal P}|_Y\otimes L^2)=\Lambda^2V,
+ \qquad H^1(Y,\Omega^1_{\mathcal P}|_Y\otimes L^2)=0.
+\]
+捩った余法束列
+\[
+ 0\longrightarrow L^{2-D}\longrightarrow
+ \Omega^1_{\mathcal P}|_Y\otimes L^2
+ \longrightarrow\Omega^1_Y\otimes L^2\longrightarrow0
+\]
+から，$H^0(Y,\Omega^1_Y\otimes L^2)=\Lambda^2V$，
+$H^1(Y,\Omega^1_Y\otimes L^2)=0$ を得る。
+前者の生成元は $v_i\,dv_j-v_j\,dv_i$ である。
+従って
+\begin{equation}\label{eq:threefold-bivectors-euler}
+ H^0(Y,\Lambda^2T_Y)=\Lambda^2V\otimes\ell^\vee,
+ \qquad H^1(Y,\Lambda^2T_Y)=0.
+\end{equation}
+
+これらの生成1形式は $\tau$ 不変であるが，$\ell$ 上の作用は $-1$ である。
+実際，$v_1\ne0$ のaffine chartで方程式を $s^2+h=0$ と書けば，
+標準束の局所生成元は $d a\wedge d b\wedge d c/(2s)$ であり，
+$a,b,c$ は対合に固定される座標である。
+この生成元は $\tau$ で符号を変え，$L^2$ の自明化は不変である。
+ゆえに $H^0(\Lambda^2T_Y)$ は全て反不変である。
+
+一方，接束のEuler列と法束列から
+\[
+ H^1(Y,T_Y)=\operatorname{coker}\bigl(
+ H^0(Y,T_{\mathcal P}|_Y)\longrightarrow H^0(Y,L^D)\bigr),
+ \qquad H^2(Y,T_Y)=0
+\]
+を得る。右辺の反不変多項式は全て $sG$ の形であり，
+座標変更 $s\mapsto s+\varepsilon G/2$ によって消える。
+従って $H^1(Y,T_Y)$ は全て不変である。
+また $H^2(Y,\OO_Y)=H^3(Y,\OO_Y)=0$ である。
+以上より $HH^2(Y)^-=H^0(\Lambda^2T_Y)$，
+$HH^2(Y)^+=H^1(T_Y)$ となる。
+
+まず $E=L^{-1}$ とし，
+$\mathcal A=\langle E,\OO_Y\rangle^\perp$ に対する制限を計算する。
+Kuznetsovの記法に従って
+\[
+ E^\perp=\operatorname{Cone}(V\otimes\OO_Y\longrightarrow L)[-1],
+ \qquad M=E^\perp\otimes E\otimes\omega_Y^{-1}
+\]
+と置く。この定義は導来圏でのものであり，次数1における $|L|$ の基点を除いていない。
+評価写像が全射であるとも仮定しない。
+$M$ は次数0,1の複体
+\[
+ \bigl[V\otimes L\longrightarrow L^2\bigr]\otimes\ell^\vee
+\]
+で表される。線束のコホモロジー消滅から
+\[
+ H^0(Y,M)=\Lambda^2V\otimes\ell^\vee,
+ \qquad H^1(Y,M)=W\otimes\ell^\vee
+\]
+であり，他の次数では零となる。
+
+\cite[Theorems~8.5, 8.8(i)およびその証明]{KuznetsovHH2009}の
+対角射影核に由来する完全列は，この場合
+\begin{equation}\label{eq:threefold-normal-low-sequence}
+ H^0(Y,M)\xrightarrow{\alpha}
+ H^0(\Lambda^2T_Y)\oplus H^1(T_Y)\oplus H^2(\OO_Y)
+ \longrightarrow HH^2(\mathcal A)
+ \longrightarrow H^1(Y,M)\longrightarrow0
+\end{equation}
+となる。末尾の零は，$\OO_Y^\perp$ のHochschild三次群が
+$H^1(\Lambda^2T_Y)\oplus H^2(T_Y)\oplus H^3(\OO_Y)=0$ であることによる。
+中央の射は，対角核から残余射影核への射で与えられる通常のHochschild制限である。
+
+第一成分 $\alpha_E^1$ は式\eqref{eq:threefold-bivectors-euler}の同型である。
+評価の第一因子を $V$ とする規約では，
+$v_i\otimes v_j-v_j\otimes v_i$ の像は
+$v_j\,dv_i-v_i\,dv_j$ となる。
+これは評価系が基点を持たない開集合上では同文献Remark~8.6の微分そのものである。
+その補集合がある場合にも，対象は上の導来複体であり，
+大域切断の像はベクトル束の切断なので稠密開集合での一致から決まる。
+高次成分は同文献\S8.2の
+$\alpha_E^i=\alpha_E\wedge\operatorname{At}(E)^{i-1}$ から得られ，
+評価，Atiyah類，射影核は全て $\tau$ と両立する。
+$H^0(Y,M)$ は反不変，$H^1(T_Y)$ は不変だから，
+第二成分 $\alpha_E^2$ は零である。第三成分の終域 $H^2(\OO_Y)$ も零である。
+従って $\alpha$ の像は純粋な全bivector部分である。
+式\eqref{eq:threefold-normal-low-sequence}は $\mathcal A$ について所望の核と短完全列を与える。
+
+最後に $-\otimes L$ は $\mathcal A$ を $\mathcal C$ に移す。
+この自己同値は $\tau$ と可換であり，そのHochschild作用も $\tau$ と可換する。
+従って $HH^2(Y)^-=H^0(\Lambda^2T_Y)$ を保つ。
+制限写像の自然性により，$\mathcal A$ についての核の同定は
+$\mathcal C$ にも移る。ambientの正の固有部分は $H^1(T_Y)$ なので，
+そこへの制限は単射であり，式\eqref{eq:threefold-restriction-short-exact}を得る。
+$W$ の対合は $d=1$ で $+1$，$d=2$ で $-1$，$\ell^\vee$ の対合は両方で $-1$
+であるから，余核の符号も従う。
+この議論では，tensor自己同値のHKR表示に混合項がないと仮定していない。
+HKR比較およびTodd類による通常の補正は対合と両立し，
+異なる固有部分の間の混合は上の計算により排除される。
+\end{proof}
+
+\begin{remark}[normal Hochschild複体による照合]
+\label{rem:threefold-normal-two-term}
+\cite[Theorem~3.3, Proposition~3.7, equation~(20)]{KuznetsovHeight2015}
+のnormal Hochschildスペクトル系列を例外対 $(\OO_Y,L)$ に適用すると，
+非零項は列 $-1,0$，行3だけである。
+従って高次微分はなく，通常の積を $\mu:V\otimes V\to H^0(L^2)$ として，
+normalコホモロジーは総次数2,3の複体
+\[
+ \left[V\otimes V\xrightarrow{(\mu,-\mu)}
+ H^0(L^2)\oplus H^0(L^2)\right]\otimes\ell^\vee
+\]
+のコホモロジーである。第二成分の符号はbar複体の規約による。
+従って $NHH^2=\Lambda^2V\otimes\ell^\vee$ であり，
+$NHH^3$ の次元は $d=1$ で8，$d=2$ で12となる。
+これは上の核の計算と一致するが，この次元計算だけでは
+$NHH^2\to HH^2(Y)$ のHKR成分までは決まらない。
+その成分を決めるのが証明中の $\alpha_E^1$ と対合による混合項の消滅である。
+
+幾何的変形の次元は $d=1$ で34，$d=2$ で19なので，
+短完全列は $\dim HH^2(\mathcal C)=35,20$ を回復する。
+これらの次元自体は\cite[Theorem~8.9]{KuznetsovHH2009}の既知の計算である。
+余分の一次元が存在しても，それがambientのPoisson変形から来るわけではない。
+次数1で $\kappa_Y=0$ と分かったことだけから，
+全Artin段階での被覆対合の持上げや古典的幾何化はまだ従わない。
+それらを得るには，基本シフトとrotationを用いる別の議論が必要である。
+\end{remark}
+
+\section{通常残余圏の全Artin古典復元と形式ファイバー}
+\label{sec:usual-ku-formal-companion}
+
+$n\ge2$，$d\in\{1,2\}$ とし，滑らかな次数 $d$ のdel Pezzo $n$-fold $Y$ と
+$-K_Y=(n-1)H$ を固定する。$r=n-1$ と置き，通常残余圏を
+\[
+ \mathcal K=\operatorname{Ku}(Y)
+  :=\langle\OO_Y,\OO_Y(H),\ldots,\OO_Y((r-1)H)\rangle^\perp
+  \subset\operatorname{Perf}(Y)
+\]
+とする。$n=2$ では $\mathcal K=\OO_Y^\perp$ であり，
+$n\ge3$ では $\OO_Y^\perp$ と区別する。
+試験環は剰余体 $\C$ を持つ通常の可換局所Artin $\C$-代数とし，
+変形の同値は特殊ファイバー上で指定された恒等Morita同値を誘導するものとする。
+以下の自然性と一意性は同値類関手についての主張である。
+同値bimoduleやその自然同型を追加標識として保持すること，
+普遍同値核を標準的に選ぶこと，そのスカラー自己同型を消すことは含めない。
+
+本節で扱う実際の圏の変形は，smooth properな小さいdg圏の
+冪等完備な完全包で，compact generatorを持つものとする。
+中心商表示から得られる全Abel Artin変形のperfect圏とその残余圏は
+この条件を満たす。compact性を課さない別の変形問題や曲率付き変形は含めない。
+
+\subsection{自己同値を持ち上げる実際の圏の変形}
+
+まず，形式Hochschild hull と実際の圏の比較を用いず，
+perfect bimoduleの持上げによって幾何化する補題を示す。
+ここで $\mathrm{Def}^{\mathrm{sp}}_{\mathcal C_0}(A)$ は，
+固定したsmooth properな冪等完備dg圏 $\mathcal C_0$ の
+compact generatorを持つsmooth properな $A$-線型変形の，
+特殊ファイバーを保つMorita同値類の集合を表す。
+
+\begin{lemma}[存在する同値核の二圏間の剛性]
+\label{lem:two-category-kernel-rigidity}
+$A$ を局所Artin環とし，$\mathcal C_A,\mathcal D_A$ を
+smooth properな $A$-線型dg圏とする。
+その特殊ファイバーを同じ圏 $\mathcal C_0$ と同定する。
+$\HH^1(\mathcal C_0)=0$ と仮定する。
+$P_A,Q_A$ が $\mathcal C_A^{\mathrm{op}}\otimes_A^{\mathbf L}\mathcal D_A$ 上の
+perfect bimoduleで，還元がともに恒等同値の核であるとき，
+特殊ファイバー上の任意の指定された同型 $P_0\simeq Q_0$ は
+同型 $P_A\simeq Q_A$ に持ち上がる。
+\end{lemma}
+\begin{proof}
+\[
+ L=R\Hom_{\mathcal C_A^{\mathrm{op}}\otimes_A^{\mathbf L}\mathcal D_A}(P_A,Q_A)
+\]
+は $A$-perfectで，導来基底変更と両立する。
+その特殊ファイバーは $R\Hom_{\mathcal C_0^{\mathrm e}}(\Delta,\Delta)$ である。
+$A/\mathfrak m^{a+1}\twoheadrightarrow A/\mathfrak m^a$ の核
+$I_a=\mathfrak m^a/\mathfrak m^{a+1}$ は剰余体上の加群なので，
+既存の射の持上げ障害は
+\[
+ H^1(I_a\otimes_A^{\mathbf L}L)
+   =I_a\otimes_\C\HH^1(\mathcal C_0)=0
+\]
+に入る。従って指定された還元射を順に持ち上げられる。
+持ち上げた射のconeは係数上perfectで還元が零なので，
+導来Nakayamaにより零である。
+これは補題\ref{lem:diagonal-bimodule-rigidity}の二圏版である。
+$P_A,Q_A$ 自体の存在は仮定しており，
+未構成のbimoduleの $\Ext^2$ 障害を消したわけではない。
+\end{proof}
+
+\begin{lemma}[自己同値固定方向による形式復元]
+\label{lem:autoequivalence-fixed-formal-reconstruction}
+$\mathcal C_0$ をsmooth properな冪等完備dg圏で，
+compact generatorを持ち，$\HH^1(\mathcal C_0)=0$ を満たすものとする。
+$g\in\operatorname{Aut}_{\mathrm{Mor}}(\mathcal C_0)$ を固定する。
+$\mathcal F$ を滑らかな形式円板でprorepresentされる同値類関手とし，
+原点を $0$，接空間を $T_0\mathcal F$ とする。
+自然な実際の圏の族
+\[
+ \gamma:\mathcal F\longrightarrow\mathrm{Def}^{\mathrm{sp}}_{\mathcal C_0}
+\]
+について，次を仮定する。
+\begin{enumerate}
+\item 全ての $x\in\mathcal F(A)$ に対し，$\gamma(x)$ は $g$ を還元に持つ
+ $A$-線型Morita自己同値を持つ。
+\item Kodaira--Spencer写像は同型
+ \[
+  \mathrm{KS}_\gamma:T_0\mathcal F
+    \xrightarrow{\sim}\HH^2(\mathcal C_0)^{g_*}
+ \]
+ を与える。
+\end{enumerate}
+このとき $\gamma$ は，$g$ の $A$-線型自己同値としての持上げが存在する
+実際の圏の変形の部分関手との自然な全単射を与える。
+ここでは持上げる自己同値の選択や，$g$ の有限位数関係の持上げを要求しない。
+\end{lemma}
+\begin{proof}
+局所Artin環の長さについて帰納する。
+$A'\twoheadrightarrow A$ を核 $I$，$\mathfrak m_{A'}I=0$ の小拡大とする。
+$g$ の持上げを持つ実際の変形 $\mathcal C_{A'}$ を取る。
+帰納仮定により，$x_A\in\mathcal F(A)$ と特殊ファイバー上恒等の同値核
+\[
+ P_A:\mathcal C_A\xrightarrow{\sim}\gamma(x_A)
+\]
+が存在する。$\mathcal F$ は滑らかなので，まず任意の持上げ
+$x'\in\mathcal F(A')$ を選び，$\mathcal D_{A'}=\gamma(x')$ と置く。
+両圏上で $g$ を持ち上げる自己同値をそれぞれ $g_{\mathcal C},g_{\mathcal D}$ と書く。
+
+\emph{障害とその固定性。}
+$P_A$ を $\mathcal C_{A'}^{\mathrm{op}}\otimes_{A'}^{\mathbf L}\mathcal D_{A'}$
+上のperfect bimoduleへ持ち上げる障害は
+\begin{equation}\label{eq:fixed-kernel-obstruction}
+ o(P_A)\in\Ext^2_{\mathcal C_0^{\mathrm e}}(\Delta,\Delta)\otimes_\C I
+          =\HH^2(\mathcal C_0)\otimes_\C I
+\end{equation}
+である。零なら持上げの同型類は $\Ext^1(\Delta,\Delta)\otimes I$ のtorsorとなる。
+これはperfect dg加群の変形理論であり，
+その接複体は \cite[Corollary~3.17]{ToenVaquie2007} の $R\Hom(P,P)[1]$ である。
+この相対的適用では，二つの圏と自己同値は既に $A'$ 上に存在する。
+
+積圏上の自己同値
+\[
+ \mathcal T(P)=g_{\mathcal D}\circ P\circ g_{\mathcal C}^{-1}
+\]
+を考える。$P_A$ と $\mathcal T(P_A)$ はともに還元 $\Delta$ を持ち，
+補題\ref{lem:two-category-kernel-rigidity}により
+特殊ファイバー上の標準同型 $g\Delta g^{-1}\simeq\Delta$ を保つ同型で結ばれる。
+障害類は既存の自己同値とbimoduleの同型に関して自然である。
+従って
+\[
+ o(P_A)=o(\mathcal T(P_A))=g_*o(P_A),
+ \qquad
+ o(P_A)\in\HH^2(\mathcal C_0)^{g_*}\otimes I.
+\]
+この結論に $\mathcal T^r\simeq\mathrm{id}$ の選択や群作用のcoherenceは不要である。
+
+\emph{幾何パラメータによる障害の消去。}
+$x'$ を $a\in T_0\mathcal F\otimes I$ だけ変更すると，
+式\eqref{eq:fixed-kernel-obstruction}の障害は
+$\mathrm{KS}_\gamma(a)$ だけ変わる。
+ここで符号はtarget側の変更を正とする。
+bar模型では，targetの構造を変えるHochschild二次cocycleの $P_A$ への作用が，
+持ち上げた微分の平方の誤差に加わる。
+還元 $P_0=\Delta$ 上でこの作用はHochschild類そのものである。
+これはcharacteristic morphismによる障害の記述
+\cite[Theorem~4.8]{LowenCharacteristic2008}と同じ計算である。
+小拡大の核は剰余体上の加群なので，この差は特殊ファイバーのKSで測られる。
+仮定のKS同型により，障害を零にする補正 $a$ は一意である。
+補正後のperfect核 $P_{A'}$ の同型類も $\HH^1(\mathcal C_0)=0$ により一意である。
+
+この核がMorita同値であることは，右随伴核との単位・余単位で確認する。
+両圏はsmooth properなので随伴核とそのconeは係数上perfectであり，
+単位・余単位は特殊ファイバー上で同型である。
+導来Nakayamaからそれらは $A'$ 上でも同型となる。
+
+\emph{一意性と自然性。}
+同じ $\mathcal C_{A'}$ に二つの候補 $x'_1,x'_2$ と同値核があるとする。
+帰納仮定により両パラメータは $A$ 上で一致する。
+還元した二つの核は補題\ref{lem:two-category-kernel-rigidity}で同定できるため，
+一つの $P_A$ の二つの持上げ問題として比較してよい。
+パラメータ差 $a$ について両障害が零であることから
+$\mathrm{KS}_\gamma(a)=0$ となり，$a=0$ である。
+従って $x'_1=x'_2$ であり，核の持上げも同型類として一致する。
+任意の係数変更後に得るパラメータは，この一意性から
+変更先で直接構成したものと一致する。
+以上で自然な全単射を得る。
+\end{proof}
+
+\subsection{全例外blockの持上げと相対rotation}
+
+\begin{proposition}[全Abel Artin変形の通常残余圏とrotation]
+\label{prop:usual-ku-artin-rotation}
+$[\mathcal D_A,\OO_A]\in\mathrm{Def}^{\OO}_Y(A)$ とする。
+$E_{i,A}$ を $\OO_Y(iH)$ の一意な平坦持上げ $(0\le i\le r-1)$ と置くと，
+\[
+ \mathcal K_A:=\langle E_{0,A},\ldots,E_{r-1,A}\rangle^\perp
+       \subset\operatorname{Perf}(\mathcal D_A)
+\]
+はsmooth properな $A$-線型dg圏であり，
+$\mathcal K_A\otimes_A^{\mathbf L}\C\simeq\mathcal K$ である。
+この構成は特殊ファイバーを保つAbel同値と任意のArtin係数変更に関して自然である。
+
+中心商表示を一つ選び，その次数移動を $\mathsf T_A=(1)$ と書けば，
+$E_{i,A}\simeq\mathsf T_A^i\OO_A$ である。
+このとき
+\begin{equation}\label{eq:usual-ku-artin-rotation}
+ \mathsf R_A=L_{\OO_A}\mathsf T_A\big|_{\mathcal K_A}
+\end{equation}
+は自己同値であり，$P_A$ を通常残余圏への左随伴射影とすると
+\begin{equation}\label{eq:usual-ku-rotation-serre}
+ \mathsf R_A^r
+   \simeq P_A\mathsf T_A^r\big|_{\mathcal K_A}
+   \simeq S_{\mathcal K_A/A}^{-1}[n]
+\end{equation}
+となる。特に，古典rotation $\mathsf R_0=L_{\OO_Y}(H)|_{\mathcal K}$ は
+全Abel Artin変形から得る残余圏へ持ち上がる。
+\end{proposition}
+\begin{proof}
+各線対象の持上げとその同型類の一意性は
+命題\ref{prop:directed-section-deformation}による。
+系\ref{cor:all-artin-weighted-hypersurface-presentation}で中心商表示を一つ選べば，
+その次数移動 $\mathsf T_A$ はこれらの線対象を結ぶ。
+この表示はrotationの持上げの存在を示すために選ぶだけで，
+追加の変形標識にはしない。
+
+$\mathcal C_A=\operatorname{Perf}(\mathcal D_A)$ は
+定理\ref{thm:artin-smooth-proper}によりsmooth properである。
+$0\le j<i\le r-1$ に対し，$\ell=i-j$ と置くと
+\[
+ R\Hom_Y(\OO_Y(iH),\OO_Y(jH))
+       =R\Gamma(Y,\OO_Y(-\ell H))=0.
+\]
+高次の消滅は $-\ell H=K_Y+(r-\ell)H$ とKodaira消滅，
+次数零の消滅は $H$ の豊富性による。
+$n=2$ ではこの逆向きの条件は空である。
+相対RHomのperfect性と基底変更から，導来Nakayamaにより
+\[
+ R\Hom(E_{i,A},E_{j,A})=0\quad(i>j),
+ \qquad R\Hom(E_{i,A},E_{i,A})\simeq A
+\]
+を得る。従って全例外blockは相対許容的であり，
+\[
+ \mathcal C_A=\langle\mathcal K_A,E_{0,A},\ldots,E_{r-1,A}\rangle,
+ \qquad P_A=L_{E_{0,A}}L_{E_{1,A}}\cdots L_{E_{r-1,A}}
+\]
+が所望の射影を与える。評価三角はperfect bimoduleからなり，
+任意の係数変更と両立する。残余圏はsmooth properであり，
+有限生成元を射影してcompact generatorを得る。
+
+framed Abel同値は各 $\OO_Y(iH)$ の一意な持上げを同型類として保存する。
+従って全blockとその右直交はこの同値によって運ばれ，
+選んだ表示から独立な残余圏の同値類関手を得る。
+ここで必要なのは特殊ファイバーを保つArtin同値に関する自然性である。
+非被約な任意の有限型基底上の全同値による降下は，この議論だけでは結論しない。
+
+$F\in\mathcal K_A$ に対して $R\Hom(E_{0,A},\mathsf R_AF)=0$ である。
+$i\ge1$ の場合は，評価三角と $R\Hom(E_{i,A},E_{0,A})=0$ により
+\[
+ R\Hom(E_{i,A},\mathsf R_AF)
+ \simeq R\Hom(E_{i,A},\mathsf T_AF)
+ \simeq R\Hom(E_{i-1,A},F)=0.
+\]
+従って $\mathsf R_A$ は通常残余圏を保つ。
+自己同値とmutationの交換則
+$\mathsf T_A L_{E_{i,A}}\mathsf T_A^{-1}\simeq L_{E_{i+1,A}}$ から，
+$1\le j\le r$ について
+\[
+ \mathsf R_A^j
+   \simeq L_{E_{0,A}}\cdots L_{E_{j-1,A}}\mathsf T_A^j
+           \big|_{\mathcal K_A}
+\]
+を得る。$j=r$ が式\eqref{eq:usual-ku-rotation-serre}の第一の同型である。
+命題\ref{prop:serre-from-smooth-proper-lift}は
+$S_{\mathcal C_A/A}\simeq\mathsf T_A^{-r}[n]$ を与える。
+許容的部分圏の相対Serre関手の随伴公式により
+\[
+ S_{\mathcal K_A/A}^{-1}
+    \simeq P_A S_{\mathcal C_A/A}^{-1}\big|_{\mathcal K_A}
+    \simeq\mathsf R_A^r[-n].
+\]
+従って $\mathsf R_A^r$ は自己同値であり，$\mathsf R_A$ も自己同値である。
+最後の主張のために $\mathsf R_A$ の有限周期関係を持ち上げる必要はない。
+\end{proof}
+
+\subsection{古典形式因子と自然な復元射}
+
+定理\ref{thm:rotation-hochschild-general}と
+定理\ref{thm:geometric-ks-rotation-fixed}から，
+\begin{equation}\label{eq:usual-ku-geometric-fixed-input}
+ \HH^1(\mathcal K)=0,\qquad
+ \mathrm{KS}_{\mathcal K}:H^1(Y,T_Y)
+       \xrightarrow{\sim}\HH^2(\mathcal K)^{\mathsf R_{0,*}}
+\end{equation}
+を得る。さらに $n\ne3$ では右辺は $\HH^2(\mathcal K)$ 全体であり，
+$n=3$ でのみrotationが反不変に作用する一次元の余分な方向がある。
+以下はこの低次の計算を入力とし，全ての奇数次数のHochschild群が消えるとは仮定しない。
+
+\begin{theorem}[全Abel Artin変形の通常残余圏の古典復元]
+\label{thm:usual-ku-formal-companion}
+任意の滑らかな次数 $d\in\{1,2\}$ のdel Pezzo $n$-fold $Y$ $(n\ge2)$ と，
+任意の $[\mathcal D_A,\OO_A]\in\mathrm{Def}^{\OO}_Y(A)$ に対し，
+特殊ファイバーが $Y$ である滑らかな古典del Pezzo $A$-族 $Y_A^{\mathrm{cat}}$ と
+特殊ファイバー上恒等の $A$-線型Morita同値
+\[
+ \mathcal K_A\simeq\operatorname{Ku}(Y_A^{\mathrm{cat}}/A)
+\]
+が存在する。$Y_A^{\mathrm{cat}}$ のframed同型類は一意である。
+この対応は同値類関手の自然な射
+\begin{equation}\label{eq:usual-ku-formal-retraction}
+ \widehat\rho_Y:\mathrm{Def}^{\OO}_Y\longrightarrow\mathrm{Def}_Y,
+ \qquad \widehat\rho_Y\circ j=\mathrm{id}_{\mathrm{Def}_Y}
+\end{equation}
+を与える。ただし $j$ は古典族をその準連接層のAbel圏へ送る零切断である。
+古典変形関手は，$\mathsf R_0$ の持上げが存在する
+実際の $\mathcal K$ の変形の部分関手と同型である。
+\end{theorem}
+\begin{proof}
+古典変形関手 $\mathrm{Def}_Y$ は
+\[
+ b_{n,1}=\binom{n+3}{4}+\binom{n+5}{6}-n^2,
+ \qquad b_{n,2}=\binom{n+4}{4}-(n+1)^2
+\]
+次元の滑らかな形式円板である。
+相対的な全例外blockを除くことで，実際のsmooth properな圏の族
+\[
+ \gamma:\mathrm{Def}_Y\longrightarrow\mathrm{Def}^{\mathrm{sp}}_{\mathcal K}
+\]
+を得る。全古典族の通常残余圏は相対rotationを持ち，
+式\eqref{eq:usual-ku-geometric-fixed-input}がKS固定部分同型を与える。
+補題\ref{lem:autoequivalence-fixed-formal-reconstruction}を
+$g=\mathsf R_0$ に適用すると，$\gamma$ は
+rotationの持上げを持つ実際の圏の変形の部分関手と同型である。
+
+命題\ref{prop:usual-ku-artin-rotation}により，全Abel Artin変形から得る
+$\mathcal K_A$ はこの部分関手に入る。
+その像を $\gamma^{-1}$ で戻せば $\widehat\rho_Y$ を得る。
+残余操作の自然性と補題の一意性により，
+この射は中心商表示，次数移動，rotation持上げの選択に依存せず，
+任意の係数変更とframed Abel同値に両立する。
+古典 $Y_A$ を出発点とする場合は $Y_A$ 自身が候補なので，
+一意性から $\widehat\rho_Y\circ j=\mathrm{id}$ となる。
+\end{proof}
+
+\begin{corollary}[三次元以外の全実変形の古典復元]
+\label{cor:usual-ku-all-actual-nonthreefold}
+$n\ne3$ とする。特殊ファイバーを固定した自然な全単射
+\[
+ \mathrm{Def}_Y\xrightarrow{\sim}\mathrm{Def}^{\mathrm{sp}}_{\mathcal K}
+\]
+が存在する。すなわち，本節の範囲の実際のsmooth properな
+$\mathcal K$ のArtin変形は，全て古典del Pezzo族の残余圏であり，
+その古典族のframed同型類は一意である。
+この主張ではambientのAbel変形から来ることも，
+rotationの持上げがあらかじめ存在することも要求しない。
+\end{corollary}
+\begin{proof}
+$n\ne3$ では幾何的KSが $\HH^2(\mathcal K)$ 全体に同型を与える。
+補題\ref{lem:autoequivalence-fixed-formal-reconstruction}で
+$g=\mathrm{id}_{\mathcal K}$ と取ればよい。
+恒等自己同値は全ての実際の変形へ持ち上がるので，部分関手の制限がなくなる。
+$n=2$ の場合は定理\ref{thm:surface-ku-formal}と同じmarked同値類の結論であり，
+同定はどちらも古典族の残余操作の逆なので一致する。
+\end{proof}
+
+\begin{corollary}[Hochschild制限と形式ファイバー]
+\label{cor:usual-ku-formal-fibres}
+通常例外blockに対応する制限を
+$r_Y:\HH^2(Y)\to\HH^2(\mathcal K)$ と書く。
+HKR分解の下で
+\begin{equation}\label{eq:usual-ku-hh2-restriction}
+ r_Y(\xi,\pi)=\mathrm{KS}_{\mathcal K}(\xi),\qquad
+ \ker r_Y=H^0(Y,\wedge^2T_Y),\qquad
+ \operatorname{im}r_Y=\HH^2(\mathcal K)^{\mathsf R_{0,*}}.
+\end{equation}
+その余核は $n=3$ で一次元，$n\ne3$ で零である。
+
+$S_Y=\C[[t_1,\ldots,t_{b_{n,d}}]]$ を古典形式環とする。
+$\widehat\rho_Y$ を与える形式環は，古典変数を変更することで
+$S_Y$-代数として非標準的に
+\begin{align}
+ d=1:\quad &S_Y[[D_1,\ldots,D_n]],
+                         \label{eq:usual-ku-formal-fibre-one}\\
+ d=2:\quad &
+ \frac{S_Y[[p_{ij}\ (0\le i<j\le n)]]}
+ {(p_{ij}p_{k\ell}-p_{ik}p_{j\ell}+p_{i\ell}p_{jk}\mid i<j<k<\ell\le n)}
+                         \label{eq:usual-ku-formal-fibre-two}
+\end{align}
+と書け，射は $S_Y$ の包含に対応する。
+ここで元のPoisson変数を保持でき，変更するのは古典変数だけである。
+この表示の非標準性は，既存のPoisson shadowと $\widehat\rho_Y$ の
+高次での一致を主張していないことに対応する。
+
+次数1では相対次元 $n$ の形式的に滑らかな射となる。
+次数2では相対形式ファイバーは
+$\operatorname{Cone}\operatorname{Gr}(2,n+1)$ の頂点での完成であり，
+次元 $2n-1$，頂点の接空間次元 $n(n+1)/2$ を持つ。
+射は形式的に平坦である。
+$n=2$ では相対ファイバーは形式三次元アフィン空間，
+$n=3$ では六変数の一つのPl\"ucker二次式による五次元形式二次錐である。
+$n\ge4$ では頂点で完全交叉ではない。
+\end{corollary}
+\begin{proof}
+残余操作の接写像はHochschild cochainの充満部分圏への制限であり，
+定理\ref{thm:usual-ku-formal-companion}により
+$r_Y=\mathrm{KS}_{\mathcal K}\circ d\widehat\rho_Y$ である。
+古典方向ではretractionの性質から $d\widehat\rho_Y$ は恒等である。
+
+両次数の被覆対合を $\sigma$ とする。標準形では $z\mapsto-z$ であり，
+全古典方程式族に延長するため，$\mathrm{Def}_Y$ のframed同型類関手には
+自明に作用する。一方，Poisson接方向は
+式\eqref{eq:poisson-shadow-bivectors}の
+\[
+ \iota_{dF}(D\wedge\partial_y\wedge\partial_z)\quad(d=1),
+ \qquad \iota_{dF}(P\wedge\partial_z)\quad(d=2)
+\]
+により表され，$z\mapsto-z$ によって全て符号を反転する。
+通常blockと残余操作は $\sigma$ に保存され，古典復元は一意なので，
+$\widehat\rho_Y$ はこの作用に関して同変である。
+従って $d\widehat\rho_Y$ はPoisson方向を零へ送る。
+式\eqref{eq:usual-ku-hh2-restriction}と余核の主張が従う。
+
+形式環の表示を確認する。定理\ref{thm:abel-formal-ring}と
+命題\ref{prop:poisson-shadow-formal-comparison}により，
+元の形式環を $R=S_Y[[p]]/J(p)$ と書ける。
+次数1では $p=(D_1,\ldots,D_n)$ とし $J=0$，
+次数2では $J$ は表示したPl\"ucker idealとする。
+この表示で零切断は $p=0$ である。
+$f_i=\widehat\rho_Y^*(t_i)\in R$ と置くと，
+retractionと接写像の計算から
+\[
+ f_i\equiv t_i\pmod{(p)},\qquad
+ f_i\equiv t_i\pmod{\mathfrak m_R^2}.
+\]
+$J$ はPoisson変数だけに依存するので，
+\[
+ \Phi:R\longrightarrow R,\qquad
+ t_i\longmapsto f_i,\quad p_{ij}\longmapsto p_{ij}
+\]
+は連続局所自己準同型である。次数1では同じ式で $D_i\mapsto D_i$ とする。
+余接写像は恒等なので，補題\ref{lem:formal-endomorphism-inverse}より $\Phi$ は同型である。
+これは $S_Y$ からの構造射を $\widehat\rho_Y^*$ に変えたときの
+式\eqref{eq:usual-ku-formal-fibre-one}，\eqref{eq:usual-ku-formal-fibre-two}を与える。
+sourceが特異な場合にも同じ完備Noether局所環の自己準同型として議論しており，
+Pl\"ucker関係を接空間で置き換えていない。
+
+次数1の結論は冪級数環の表示から従う。
+次数2のPl\"ucker錐の次元は $2n-1$ で，関係式は全て二次なので
+頂点の接空間次元は変数の個数 $n(n+1)/2$ である。
+$S_Y[p]/J(p)=S_Y\otimes_\C(\C[p]/J(p))$ は $S_Y$ 上平坦である。
+このNoether環を原点で局所化し，その極大idealで完備化しても平坦性は保たれるため，
+係数環との形式積の表示は形式的平坦性を与える。
+$n=2$ では関係式がなく，$n=3$ では一つである。
+$n\ge4$ では二次の最小生成元数は $\binom{n+1}{4}$ である。
+これらは四つの添字の集合ごとに互いに独立な二次式であり，
+頂点での余次元 $(n-1)(n-2)/2$ より多い。
+従って頂点の局所環は完全交叉ではない。
+\end{proof}
+
+\subsection{次数一三様体とnc-cubicの被覆対合判定}
+\label{sec:ku-threefold-cubic-comparison}
+
+以下では $n=3,d=1$ に特殊化し，
+\[
+ Y=\{z^2+H_6(x_0,x_1,x_2,y)=0\}
+       \subset\mathbb P(1,1,1,2,3)
+\]
+と書く。$\tau$ は $z\mapsto-z$ による被覆対合である。
+この場合，rotationを使う一般結果とnc-cubicの被覆対合判定は一致する。
+
+\begin{corollary}[被覆対合の持上げと古典形式因子]
+\label{cor:degree-one-threefold-deck-lift}
+$n=3,d=1$ では
+\[
+ \mathsf R_0^3\simeq\tau[1],\qquad
+ \widetilde\tau_A:=\mathsf R_A^3[-1]
+\]
+により，全Abel Artin変形から得る通常残余圏は
+$\tau$ の $A$-線型自己同値としての持上げを持つ。
+また，$\tau$ の持上げを持つ実際の $\mathcal K$ の変形の部分関手は，
+古典34次元形式因子 $\mathrm{Def}_Y$ と自然に同型である。
+これはnc-cubic固定版の
+\cite[\texttt{nft:thm:deck-formal}]{NCCubicRealization2026}の
+marked Artin判定を，実際のperfect核の持上げによって与えるものである。
+\end{corollary}
+\begin{proof}
+$Y\to\mathbb P(1,1,1,2)$ は重み六の分岐因子を持つ二重被覆である。
+基底の重み付き射影stackは
+$\langle\OO,\OO(1),\ldots,\OO(4)\rangle$ という長さ5の
+rectangular Lefschetz分解を持つ。
+\cite[Example~3.2, Proposition~3.4, (3.5), Corollary~3.18]{KuznetsovFractionalCY2019}
+に分岐半次数 $3$ とLefschetz長 $5$ を代入すると
+$\mathsf R_0^3\simeq\tau[1]$ を得る。
+同論文の設定はsmooth projective stackを含む。
+この明示的同定は
+\cite[Proposition~6.1の第一式, Remark~6.6]{DellJacovskisRota2025}にもある。
+右直交とrotationの規約は本稿と同じであり，
+可換三様体の $S_{\mathcal K}^{-1}\simeq\mathsf R_0^2[-3]$ は
+\cite[Lemma~2.6]{PetkovicRota2023}とも一致する。
+
+従って命題\ref{prop:usual-ku-artin-rotation}のrotationから
+$\widetilde\tau_A$ を得る。これは固定した $A$ 上の自己同値であり，
+Poissonパラメータを反転する半線型同値ではない。
+その二乗やcoherenceを選ぶ必要はない。
+
+Hochschild計算では $\mathsf R_{0,*}$ は34次元の幾何部分で恒等，
+余分な一次元で $-1$ である。shiftの共役作用はHochschildコホモロジー上恒等なので，
+$\tau_*=\mathsf R_{0,*}^3$ は同じ固定部分を持つ。
+従って補題\ref{lem:autoequivalence-fixed-formal-reconstruction}を
+$g=\tau$ に適用すれば後半を得る。
+\end{proof}
+
+\begin{proposition}[Poissonパラメータの偶数依存]
+\label{prop:degree-one-threefold-companion-parity}
+既存のPoisson shadow $\widehat{\operatorname{sh}}_Y$ に適合する
+被覆対合同変な形式座標を
+\[
+ S=\C[[t_1,\ldots,t_{34}]],\quad
+ R=S[[p_1,p_2,p_3]],\quad
+ \widehat{\operatorname{sh}}_Y(t,p)=t,\quad
+ \tau(t,p)=(t,-p)
+\]
+と取れる。この座標で
+\begin{equation}\label{eq:degree-one-threefold-companion-even}
+ \widehat\rho_Y(t,-p)=\widehat\rho_Y(t,p),\qquad
+ \widehat\rho_Y(t,p)
+    =t+\sum_{\substack{\alpha\in\mathbb Z_{\ge0}^3\\|\alpha|\ge2,\ |\alpha|\text{ even}}}
+            c_\alpha(t)p^\alpha.
+\end{equation}
+従って $\widehat\rho_Y$ とPoisson shadowは方向idealの二乗を法として一致する。
+この結果は，二次以上の偶数項 $c_\alpha$ の消滅や，
+両射の全次数での一致を主張しない。
+\end{proposition}
+\begin{proof}
+命題\ref{prop:poisson-shadow-formal-comparison}の全形式比較は
+被覆対合と両立し，Poisson側では可換模型を固定して括弧の符号を反転する。
+よって表示した座標を取れる。
+また，shadowに沿う任意の相対形式座標 $q_i$ に対して
+$(q_i-\tau(q_i))/2$ を用いて同変座標を直接構成することもできる。
+その相対接写像は可逆なので形式逆関数定理を適用できる。
+古典変形関手上の $\tau$ の作用は自明であり，
+古典復元は自然であるから最初の等式を得る。
+零切断上の恒等性と合わせると残りの主張が従う。
+\end{proof}
+
+\subsection{三次五様体側の横断方向との不両立}
+
+\begin{corollary}[偶符号族の非零横断パラメータはAbel変形から来ない]
+\label{cor:degree-one-threefold-no-even-sign-transverse}
+nc-cubicの指定された偶符号族の滑らかな係数開において，
+特殊ファイバー $\lambda=0$ を $\operatorname{Ku}(Y)$ と同定する。
+任意の局所Artin基底 $A$ 上で，この族の残余圏が
+次数一del Pezzo三様体のAbel変形から得る $\mathcal K_A$ と
+$A$-線型Morita同値なら，$\lambda=0$ in $A$ である。
+この必要条件には，その同値の特殊ファイバー上での標識保存を要求しない。
+特に $\lambda=t^k$ $(k\ge1)$ の弧は，
+$\C[t]/(t^{k+1})$ 上ですでにそのような同値を持たない。
+\end{corollary}
+\begin{proof}
+残余圏の内在的な自己同値
+$\varrho=S_{\mathcal K_A/A}^{-1}[3]$ に対し
+\[
+ R_j=H^0R\Hom_{\operatorname{Fun}_A(\mathcal K_A,\mathcal K_A)}
+                    (\mathrm{id},\varrho^j)
+\]
+と置く。ここで $R_j$ は残余圏の対角自然変換から作る環であり，
+全圏の構造対象の反標準軌道から作る $B_m$ ではない。
+nc-cubic \cite[\texttt{nft:cor:reduced-product-divisor}]{NCCubicRealization2026}は，
+指定族で $R_1,R_3$ が任意の基底変更と両立する階数7,35の束となり，
+\[
+ \mu_3:\operatorname{Sym}^3R_1\longrightarrow R_3
+\]
+の最大小行列式idealが $(\lambda)$ であることを示す。
+古典次数一三様体族では同じ積の階数は常に34であり，
+その最大小行列式は恒等的に零である。
+この恒等式は任意のArtin基底変更後も零である。
+
+定理\ref{thm:usual-ku-formal-companion}により
+$\mathcal K_A$ は古典族の残余圏なので，その最大小行列式idealは零である。
+相対Morita同値はSerre関手と上の積を運ぶため，
+最大小行列式idealは標識の有無にかかわらず保存される。
+従って $(\lambda)=0$，すなわち $\lambda=0$ となる。
+$t^k$ は $\C[t]/(t^{k+1})$ で非零なので最後の主張も従う。
+\end{proof}
+
+\begin{remark}[形式的結論の範囲]
+本節は，全ての通常Artin基底における実際の通常残余圏の幾何化を与える。
+選択した中心商表示上の次数移動はrotationの持上げの存在にだけ使い，
+復元射の自然性は線対象の一意性と古典復元の一意性から得た。
+復元されるのは特殊ファイバーを固定した古典族の同型類である。
+同値核の標準的選択，未切断高次群oidの同一視，あるいは
+任意の特殊ファイバー自己同値を保つ普遍的な同値核は主張しない。
+
+有限型基底上の\'{e}tale局所的実現は次節で別に証明する。大域モジュライへの降下，
+反不変方向の一般ファイバーの代数化，および三次五様体の退化族の
+一般ファイバーとの比較は，本節の形式議論だけからは結論しない。
+上の排除も，特殊ファイバーまで延びる相対Morita同値についてのものであり，
+punctured family上だけの同値の存在を判定するものではない。
+\end{remark}

@@ -1,6 +1,6 @@
 # 再現手順と検証範囲
 
-2026-11-29（JST） / v0.23
+2026-11-29（JST） / v0.24
 
 ## 組版
 
@@ -87,14 +87,15 @@ Python 3の標準ライブラリのみを使用する。`n=2,...,8` と両次数
 
 ## 検証の状態
 
-nc-cubicの固定main `eae13561a7c92c367ba6aa3983e743ea1e2b8cdf`（v95）について、三重積核・被覆対合の形式変形・周期付き生成対象・境界比較核の指定本文を照合した。通常のKuと一対象直交圏、指定クラス内の完全不変量と未知圏の認識、標識付きの一次障害と無標識同値を区別して、研究方針・ノート・文献・原稿の比較箇所へ統合した。これは外部研究の全証明・全引用原典の独立再監査でも、新しい高次元比較定理の証明でもない。κ_Yの階数計算と全O同値へのblockの降下は未実行である。
+全nの通常Kuについて、sector算定・rotationのcohomological共役作用・weighted residueと完全対による幾何KS・実同値双加群のArtin持上げ・full block降下・étale局所復元の証明を原稿へ統合し、独立AI点検を行った。三様体ではnormal複体から制限写像の純Poisson核を別に確認した。BFK、Tu (1986)、Orlov、Căldăraru–Tu、Calaque–Rossi–Van den Bergh、Kuznetsov、Dell–Jacovskis–Rotaの指定一次箇所を確認した。nc-cubic固定main `eae13561a7c92c367ba6aa3983e743ea1e2b8cdf`（v95）の三重積の最大小行列式ideal (λ)を使う非実現系を追加した。これは上流研究の全証明・全原典の独立再監査ではない。
 
 曲面の現行結果として、反標準一次部分B₁≅T_PZ_p・全次数の有限乗法複体、幾何学的Poisson方向の係数6、生成元の二次補正、正規形生成元からのshadow回収と二次座標補正、d1のs=−7/8の滑らかな零方向を本文へ統合している。これらの証明は内部で独立に点検した。相対解消と体上の絶対大域次元、Aᵉ双対とR双対、右加群積とword順序の違いを確認した。AKOの三頂点・tail、Lowen–Van den Berghの自然比較、Kellerの逆双対化・逆Serre・tensor構成は一次資料で照合した。
 
-曲面計算の直近の確認では、以下の先頭4本と必要な既存依存を実行し、次の範囲で成功した。今回のnc-cubicとの比較では計算コードを変更せず、この成功確認を保持している。再現資産はPython 3標準ライブラリだけを使用する。
+曲面計算の直近の確認では、以下の先頭4本と必要な既存依存を実行し、次の範囲で成功した。これらの既存曲面計算の成功確認を保持する。新しいrotation checkerは別に実行した。再現資産はPython 3標準ライブラリだけを使用する。
 
 | 計算 | 実行・確認した内容 |
 |---|---|
+| `verify_rotation_deformations.py` | 両次数の三様体の全sector次元とHH²=35・20、幾何34・19、bivector3・6、normal余核1。d2の6変数Plücker二次式のHessian det=−1。n=2,…,12で低次sector・固定HH²=b_(n,d)・余分方向がn3だけ・residueの整数条件。標準ライブラリの厳密整数／有理数演算で成功 |
 | `verify_degree_one_exceptional_null.py` | Q(r), 50000r²+500r+1=0上の二つのsyzygy、無限遠判別式、法11Bézout、GL₂微分の小行列式、R₁非零性。両複素埋め込みの滑らかさは本文のresultantの議論を用いる |
 | `verify_kuznetsov_gluing_poisson_scale.py` | 三次形式10基底×3mutation関係、3chart×10基底のLaurent恒等式、方向Q/6、核・余核の係数6。有理数上の一次恒等式 |
 | `verify_kuznetsov_orbit_compute.py --full` | Q[h]/h³上のB₁全cocycle・全d²と、d2の9個・d1の4個の全順序積の閉性。F_1000003[h]/h³上のC₂全d²、特殊ファイバーのH⁰次元7・4、他cohomology消滅、古典乗法階数6・3、一次交換子階数1・0と選択方向の一次中心性 |
@@ -106,9 +107,9 @@ orbitの後半の有限体計算を標数零の二次乗法係数の出力へ読
 
 orbit checkerは `verify_kuznetsov_gluing_normal_form.py`、点配置の `verify_surface_kuznetsov.py` などの既存helpersをimportする。配置の一般位置、普遍行列式・slice階数・tail jetの関連証明書もこの実行で再検算される。shadow抽出CLIは、三つのN×(N+1)行列をキー `matrices`、z²列の0始まり番号を `z2_column` とするJSONを受け取り、z²係数1/2の核の三つの係数列を返す。一般の入力行列を自動で生成する機能とは区別する。
 
-**組版の確認状態：** 現行v0.23をLuaHBTeX 1.18.0・latexmk 4.86、LuaTeX-jaと原ノ味フォントを備える環境で、`latexmk -norc -r .latexmkrc papers/nc-del-pezzo.tex` により全体組版し、304頁のPDFとSyncTeXファイルの生成を確認した。54個のTeXソース、624個のlabel、62件のBibTeX項目を照合し、重複label・未定義参照・未定義引用はない。最終ログにはOverfull/Underfull box、欠落文字、PDF bookmark警告、BibTeX警告もない。和文フォント設定・数式フォントのサイズ代替・既存の旧式書式命令に関する非致命的な警告は残る。
+**組版の確認状態：** v0.24の新節を統合中。最終保存前にLuaHBTeX 1.18.0・latexmk 4.86で全体組版し、参照・引用と新規頁を確認してここを更新する。既存v0.23の304頁は組版済みだが、新規証明の組版確認と混同しない。
 
-表紙・改訂したIntroduction・新規比較節・追加文献の5頁（1、10、208、209、302頁）を画像で目視確認し、文字化け・はみ出し・式番号の衝突・不自然な改頁は認めなかった。既存の曲面部分については直近の画像点検を保持し、全304頁の画像点検を今回行ったとは扱わない。VS Code UI・SyncTeXクリック・形式証明器・人間の通読・外部査読・包括的新規性調査は今回実施していない。
+新規頁の画像点検はv0.24の組版後に実施する。既存の曲面部分については従前の画像点検を保持する。VS Code UI・SyncTeXクリック・形式証明器・人間の通読・外部査読・包括的新規性調査は今回実施していない。
 
 既存の同変古典復元、周期・Torelli、Fermat全tensor、一般全枝分離、一般節点延長判定の証明と計算資産は保持する。上流の全構成を今回再検証したとは扱わない。
 

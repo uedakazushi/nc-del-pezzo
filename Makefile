@@ -3,6 +3,7 @@ pdf:
 	latexmk
 
 verify:
+	python3 computations/verify_rotation_deformations.py
 	python3 computations/verify_surface_kuznetsov.py
 	python3 computations/verify_kuznetsov_quadratic_symmetry.py
 	python3 computations/verify_degree_one_period_quadratic.py

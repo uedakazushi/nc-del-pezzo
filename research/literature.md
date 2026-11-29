@@ -1,6 +1,6 @@
 # 文献・依存関係・新規性の範囲
 
-2026-11-29（JST） / v0.23。完全な書誌は [references.bib](../references.bib)。以下は使用する一次資料の具体的な箇所、現行論文での適用とその限界を示す。外部論文のPDFは収録しない。
+2026-11-29（JST） / v0.24。完全な書誌は [references.bib](../references.bib)。以下は使用する一次資料の具体的な箇所、現行論文での適用とその限界を示す。外部論文のPDFは収録しない。
 
 ## 1. 他研究からの数学的入力
 
@@ -43,7 +43,10 @@
 
 本項では、この未公表稿の指定定理文と対応する証明箇所を読んだ範囲を入力として記録する。そこで引用される全原典を含めた独立再監査を完了したという意味ではなく、本稿自身の証明とも区別する。証明全文は転載せず、比較に必要な仮定と未完成部分を保持する。
 
-本稿の `B_m=Hom(O,S_tot⁻ᵐ[nm]O)` は全圏のSerre関手と構造対象の反標準軌道であり、上のR_jは残余圏の対角自然変換である。両環の同一視や乗法比較は追加の定理を要する。高次元の次手は、選択表示上で通常例外対を持ち上げた後の制限写像 `κ_Y:H⁰(Λ²T_Y)→HH²(Ku(Y))/im H¹(T_Y)` の計算である。その階数は未計算であり、標識付きの一次障害と無標識の任意同値を区別する。具体的なnormal複体、τと幾何接空間の自己同値不変性、高次への持上げの問題は [研究ノート](research_notes.md) §4の三様体の項に記す。
+本稿の `B_m=Hom(O,S_tot⁻ᵐ[nm]O)` と残余圏の対角自然変換R_jは異なる環である。今回の全nの実Artin復元は、rotation固定障害を実同値双加群で消す本稿の証明による。nc-cubicのformal hullとactual deformationの比較をその前提にしない。n=3,d=1では既知のR³≃τ[1]からdeck-formalの判定と一致する。
+
+同ファイル `fivefold_triple_kernel.tex` の **`nft:cor:reduced-product-divisor`** を追加で確認した。指定偶符号族のR₁・R₃は階数7・35で任意基底変更と両立し、Sym³R₁→R₃の最大小行列式idealは(λ)。古典次数1三様体の族ではこのidealが零であることと本稿の復元を合わせ、非零λのArtin方向とλ=t^kの分岐弧を除外する。相対Morita同値はこのidealを保つため、特殊ファイバーでの対合標識を保存するという追加条件はない。punctured family上だけの同値や指定族外の未知圏の分類は含まない。
+
 
 ## 2. 全Abel変形と量子化
 
@@ -58,7 +61,7 @@
 
 これらの比較・量子化原理は既知である。本研究では、次数1・2・一般nの相対錐への適用、monic商の任意基底での分裂、O-markedな圏の同変降下を示す。さらに初commutatorと完備局所環の自己写像を使い、構成した特定の量子化そのものが全Artin同型類に自然な全単射を与えることを証明した。`simultaneous_formal_comparison.tex` では、全方向の有限表示中心商族そのものにもこの比較を行う。可換sliceを選んだ各可換点で、その同じ有限族のArtin基底変更が全framed Abel変形群oidを表す。詳細と有限基底全体のtailsとの区別は§5.8に記す。既知の比較の逆と正確に同じ形式座標を持つことは、この結論に不要である。
 
-接空間と微小自己同値のHochschildによる説明には、Lowen–Van den Bergh, *Hochschild cohomology of abelian categories and ringed spaces*, Adv. Math. 198 (2005), 172–221, DOI 10.1016/j.aim.2004.11.010 の [著者稿](https://cantate.be/site/hochschild_ab.pdf)、Theorems 3.1, 4.1.3, 6.1, 6.6、Corollaries 6.8・7.7.2・7.8.2と、Yekutieli, *The Continuous Hochschild Cochain Complex of a Scheme*, Canad. J. Math. 54 (2002), 1319–1337, DOI 10.4153/CJM-2002-051-8 の [修正版出版論文](https://www.math.bgu.ac.il/~amyekut/publications/diagonal/cjm.pdf)、Corollary 0.6を確認した。injective線型圏・Abel圏・幾何的Hochschild cohomologyの比較を用いる。HKRの積や括弧との両立は使わない。
+接空間と微小自己同値のHochschildによる説明には、Lowen–Van den Bergh, *Hochschild cohomology of abelian categories and ringed spaces*, Adv. Math. 198 (2005), 172–221, DOI 10.1016/j.aim.2004.11.010 の [著者稿](https://cantate.be/site/hochschild_ab.pdf)、Theorems 3.1, 4.1.3, 6.1, 6.6、Corollaries 6.8・7.7.2・7.8.2と、Yekutieli, *The Continuous Hochschild Cochain Complex of a Scheme*, Canad. J. Math. 54 (2002), 1319–1337, DOI 10.4153/CJM-2002-051-8 の [修正版出版論文](https://www.math.bgu.ac.il/~amyekut/publications/diagonal/cjm.pdf)、Corollary 0.6を確認した。injective線型圏・Abel圏・幾何的Hochschild cohomologyの比較を用いる。このAbel比較ではHKRの積や括弧との両立は使わない。通常Kuの幾何KSの検出では、下記のTodd補正付きcap互換を別に用いる。
 
 ## 3. 反標準認識と曲面の先行研究
 
@@ -72,6 +75,27 @@
 - Okawa–Ueda, *Marked Artin–Schelter surfaces of del Pezzo types*, [arXiv:2508.04986v1](https://arxiv.org/abs/2508.04986v1) (2025)。Definitions 1.1・6.1、Theorem 6.4とその直前の構成・証明を一次本文で確認。markingはvery strong helixを含み、曲面のquiver potentialのモジュライと、種数1曲線・次数3の二線束・次数1の線束の組のモジュライを双有理に比較する。本稿のOのみを標識する全Abel同値、任意nの中心商族、指定Poisson shadowの次数5・4とS₅・S₄モノドロミーとは定義と射が異なる。helixを忘れる射と幾何的データの対応は未比較であり、この既存双有理性を本稿のδの値へ読み替えない。
 
 Plücker座標環の正規性・Cohen–Macaulay性にはSvanes (1973) とDe Concini–Procesi (1981) の標準単項式理論を用いる。具体的書誌と一次資料URLはBibTeXに保持する。
+
+### 全次元の通常Ku：rotation、幾何KS、実Artin復元
+
+2026-11-29に下記の一次本文を確認した。主証明は `kuznetsov_rotation_deformations.tex`、任意基底のblock降下とétale代数化は `kuznetsov_standard_relative.tex`。下の既知原理と、本稿の全O-marked Abel変形への適用・形式ファイバー・nc-cubic横断方向の排除を区別する。
+
+| 一次資料 | 確認箇所・本稿への使用と限界 |
+|---|---|
+| Ballard–Favero–Katzarkov, *A category of kernels for equivariant factorizations and its implications for Hodge theory*, Publ. Math. IHÉS 120 (2014), 1–111, DOI 10.1007/s10240-013-0059-9、[出版版](https://www.numdam.org/item/10.1007/s10240-013-0059-9.pdf) | §5.2・Lemma 5.24の誘導対角核、Theorem 5.39の一般Koszul公式と証明（82–84頁）、Theorem 6.13の重み付き窓・逆関手。Theorem 6.5はhomologyの作用であり、cohomologyの指標共役は本稿で証明。Theorem 6.13のshift対応の付加主張は全重み1に限定されるため、重み付きの場合を窓と評価三角で別に証明 |
+| Orlov, *Derived categories of coherent sheaves and triangulated categories of singularities*, Progr. Math. 270 (2009), 503–531、[arXiv:math/0503632v3](https://arxiv.org/abs/math/0503632v3) | Theorem 2.5：graded Gorenstein環の窓。index r=n−1、負の例外blockの左直交をSerreで正のblockの右直交へ同定する |
+| Căldăraru–Junwu Tu, *Curved A∞ algebras and Landau–Ginzburg models*, NYJM 19 (2013), 305–342、[出版版](https://nyjm.albany.edu/j/2013/19-16p.pdf) | Theorem 1.19・§5：Orlov比較のdg enhancement。curved代数のHochschild形式変形をactual圏変形と同一視するためには使わない |
+| Loring Tu, *Macaulay’s theorem and local Torelli for weighted hypersurfaces*, Compositio 60 (1986), 33–44、[一次本文](https://www.numdam.org/article/CM_1986__60_1_33_0.pdf) | Theorem 1.2・(1.3)–(1.5)：weighted residueとprojective KSの積表示。全H¹TYとの一致はEuler・法束で確認。Theorem 2.2のsocle完全対とProposition 2.3を使用し、必要な積の全射性は特殊重みで直接証明。一般のweighted Macaulay全射性を仮定しない |
+| Calaque–Rossi–Van den Bergh, *Căldăraru’s conjecture and Tsygan’s formality*, Ann. Math.176 (2012), 865–923, DOI 10.4007/annals.2012.176.2.4、[出版版](https://annals.math.princeton.edu/wp-content/uploads/annals-v176-n2-p04-p.pdf) | Theorem 1.4・(1.8)：sqrt(Todd)補正付きcap互換。幾何KSの補正はH²O=0へ落ちる。sourceのHH homology次数が非零なので例外blockの除去で情報を失わず、targetがHH₀の場合も議論できる |
+| Kuznetsov, [0904.4330](https://arxiv.org/abs/0904.4330)、[1211.4693v2](https://arxiv.org/abs/1211.4693v2) | 前者Theorems 8.5・8.8と証明のα_E^iにより、三様体の制限写像の純Poisson核を直接確認。評価の基点を除かず導来M=[V⊗L→L²]を用いる。後者Theorem 3.3・Proposition 3.7・(20)はnormal HHの二項複体の照合。前者Theorem 8.9の次元自体は既知 |
+| Jacovskis–Lin–Liu–Zhang, *Infinitesimal categorical Torelli theorems for Fano threefolds*, JPAA227(12) (2023),107418, DOI 10.1016/j.jpaa.2023.107418、[著者稿](https://ajacovskis.github.io/hochschild_only_2.pdf) | 出版版Theorem 1.4、2022-09-25著者稿Theorems 1.2・1.5。次数1–4のdel Pezzo三様体の自然な幾何KS単射性は既知。periodとHochschild制限の関係も既知の枠組み |
+| Kuznetsov, *Calabi–Yau and fractional Calabi–Yau categories*, J. reine angew. Math.753 (2019),239–267、[arXiv:1509.07657](https://arxiv.org/abs/1509.07657) | Example 3.2・Proposition 3.4・(3.5)・Corollary 3.18。smooth projective stackを含む設定で、分岐半次数3・Lefschetz長5からd1三様体のR³≃τ[1]を得る |
+| Dell–Jacovskis–Rota, *Cyclic covers: Hodge theory and categorical Torelli theorems*, IMRN2025(10),rnaf120, DOI 10.1093/imrn/rnaf120、[著者稿](https://ajacovskis.github.io/HodgeTorelli.pdf)；Petković–Rota, *A note on the Kuznetsov component of the Veronese double cone*, JPAA227 (2023),107214、[著者稿](https://eprints.gla.ac.uk/278204/1/278204.pdf) | 前者Proposition 6.1第一式・Remark 6.6でR³≃τ[1]、後者Lemma 2.6でS⁻¹=R²[−3]を確認。前者の一般Serre式の印刷shiftをそのまま使用せず、本稿の相対Serre計算とも照合 |
+| Toën–Vaquié (2007)、Lowen (2008) | 下表の既存入力に加え、実perfect核のExt²障害、Ext¹による既存核の剛性、targetのKSによる障害変化を使う。gPg⁻¹≃Pから障害を固定部分に入れる。HH³消滅・形式hullのprorepresentability・有限群関係のcoherent liftを仮定しない。TV Corollaries 3.21–3.22（436頁）のétale locally BGm-gerbeとLemma 3.25を相対核に適用 |
+
+**原典の表示上の注意。** BFK出版版83頁の孤立特異点の場合の簡略表示に残る奇数項は、84頁のKoszulコホモロジーの次数零集中と整合しない。本稿は82頁の一般式と証明から偶奇を追う。Kuznetsov 0904.4330 Theorem 8.8(i)の和の添字も定義α_E^iと証明に合わせて読む。これらの表示を未検証のまま数値だけ移してはいない。
+
+**近接するTorelli研究。** [Lin–Rennemo–Zhang, arXiv:2408.08266v1](https://arxiv.org/abs/2408.08266v1) のIntroductionとTheorem 1.4 (=4.12)では、Hochschild–Serre代数・IVHSおよびVeronese二重錐の古典Torelliを確認した。これは本稿のambient Abel変形の全Artin復元やKu固定Plücker錐と異なる問題である。最新の [Lin–Zhang, arXiv:2611.05915v1](https://arxiv.org/abs/2611.05915v1), *Categorical Torelli and Fourier-Mukai partners of hypersurfaces* は、検索で得た一次abstractに幾何KS全射性から同値を変形させる定理を掲げている。本文の直接取得が利用不可だったため、その正確な仮定・一般性との比較は未確認であり、本稿の証明の入力にはしない。公表前にこの比較と包括的な優先権調査を完了する。
 
 ### Kuznetsov成分：曲面の変形、局所幾何化、古典Torelli
 
@@ -336,7 +360,7 @@ BWB消滅で規格化中心のtorsorを自明化する。局所中心が存在�
 
 ## 6. 公表前に残る研究・文献上の課題
 
-優先順位の高い比較・調査は次の六点である。
+通常Kuの全次元復元については上記の近接するTorelli・変形研究との比較を先に行う。その他の優先する比較・調査は次の六点である。
 
 1. **Kuznetsov成分の一般二次差と既存模型の比較。** Ku固定の全Artin有限行列正規形から反標準軌道の積を復元し、中心超曲面の係数へ移す。次数2の一般一節点DVR格子での極消滅、次数1の多項式延長と定数sを検査する。有限Poisson群の奇数周期では残存R₁方向を検出できないため、内在的Serre対合の周期またはgluingの積を使う。AKOの有限代数、Artin普遍性、非可換吹上げ・marked quiverの既存構成との対応と優先権を調べる。
 2. **全方向中心構成の比較と明示化。** 同じambient上の全方向中心と有限中心商、同じ族のArtin完成を既存の形式中心持上げ・filtered楕円代数・全Abel変形理論と比較する。追加の主開条件の明示、中心元の選択の違い、既知の公式との関係を調べる。

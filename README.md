@@ -2,7 +2,7 @@
 
 **大川新之介・植田一石の共同研究。** 研究プロジェクトの共同性を示すもので、論文の著者確定とは区別する。共有用の入口は [research-hub-okawa](https://github.com/uedakazushi/research-hub-okawa)。
 
-**2026-11-29（JST） / v0.23 — 現行研究一式**
+**2026-11-29（JST） / v0.24 — 現行研究一式**
 
 最初に [研究方針](00_research_plan.md) を読む。対象は一般の `n ≥ 2`、次数 `d=1,2`。構造対象 **Oだけを標識**し、射には全てのO保存完全Abel同値を採用する。GitHub mainが正本である。
 
@@ -15,6 +15,23 @@
 - **全点でのArtin普遍性：** 可換点ではDDLの比較、初交換子と全完備局所環を使う。非可換点ではAbel Hochschildと有限窓dg模型を比較し、HH²の上半連続性と全同値からの接空間単射を使う。次数2・n≥3では、二次Plücker障害の微分をHochschildの第一Bocksteinに同定し、方向解消とproperな悪条件像の除去により全点のversalityを一様に得る。任意の剰余体も扱う。
 
 中心元のためには、ambientの明示条件に加えて零切断上で1となる有限な追加分母を選ぶ。その存在を証明した段階であり、最小行列式や中心元の全方向に共通する閉じた公式は未計算である。次数1の4次jetを有限パラメータでの厳密な中心公式とは扱わない。
+
+## 全次元の通常Kuznetsov成分と古典復元
+
+**両次数・全n≥2で、構造対象付きの全Abel Artin変形の通常残余圏は、古典del Pezzo多様体の変形の残余圏として復元できる。** ここで通常Kuは `⟨O,O(1),…,O(n−2)⟩^perp` である。特殊ファイバーを固定した古典変形の同型類は一意で、Abel変形から古典変形への自然な形式retractionを得た。
+
+| 次数 | 古典変形を固定した形式ファイバー | 次元と接空間 |
+|---|---|---|
+| 1 | n次元形式円板 | 次元・接空間次元ともn |
+| 2 | `Gr(2,n+1)` のPlückerアフィン錐の頂点完備化 | 次元2n−1、接空間次元n(n+1)/2。n=2のみ滑らか、n=3は5次元二次錐 |
+
+証明は、重み付きmatrix factorizationのsector計算、rotationのHochschild共役作用、weighted residueの完全対を用いた幾何KSの単射性、実際の同値双加群の持上げを組み合わせる。`HH¹(Ku)=0` であり、rotation固定のHH²はちょうど幾何変形である。余分なHH²はn=3のときだけ1次元存在する。n≠3では、compact generatorを持つsmooth properな通常Artin Morita変形は全て古典的であり、rotationの持上げも仮定しない。
+
+可換零切断を含むfullな有限型DM開近傍では、通常次数付き表示の全O同値認識から例外blockと射影核を降下させる。同値核のモジュライにより、復元をétale局所的な古典族と相対Morita同値へ代数化できる。古典基底への局所射は平坦で、相対次元はn・2n−1。次数1および次数2曲面では滑らかである。全nでの大域的な古典stack射・一つの比較核の貼合せは別問題である。
+
+**nc-cubicとの接続は、余分な方向を排除する結果になった。** 三様体では両次数で `ker[HH²(Y)→HH²(Ku(Y))]=H⁰(Λ²T_Y)`、従って以前の課題κ_Yは恒等的に零である。次数1では `R³≃τ[1]` により被覆対合も全Abel Artin変形上で持ち上がる。nc-cubic v95の三重積の最大小行列式ideal `(λ)` と合わせ、その偶符号族のλ≠0方向は、このnc del Pezzo変形の通常Kuでは実現しない。λ=t^kの分岐弧も含み、比較同値に対合標識の保存を要求しない。
+
+主証明は `kuznetsov_rotation_deformations.tex`・`kuznetsov_standard_relative.tex`。原稿の証明と独立AI点検まで行い、包括的新規性・人間による通読・形式証明器による検証は未了である。三様体の幾何KSの単射性自体は既知であり、新発見とは扱わない。
 
 ## 曲面のKuznetsov成分
 
@@ -50,13 +67,13 @@ Fermatでは自己同型群の指標から全二次テンソルを決定した�
 
 有限計算の証明は [Poisson方向の規格化](papers/sections/kuznetsov_gluing_poisson_scale.tex)、[反標準生成元と有限乗法複体](papers/sections/kuznetsov_orbit_compute.tex)、[shadowの回収](papers/sections/kuznetsov_shadow_extraction.tex) に置く。
 
-一般の全係数・全Poisson方向に対するHessian公式、高次復元式、古典モジュライstackへの大域的な射、全近傽での一つのMorita同値、n≥3の長い例外blockの幾何化は未解決である。
+一般の全係数・全Poisson方向に対するHessian公式、高次復元式、古典モジュライstackへの大域的な射、全近傽での一つのMorita同値は未解決である。
 
 証明は [曲面の形式復元](papers/sections/kuznetsov_surface.tex)、[相対構成・étale局所幾何化](papers/sections/kuznetsov_relative.tex)、[二次差・同時固定交わり](papers/sections/kuznetsov_shadow_obstruction.tex)、[一般Poissonファイバーの分離](papers/sections/kuznetsov_cyclic_fibres.tex)、[内在的周期](papers/sections/kuznetsov_intrinsic_period.tex)、[次数2の条件付き剛性](papers/sections/kuznetsov_hessian_rigidity.tex)、[次数1の分類・反例](papers/sections/kuznetsov_hessian_counterexample.tex)、[一般節点での延長判定](papers/sections/kuznetsov_nodal_extension.tex)、[次数1候補の幾何](papers/sections/kuznetsov_degree_one_candidate_geometry.tex)、[有限Poisson対称性の限界](papers/sections/kuznetsov_poisson_symmetry_obstruction.tex)、[Ku固定ファイバーの有限行列正規形](papers/sections/kuznetsov_gluing_normal_form.tex)。各主張の既知入力と追加仮定を本文で明示する。一次資料・論理の独立点検と有理数・多項式の厳密計算を実施した。形式証明器による検証と包括的な新規性確認はしていない。
 
 ## 形式モジュライと圏論的結果
 
-**高次元Kuとnc-cubicの接続。** [nc-cubic v95](https://github.com/uedakazushi/nc-cubic/tree/eae13561a7c92c367ba6aa3983e743ea1e2b8cdf) の次数1三様体・三次五様体の比較を、曲面結果と区別して研究方針へ組み込む。n=3,d=1では通常のKuは `⟨O,O(1)⟩^perp` であり、本稿が全nで構成した一対象直交圏 `O^perp` とは異なる。被覆対合を保つ34次元の古典的因子に対し、Abel Poisson変形が35次元の圏変形の法方向へ写るかをまず計算する。三重積核の完全不変量は指定クラス内の結果であり、未知の非可換圏への適用には所属認識・生成対象・実比較核が必要である。接写像の階数、通常blockの降下、一般の比較核は未解決。具体的な出典と着手方法は [研究ノート](research/research_notes.md) と [文献・依存](research/literature.md) を参照する。
+**比較入力。** [nc-cubic v95](https://github.com/uedakazushi/nc-cubic/tree/eae13561a7c92c367ba6aa3983e743ea1e2b8cdf) は、次数1三様体の幾何的因子と三重積による横断方向の判別に用いる。全nの形式復元の証明は本稿で実双加群から与え、外部の形式hullとactual deformationの比較を仮定しない。指定クラス内の三重積核による分類と、未知圏の所属認識・生成対象・実比較核の構成は引き続き区別する。具体的な出典は [文献・依存](research/literature.md) を参照する。
 
 framed形式環は、次数1では `b(n,1)+n` 変数の冪級数環、次数2では `b(n,2)` 次元の形式円板とPlücker錐の頂点完備化の積である。各可換点の形式分枝は一つ。次数2・`n≥3` は特異で、二次障害は `Q∧Q`。通常の多様体の変形方向では相殺できない。
 

@@ -125,75 +125,10 @@ $\operatorname{Ku}(\mathcal Q)=\mathcal K_T^{\OO}$ と定める。
 次数2では $1\le j\le4$ となる。
 $n\ge3$ の一対象直交圏と，通常の指数 $n-1$ の例外block
 $\langle\OO,\OO(1),\ldots,\OO(n-2)\rangle$ の右直交圏は区別する。
-後者を扱うときには基本シフトとblockの降下を別に確認する必要があり，
+後者の全Artin復元は第\ref{sec:usual-ku-formal-companion}節，
+全同値へのblockの降下は第\ref{sec:kuznetsov-standard-relative}節で証明する。
 Serre関手の根が無条件に一意であるとは仮定しない。
 \end{remark}
-
-\subsection{次数1三様体と三次五様体の比較}
-\label{sec:ku-threefold-cubic-comparison}
-
-高次元での比較方針には，未公表研究稿
-\cite{NCCubicRealization2026}のv95を固定した入力として用いる。
-以下はその到達範囲と本研究で残る課題の整理であり，
-次項以降の $n=2$ の復元定理の証明に新しい仮定を加えるものではない。
-滑らかな次数1 del Pezzo三様体を
-\[
- Y=V(s^2+w^3+wB_4(v)+B_6(v))\subset\PP(1,1,1,2,3)
-\]
-と書き，$\mathcal C=\operatorname{Ku}(Y)
-=\langle\OO_Y,\OO_Y(1)\rangle^\perp$ と置く。
-これは上で全次元に構成した一対象直交圏 $\mathcal K^{\OO}$ とは異なる。
-NC族へ移る際には，基本シフトとこの例外対の持上げ・降下を別に扱う。
-
-同稿の定理\texttt{nft:thm:triple-kernel}は，滑らかな可換三次五様体のKu，
-全ての滑らかな次数1三様体のKu，および同稿で指定した滑らかな偶符号被覆の
-残余圏の合併内での分類である。
-$\rho=S_{\mathcal C}^{-1}[3]$，
-$R_j=\Hom(\mathrm{id},\rho^j)$ とすると，
-\[
- \left(R_1,\ker\bigl(\operatorname{Sym}^3R_1\longrightarrow R_3\bigr)\right)
-\]
-の線型同型類がdg Morita同値類を決定する。
-$\dim R_1=7$，$\dim R_3=35$ で，三重積の階数は三次五様体側で35，
-次数1三様体側で34である。階数だけによる全同値類の分類ではなく，
-未知のsmooth proper dg圏がこのクラスに属することも結論していない。
-抽象圏から可換三次への実比較を得る同稿の定理\texttt{cog:thm:recognition}では，
-三次五様体の場合，$J=S^{-1}[3]$ と対象 $P$ に対して
-$P,JP,J^2P$ の厚生成，合成の高次整合を含む $J^3\simeq[2]$ の周期dg模型，
-七次元空間 $U$ の外積代数型の軌道コホモロジー，および
-自己三重Massey積の三次式の滑らかさを要求する。
-自然変換環の一致だけからこの生成対象を構成する問題は残る。
-
-被覆対合 $\tau:s\mapsto-s$ に関する同稿の定理\texttt{nft:thm:deck-formal}は，
-特殊ファイバーの標識を固定した通常の局所Artin $\C$ 代数上の
-compactly generatedな圏の実変形を扱う。
-その形式hullは35次元であり，$\tau$ が持ち上がる部分は滑らかな34次元の形式因子で，
-方程式 $s^2+H_A$ の相対Kuによる幾何化と同値である。
-持上げは存在のみを要求する。
-幾何的Kodaira--Spencer写像は
-$H^1(T_Y)\simeq HH^2(\mathcal C)^+$ を与え，
-$HH^2(\mathcal C)^-\simeq\C$ である。
-従って本研究では，固定した例外対の右直交へのHochschild制限から得る射
-\[
- \kappa_Y:H^0(Y,\Lambda^2T_Y)\longrightarrow
- \frac{HH^2(\operatorname{Ku}(Y))}
- {\operatorname{im}\bigl(H^1(Y,T_Y)\longrightarrow HH^2(\operatorname{Ku}(Y))\bigr)}
- \simeq HH^2(\operatorname{Ku}(Y))^-
-\]
-の実計算が最初の課題となる。この射は本稿では未計算である。
-あるPoisson方向の像が非零なら，その一次変形では指定した $\tau$ は持ち上がらず，
-指定標識の下で古典次数1三様体の相対Kuとして幾何化できない。
-無標識の同値まで排除するには，特殊ファイバーの自己同値による $\tau$ の共役，
-または幾何的接部分の移送をさらに制御する必要がある。
-像が零でも，高次の対合持上げや幾何化はまだ従わない。
-
-曲面で後に計算する反標準軌道環
-$B_m=\Hom_{\mathcal D}(\OO,S_{\mathcal D}^{-m}[2m]\OO)$
-（$\mathcal D$ はambientのperfect圏）と，
-上の残余圏のSerre自然変換環 $R_j$ は別の環である。
-通常のHochschild群の次元，これらの環の次数付きベクトル空間，
-実際の乗法と高次合成を区別し，曲面の軌道計算だけから
-三様体の三重積や生成対象の条件を満たすとは推論しない。
 
 \subsection{同値bimoduleの空間による\'{e}tale局所幾何化}
 
@@ -226,87 +161,15 @@ $B_m=\Hom_{\mathcal D}(\OO,S_{\mathcal D}^{-m}[2m]\OO)$
 となる。ここでsourceの接空間は $T\to\mathfrak U_{2,d}$ の\'{e}tale性により同定した。
 \end{theorem}
 \begin{proof}
-$x$ の\'{e}tale chart $W\to\mathfrak U_{2,d}$ と
-古典点の\'{e}tale chart $V\to\mathcal D_{2,d}$ を取り，指定点を $w,v$ とする。
-両者をaffineに縮め，必要ならさらに\'{e}tale局所化する。
-定理\ref{thm:relative-structure-orthogonal}により，$W$ と $V$ 上の直交圏は
-有限生成元を持つsmooth proper dg圏である。
-その $W\times V$ への引戻しを $\mathcal A_W,\mathcal A_V$ と書く。
-$\mathcal A_W^{\mathrm{op}}\otimes\mathcal A_V$ のperfect bimoduleのモジュライを考える。
-有限生成元によりこれは基底環上のsmooth proper dg代数の加群の問題であり，
-To\"en--Vaqui\'eの定理3.6と系3.15\cite{ToenVaquie2007}が適用される。
-
-Morita同値を与えるbimoduleはこのモジュライの開部分をなす。
-実際，右随伴bimoduleと作る単位・余単位のconeを有限生成元で検査すればよい。
-これらは係数上perfectな複体であり，その消滅は開条件である。
-これは\cite[補題3.25，系3.24の証明]{ToenVaquie2007}の議論を
-二つの異なるsmooth proper dg代数に適用したものである。
-
-点 $(w,v)$ における恒等同値のbimoduleを $K$ とする。
-その自己Extは $\HH^*(\operatorname{Ku}(X))$ であり，
-定理\ref{thm:surface-ku-hochschild}により
-\[
- \Ext^{<0}(K,K)=0,\qquad\End(K)=\C,
- \qquad\Ext^1(K,K)=0,
- \qquad\Ext^2(K,K)=H^1(X,T_X).
-\]
-負のExtの消滅と単純性が成り立つ開近傍に制限する。
-\cite[系3.21--3.22]{ToenVaquie2007}によって，この同値bimoduleのstackは
-局所有限表示のArtin stackであり，その\'{e}tale同型類層 $E$ は代数空間である。
-stackから $E$ への射は\'{e}tale局所的に自明な $\Gm$-gerbeである。
-恒等同値が定める点を $e\in E$ とする。
-
-射 $E\to W$ が $e$ の近傍で\'{e}taleであることを，微小持上げで確認する。
-剰余体 $\C$ の局所Artin環の小拡大 $A'\twoheadrightarrow A$ を取り，
-核を $I$ とする。$I\mathfrak m_{A'}=0$ としてよい。
-$E(A)$ の点，その $W$-成分の持上げ，および指定された還元上の同値を固定する。
-剰余体が $\C$ の局所Artin環はstrictly henselianであるため，\'{e}tale局所的に自明な
-$\Gm$-gerbeはその上で中立化し，実際のbimoduleを代表として選べる。
-$V$ は滑らかなので，$V$-成分にはまず任意の持上げを取れる。
-このとき同値bimoduleの持上げ障害は
-\[
- \Ext^2(K,K)\otimes_\C I
-   =\HH^2(\operatorname{Ku}(X))\otimes_\C I
-\]
-にあり，障害が零なら持上げの同型類は
-$\Ext^1(K,K)\otimes I$ のtorsorとなる。
-これはperfect dg加群の変形理論であり，接複体の表示は
-\cite[系3.17]{ToenVaquie2007}で与えられる。
-
-$V$-成分の持上げを $a\in T_vV\otimes I$ だけ変更すると，
-bimoduleの障害は古典族のKodaira--Spencer写像
-\[
- T_vV=H^1(X,T_X)\longrightarrow
-       \HH^2(\operatorname{Ku}(X))
-\]
-による $a$ の像だけ変わる。ここではsourceとtargetの差として符号を選ぶ。
-この自然性はbar解消でも直接見える：targetの積の二次cocycleを変更すると，
-同じcocycleの $K$ への作用が持上げた微分の平方の誤差に加わる。
-恒等bimoduleではこの作用はHochschild類そのものである。
-定理\ref{thm:surface-ku-hochschild}により上の写像は同型であるから，
-障害を消す修正 $a$ は一意に存在する。
-また $\Ext^1(K,K)=0$ なので，その後のbimoduleの持上げも同型類として一意である。
-残る自己同型はスカラーであり，既に $E$ で割っている。
-Artin局所環上の基底線束の捻りも同型類を変えない。
-持上げたbimoduleが同値であることは単位・余単位のconeへの導来Nakayamaから従う。
-
-従って $e,w$ における完備局所変形関手は同型である。
-射は局所有限表示で，両点の剰余体も $\C$ に一致するから，
-$E\to W$ は $e$ で\'{e}taleであり，$e$ の開近傍でもそうなる。
-さらに\'{e}tale局所化して $\Gm$-gerbeを自明化し，普遍同値bimoduleを取る。
-この近傍をscheme $T$ で覆えば，$T\to W$ は\'{e}taleで，
-$E\to V$ の合成が $\rho_T$ と式\eqref{eq:surface-ku-relative-companion}を与える。
-この議論は同値bimoduleの代数性だけを用いており，
-全dg圏のモジュライの代数性も，形式級数の大域的収束も必要としない。
-
-最後に，定理\ref{thm:abel-formal-ring}と
-定理\ref{thm:surface-ku-hochschild}による制限写像を比較すると，
-$d\rho_T$ は式\eqref{eq:surface-ku-companion-differential}である。
-これは全射で，核の次元は $q_d$ である。
-$T$ と $V$ はともに滑らかであるから，$t$ の近傍に縮めれば
-$\rho_T$ は相対次元 $q_d$ の滑らかな射となる。
-特殊ファイバーの恒等を固定した形式完成は
-定理\ref{thm:surface-ku-formal}の古典的復元と一致する。
+定理\ref{thm:usual-ku-etale-companion}を $n=2$ に適用する。
+このとき通常例外blockは一対象 $\OO$ であり，
+系\ref{cor:usual-ku-formal-fibres}の相対形式ファイバーは
+次数1で二次元，次数2で三次元の形式円板である。
+同定される残余操作は本節のものと一致する。
+接写像は定理\ref{thm:surface-ku-hochschild}の制限写像であり，
+式\eqref{eq:surface-ku-companion-differential}となる。
+一般定理の証明は本系を用いず，smooth properな相対圏の構成，
+実同値核の障害と代数化から与える。
 \end{proof}
 
 \begin{corollary}[幾何化の開近傍]

@@ -1,6 +1,6 @@
 # 再現手順と検証範囲
 
-2026-11-29（JST） / v0.24
+2026-11-29（JST） / v0.25
 
 ## 組版
 
@@ -22,6 +22,12 @@ latexmk -norc -r .latexmkrc papers/nc-del-pezzo.tex
 
 ## 有限計算
 
+Python 3を使う。既存の多くのcheckerと `verify_kuznetsov_multicyclic.py` は標準ライブラリだけで動く。`verify_degree_one_nodal_extension.py` はSymPy 1.14.0を使う。追加の有理数計算用依存は `computations/requirements.txt` に固定する。
+
+```bash
+python3 -m pip install -r computations/requirements.txt
+```
+
 新しい曲面の計算は `verify_surface_kuznetsov.py`。標準ライブラリの有理数演算で、点配置代数の相対規格化Hochschild複体を直接作る。三点一直線・六点が同一二次曲線上・八点を通り一点で特異な三次曲線がないことも検査する。一般の曲面に対する証明は原稿の射影frameの議論に置く。Jacobian環のHilbert係数は古典公式だけを検査し、非可換HS積の計算とはしない。
 
 ```bash
@@ -29,12 +35,14 @@ make verify
 # 個別には
 python3 computations/verify_surface_kuznetsov.py
 python3 computations/verify_kuznetsov_quadratic_symmetry.py
+python3 computations/verify_kuznetsov_multicyclic.py
 python3 computations/verify_degree_one_period_quadratic.py
 python3 computations/verify_degree_one_period_fibres.py
 python3 computations/verify_degree_two_period.py
 python3 computations/verify_degree_two_hessian_rigidity.py
 python3 computations/verify_degree_one_hessian_counterexample.py
 python3 computations/verify_degree_two_nodal_extension.py
+python3 computations/verify_degree_one_nodal_extension.py
 python3 computations/verify_degree_one_candidate_geometry.py
 python3 computations/verify_kuznetsov_gluing_normal_form.py
 python3 computations/verify_degree_one_exceptional_null.py
@@ -55,7 +63,7 @@ python3 computations/verify_degree_one_shadow_top.py
 python3 computations/verify_degree_two_shadow_top.py
 ```
 
-Python 3の標準ライブラリのみを使用する。`n=2,...,8` と両次数について、重み付き単項式の独立な計数、monic中心商の基底、簡約Hilbert級数、反標準部分列の第n差分を照合する。次数2の全四添字に対して `P=εQ+ε²R` の二次Plücker係数を記号的に展開し、具体的な障害方向を確認する。さらに二次標準Plücker単項式を独立に数え、符号粗商の接空間次元の閉公式と照合し、両次数の特異性を確認する。
+`verify_formal_geometry.py` はPython 3の標準ライブラリのみを使用する。`n=2,...,8` と両次数について、重み付き単項式の独立な計数、monic中心商の基底、簡約Hilbert級数、反標準部分列の第n差分を照合する。次数2の全四添字に対して `P=εQ+ε²R` の二次Plücker係数を記号的に展開し、具体的な障害方向を確認する。さらに二次標準Plücker単項式を独立に数え、符号粗商の接空間次元の閉公式と照合し、両次数の特異性を確認する。
 
 さらに `verify_finite_families.py` は、有理数係数の多項式環 `Q[h,p1,...,p5,q1,q2,q3]` 上で唯一のPBW overlapと明示的Casimirの三つの交換子を厳密に簡約する。係数やhの数値特殊化、h進有限jetによる検査ではなく、全係数の多項式恒等式を確認する。次数2のp5=0特殊化、両次数の内部斉次性、補助重みによる停止性、中心補正項がmonic二次項を保つことも照合する。定数項p0,q0は中心性に影響しないため計算から省いている。
 
@@ -87,11 +95,17 @@ Python 3の標準ライブラリのみを使用する。`n=2,...,8` と両次数
 
 ## 検証の状態
 
+v0.25の一般証明として、多重巡回SODと有限群同変companion、相対filtered HPからの全nのHessian二次差、Fermatの全二次式・d1全nとd2n3の厳密な同時固定環、d1三様体の一般閉点での無標識Ku不一致を独立AI点検した。最後の主張ではnc-cubic固定v95の `nft:thm:triple-kernel` の本文と古典Torelliへの適用範囲を再確認した。d1普遍Jacobian加群の反射性、実曲面判別式の既約性とresultant因子の指数3、一般節点DVRへの延長判定も独立に点検した。Wahl (1979) pp.44–47のA₁同時解消を一次資料で確認し、根格子と曲面格子の差は本文に直接証明した。
+
+`verify_kuznetsov_multicyclic.py` はn=2,…,9の二次指標、全係数の活性Hessian/Jacobian恒等式、平方零環のPlücker乗法の有理数階数とHilbert関数(1,6,14,14)を検算し、全項目が成功した。`verify_degree_one_nodal_extension.py` はPython 3.12.14・SymPy 1.14.0で、rank小行列式256、節点とcuspにおける判別式消滅位数1・3、12パラメータchartのJacobian、節点値H₁=1/2・R₁=−8、根格子の係数比較を厳密に検算した。有限例の計算を全nのカテゴリー的周期比較や一般の反射性の機械証明とは扱わない。
+
+恒等に還元する生成元変更での対称化共変性をmod h³で証明し、`extract_shadow_jet.py --self-check` で両次数の実際のh依存生成元変更後の核を再計算した。可換な逆座標置換との一致、標的基底変更への不変性、Heisenberg模型の三次異常h³z²/6と古典変更での二次異常h²z²/6を厳密に確認した。これによって二次類には古典正規化だけで足りることを点検し、全高次の正規化不要とは主張しない。
+
 全nの通常Kuについて、sector算定・rotationのcohomological共役作用・weighted residueと完全対による幾何KS・実同値双加群のArtin持上げ・full block降下・étale局所復元の証明を原稿へ統合し、独立AI点検を行った。三様体ではnormal複体から制限写像の純Poisson核を別に確認した。BFK、Tu (1986)、Orlov、Căldăraru–Tu、Calaque–Rossi–Van den Bergh、Kuznetsov、Dell–Jacovskis–Rotaの指定一次箇所を確認した。nc-cubic固定main `eae13561a7c92c367ba6aa3983e743ea1e2b8cdf`（v95）の三重積の最大小行列式ideal (λ)を使う非実現系を追加した。これは上流研究の全証明・全原典の独立再監査ではない。
 
 曲面の現行結果として、反標準一次部分B₁≅T_PZ_p・全次数の有限乗法複体、幾何学的Poisson方向の係数6、生成元の二次補正、正規形生成元からのshadow回収と二次座標補正、d1のs=−7/8の滑らかな零方向を本文へ統合している。これらの証明は内部で独立に点検した。相対解消と体上の絶対大域次元、Aᵉ双対とR双対、右加群積とword順序の違いを確認した。AKOの三頂点・tail、Lowen–Van den Berghの自然比較、Kellerの逆双対化・逆Serre・tensor構成は一次資料で照合した。
 
-曲面計算の直近の確認では、以下の先頭4本と必要な既存依存を実行し、次の範囲で成功した。これらの既存曲面計算の成功確認を保持する。新しいrotation checkerは別に実行した。再現資産はPython 3標準ライブラリだけを使用する。
+以下の既存曲面計算とrotation checkerの成功確認を保持する。新しく再実行した項目は上の段落に示す。下表の既存checkerはPython 3標準ライブラリだけを使用する。
 
 | 計算 | 実行・確認した内容 |
 |---|---|
@@ -99,11 +113,11 @@ Python 3の標準ライブラリのみを使用する。`n=2,...,8` と両次数
 | `verify_degree_one_exceptional_null.py` | Q(r), 50000r²+500r+1=0上の二つのsyzygy、無限遠判別式、法11Bézout、GL₂微分の小行列式、R₁非零性。両複素埋め込みの滑らかさは本文のresultantの議論を用いる |
 | `verify_kuznetsov_gluing_poisson_scale.py` | 三次形式10基底×3mutation関係、3chart×10基底のLaurent恒等式、方向Q/6、核・余核の係数6。有理数上の一次恒等式 |
 | `verify_kuznetsov_orbit_compute.py --full` | Q[h]/h³上のB₁全cocycle・全d²と、d2の9個・d1の4個の全順序積の閉性。F_1000003[h]/h³上のC₂全d²、特殊ファイバーのH⁰次元7・4、他cohomology消滅、古典乗法階数6・3、一次交換子階数1・0と選択方向の一次中心性 |
-| `extract_shadow_jet.py --self-check` | 既知PBW中心商二例の22×23／21×22の対称化行列から、中心記号のh²までを厳密回収。h依存の標的基底変更にも不変 |
+| `extract_shadow_jet.py --self-check` | 既知PBW中心商二例の22×23／21×22の対称化行列から中心記号のh²までを厳密回収。h依存の標的基底・生成元変更、対称化異常の正確な次数も照合 |
 | `verify_degree_one_candidate_geometry.py` | 既存二族の普遍syzygy、平滑性除外値、補完3例、一般階数3の小行列式8100。全s定理は新しい二次体の例と組み合わせる |
 | `verify_finite_families.py` | 回収ベンチマークの依存となる全係数PBW overlapとCasimir中心式、両重み・停止性を有理係数多項式環で再検算 |
 
-orbitの後半の有限体計算を標数零の二次乗法係数の出力へ読み替えない。一般Ku固定族の関係次数4・6の乗法と生成元の正規化、実際のδ₂の全係数公式・多項式延長・d1の係数sは未完である。二次の零方向から高次の同時固定変形の存在も結論しない。新しい全s定理が実際のδ₂の零方向を与えるのは、多項式延長を仮定した場合である。
+orbitの有限体計算を標数零の二次乗法係数の出力へ読み替えない。実際のδ₂の全係数公式・多項式延長・d1の係数sは未完である。二次の零方向から高次の同時固定変形の存在も結論しない。全s定理が実際のδ₂の零方向を与えるのは、多項式延長を仮定した場合である。
 
 orbit checkerは `verify_kuznetsov_gluing_normal_form.py`、点配置の `verify_surface_kuznetsov.py` などの既存helpersをimportする。配置の一般位置、普遍行列式・slice階数・tail jetの関連証明書もこの実行で再検算される。shadow抽出CLIは、三つのN×(N+1)行列をキー `matrices`、z²列の0始まり番号を `z2_column` とするJSONを受け取り、z²係数1/2の核の三つの係数列を返す。一般の入力行列を自動で生成する機能とは区別する。
 

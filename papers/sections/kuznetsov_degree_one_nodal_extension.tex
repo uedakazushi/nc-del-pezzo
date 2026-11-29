@@ -1,0 +1,276 @@
+% !TeX root = ../nc-del-pezzo.tex
+\section{次数1の曲面判別式と一節点での延長判定}
+\label{sec:ku-degree-one-nodal-extension}
+
+次数1でも，全係数の多項式延長は一つの離散付値だけで判定できる。
+ただし，反標準楕円pencilの判別式をもう一度判別した式を，
+曲面自身の判別式と同一視してはいけない。
+以下は境界格子と検査族の確定であり，実際の二次差の極消滅を示すものではない。
+
+$W=\Sym^4\C^2{}^*\oplus\Sym^6\C^2{}^*$，$R=\C[W]$ と置き，
+普遍係数を $A,B$ とする。普遍Jacobian加群は
+\begin{equation}\label{eq:ku-d1-universal-jacobian-cokernel}
+ \mathscr J_6=\operatorname{coker}\left(
+ R\otimes\mathfrak{gl}_2\xrightarrow{\Phi}
+ R\otimes(\Sym^6\C^2{}^*\oplus y\Sym^4\C^2{}^*)\right),
+ \qquad \Phi(V)=V(B)+yV(A).
+\end{equation}
+
+\begin{proposition}[次数1の普遍Jacobian加群の反射性]
+\label{prop:ku-d1-universal-jacobian-reflexive}
+$\Phi$ の階数が4未満になる係数集合は $W$ 内で余次元8である。
+特に $\mathscr J_6$ は階数8の有限反射的 $R$-加群であり，
+$K=\operatorname{Frac}(R)$ に対して
+\[
+ \mathscr J_6=\bigcap_{\operatorname{ht}\mathfrak p=1}
+                   (\mathscr J_6)_{\mathfrak p}
+ \quad\text{in }(\mathscr J_6)_K
+\]
+が成り立つ。
+\end{proposition}
+\begin{proof}
+閉incidence
+\[
+ I=\{(A,B,[V])\in W\times\PP(\mathfrak{gl}_2):V(A)=V(B)=0\}
+\]
+を考える。$\PP(\mathfrak{gl}_2)$ は固有なので，その像は階数低下集合に等しい。
+$V$ のJordan型で $\dim I\le4$ を示す。
+
+相異なる固有値 $\lambda,\mu$ を持つ半単純型では，
+次数 $k=4,6$ の二変数式上の固有値は
+$j\lambda+(k-j)\mu$ $(0\le j\le k)$ である。
+$\lambda\ne\mu$ なので，各次数で零weightは高々一つである。
+$(A,B)\ne(0,0)$ を許す固有値比は有限個であり，
+その射影的行列族は共役軌道の2次元である。
+従って核の次元は高々 $1+1=2$，incidenceの次元は高々4となる。
+非零スカラー型では核は零である。
+一つの非零固有値を持つ非半単純型でも，作用は $k\lambda+N$ なので可逆である。
+残る非零冪零型の射影的軌道は1次元である。
+$V=x\partial_u$ とすれば両次数の核はそれぞれ
+$\C x^4,\C x^6$ だから，この部分は3次元である。
+$(A,B)=(0,0)$ 上のincidenceも3次元である。
+
+この上界は達する。相異なる二根を持つ二次式 $q$ と非零定数 $a,b$ による
+$(A,B)=(aq^2,bq^3)$ の族は，$q$ のスカラーを除いて4次元であり，
+$q$ を保つ一次元の線型ベクトル場を安定化群に持つ。
+従って階数低下集合の次元は4，余次元は8である。
+
+$A=x^4+u^4$ では，四つの場
+$x\partial_x,u\partial_x,x\partial_u,u\partial_u$ の $V(A)$ における
+$x^4,x^3u,xu^3,u^4$ 係数の小行列式は $4^4=256$ である。
+従って $\Phi$ は一般点で単射であり，$R$ が整域なので自由加群上で単射となる。
+よって
+\[
+ 0\longrightarrow R^4\xrightarrow{\Phi}R^{12}
+       \longrightarrow\mathscr J_6\longrightarrow0
+\]
+が完全である。
+高さ7以下では局所自由で，それ以外の素点では深さ補題により
+$\operatorname{depth}(\mathscr J_6)_{\mathfrak p}
+\ge\operatorname{ht}\mathfrak p-1\ge7$ である。
+従って正の高さの随伴素点を持たず，$(S_2)$ を満たす。
+反射性と交叉表示は \cite[Tag 0AVB]{StacksProject} による。
+\end{proof}
+
+\begin{proposition}[楕円pencilの判別式と曲面判別式の分離]
+\label{prop:ku-d1-surface-discriminant-factor}
+$\mathscr D_1\in R$ を
+\[
+ X_{A,B}:\quad z^2/2+y^3/3+Ay+B=0
+\]
+が特異となる被約因子の方程式とする。
+この因子は既約で，一般点では曲面に唯一のordinary double pointがある。
+$C=\operatorname{Res}_{x,u}(A,B)$，$D_E=4A^3+9B^2$ とすると，
+ある非零定数 $c$ に対して
+\begin{equation}\label{eq:ku-d1-double-discriminant-factor}
+ \operatorname{Disc}_{12}(D_E)=c\,C^3\mathscr D_1
+\end{equation}
+が成り立つ。$\operatorname{Disc}_{12}$ は二変数十二次式の判別式である。
+変数変換の行為は $g\cdot(A,B)=(A\circ g^{-1},B\circ g^{-1})$ とする。
+従って $A\mapsto\lambda^4A,B\mapsto\lambda^6B$ の重みについて
+$\mathscr D_1$ の次数は120であり，変数の $\operatorname{GL}_2$ 変換に対する
+行列式の指標は $\det^{-60}$ である。
+\end{proposition}
+\begin{proof}
+曲面は重み付きambientの特異点を避け，$x=u=0$ 上でも滑らかである。
+$u=1$ と書くと特異点では $z=0$ であり，
+\begin{equation}\label{eq:ku-d1-singular-incidence}
+ A(x)=-y^2,\qquad B(x)=2y^3/3,\qquad yA'(x)+B'(x)=0
+\end{equation}
+となる。$(x,y)$ は $\OO_{\PP^1}(2)$ の全空間を動く。
+固定した $(x,y)$ に対して，この三条件は $A,B$ への独立な線型条件である。
+従ってincidenceは2次元の整な底の上の階数9のaffine束で，整かつ11次元である。
+$y^2+A(x)=0$ の条件は $\PP^1\times W$ 上有限なので，incidenceの $W$ への射は固有である。
+後述の唯一の節点を持つ例により，その像は11次元の既約因子である。
+非退化な節点と他の特異点の不存在は開条件なので，一般点は記載した型を持つ。
+
+$D_E$ の重根を $x$ とする。$A(x),B(x)$ が同時には零でない場合，
+$D_E(x)=0$ から
+$y=-3B(x)/(2A(x))$ が一意に定まり，$A=-y^2,B=2y^3/3$ となる。
+その点では
+\[
+ D_E'=12y^3(yA'+B')
+\]
+なので，重根条件は曲面の特異点条件に等しい。
+他方 $A(x)=B(x)=0$ なら常に $D_E=D_E'=0$ である。
+従って $\operatorname{Disc}_{12}(D_E)$ の因子の支えは
+$C=0$ と $\mathscr D_1=0$ だけである。
+共通根を付けたincidenceから $C$ も既約である。
+以下の滑らかなcusp-fibreの例により，両因子は異なる。
+
+一般節点で $y=c_0\ne0$ とし，
+$H=\det\operatorname{Hess}_{x,y}(y^3/3+Ay+B)$ と置く。
+特異点条件の下で $D_E''=6c_0^2H$ であり，節点では非零である。
+$B$ の定数項を $t$ だけ動かすと $\partial_tD_E=12c_0^3\ne0$ なので，
+二つの単純根の合流に対応する判別式は $t$ の一次で消える。
+従って $\mathscr D_1$ の指数は1である。
+
+$C$ の一般点では共通根が一つで，$A',B'\ne0$ としてよい。
+$w=B$ を底曲線の局所座標に取り，$C=0$ の横断座標を $a$ とすると
+$A=a+\kappa w+\cdots$ と書ける。
+$D_E=4A^3+9w^2$ の二次Weierstrass因子は
+$w^2+u(a)w+v(a)$，$u(a)=O(a^2)$，
+$v(a)=4a^3/9+O(a^4)$ となる。
+その判別式は $-16a^3/9+O(a^4)$ だから，$C$ の指数は3である。
+この点の曲面は $f_x=B'\ne0$ により滑らかである。
+
+最後に $D_E$ の尺度重みは12，十二次判別式の係数次数は22なので，
+左辺の尺度重みは264である。
+$C$ の $(A,B)$ に関する次数は $(6,4)$，尺度重みは48であるから，
+$\mathscr D_1$ の重みは $264-3\cdot48=120$ となる。
+二変数次数12の判別式の行列式指標 $\det^{-132}$ と，
+二変数次数4,6のresultantの指標 $\det^{-24}$ から，
+残る指標は $\det^{-60}$ である。
+\end{proof}
+
+証明に用いた二種類の境界は，次の短い族で区別できる。
+まず
+\begin{equation}\label{eq:ku-d1-nodal-coefficient-witness}
+ A_N=x^4+x^2u^2-u^4,\qquad
+ B_{N,t}=x^6+(2/3+t)u^6
+\end{equation}
+では $t=0$ の曲面の唯一の特異点が
+$p=[0:1:1:0]$ で，局所Hessianの行列式は4である。
+$u=1$ で
+\[
+ D_E=x^2(13x^{10}+12x^8-8x^4+12),\qquad
+ \gcd(D_E,D_E')=x,
+\]
+かつ $\operatorname{Res}(A_N,B_{N,0})=841/81\ne0$ である。
+無限遠の $D_E$ の値は13なので，他の特異点はない。
+この族では $\operatorname{ord}_t\mathscr D_1=1$ である。
+
+これに対し
+\begin{equation}\label{eq:ku-d1-cusp-fibre-witness}
+ A_C=x^4+xu^3,\qquad B_{C,t}=x^6+2xu^5+tu^6
+\end{equation}
+では $t=0$ の曲面は滑らかである。
+$u=1$ で $\gcd(D_E,D_E')=x$，唯一の共通根 $x=0$ では
+$f_x=B_C'(0)=2\ne0$ となるからである。
+この族では厳密に
+\[
+ \operatorname{Res}(A_C,B_{C,t})=t(t-1)(t^2+4t+7),\qquad
+ \operatorname{ord}_t\operatorname{Disc}_{12}(D_E)=3
+\]
+となる。従って二重判別式をそのまま反転すると，本来滑らかな曲面を含む
+cusp-fibreの因子まで余分に除いてしまう。
+
+\begin{theorem}[次数1の一般一節点での延長判定]
+\label{thm:ku-degree-one-nodal-extension-criterion}
+$E=\Sym^2\C^2$ とする。
+任意の $T\in\mathscr J_6[\mathscr D_1^{-1}]\otimes E^*$ について，
+全係数上の $\mathscr J_6\otimes E^*$ へ延長することと，
+一般曲面判別式のDVR $R_{(\mathscr D_1)}$ においてその普遍格子へ属することは同値である。
+延長は存在すれば一意である。
+特に実際の $\delta_2$ の多項式延長は，この一つのDVRで極が消えることと同値である。
+その場合に限り，既存の多項式分類から
+$\delta_2=\mathcal H_1+s\mathcal R_1$ となる一つの定数 $s$ を得る。
+\end{theorem}
+\begin{proof}
+曲面の滑らかな全係数部分は $D(\mathscr D_1)$ である。
+そこでの実際の二次差の代数的正則性は
+補題\ref{lem:ku-quadratic-algebraic-tensor}による。
+命題\ref{prop:ku-d1-universal-jacobian-reflexive}の交叉表示を用いると，
+$\mathfrak p\ne(\mathscr D_1)$ の全高さ1素点では既に正則であり，
+残る条件は $R_{(\mathscr D_1)}$ のものだけである。
+$E^*$ とのtensorは有限直和なので反射性を保ち，一意性は無捩れ性から従う。
+最後は命題\ref{prop:ku-d1-polynomial-classification}である。
+\end{proof}
+
+一般判別式の付値を検査する横断族は，独立係数 $c,a_1,\ldots,a_4,b_2,\ldots,b_6,t$ により
+\begin{equation}\label{eq:ku-d1-generic-nodal-transverse}
+ \begin{split}
+ A&=-c^2u^4+\sum_{i=1}^4a_i x^iu^{4-i},\\
+ B&=(2c^3/3+t)u^6-ca_1xu^5+
+                       \sum_{i=2}^6b_i x^iu^{6-i}
+ \end{split}
+\end{equation}
+と書ける。$t=0$ で $p=[0:1:c:0]$ が節点となる条件は
+\[
+ H=4c(ca_2+b_2)-a_1^2\ne0
+\]
+である。さらに $x\mapsto x+\lambda u$ という節点位置の一変数を加える。
+この12パラメータから $W$ への係数写像の $t=\lambda=0$ でのJacobian行列式は，
+係数と変数を適切に並べれば $-H$ に等しい。
+実際，$a_i,b_j$ の九つの恒等列を除いた残りの行列は
+\[
+ \begin{pmatrix}
+ -2c&0&a_1\\
+ 2c^2&1&-ca_1\\
+ -a_1&0&2(ca_2+b_2)
+ \end{pmatrix}.
+\]
+従ってこの写像は一般節点で\'{e}taleであり，$c\ne0$ と他の特異点の不存在を課した開集合では
+$\operatorname{ord}_t\mathscr D_1=1$ である。
+
+\begin{corollary}[係数 $s$ の局所的な較正点]
+\label{cor:ku-d1-nodal-scalar-calibration}
+式\eqref{eq:ku-d1-nodal-coefficient-witness}の節点 $p$ における評価は
+Jacobian加群から局所平滑化空間 $T^1_p\simeq\C$ への写像を与え，
+\[
+ \mathcal H_1(\partial_x)(p)=\frac12,\qquad
+ \mathcal R_1(\partial_x)(p)=-8.
+\]
+従って実際の二次差が多項式延長し，その節点評価が $c_0$ と計算できれば
+\[
+ s=\frac{1/2-c_0}{8}
+\]
+である。これは $c_0$ を計算したという主張ではなく，残る係数決定を
+一つの局所 $A_1$ 平滑化成分へ限定する。
+\end{corollary}
+\begin{proof}
+節点では全偏導関数が零なので，評価はJacobian商を通る。
+$A(p)=-1,A_x(p)=0,A_{xx}(p)=2,B_{xx}(p)=0,y(p)=1$ を
+既存の二式へ代入すればよい。
+\end{proof}
+
+\begin{remark}[同時解消の格子と曲面の格子は異なる]
+\label{rem:ku-nodal-root-lattice-obstruction}
+局所 $A_1$ の同時解消で現れる二重被覆を $t=q^2$ とする。
+$h^3=0$ のもとで
+$t_h=q^2+h^2c(q)$ が
+$q_h=q+ha(q)+h^2b(q)$，$a,b\in\C[[q]]$ の二乗に等しいなら，
+係数比較から $a=0,c=2qb$ である。
+従って曲面側で正則な二次変化でも $c(0)\ne0$ なら，
+解消のroot座標への恒等に還元する正則な持上げは存在しない。
+さらに $c(q)$ が偶関数なら，そのような持上げがあるための必要十分条件は
+$q^2\mid c(q)$ である。
+
+例えば $A=-u^4,B=x^6+x^2u^4+2u^6/3$ は $[0:1:1:0]$ を唯一の節点として持ち，
+そこで全ての $s$ に対し
+$(\mathcal H_1+s\mathcal R_1)(\partial_x)=1/2$ である。
+実際 $A_{xx}=A_x=0,B_{xx}=2$ であり，
+$D_E=3x^2(x^4+1)(3x^6+3x^2+4)$ の重根は $x=0$ だけである。
+従って候補の曲面格子での正則性を，root座標の正則性で置き換えることはできない。
+この注意は実際の二次差に極があると主張するものではない。
+AKOの点配置から弱del Pezzoを経由する方法では，
+解消の変形格子と特異反標準模型の変形格子の比較が別途必要である。
+局所同時解消の二重被覆については，\cite[pp.~44--47, Theorem~1.3 and Section~1.4]{Wahl1979Simultaneous}を参照。
+\end{remark}
+
+以上の具体的なgcd，resultant，判別式の位数，横断chartのJacobian，および節点評価は
+\path{computations/verify_degree_one_nodal_extension.py}で有理数上の厳密演算として再現できる。
+このcheckerはPython~3とSymPyを必要とし，標準ライブラリだけの資産ではない。
+実行時には使用したPythonとSymPyの版も出力する。
+普遍加群の反射性と因子分解の証明は上記のincidence・深さ・局所議論であり，
+有限例の計算だけから一般性を推測してはいない。

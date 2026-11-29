@@ -6,12 +6,14 @@ verify:
 	python3 computations/verify_rotation_deformations.py
 	python3 computations/verify_surface_kuznetsov.py
 	python3 computations/verify_kuznetsov_quadratic_symmetry.py
+	python3 computations/verify_kuznetsov_multicyclic.py
 	python3 computations/verify_degree_one_period_quadratic.py
 	python3 computations/verify_degree_one_period_fibres.py
 	python3 computations/verify_degree_two_period.py
 	python3 computations/verify_degree_two_hessian_rigidity.py
 	python3 computations/verify_degree_one_hessian_counterexample.py
 	python3 computations/verify_degree_two_nodal_extension.py
+	python3 computations/verify_degree_one_nodal_extension.py
 	python3 computations/verify_degree_one_candidate_geometry.py
 	python3 computations/verify_degree_one_exceptional_null.py
 	python3 computations/verify_kuznetsov_gluing_normal_form.py

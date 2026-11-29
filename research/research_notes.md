@@ -1,6 +1,6 @@
 # 研究ノート：次数1・2のnc del Pezzo n-fold
 
-2026-11-29（JST） / v0.24。証明本文は主原稿、一次資料の位置は [文献と依存](literature.md)。この文書は現在有効な知識と障害を整理する。
+2026-11-29（JST） / v0.25。証明本文は主原稿、一次資料の位置は [文献と依存](literature.md)。この文書は現在有効な知識と障害を整理する。
 
 ## 1. 形式局所環と数値
 
@@ -422,9 +422,11 @@ f_j=\frac16\operatorname{Hess}\left(Q_j-\frac{h^2}{216}D\mathcal H_q[Q_j]\right)
 
 外側の1/6と内側の1/216は異なる規格化に由来する。体上の大域次元は3だが、非正則Artin係数での絶対大域次元を3とはしない。𝒯をH⁰(𝒯)だけへ置き換えると必要な導来情報を失う。`kuznetsov_orbit_compute.tex` に解消・微分・積の全式を置く。checkerはQQ[h]/h³上でB₁全生成元とB₁×B₁の全順序積の閉性を確認し、F_1000003上では次数2の全複体・cohomology・一次交換子も検算する。右加群の積abは、進行順wordではbの後にaを置く。
 
-**shadow回収と残る橋渡し。** 中心商正規形に移した生成元があれば、次数1では重み6の23単項式→B₆の22次元、次数2では重み4の22単項式→B₄の21次元の対称化行列を作ればよい。z²列を除いた古典行列A₀は可逆であり、z²係数1/2の核ベクトルをh⁰,h¹,h²の三回に分けて解く。F_h=F+hf₁+h²f₂でf₁=vFなら、δ₂=−[f₂−v(f₁)/2]。証明とvの選択独立性は `kuznetsov_shadow_extraction.tex`、回収コードは `extract_shadow_jet.py`。既知のPBW二例での成功は一般Ku固定族の出力ではない。
+**shadowの二次差は古典正規化から回収できる。** 古典還元を中心商正規形に合わせた生成元を選べば、次数1では重み6の23単項式→B₆の22次元、次数2では重み4の22単項式→B₄の21次元の対称化行列を作ればよい。z²列を除いた古典行列A₀は可逆であり、z²係数1/2の核ベクトルをh⁰,h¹,h²の三回に分けて解く。F_h=F+hf₁+h²f₂でf₁=vFなら、δ₂=−[f₂−v(f₁)/2]。証明とvの選択独立性は `kuznetsov_shadow_extraction.tex` の `prop:ku-shadow-jet-discrepancy`、回収コードは `extract_shadow_jet.py`。
 
-次は次数2の積の商基底と重み2・3生成元を選び、関係次数4・6まで縮約計算を進める。任意liftに対する対称化は非線型生成元変更と可換しないため、中心商正規形との比較が不可欠である。gluingの三次座標は補助的blow-downに依存し、高次まで既存Poisson shadow座標に一致するとは主張しない。有限パラメータ全体のheart存在・大域的な粗ファイバー表示も別問題。
+`lem:symmetrization-identity-lift-second-jet` と `prop:ku-shadow-classical-normalization-suffices` により、**古典正規化の後は任意の非可換liftで二次差を回収できる**。hで恒等へ還元する生成元変更に対し、Jordan積のassociatorは二重commutatorなのでh²に入り、完全対称化との不一致はh³から始まる。従って二次差のために高次の非可換正規化を全て解く必要はない。一方、古典還元で非線型な生成元変更を未処理にするとh²で差が出るので、古典方程式・幾何Poisson方向・z²係数の規格化は必要である。Heisenberg例 `[x,y]=hz`、中心z、`Y_z=z+hx²` の不一致は厳密にh³z²/6であり、二次までという範囲は鋭い。
+
+既知のPBW二例による抽出式の検証と、AKO模型の実際の反標準orbit積の計算は別である。後者ではF_1000003上、seed1729の有理点配置の先頭7点・8点、三次評価核の第一基底Qについて、`μ=C+h Hess(Q)`（幾何方向6Q）の各一例を関係次数4・6まで計算し、古典正規化後のδ₂=Hess/8、d1で[R₁]≠0という計算的観察を得た。有限複体のd²、縮約の包含・射影、有限の積の整合性、三段の対称化核とJacobian商での比較を検査したが、有理数上の全実計算完了、`μ=C+(h/6)Hess(Q)` の同じ実行、一般式の証明として扱わない。次の具体的作業は、縮約した有限tensor複体で全関係次数まで積を求め、古典正規化と一次commutatorを照合した上で同じ核計算を有理数上・判別式の一般点で実行することである。gluingの三次座標は補助的blow-downに依存し、高次まで既存Poisson shadow座標に一致するとは主張しない。有限パラメータ全体のheart存在・大域的な粗ファイバー表示も別問題。
 
 **未完了の内在的乗法計算。** 一般曲面の全方向公式を得るため、点配置代数の積μ_iを非可換中心商から二次まで復元する方法と、内在的Hochschild–Serre積を計算する方法が残る。後者にはLRZ Propositions 3.4–3.5の次の古典公式が目標となる。
 
@@ -474,6 +476,21 @@ Q₁=0なら `span(B₀₀,B₀₁,B₁₁)⊂{v(A):v(B)=0}` となる。B=0はA
 
 着手する横断族は `F_t=t x₂⁴+x₂²q₂+x₂q₃+q₄`。q₂,q₃,q₄の独立な12係数、t、二つの節点位置を合わせると一般節点でétaleな15パラメータとなる。非退化q₂の下でord_tΔ=1。本文 `eq:ku-generic-nodal-transverse-family` の格子に実際のδ₂が属することが残る条件。
 
+**次数1の曲面判別式と一般節点DVR。** `kuznetsov_degree_one_nodal_extension.tex` の `prop:ku-d1-universal-jacobian-reflexive` では、普遍係数空間W=Sym⁴C²*⊕Sym⁶C²*上の表示 `0→O_W⁴→O_W¹²→J₆→0` を用いる。無限小GL₂安定化群のJordan型によるincidenceの次元は4で、rank-drop locusの余次元は厳密に8。従ってJ₆は階数8の反射的加群である。曲面自身の既約判別式を𝒟₁とすると、`thm:ku-degree-one-nodal-extension-criterion` は実際のδ₂の多項式延長をR_(𝒟₁)の普遍格子への所属、すなわち一般一節点での極消滅に帰着する。両次数で検査すべき境界が一つのDVRに絞られたが、その極消滅自体は未証明である。
+
+曲面判別式と反標準楕円pencilの二重判別式は異なる。`prop:ku-d1-surface-discriminant-factor` は
+
+\[
+\operatorname{Disc}_{12}(4A^3+9B^2)
+ =c\,\operatorname{Res}(A,B)^3\mathscr D_1,\qquad c\ne0
+\]
+
+を証明する。resultantの一般点は曲面が滑らかなまま楕円pencilにcusp fibreを持つ因子であり、曲面の境界に含めない。𝒟₁の一般点は唯一のordinary double pointで、横断平滑化に沿う付値は1。A,Bの尺度重み4,6について𝒟₁の重みは120、`g·(A,B)=(A∘g⁻¹,B∘g⁻¹)` のGL₂指標はdet⁻⁶⁰である。12パラメータの横断chart `eq:ku-d1-generic-nodal-transverse` は、節点Hessian `H=4c(ca₂+b₂)−a₁²` が非零なら係数写像のJacobianが−Hとなり、étaleである。
+
+係数sの較正には `A=x⁴+x²u²−u⁴, B=x⁶+(2/3+t)u⁶` を使える。t=0の唯一の節点p=[0:1:1:0]でH₁(∂x)(p)=1/2、R₁(∂x)(p)=−8なので、**延長の存在を証明し**実際の節点評価c₀を計算できれば `s=(1/2−c₀)/8` と定まる（`cor:ku-d1-nodal-scalar-calibration`）。c₀を求めたという主張ではない。gcd、resultant、付値、chartと節点評価は `verify_degree_one_nodal_extension.py` の有理数上の厳密計算で再現できる。この資産はPython 3とSymPyを使い、普遍性の証明そのものは本文のincidence・深さ・局所議論に置く。
+
+**同時解消の根格子を代用する方法の障害。** 局所A₁の同時解消の座標t=q²について、曲面側の正則な二次変化 `t_h=q²+h²c(q)` が恒等へ還元する正則な `q_h=q+ha+h²b` の二乗になるには、a=0、c=2qbが必要十分である。cが偶ならq²での可除性が必要になる。従って曲面格子での正則性はroot座標での正則性を意味しない。`A=−u⁴,B=x⁶+x²u⁴+2u⁶/3` の唯一の節点では全sについて(H₁+sR₁)(∂x)=1/2であり、この差が具体化する。AKOの点配置を弱del Pezzoの同時解消へ延ばすだけでは、特異反標準模型の格子における極消滅を証明できない。Wahlの同時解消と本稿の係数比較を用いる範囲は `rem:ku-nodal-root-lattice-obstruction`。実際のδ₂に極があるという反例ではない。
+
 d1ではR₁はA=αℓ⁴で恒等的に零となる一方、一般には非零である。さらにℓ_D=d_xu−d_uxとすると、多項式として R₁=ℓ_D² det Hess_(x,u)(A)/3。このため中央一次divisorへの方程式の制限だけではsを検出できない。高い近傍や周期全体まで一致するという主張ではない。
 
 **次数1候補の一般階数と零方向。** 全sに共通の滑らかな証人は `A=0, B=x⁶+x³u³+u⁶` であり、R₁=0、三つの二階微分がJacobian商で独立（小行列式8100）。従ってT_s=H₁+sR₁の一般階数は全sで3となる。実際のδ₂については多項式延長を仮定したときだけ、一般階数3および同時固定交わり `C[p₀,p₁]/(p₀,p₁)²`、長さ3を得る。
@@ -513,13 +530,60 @@ s=−7/8の補完例は50000r²+500r+1=0を使い、V=u∂x+x∂uについて2B_
 
 **有限型への移行。** `cor:zero-neighborhood-full-graded-recognition` の任意基底上の全同値認識が、通常blockのfull O同値への降下を与える。O(j)の基底線束捻りは評価核で相殺される。simpleな同値双加群のGm-gerbeを局所的に中立化し、固定障害のArtin持上げを用いてétale近傍上の古典族と実比較核を得る。古典基底への局所射は平坦、d1またはd2曲面なら滑らか。全nで大域古典stack射や一つの比較核があるとは主張しない。
 
+### 全次元の多重巡回二次差とFermatの厳密な同時固定環
+
+主証明は [kuznetsov_multicyclic.tex](../papers/sections/kuznetsov_multicyclic.tex)。通常Kuの全次元復元を用い、曲面のtilting模型を高次元に流用せず、全n≥2の具体的な非零二次差を証明した。
+
+**多重巡回周期による移送。** k=n−1、m=6（d1）または4（d2）として `B_{k,h}=A_h[u₁,…,u_k]/(Ω_h+Σu_i^m)` を取る。指定したcoherentなG=μ_m^k作用とその特殊ファイバーの標識を保つ同変companionを構成する（`lem:ku-general-finite-equivariant-companion`）。実比較核のcoherence誤差は1+m_Rの群cohomologyに入り、logと有限群平均化で消える。個々の自己同値の持上げだけから有限群作用のcoherenceを仮定しない。
+
+反復する中央巡回SODと内部shiftの可換性から、G同変化した通常Kuの奇数相対周期は
+
+\[
+HP_{\rm odd}(\operatorname{Ku}(B_{k,h})^G/R)
+ \simeq H^1_{\rm dR}(E_h/R)((u))\otimes I_m^{\otimes k},
+\quad I_m=\mathbb C[t]/(1+t+\cdots+t^{m-1})
+\]
+
+となる（`prop:ku-multicyclic-elliptic-sector`）。相対HP、Hodge filtration、Gauss–Manin接続、特殊ファイバーの恒等標識を共に保つ。G不変な古典接空間は活性楕円曲線の一次元変形空間と同定されるので、point曲線の二次類がcompanionの二次類を決める。従って上記曲面の二つの活性式f(x,y)に中央項Σu_i^mを加えた全nの族でも、`[x,y]=hz` の規格化で `δ₂=[det Hess_(x,y)(f)]/8≠0` となる（`thm:ku-multicyclic-quadratic-discrepancy`）。n=3,d1のα=β=1では具体的に `δ₂=−65[x⁶]/4`。これは明示族の定理であり、一般全係数のHessian公式ではない。
+
+**Fermat全方向と稠密開。** `thm:ku-fermat-general-quadratic` は
+
+\[
+Y_{n,1}:z^2/2+y^3/3+\sum_{i=1}^{n}x_i^6=0,
+\qquad
+Y_{n,2}:z^2/2+\sum_{i=0}^{n}x_i^4=0
+\]
+
+で、それぞれ
+
+\[
+\delta_2(D,D)=\frac{15}{2}\sum_iD_i^2[x_i^4y],
+\qquad
+\delta_2(P,P)=18\sum_{i<j}p_{ij}^2[x_i^2x_j^2]
+\]
+
+を与える。d2ではPlücker錐上の二次関数として読む。独立な対角巡回指標により混合項はなく、全非零積分可能方向で非零である。`lem:ku-general-quadratic-algebraicity` はこの二次差を古典零切断上の代数的束の切断へ降下させる。Poisson錐の射影化はP^(n−1)またはGr(2,n+1)なので、零集合のproper像を除くと、全nでFermat点を含む稠密開上の全非零積分可能方向の非消滅が従う（`cor:ku-general-all-directions-quadratic`）。d2の非積分可能な二重ベクトルを形式方向に含めない。
+
+**標識付き同時固定環の高次項を含む決定。** 特殊ファイバーを固定し、shadowと通常Kuの両方を自明な古典変形に保つ形式ファイバーについて、次の厳密な局所環を得た。
+
+| Fermat模型 | 完備局所環 | 長さ・Hilbert級数 | 証明ラベル |
+|---|---|---|---|
+| d1、全n≥2 | C[[D₁,…,D_n]]/(D₁²,…,D_n²) | 2^n、(1+t)^n | `thm:ku-fermat-one-exact-intersection` |
+| d2、n=3 | C[[p₀₁,p₀₂,p₀₃,p₁₂,p₁₃,p₂₃]]/(p₀₁p₂₃−p₀₂p₁₃+p₀₃p₁₂, p_ij²) | 35、1+6t+14t²+14t³ | `thm:ku-fermat-two-threefold-intersection` |
+
+d1では平方を含まない非定数単項式の指標に対応するJacobian出力成分が存在せず、全高次項が平方イデアルJに入る。二次主成分はJ/mJを張るのでNakayamaから定義イデアルが厳密にJとなる。d2、n=3では対合により奇数項が消え、六変数平方零環でPlücker式qの乗法A₂→A₄が同型となるためm⁴⊂m²J。再びNakayamaで全高次項を吸収する。曲面の長さ4・8と整合するが、d2、n≥4の厳密環や一般の高次元での二次有限決定性は未証明である。これらは標識付き形式ファイバーであり、粗商の長さやPoisson比較の一般次数5・4ではない。
+
+**無標識として主張できる範囲。** 上の多重巡回一変数族ではcompanionとshadowの二次類はcと−2c、c≠0である。有限なAut(Y)は−2を固有値に持てないので、C[h]/(h³)上の古典族としては特殊ファイバーの標識を忘れても非同型となる（`prop:ku-multicyclic-unmarked-classical-discrepancy`）。通常Ku自体の無標識非同値には対応する古典Torelliを別に要する。全nのTorelliを推論せず、次項では固定したnc-cubicの次数1三様体の定理を使う。
+
 ### nc-cubicとの具体的な関係
 
 固定入力は [nc-cubic v95](https://github.com/uedakazushi/nc-cubic/tree/eae13561a7c92c367ba6aa3983e743ea1e2b8cdf)。n=3,d=1では既知のR³≃τ[1]により、全ambient Abel変形のKuでτが持ち上がる。本稿の実核証明は `nft:thm:deck-formal` の幾何的因子と整合するが、その形式hull比較を前提としない。`nft:cor:reduced-product-divisor` の偶符号族の三重積の最大小行列式idealは(λ)、古典次数1三様体の族では零。従ってλ≠0のArtin族およびλ=t^kの分岐弧は、ambient nc del Pezzo変形の通常Kuとして実現しない。idealは相対Morita不変なので、同値に対合標識の保存を要求しない。
 
 `nft:thm:triple-kernel` の完全不変量は可換三次五様体・次数1三様体・指定偶符号残余圏の合併内のもの。未知圏の所属認識は `cog:thm:recognition` の周期整合・外積型軌道コホモロジー・厚生成・Massey三次式を要する。`vbm:thm:semistable-pair` の実核は指定二成分の和に対するもので、全四成分への延長・一般ファイバー比較は未完成である。反標準軌道B_m=Hom(O,S_tot^−m[nm]O)と残余圏の対角自然変換R_j=Hom(id,(S_Ku^−1[3])^j)を混同しない。
 
-次に価値が高いのは、古典companionとshadowの実際の差、およびKuを固定した変形を担う例外blockとの貼合せを計算すること。曲面のAKO有限模型はその最初の具体的実行系であり、高次元では相対rotationと実比較核を入口とする。
+**三重積核の古典Torelliを使う新しい帰結。** d1、n=3の多重巡回族では、étale近傍上の実古典companionとshadowの相対Isomは有限unramifiedである。上の無標識二次不一致から、このIsom空間の閉像は基底曲線全体ではない。従って非空開の全複素点で両古典三様体は非同型となり、固定commitの `nft:thm:triple-kernel` が与える古典次数1三様体の復元を適用すると、元のnc三様体の通常Kuとshadowの通常Kuは無標識でもMorita非同値となる（本稿 `cor:ku-threefold-unmarked-shadow-discrepancy`）。同値に巡回群・特殊ファイバー・例外blockとの貼合せの保存を要求しない。ここでは両辺が実比較核によって古典Kuに同定された後に複素閉点上のTorelliを使い、未知圏の所属認識や任意Artin基底上のTorelliを仮定しない。
+
+次に価値が高いのは、一般曲面の全係数での二次差、両次数の一般節点での極消滅、d1の残存係数s、およびKuを固定した変形を担う例外blockとの貼合せの具体的計算である。全次元の明示的非零差と上の厳密な同時固定環は得たが、高次復元射の一般式・d2高次元の厳密環・通常Kuの全次元Torelliは残る。
 
 ## 5. Veronese持上げの有効範囲
 
@@ -872,7 +936,7 @@ smooth properな有限窓dg代数Cでは、`HH=RHom_(C^e)(C,C)` が係数perfect
 
 ## 19. 優先する未解決点
 
-0. **曲面の一般二次差と内在的周期。** 全古典点での内在的同変周期の形式的局所Torelli、同時固定交わりの二次有限決定性、全係数への多項式延長を仮定したd2の一意性・d1のH₁+sR₁分類まで得た。次はd1のHessian零方向例で実際の周期の二次変化を計算すること、d2の境界延長または直接乗法計算である。一般のδ₂の階数・特殊locus、高次復元射の具体式と全nでの大域降下は未解決。通常blockの形式・étale局所復元は解決済み。詳細な着手方法は研究方針D.0を正本とする。
+0. **一般二次差の境界正則性と有限乗法計算。** 全次元の多重巡回族・Fermat全方向の実際の二次差、Fermatのd1全n・d2三様体の厳密な同時固定環、d1三様体の無標識Ku不一致まで得た。一般曲面では両次数とも多項式延長を一つの一般節点DVRへ帰着したので、実orbit積を古典正規化から抽出し、その格子で極が消えるかを判定する。d1では節点評価c₀またはHessian零方向例の内在的周期からsを決める。一般の全係数公式・極消滅は未証明であり、有限体の二例を証明に代えない。d2、n≥4の厳密な同時固定環、一般のδ₂の階数・特殊locus、高次復元射の具体式と全nでの大域降下も残る。通常blockの形式・étale局所復元は解決済み。詳細な着手方法は研究方針D.0を正本とする。
 
 1. **全Mの被覆と大域成分。** 全可換locusを含む整な有限型開Uと、全Mのaffine有限表示対角は得た。Uの閉包と補集合、可換locusに接しない対象・成分の有無を調べ、全Mの代数性と全成分数へ進む。Uの開性と一分枝性から全Mの既約性を推論しない。
 2. **Poisson比較の開像・境界。** 有限正規化への開埋込み、最大有限基底開、次数1の全零切断上の五枚と四枚の欠落・形式分裂、次数2の全零切断上の欠落分岐点まで得た。次は中心分母・smooth proper開・Casimir Jacobianと照合して境界全体を具体化する。次数2は最高活性商の1+3模型を全係数空間へ引き戻した代数の正規性から調べ、全粗空間のファイバー長・平坦性を判定する。粗正規化のスタック引戻しの正規性と、特殊自己同型群Γ_Xによる境界安定化群も別途確認する。

@@ -1,0 +1,582 @@
+% !TeX root = ../nc-del-pezzo.tex
+\section{多重巡回族の周期と古典companionの具体的な差}
+\label{sec:ku-multicyclic-discrepancy}
+
+全次元で通常残余圏が古典companionを持つことを用い，
+中央な一次Casimirを独立に巡回化した族の復元射を計算する。
+任意の超平面切断と通常残余圏の復元が可換するとは仮定しない。
+用いるのは実際の同変半直交分解と，相対filtered periodic homologyである。
+
+\subsection{有限群作用を保つ古典companion}
+
+\begin{lemma}[全次元の有限群同変復元]
+\label{lem:ku-general-finite-equivariant-companion}
+$Y$ を滑らかな次数1または2のdel Pezzo $n$-fold，$n\ge2$ とし，
+$\mathcal Q_R$ をその構造対象付きArtin変形とする。
+有限群 $G$ が $\mathcal Q_R$ に $R$-線型に作用し，構造対象を保つとする。
+特殊ファイバーの作用が，coherent $G$-actionとして指定した同型の下で
+$Y$ の幾何学的作用から来るなら，
+定理\ref{thm:usual-ku-formal-companion}の古典companion $Y_R^{\rm cat}$ に
+この作用を延長する一意な $G$-作用があり，恒等を還元に持つ比較核を
+$G$-同変に選べる。選択はArtin商の塔に沿って両立させられる。
+\end{lemma}
+\begin{proof}
+companionの同値類の一意性と特殊ファイバーの自己同型に関する自然性から，
+各 $g\in G$ は $Y_R^{\rm cat}$ の自己同型に持ち上がる。
+$H^0(Y,T_Y)=0$ により，指定した還元を持つ持上げは一意であり，群則を満たす。
+比較核 $P$ に対し，$gP$ と $Pg$ の間の特殊ファイバーの既定の同型は
+補題\ref{lem:two-category-kernel-rigidity}によって持ち上がる。
+
+定理\ref{thm:rotation-hochschild-general}は
+$HH^{<0}=0$，$HH^0=\C$，$HH^1=0$ を与える。
+従って相対自己Homの有限自由最小模型は負次数と次数1に項を持たず，
+次数0の項は $R$ である。このため
+$\operatorname{Aut}(P)=R^\times$ であり，基底変更とも両立する。
+選んだintertwinerの群則の誤差は，還元の同変構造を固定しているため
+$1+\mathfrak m_R$ に値を取る2-cocycleである。
+有限対数と平均化から
+$H^2(G,1+\mathfrak m_R)=H^2(G,\mathfrak m_R)=0$ となり，
+coherenceを満たすよう補正できる。
+負のExtの消滅により追加の高次自己同型は生じない。
+各小拡大で指定された還元を固定して行えば塔との両立も得る。
+全ての正の奇数Hochschild群の消滅は用いていない。
+\end{proof}
+
+\subsection{中央Casimirの多重巡回化と周期の固有成分}
+
+$m=6$（次数1）または $m=4$（次数2）とする。
+$A_R$ は既存の重み $(1,2,3)$ または $(1,1,2)$ の3次元AS正則族とし，
+$\Omega_R\in(A_R)_m$ は規格化した正則中心元とする。
+$D_R=A_R/(\Omega_R)$ のtailsを，解消したpoint curve $E_R$ の
+coherent圏と同定する。可換特殊ファイバーを滑らかな楕円曲線と仮定する。
+以下では零パラメータを含む既存のAS・smooth proper開近傍へ制限する。
+$k=n-1\ge1$ とし，
+\begin{equation}\label{eq:ku-multicyclic-algebra}
+ B_{k,R}=
+ A_R[u_1,\ldots,u_k]\big/
+       \left(\Omega_R+\sum_{i=1}^k u_i^m\right),
+ \qquad \deg u_i=1,\qquad
+ G_k=\mu_m^k
+\end{equation}
+と置く。全 $u_i$ は中央であり，第 $i$ 因子は $u_i$ だけを回転する。
+$\mathcal C_{k,R}=\operatorname{Perf}(\operatorname{qgr}B_{k,R}/R)$，
+$\mathcal K_{k,R}=\langle\OO,\ldots,\OO(k-1)\rangle^\perp$ と書く。
+
+\begin{proposition}[多重巡回同変周期の楕円成分]
+\label{prop:ku-multicyclic-elliptic-sector}
+滑らかな形式係数基底上で，特殊ファイバーの標識を固定すると，
+\begin{equation}\label{eq:ku-multicyclic-odd-period}
+ HP_{\rm odd}(\mathcal K_{k,R}^{G_k}/R)
+ \simeq H^1_{\rm dR}(E_R/R)\otimes_\C I_m^{\otimes k},
+ \qquad
+ I_m=\C[t]/(1+t+\cdots+t^{m-1})
+\end{equation}
+が相対Hodge filtrationと係数方向のGauss--Manin接続を保って成り立つ。
+2周期化の変数は表示から省いている。
+右辺の第 $i$ の $t$ は，第 $i$ 因子の指標によるtensor作用を表す。
+従って，各 $\boldsymbol\zeta=(\zeta_1,\ldots,\zeta_k)$，
+$\zeta_i^m=1$，$\zeta_i\ne1$ に対する同時固有成分は
+$H^1_{\rm dR}(E_R/R)$ の一コピーであり，コピーの総数は $(m-1)^k$ である。
+\end{proposition}
+\begin{proof}
+まず $u_k$ を巡回変数とし，基底代数を
+$A_R[u_1,\ldots,u_{k-1}]$，その中心元を
+$\Omega_R+\sum_{i<k}u_i^m$ として
+補題\ref{lem:ku-central-cyclic-sod}を適用する。
+この中心元は，$k=1$ では仮定により，$k>1$ では一つの中央変数について
+monicであることから普遍的な左右非零因子である。
+残る $G_{k-1}$ の作用はこの半直交分解の全成分と関手を保つ。
+従って同変化後にも
+\[
+ \mathcal C_{k,R}^{G_k}
+ =\left\langle
+   (\mathcal C_{k-1,R}^{G_{k-1}})^{\oplus(m-1)},
+   \operatorname{Perf}(\operatorname{qgr}A_R[u_1,\ldots,u_{k-1}]/R)^{G_{k-1}}
+  \right\rangle
+\]
+を得る。$k=1$ では第一成分を $\operatorname{Perf}(E_R)$ と読む。
+最後の成分はAS正則代数の標準例外列で生成される。
+各標準対象には既定の $G_{k-1}$-線型化があり，同変化すると
+各指標の例外対象に分かれるので，その奇数周期は零である。
+同じことが通常例外blockの同変化にも成り立つ。
+mixed complexの加法性
+\cite[Section~5.1, Theorem~5.2(a)]{KellerDG2006}
+から，式\eqref{eq:ku-multicyclic-odd-period}の直和としての表示を帰納的に得る。
+全ての関手は既存の中央巡回補題の有限自由模型で作られ，相対perfect部分を保つ。
+
+指標作用も確認する。一段の巡回化を
+$C=A[u]/(u^m+\Omega')$，$D=A/(\Omega')$ と書く。
+divisor $u=0$ の押出しの $m$ 個の指標捻りを $\Phi_j$，
+$0\le j<m$ とする。$\Phi_1,\ldots,\Phi_{m-1}$ は上の半直交成分を与える。
+一方，
+\[
+ C\otimes_A D=C/(u^m)
+\]
+の $u$ 進フィルトレーションの随伴次数は
+$D(-j)\otimes\chi^j$，$0\le j<m$ である。
+左辺の関手は例外生成されるbaseを経由するため，奇数周期への写像は零である。
+内部次数shiftは各巡回半直交分解の押出し関手と可換し，
+帰納的な楕円表示では楕円側のshiftへ制限される。
+従ってこのshiftは奇数周期上恒等となる。
+実際，楕円側のshiftは線束tensorと，恒等へ還元する楕円自己同型の合成である。
+後者は相対translationであり，いずれも $H^1_{\rm dR}$ 上恒等である。
+従って奇数周期上で
+\[
+ \Phi_0+\Phi_1+\cdots+\Phi_{m-1}=0.
+\]
+指標tensorは $\Phi_j$ を巡回的に移し，$m-1$ 個の成分は独立なので，
+そのmultiplicity moduleは厳密に $I_m$ である。
+各段で同じ議論を適用し $I_m^{\otimes k}$ を得る。
+指標を逆向きに取る規約では $t$ を $t^{-1}$ に置き換えるだけである。
+
+同変関手と半直交分解の写像は負巡回複体にも作用し，
+Hodge filtrationを保つ。Getzler接続との両立とMorita不変性には
+\cite[Theorem~3.32, Corollary~4.13]{Sheridan2020}を用いる。
+幾何Gauss--Manin接続との比較は\cite[Theorem~0.1(3)]{Tu2024}であり，
+楕円曲線ではTodd補正は1である。
+形式係数には平坦な鎖模型の式を連続に適用する。
+定数係数の指標idempotentは接続と可換するから，同時固有成分の表示も
+filtered flatな表示となる。
+\end{proof}
+
+\begin{corollary}[companionの多重固定楕円曲線]
+\label{cor:ku-multicyclic-companion-period}
+式\eqref{eq:ku-multicyclic-algebra}の古典companionを $Y_R^{\rm cat}$ とする。
+その $G_k$-同変な基本切断環では，関係式を
+\[
+ F_R^{\rm cat}(x,y,z)+u_1^m+\cdots+u_k^m=0
+\]
+と規格化できる。ここで活性変数の重みは上記の二場合である。
+$E_R^{\rm cat}=\{u_1=\cdots=u_k=0\}\subset Y_R^{\rm cat}$ とすると，
+$E_R$ と $E_R^{\rm cat}$ の標識付き形式Hodge周期は一致する。
+\end{corollary}
+\begin{proof}
+補題\ref{lem:ku-general-finite-equivariant-companion}で比較核を同変化する。
+基本線束とその切断も特殊ファイバーの線型化を保って持ち上げ，
+有限群の指標別に生成元を選ぶ。
+$u_i$ の指標は独立であり，関係次数が $m$ なので，
+不変な関係の中で $u_i$ を含む項は $u_i^m$ だけである。
+その係数は単元だから，恒等に還元する $m$ 乗根で1に直せる。
+活性変数で平方完成し，次数1ではさらに三次式をdepressすれば所望の形になる。
+
+前命題を両側に適用し，任意の $\zeta_i\ne1$ の同時固有成分を取る。
+同変比較核は指標tensorと可換するため，この成分を保つ。
+特殊ファイバーでは核と巡回分解を同じ標識に合わせてある。
+従って得たfiltered flat同型は，水平自明化で恒等となり，
+両楕円曲線のHodge部分束が一致する。
+楕円曲線の局所Torelliから，標識付き形式周期の一致を得る。
+この議論では，切断 $u_i=0$ を一般のMorita同値が保存するとは仮定していない。
+\end{proof}
+
+\subsection{全次元の明示族における二次差}
+
+古典companionを与える形式射を $\rho$，既存のPoisson shadowを
+$\operatorname{sh}$ と書く。両者は零切断と一次で一致するので，
+積分可能なPoisson ray $\pi$ に沿う二次差
+$\delta_{2,Y}(\pi,\pi)\in H^1(Y,T_Y)$ は，
+そのrayを持つ二次持上げの選び方に依存しない。
+次数2の一般次元ではPoisson方向の形式基底はPl\"ucker錐なので，
+二次差はその錐上の二次関数として読む。
+
+\begin{theorem}[多重巡回族のHessian二次差]
+\label{thm:ku-multicyclic-quadratic-discrepancy}
+$k=n-1$ とし，次の滑らかなdel Pezzo $n$-foldを考える：
+\begin{align*}
+ d=1:\quad&
+ Y_{\alpha,\beta}:\
+ \frac{z^2}{2}+\frac{y^3}{3}+\alpha x^4y+\beta x^6
+                  +\sum_{i=1}^k u_i^6=0,
+ &4\alpha^3+9\beta^2\ne0,\\
+ d=2:\quad&
+ Y_{\alpha,\beta}:\
+ \frac{z^2}{2}+\frac{\alpha}{4}(x^4+y^4)+\beta x^2y^2
+                  +\sum_{i=1}^k u_i^4=0,
+ &\alpha(\alpha^2-4\beta^2)\ne0.
+\end{align*}
+$[x,y]=hz$ を与え，全 $u_i$ を中央とするPoisson方向を $\pi$ とする。
+活性部分を $f(x,y)$ と書けば，
+\begin{equation}\label{eq:ku-multicyclic-hessian}
+ \delta_{2,Y}(\pi,\pi)=\frac18[\det\operatorname{Hess}_{x,y}(f)]\ne0.
+\end{equation}
+具体的には
+\[
+ d=1:\quad
+ \left[\frac{15}{2}\beta x^4y-5\alpha^2x^6\right],
+ \qquad
+ d=2:\quad
+ \frac98(\alpha^2-4\beta^2)[x^2y^2]
+\]
+である。角括弧は $Y$ の重み付きJacobian商の関係次数成分を表す。
+特に古典companionとshadowは全 $n\ge2$ で異なる形式射である。
+\end{theorem}
+\begin{proof}
+同じ最高活性AS代数 $A_h$ と中心元 $\Omega_h$ を用い，
+式\eqref{eq:ku-multicyclic-algebra}の族を作る。
+全 $u_i$ が中央で，$G_k=\mu_m^k$ が作用する。
+滑らかさは偏微分 $mu_i^{m-1}$ と活性楕円曲線の滑らかさから従う。
+この族は既存の全次元有限中心商族であり，$h=0$ の近傍で実際のnc del Pezzo族となる。
+
+古典側のJacobian環は
+\[
+ \operatorname{Jac}\!\left(z^2/2+f+\sum u_i^m\right)
+ \simeq
+ \operatorname{Jac}(z^2/2+f)\otimes_\C
+       \bigotimes_{i=1}^k\C[u_i]/(u_i^{m-1})
+\]
+と分解する。独立な巡回指標を考えると，関係次数成分の $G_k$-不変部分は
+活性Jacobian環の同次数成分に一致し，一次元である。
+これは活性楕円曲線と次数 $d$ の線束の変形接空間であり，
+線束を忘れる射は $H^1(E,T_E)$ への同型となる。
+最後の主張は線束のAtiyah列における
+$H^0(T_E)\to H^1(\OO_E)$ が非零次数 $d$ の第一Chern類による同型であることによる。
+従って楕円周期は $G_k$-不変な古典変形の二次類を一意に決める。
+
+point curveは $A_h/(\Omega_h)$ だけに依存し，中央変数の個数には依存しない。
+前系によりcompanionの二次類はそのpoint curveの二次類である。
+また完全対称化では中央項 $\sum u_i^m$ はそのまま残る。
+従って既存の式\eqref{eq:ku-degree-one-point-jet}，
+\eqref{eq:ku-degree-one-shadow-jet}，および
+\eqref{eq:ku-degree-two-point-jet}，
+\eqref{eq:ku-degree-two-shadow-jet}を使える。
+すなわち，$h^2$ 係数を $(a,b)$ とすると，
+\[
+ \begin{array}{c|c|c}
+ &\text{companion}&\text{shadow}\\ \hline
+ d=1&
+ ((5/2)\beta,-(5/3)\alpha^2)&
+ (-5\beta,(10/3)\alpha^2)\\
+ d=2&
+ (\alpha\beta,(3\alpha^2-4\beta^2)/8)&
+ (-2\alpha\beta,-(3\alpha^2-4\beta^2)/4)
+ \end{array}
+\]
+が代表となる。いずれも特殊ファイバーの標識を保つ規格化である。
+差を取ると式\eqref{eq:ku-multicyclic-hessian}になる。
+活性Jacobian環から全Jacobian環への射は上のtensor分解により単射なので，
+曲面の場合と同じ非零類が残る。
+次数1では尺度方向 $(4\alpha,6\beta)$ との行列式が
+$5(4\alpha^3+9\beta^2)$，次数2では表示した係数が非零である。
+\end{proof}
+
+\begin{example}[次数1三様体の具体的な非零差]
+\label{ex:ku-threefold-multicyclic-discrepancy}
+\[
+ Y:\quad z^2/2+y^3/3+x^4y+x^6+u^6+v^6=0
+\]
+は滑らかである。中央 $u,v$ を持つ上の量子化では，
+\[
+ \delta_{2,Y}(\pi,\pi)
+   =-\frac{65}{4}[x^6]\ne0
+\]
+となる。ここではJacobian関係 $4x^4y+6x^6=0$ を用いた。
+同変周期の同時固有成分は25個で，それぞれ活性楕円曲線の一つの周期を与える。
+\end{example}
+
+\subsection{Fermat模型の全二次テンソル}
+
+\begin{theorem}[全次元のFermat二次差]
+\label{thm:ku-fermat-general-quadratic}
+次のFermat模型を取る：
+\[
+ Y_{n,1}:\ z^2/2+y^3/3+\sum_{i=1}^{n}x_i^6=0,
+ \qquad
+ Y_{n,2}:\ z^2/2+\sum_{i=0}^{n}x_i^4=0.
+\]
+次数1では $[x_i,y]=D_i z$，次数2では $[x_i,x_j]=p_{ij}z$ で
+Poisson方向の規格化を固定する。
+このとき
+\begin{align}
+ \delta_{2,Y_{n,1}}(D)
+   &=\frac{15}{2}\sum_{i=1}^n D_i^2[x_i^4y],
+       \label{eq:ku-fermat-general-one}\\
+ \delta_{2,Y_{n,2}}(P)
+   &=18\sum_{0\le i<j\le n}p_{ij}^2[x_i^2x_j^2].
+       \label{eq:ku-fermat-general-two}
+\end{align}
+第二式はPl\"ucker錐上の二次関数である。
+どちらも混合項は零であり，二次像の階数はそれぞれ
+$n$，$\binom{n+1}{2}$ である。
+従って任意の非零積分可能Poisson方向に沿って二次差は非零となる。
+\end{theorem}
+\begin{proof}
+次数1のJacobian標準基底は
+\[
+ H^1(Y_{n,1},T_{Y_{n,1}})
+  =\bigl(\C[x_1,\ldots,x_n,y]/(x_1^5,\ldots,x_n^5,y^2)\bigr)_6
+\]
+である。有限対角群 $\mu_6^n$ を $x_i\mapsto\zeta_i x_i$，
+$y,z$ を固定する作用として用いる。
+係数の変換は $F\mapsto F(\zeta_1^{-1}x_1,\ldots,\zeta_n^{-1}x_n,y,z)$，
+交換子の変換は $D_i\mapsto\zeta_iD_i$ である。
+したがって $D_iD_j$ に対応するJacobian単項式 $x^a y^e$ は
+$-a_\ell\equiv\delta_{\ell i}+\delta_{\ell j}\pmod6$ を満たす必要がある。
+$0\le a_\ell\le4$ なので，$i\ne j$ の場合は存在しない。
+$i=j$ では $x_i^4y$ だけが可能である。
+座標置換により全ての係数は等しく，
+前定理を活性変数 $(x_i,y,z)$，$\alpha=0,\beta=1$ に適用すると係数は $15/2$ となる。
+
+次数2では
+\[
+ H^1(Y_{n,2},T_{Y_{n,2}})
+  =\bigl(\C[x_0,\ldots,x_n]/(x_0^3,\ldots,x_n^3)\bigr)_4.
+\]
+$\mu_4^{n+1}$ の対角作用に対し $p_{ij}$ の指標は $\zeta_i\zeta_j$，
+Jacobian単項式の指標は $\prod\zeta_\ell^{-a_\ell}$ である。
+異なる二つの $p_{ij}$ の積には，少なくとも一つの添字が一度だけ現れる。
+その添字に対し $a_\ell=3$ が必要となり，Jacobian商では零である。
+平方 $p_{ij}^2$ には $x_i^2x_j^2$ だけが対応する。
+Pl\"ucker関係の指標にも対応するJacobian単項式がないので，
+二次関数をPl\"ucker商で読むことによる追加の混合項はない。
+前定理に $\alpha=4,\beta=0$ を代入して係数18を得る。
+表示したJacobian単項式は標準基底の異なる元なので，階数と非消滅が従う。
+\end{proof}
+
+\subsection{一般の古典点の全積分可能方向での非消滅}
+
+\begin{lemma}[Poisson錐上の二次差の代数性]
+\label{lem:ku-general-quadratic-algebraicity}
+古典DMスタック $\mathcal D_{n,d}$ 上の相対Poisson錐を
+$\mathcal C\to\mathcal D_{n,d}$ とし，その次数付き座標代数を
+$\mathcal A=\bigoplus_{j\ge0}\mathcal A_j$ と書く。
+古典接束を $\mathcal T$ とすると，二次差は代数的な切断
+\[
+ \delta_2\in
+ \Gamma(\mathcal D_{n,d},\mathcal T\otimes\mathcal A_2)
+\]
+として定義される。次数2では $\mathcal A_2$ は
+Poisson空間の対称二次式をPl\"ucker二次関係で割った束であり，
+関係を忘れた自由な対称二次式の束とは区別する。
+\end{lemma}
+\begin{proof}
+次数1では $\mathcal C$ は局所的に階数 $n$ のベクトル束であり，
+次数2では $\operatorname{Gr}(2,n+1)$ のPl\"ucker錐の相対族である。
+従って $\mathcal A_j$ は有限階数の局所自由層となる。
+定理\ref{thm:usual-ku-etale-companion}を，零切断上で恒等核を選んで適用する。
+古典側と非可換側の\'{e}tale chartをさらに局所化し，
+零切断の第三無限小近傍上でcompanionとshadowの標的chartを同じものに取る。
+
+零切断のイデアルを $\mathcal I$ とすると，両射は一次まで一致する。
+したがってその差は
+\[
+ \Omega^1_{\mathcal D_{n,d}}
+     \longrightarrow\mathcal I^2/\mathcal I^3
+     \simeq\mathcal A_2
+\]
+という代数的derivationを与える。
+最後の同型は
+命題\ref{prop:poisson-shadow-formal-comparison}，または
+定理\ref{thm:poisson-shadow-etale}による法錐の同定から従う。
+これは所望の局所切断である。
+
+chartの重なりの各複素閉点で，特殊ファイバーの標識を同じものにすると，
+二つのcompanionは定理\ref{thm:usual-ku-formal-companion}により同じ形式変形である。
+その恒等を還元に持つ古典同型は $H^0(T_Y)=0$ により一意なので，
+二次切断は各点で一致する。
+古典chartは被約で，$\mathcal T\otimes\mathcal A_2$ は局所自由であるから，
+全閉点での一致が切断の一致を与える。
+自己同型に関する自然性も含めて降下できる。
+大域的な古典companion族や比較核の貼合せ，および大域Torelliは用いていない。
+\end{proof}
+
+\begin{corollary}[一般点の全非零積分可能方向での二次非消滅]
+\label{cor:ku-general-all-directions-quadratic}
+各 $n\ge2$，$d=1,2$ について，Fermat点を含む稠密Zariski開部分スタック
+$\mathcal D_{n,d}^{\circ}\subset\mathcal D_{n,d}$ が存在し，
+任意の $Y\in\mathcal D_{n,d}^{\circ}(\C)$ と
+任意の非零な積分可能Poisson方向 $\pi$ に対して
+\[
+ \delta_{2,Y}(\pi,\pi)\ne0
+\]
+となる。次数2での「積分可能」はPl\"ucker関係を満たすことを意味する。
+\end{corollary}
+\begin{proof}
+非零方向の射影化を $p:\operatorname{Proj}\mathcal A\to\mathcal D_{n,d}$ とする。
+これは相対Poisson錐の射影化なので固有であり，
+\'{e}tale局所的に次数1では $\PP^{n-1}$，次数2では
+$\operatorname{Gr}(2,n+1)$ の族である。
+前補題の切断を評価して得る
+\[
+ \OO_{\operatorname{Proj}\mathcal A}(-2)\longrightarrow p^*\mathcal T
+\]
+の零集合 $Z$ は閉であり，$p(Z)$ も閉である。
+定理\ref{thm:ku-fermat-general-quadratic}により，Fermat点は $p(Z)$ に属さない。
+従ってその補集合が所望の非空開となる。
+滑らかな重み付き正規形の係数空間はaffine空間の非空開であり，
+その商が全ての古典対象を与えるため $\mathcal D_{n,d}$ は既約である。
+したがってこの開部分は稠密である。
+\end{proof}
+
+\subsection{同時固定ファイバーの正確なArtin局所環}
+
+以下は特殊ファイバーを固定した変形関手についてのscheme-theoreticな交わりである。
+古典自己同型群による粗商は取らない。
+shadowと通常Kuを同時に固定する形式ファイバーを
+\[
+ \mathfrak F_Y
+  =\{\mathcal Q_R:\operatorname{sh}(\mathcal Q_R)=Y_R,\
+                  \rho(\mathcal Q_R)=Y_R\}
+\]
+と書く。右辺では両方とも自明な古典変形を意味する。
+定理\ref{thm:usual-ku-formal-companion}により，第二条件は
+恒等を還元に持つ通常Kuの自明化の存在と同値である。
+
+\begin{theorem}[次数1のFermat模型の全次元同時固定環]
+\label{thm:ku-fermat-one-exact-intersection}
+全 $n\ge2$ で，非標準的な同変形式座標の下で
+\begin{equation}\label{eq:ku-fermat-one-exact-intersection}
+ \mathfrak F_{Y_{n,1}}
+   \simeq\operatorname{Spf}
+    \C[[D_1,\ldots,D_n]]/(D_1^2,\ldots,D_n^2)
+\end{equation}
+となる。その長さは $2^n$，Hilbert級数は $(1+t)^n$ である。
+特に次数1のFermat三様体での長さは8である。
+\end{theorem}
+\begin{proof}
+命題\ref{prop:poisson-shadow-formal-comparison}により，
+shadowを $Y_{n,1}$ に固定した形式ファイバーはPoisson方向の形式円板である。
+この同定は特殊ファイバーの自己同型について自然なので，
+前定理の $\mu_6^n$ は $D_i\mapsto\zeta_iD_i$ と線型に作用する。
+古典変形の形式円板でも，有限群で平均した余接基底の持上げによって
+同変な形式座標を取る。各座標成分の指標は前定理のJacobian基底の指標に合わせる。
+companionの自然性から，shadow固定ファイバー上の復元射は
+この二つの作用について同変である。
+
+$R=\C[[D_1,\ldots,D_n]]$，$J=(D_1^2,\ldots,D_n^2)$ とする。
+$R/J$ は平方を含まない単項式を基底に持つ。
+その非定数単項式は，ある添字 $i$ に指標 $\zeta_i$ を持つ。
+一方，Jacobian標準基底では $x_i$ の指数は高々4なので，
+この指標には指数5が必要となり，対応する出力成分が存在しない。
+従って復元射の全座標成分は $J$ に入る。
+これは二次項だけでなく，全ての形式次数についての主張である。
+
+式\eqref{eq:ku-fermat-general-one}で $[x_i^4y]$ に対応する $n$ 成分を取ると，
+それぞれ $(15/2)D_i^2$ を二次項に持つ。
+従ってその $J/\mathfrak m_RJ$ での像は基底であり，Nakayamaの補題により
+この $n$ 成分が $J$ を生成する。残る成分も $J$ に入るため，
+同時固定ファイバーの定義イデアルは厳密に $J$ である。
+表示した環の基底は $\prod_{i\in S}D_i$，$S\subset\{1,\ldots,n\}$ なので，
+長さとHilbert級数が従う。
+\end{proof}
+
+\begin{theorem}[次数2のFermat三様体の長さ35]
+\label{thm:ku-fermat-two-threefold-intersection}
+$Y_{3,2}$ に対し，
+\begin{equation}\label{eq:ku-fermat-two-threefold-intersection}
+ \mathfrak F_{Y_{3,2}}
+ \simeq\operatorname{Spf}
+ \frac{\C[[p_{01},p_{02},p_{03},p_{12},p_{13},p_{23}]]}
+ {(p_{01}p_{23}-p_{02}p_{13}+p_{03}p_{12},\ p_{ij}^2\ (i<j))}.
+\end{equation}
+この環の長さは35，Hilbert級数は $1+6t+14t^2+14t^3$ である。
+\end{theorem}
+\begin{proof}
+shadow固定ファイバーは
+\[
+ R=\C[[p_{01},p_{02},p_{03},p_{12},p_{13},p_{23}]]/(q),
+ \qquad q=p_{01}p_{23}-p_{02}p_{13}+p_{03}p_{12}
+\]
+である。$J=(p_{ij}^2)\subset R$ と置く。
+被覆対合 $z\mapsto-z$ は古典変形上恒等，Poisson方向上 $P\mapsto-P$ である。
+companionの自然性により，その復元座標は $P$ の偶数次数のみを持つ。
+式\eqref{eq:ku-fermat-general-two}から，二次部分は独立な六つの平方を与える。
+
+$\mathfrak m_R^4\subset J$ を直接示す。
+六変数の平方零環
+$A=\C[a,b,c,d,e,f]/(a^2,b^2,c^2,d^2,e^2,f^2)$ を取り，
+変数の置換と一つの符号変更によりPl\"ucker式を $q=ab+cd+ef$ と書く。
+乗法 $q:A_2\to A_4$ を考える。
+異なる二組から一変数ずつ取った12個の単項式は，残る一組の積を掛けられて
+互いに異なる12個の単項式へ移るので，この部分は同型である。
+残る三次元部分では，基底 $(ab,cd,ef)$ と $(abcd,abef,cdef)$ に関する行列は
+\[
+ \begin{pmatrix}1&1&0\\1&0&1\\0&1&1\end{pmatrix}
+\]
+で，行列式は $-2$ である。従って乗法全体は同型となり，$(R/J)_4=0$ を得る。
+$R$ は次数1で生成されるため，全ての次数4以上も零である。
+斉次性から，より正確には $\mathfrak m_R^4\subset\mathfrak m_R^2J$ である。
+
+従って復元座標の四次以上の項は全て $J$ に入る。
+六つの主成分は $18p_{ij}^2$ を二次項に持ち，残差は $\mathfrak m_RJ$ に入る。
+Nakayamaの補題により主成分が $J$ を生成し，残る成分も $J$ に入る。
+これで環の表示を得る。
+
+平方零環 $A$ の次数別次元は $\binom6j$ である。
+$q:A_0\to A_2$ は階数1，$q:A_1\to A_3$ は階数6である。
+後者は各変数に対してその変数を含む二つの相異なる三次単項式を与え，
+異なる変数から来る支持が交わらないことから分かる。
+次数4以上は既に零なので，商のHilbert級数は
+$1+6t+(15-1)t^2+(20-6)t^3$ であり，長さは35である。
+\end{proof}
+
+\begin{remark}[長さの意味と高次元の次数2]
+これらは標識付き形式変形の同時固定ファイバーの長さであり，
+粗モジュライのファイバー長やPoisson比較の一般次数5・4ではない。
+次数1では指標の議論が全ての $n$ と全ての形式次数を制御する。
+次数2ではここで正確な局所環を決めた新しい場合は $n=3$ であり，
+$n\ge4$ へ同じ二次決定性を主張しない。
+\end{remark}
+
+\subsection{無標識の不一致を結論できる範囲}
+
+\begin{proposition}[多重巡回族の古典族としての無標識不一致]
+\label{prop:ku-multicyclic-unmarked-classical-discrepancy}
+定理\ref{thm:ku-multicyclic-quadratic-discrepancy}の明示的な一変数族では，
+古典companionとshadowは $\C[h]/(h^3)$ 上で，特殊ファイバーの標識を
+保存する条件を外しても同型ではない。
+\end{proposition}
+\begin{proof}
+両古典族の一次変形は零である。
+前定理の表でcompanionの二次類を $c$ と置くと，shadowの二次類は $-2c$ である。
+差 $3c$ は非零なので $c\ne0$ である。
+もし無標識の同型があれば，その還元 $g\in\operatorname{Aut}(Y)$ により，
+$c$ と $-2c$ は同じ軌道に入る。
+$\operatorname{Aut}(Y)$ は有限なので，$g$ の有限次数を $N$ とすると
+$c=(-2)^Nc$ または $c=(-1/2)^Nc$ となるが，これは $c\ne0$ に反する。
+\end{proof}
+
+\begin{corollary}[次数1三様体の一般複素ファイバーでの通常Kuの不一致]
+\label{cor:ku-threefold-unmarked-shadow-discrepancy}
+$d=1,n=3$ とする。固定入力
+\cite[\texttt{nft:thm:triple-kernel}]{NCCubicRealization2026}
+の古典次数1三様体の復元結果の下で，
+定理\ref{thm:ku-multicyclic-quadratic-discrepancy}の量子化族には，
+$h=0$ の\'{e}tale近傍上の非空開部分があり，その全複素点で
+\[
+ \operatorname{Ku}(\operatorname{qgr}B_{2,h})
+   \not\simeq
+ \operatorname{Ku}(\operatorname{sh}(\operatorname{qgr}B_{2,h}))
+\]
+となる。同値には特殊ファイバー，巡回作用，または例外blockとの貼合せを
+保存する条件を課していない。
+\end{corollary}
+\begin{proof}
+定理\ref{thm:usual-ku-etale-companion}を一変数族へ引き戻し，
+滑らかな曲線 $T$ 上の実際の古典companion $Y_T^{\rm cat}$ と比較核を取る。
+古典shadowも同じ $T$ 上の滑らかな族である。
+古典del Pezzoモジュライの有限対角
+\cite[定理9.2]{PoissonDP}により，両古典族の相対Isom空間は $T$ 上有限であり，
+$H^0(T_Y)=0$ によりunramifiedである。
+
+このIsom空間は $T$ の指定点 $t$ を含む成分を支配しない。
+実際，$\widehat{\OO}_{T,t}=\C[[h]]$ 上へ引き戻した有限unramified代数は，
+剰余体上で分解した後，各局所因子が $\C[[h]]/I$ の形となる。
+これは各因子の剰余体が $\C$ なのでNakayamaで1が生成元となることによる。
+支配的な因子があれば $I=0$ であり，$\C[h]/(h^3)$ 上の同型を与える。
+これは前命題に反する。従ってIsom空間の有限閉像を除けば，
+両古典ファイバーは同型でない。
+
+引用したnc-cubicの定理は，滑らかな古典次数1三様体の通常Kuについて，
+Serre自然変換の三重積核から重み付き方程式を同型を除いて復元する。
+したがって上の非空開部分の複素点では，両古典KuもMorita同値でない。
+左辺とcompanionのKuの実比較核を合成すれば主張を得る。
+この適用は複素閉点上の古典圏同士であり，未知の圏の所属認識や，
+同定理の任意Artin基底版を仮定していない。
+\end{proof}
+
+\begin{remark}[一般次元で残る区別]
+全 $n$ で証明したのは，標識付き形式companionとshadowの不一致と，
+上の明示族の古典族としての無標識不一致である。
+無標識の通常Ku自体の不一致へ進むには，対応する古典対象に対する
+カテゴリー的Torelliを別に必要とする。
+次数1三様体では上記の固定入力を適用したが，全次元でのTorelliをここでは主張しない。
+\end{remark}

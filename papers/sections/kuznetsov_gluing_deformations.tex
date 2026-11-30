@@ -1,0 +1,335 @@
+% !TeX root = ../nc-del-pezzo.tex
+% 2026-11-30 / v0.35
+
+\section{点貼合せ圏の全通常Artin変形}
+\label{sec:ku-gluing-deformations}
+
+$X$ を滑らかな次数1 del Pezzo曲面，$p\in X$ を任意の点とし，
+\[
+ \mathcal K=\OO_X^\perp,\qquad
+ N_p=S_{\mathcal K}^{-1}(I_p)[2],\qquad
+ \mathscr C_p=\langle\mathcal K,e\rangle
+\]
+を命題\ref{prop:ku-gluing-global-dg-family}の三角貼合せとする。
+本節では $p$ が最大Abel実現開に属することを仮定しない。
+通常の局所Artin基底上では，$\mathscr C_p$ の全smooth proper Morita変形を
+点付き古典曲面 $(X,p)$ の変形によって復元できる。
+これに先立ち，貼合せのHochschild完全三角形を既存の対角解消から計算する。
+半直交分解のHochschild完全列と貼合せ関手の自己Extによる記述自体は
+\cite[Theorem~7.7, Remark~7.8]{KuznetsovHH2009}の既知の一般原理である。
+以下の対角計算は，今回のdg三角模型に対する直接の証明を与える。
+
+\subsection{全点におけるHochschild完全列}
+
+\begin{proposition}[点貼合せのHochschild複体]
+\label{prop:ku-point-gluing-hochschild}
+$\mathbf{HH}(\mathcal D)$ をdg圏 $\mathcal D$ のHochschild cochain複体とする。
+自然な完全三角形
+\begin{equation}\label{eq:ku-point-gluing-hh-triangle}
+ \mathbf{HH}(\mathscr C_p)
+ \longrightarrow\mathbf{HH}(\mathcal K)\oplus\C
+ \longrightarrow\operatorname{RHom}_{\mathcal K}(N_p,N_p)
+ \longrightarrow\mathbf{HH}(\mathscr C_p)[1]
+\end{equation}
+がある。中央の射は二つの成分の $N_p$ への作用の差であり，次数零では
+$(a,b)\mapsto(a-b)\operatorname{id}_{N_p}$ である。
+従って，任意の $p\in X$ で
+\begin{equation}\label{eq:ku-point-gluing-hh-groups}
+ \HH^i(\mathscr C_p)=
+ \begin{cases}
+  \C,&i=0,\\
+  \C^{10},&i=2,\\
+  0,&i\ne0,2
+ \end{cases}
+\end{equation}
+となり，次数二には自然な完全列
+\begin{equation}\label{eq:ku-point-gluing-hh-two}
+ 0\longrightarrow T_pX
+ \longrightarrow\HH^2(\mathscr C_p)
+ \longrightarrow H^1(X,T_X)\longrightarrow0
+\end{equation}
+がある。最後の射は例外対象の右直交へのHochschild制限である。
+\end{proposition}
+
+\begin{proof}
+命題\ref{prop:ku-gluing-global-dg-family}の記号を点 $p$ に制限し，
+$B=\operatorname{RHom}_{\mathcal K}(G,G)$，
+$M=\operatorname{RHom}_{\mathcal K}(G,N_p)$，
+$A=\left(\begin{smallmatrix}B&0\\M&\C\end{smallmatrix}\right)$ とする。
+式\eqref{eq:ku-gluing-diagonal-triangle}に
+$\operatorname{RHom}_{A^{\mathrm e}}(-,A)$ を施す。
+冪等元による誘導と制限の随伴から
+\[
+ \begin{aligned}
+ \operatorname{RHom}_{A^{\mathrm e}}
+       (Au\otimes_B^{\mathbf L}uA,A)
+   &\simeq\operatorname{RHom}_{B^{\mathrm e}}(B,B),\\
+ \operatorname{RHom}_{A^{\mathrm e}}
+       (Av\otimes_\C vA,A)&\simeq\C,\\
+ \operatorname{RHom}_{A^{\mathrm e}}
+       (Av\otimes_\C M\otimes_B^{\mathbf L}uA,A)
+   &\simeq\operatorname{RHom}_B(M,M)
+    \simeq\operatorname{RHom}_{\mathcal K}(N_p,N_p)
+ \end{aligned}
+\]
+を得る。対角三角形の第一射は二つの $M$ 成分へ逆符号で入るので，
+双対後の射は二つの自然な作用の差である。
+これで式\eqref{eq:ku-point-gluing-hh-triangle}と次数零の射の表示を得る。
+この構成の第一成分は $u$-cornerへの制限なので，
+誘導されるHochschild写像も残余圏への制限である。
+
+定理\ref{thm:surface-ku-hochschild}により
+\[
+ \HH^0(\mathcal K)=\C,\qquad
+ \HH^2(\mathcal K)=H^1(X,T_X)\simeq\C^8,
+ \qquad\HH^i(\mathcal K)=0\quad(i\ne0,2).
+\]
+また命題\ref{prop:ku-intrinsic-point-gluing}により
+\[
+ \operatorname{End}(N_p)=\C,\qquad
+ \operatorname{Ext}^1(N_p,N_p)=T_pX,\qquad
+ \operatorname{Ext}^i(N_p,N_p)=0\quad(i\ne0,1).
+\]
+次数零の $\C^2\to\C$ が全射であることから
+$\HH^0(\mathscr C_p)=\C$，$\HH^1(\mathscr C_p)=0$ が従う。
+完全列の残りは式\eqref{eq:ku-point-gluing-hh-two}を与え，
+他の全次数の消滅も従う。
+\end{proof}
+
+\begin{corollary}[相対Hochschild束]
+\label{cor:ku-point-gluing-relative-hh}
+$X$ 上の族 $\mathscr C_X$ の相対Hochschild複体は，
+次数零の $\OO_X$ と次数二の階数10のベクトル束だけにcohomologyを持つ。
+後者を $\mathcal H_X$ と書くと，自然な完全列
+\begin{equation}\label{eq:ku-point-gluing-relative-hh-two}
+ 0\longrightarrow T_X\longrightarrow\mathcal H_X
+ \longrightarrow H^1(X,T_X)\otimes_\C\OO_X\longrightarrow0
+\end{equation}
+があり，そのファイバーは式\eqref{eq:ku-point-gluing-hh-two}である。
+\end{corollary}
+\begin{proof}
+前命題の対角計算は $X$ 上および任意の基底変更後に成立する。
+smooth proper性により各複体は係数上perfectである。
+定理\ref{thm:ku-relative-point-open}の自己Homと相対Kodaira--Spencer写像の計算は，
+\[
+ \mathcal H^0\operatorname{RHom}_{\mathcal K_X}(\mathscr N,\mathscr N)
+   =\OO_X,\qquad
+ \mathcal H^1\operatorname{RHom}_{\mathcal K_X}(\mathscr N,\mathscr N)
+   =T_X
+\]
+を与える。基底線束による正規化はこの自己Homを変えない。
+完全三角形のcohomology完全列から主張を得る。
+\end{proof}
+
+\subsection{例外対象と比較核の持上げ}
+
+以下で $R\in\operatorname{Art}_{\C}$ とし，$\mathfrak m_R$ をその極大idealとする。
+特殊ファイバーの標識を保つことは，その上で指定されたMorita同値と両立することを意味する。
+
+\begin{lemma}[例外対象の一意な持上げ]
+\label{lem:ku-point-gluing-exceptional-lift}
+$\mathscr D_R$ を $\mathscr C_p$ のsmooth proper Morita変形とする。
+対象 $e$ は相対例外対象 $e_R\in\mathscr D_R$ へ持ち上がり，
+特殊ファイバーの対象の標識を保つ同型類として一意である。
+このとき $\mathcal K_R=e_R^\perp$ は $\mathcal K$ のsmooth proper変形であり，
+包含を $j_R$ として
+\begin{equation}\label{eq:ku-point-gluing-deformed-sod}
+ \mathscr D_R=\langle\mathcal K_R,\Perf(R)e_R\rangle,
+ \qquad N_R=j_R^!e_R\in\mathcal K_R
+\end{equation}
+を持つ。$N_R$ の特殊ファイバーは $N_p$ である。
+\end{lemma}
+
+\begin{proof}
+局所Artin環を小拡大の列で構成する。
+核 $J$ を持つ小拡大で，既存のperfect対象を持ち上げる障害と
+持上げの同型類の差は，それぞれ
+\[
+ \operatorname{Ext}^2(e,e)\otimes_\C J,
+ \qquad\operatorname{Ext}^1(e,e)\otimes_\C J
+\]
+に属する。これは対象モジュライの接複体による障害理論
+\cite[Corollaries~3.15, 3.17]{ToenVaquie2007}であり，
+補題\ref{lem:surface-ku-artin-tilting}と同じ適用である。
+両群は零なので持上げが存在し，同型類は一意となる。
+$\operatorname{RHom}(e_R,e_R)$ は $R$ 上perfectであり，
+単位 $R\to\operatorname{RHom}(e_R,e_R)$ は特殊ファイバーで同型である。
+derived Nakayamaにより元の単位も同型だから，$e_R$ は相対例外対象である。
+
+proper性により $\Perf(R)e_R$ への左右の随伴が存在し，
+その射影と右直交は基底変更に両立する。
+許容成分のsmooth proper性と半直交分解から
+式\eqref{eq:ku-point-gluing-deformed-sod}を得る。
+右随伴によって
+\[
+ \operatorname{RHom}_{\mathscr D_R}(K,e_R)
+   =\operatorname{RHom}_{\mathcal K_R}(K,N_R)
+ \qquad(K\in\mathcal K_R)
+\]
+である。従ってこの分解の貼合せ対象は実際に $N_R$ であり，
+基底変更すると元の $N_p$ を得る。
+なお $e_R$ の自己同型は $R^\times$，
+特殊ファイバーでも恒等と要求した自己同型は $1+\mathfrak m_R$ である。
+\end{proof}
+
+\begin{lemma}[残余圏の恒等比較核の一意性]
+\label{lem:ku-point-gluing-kernel-rigidity}
+$\mathcal K_R$ を $\mathcal K$ のsmooth proper変形とする。
+特殊ファイバーで指定された恒等核へ還元する
+$R$-線型Morita自己同値のperfect核は，標識を保つ同型類として標準対角核に一致する。
+従って，同じ特殊ファイバーの比較を持つ二つの残余圏Morita同値は自然同型である。
+標準対角核の自己同型は $R^\times$ であり，
+特殊ファイバー上で恒等となるものは $1+\mathfrak m_R$ である。
+\end{lemma}
+
+\begin{proof}
+核を $\Perf(\mathcal K_R^{\mathrm{op}}\otimes_R\mathcal K_R)$ の対象とみなす。
+各小拡大における標準対角核の二つの持上げの差は
+\[
+ \operatorname{Ext}^1_{\mathcal K^{\mathrm e}}
+        (\Delta_{\mathcal K},\Delta_{\mathcal K})\otimes_\C J
+   =\HH^1(\mathcal K)\otimes_\C J=0
+\]
+である。二つの持上げは既に存在しているので，存在障害の消滅は必要ない。
+小拡大ごとに指定された還元同型を持ち上げれば，核の同型類の一意性を得る。
+二つの比較同値に逆を合成すれば，自己同値の場合へ帰着する。
+
+自己同型についても確認する。
+対角の自己Homは $R$ 上perfectであり，単位からのconeの特殊ファイバーは
+$\HH^2(\mathcal K)[-2]$ だけをcohomologyに持つ。
+従ってそのconeは次数二の有限自由加群であり，
+次数零の自己Homは単位によって $R$ となる。
+可逆な自己準同型を取ると $R^\times$，標識を保つ部分を取ると
+$1+\mathfrak m_R$ となる。
+\end{proof}
+
+\subsection{点付き古典曲面による全変形の復元}
+
+$\Def_{(X,p)}(R)$ を，特殊ファイバーを $(X,p)$ と同定した
+滑らかなproper曲面 $X_R$ とsection $p_R$ の同型類とする。
+$\Def^{\mathrm{Mor}}_{(\mathscr C_p,e)}(R)$ は，特殊ファイバーのMorita枠を持つ
+smooth proper圏 $\mathscr D_R$ と，還元を $e$ と同定したperfect対象 $e_R$ の
+Morita同値類とする。射には対象の像と相手の対象との同型も指定する。
+$\Def^{\mathrm{Mor}}_{\mathscr C_p}(R)$ は対象 $e_R$ を指定しない同値類関手である。
+いずれも通常のArtin基底上の集合値関手である。
+
+\begin{theorem}[全点での通常Morita変形の古典的復元]
+\label{thm:ku-point-gluing-all-artin}
+点付き古典族から相対点対象を取り，例外対象を貼り合わせる構成は自然な同型
+\begin{equation}\label{eq:ku-point-gluing-all-artin}
+ \Def_{(X,p)}
+ \xrightarrow{\sim}\Def^{\mathrm{Mor}}_{(\mathscr C_p,e)}
+ \xrightarrow{\sim}\Def^{\mathrm{Mor}}_{\mathscr C_p}
+\end{equation}
+を与える。第二射は例外対象を忘れる射である。
+これらの同型類関手は形式的に滑らかで，非標準的に
+$\C[[t_1,\ldots,t_{10}]]$ により表される。
+点付き曲面を曲面へ送る射は形式的に滑らかな相対次元二の射であり，
+残余圏を取る射に対応する。
+\end{theorem}
+
+\begin{proof}
+\emph{点付き曲面からの構成。}
+$(X_R,p_R)$ に対し $L_R=\omega_{X_R/R}^{-1}$，
+$\mathcal K(X_R)=\OO_{X_R}^\perp$ とし，包含の左随伴を $j_R^*$ と書く。
+相対点対象
+\begin{equation}\label{eq:ku-point-gluing-artin-point-object}
+ N_{p_R}=j_R^*(I_{p_R}\otimes L_R)
+\end{equation}
+は $N_p$ のperfect変形である。
+これを用いた三角貼合せは命題\ref{prop:ku-gluing-global-dg-family}と同じ対角解消により
+smooth properであり，特殊ファイバーの圏と例外対象を保つ。
+構成は同型とArtin基底変更に自然なので，第一射が定まる。
+
+\emph{任意の圏変形からの復元。}
+補題\ref{lem:ku-point-gluing-exceptional-lift}で $e_R$ を持ち上げ，
+$\mathcal K_R=e_R^\perp$ と $N_R=j_R^!e_R$ を取る。
+定理\ref{thm:surface-ku-formal}は全通常Artin Morita変形に適用できるので，
+特殊ファイバー付き古典曲面 $X_R$ と，指定された特殊ファイバーの比較を持つ同値
+\[
+                 \Phi_R:\mathcal K_R\xrightarrow{\sim}\mathcal K(X_R)
+\]
+が存在する。$X_R$ の同型類は一意である。
+この同値で移した $\Phi_R(N_R)$ に
+定理\ref{thm:ku-relative-point-open}を適用する。
+局所Artin基底の唯一の幾何点が点開部分に入るので，基底全体がその開部分を経由する。
+従って一意なsection $p_R$ と線束 $H_R$ があり，
+\[
+ \Phi_R(N_R)\simeq N^{\mathrm{can}}_{p_R}\otimes_R H_R
+       \simeq N_{p_R}\otimes_R J_R,
+ \qquad J_R=H_R\otimes_R(p_R^*L_R)^{-1}
+\]
+と書ける。ここで相対点対象の正規化は
+$N^{\mathrm{can}}_{p_R}=N_{p_R}\otimes_R(p_R^*L_R)^{-1}$ である。
+局所Artin環上の線束 $J_R$ は自由で，特殊ファイバーの同型が定める
+自明化を延長できる。これにより，標識を保つ同型
+$\Phi_R(N_R)\simeq N_{p_R}$ を得る。
+
+貼合せデータが元の圏変形を復元することも確認する。
+$\mathcal K_R$ の生成元 $G_R$ を取ると，$G_R\oplus e_R$ は
+式\eqref{eq:ku-point-gluing-deformed-sod}によって $\mathscr D_R$ を生成する。
+そのHomのdg模型は，右直交性と $N_R=j_R^!e_R$ により
+\[
+ \begin{pmatrix}
+  \operatorname{RHom}_{\mathcal K_R}(G_R,G_R)&0\\
+  \operatorname{RHom}_{\mathcal K_R}(G_R,N_R)&R
+ \end{pmatrix}
+\]
+である。従って $\Phi_R$ と点対象の同型は，実際のperfect核による
+三角貼合せのMorita同値を与え，$e_R$ の指定された標識も保つ。
+これで全射性を得る。
+
+\emph{選択からの独立性と単射性。}
+同じ $X_R$ に対する $\Phi_R$ の変更は，特殊ファイバーで恒等となる
+残余圏の自己同値である。補題\ref{lem:ku-point-gluing-kernel-rigidity}により
+これは恒等と自然同型なので，点対象の同型類とsection $p_R$ を変えない。
+線束の自明化の変更は $1+\mathfrak m_R$ の単元倍であり，
+貼合せ対象の同型を変えるだけである。
+
+二つの点付き曲面の貼合せが枠を保つMorita同値で結ばれるとする。
+例外対象の持上げの一意性から，同値は例外対象を保つものにできる。
+右直交への制限と定理\ref{thm:surface-ku-formal}により，
+二つの曲面には特殊ファイバーで恒等となる同型 $f_R$ が存在する。
+$H^0(X,T_X)=0$ なので，小拡大に関する帰納によってこの曲面同型は一意である。
+与えられた残余圏同値と $f_R$ が誘導する同値は，
+補題\ref{lem:ku-point-gluing-kernel-rigidity}により自然同型である。
+従って $f_R$ の下で二つの点対象が同型となり，
+相対点開埋込みの単射性から $f_R(p_R)=p'_R$ を得る。
+これが単射性であり，同じ一意性によって逆の構成もArtin基底変更に自然である。
+
+例外対象を忘れる第二射は，補題\ref{lem:ku-point-gluing-exceptional-lift}の
+存在と同型類の一意性から全単射である。
+対象の特殊ファイバーの標識の変更も $R^\times\to\C^\times$ の全射性によって吸収できる。
+
+最後に，$H^0(X,T_X)=H^2(X,T_X)=0$ と $h^1(X,T_X)=8$ より，
+$\Def_X$ は滑らかな八次元形式スキームで表される。
+その形式普遍曲面の $p$ における完成は，曲面が相対的に滑らかなので，
+基底の上に二つの形式変数を加えたものとなる。
+これは曲面の変形とsectionを同時に表すため，$\Def_{(X,p)}$ を表し，
+主張した十次元の形式的滑らかさと相対次元二を得る。
+\end{proof}
+
+\begin{remark}[接写像と主張の範囲]
+\label{rem:ku-point-gluing-deformations-scope}
+点付き曲面の接空間の完全列
+\[
+ 0\longrightarrow T_pX\longrightarrow T\Def_{(X,p)}
+   \longrightarrow H^1(X,T_X)\longrightarrow0
+\]
+は，実際の貼合せ族のKodaira--Spencer写像によって
+式\eqref{eq:ku-point-gluing-hh-two}へ写る。
+左の写像は点対象のKodaira--Spencer同型であり，
+貼合せ加群だけの一次変形が対角三角形の接続写像
+$\operatorname{Ext}^1(N_p,N_p)\to\HH^2(\mathscr C_p)$ を与える。
+右の写像は定理\ref{thm:surface-ku-hochschild}の古典変形の同型である。
+従って中央のKodaira--Spencer写像も同型となる。
+全Artin分類の証明は，Hochschild次元の一致に加えて，
+例外対象・残余圏・点対象の実際の持上げと復元を用いている。
+
+式\eqref{eq:ku-point-gluing-all-artin}は通常Artin基底上の同型類関手の同型である。
+対象や比較核の同型の選択には，上で記述したスカラー自己同型が残る。
+この結果は未切断の高次群oidの同一視，形式族の代数化，
+全Moritaモジュライの代数性，または全点でのnc del Pezzo Abel heartの存在を含まない。
+最大Abel実現開の境界では，ここで得た滑らかなMorita変形理論と
+反標準軌道の豊富性・Noether性などのAbel実現条件を別に検討する必要がある。
+\end{remark}

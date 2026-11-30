@@ -1,0 +1,186 @@
+% !TeX root = ../nc-del-pezzo.tex
+% 2026-11-30 / v0.35
+
+\section{点開部分を保つ残余圏同値の認識}
+\label{sec:ku-point-equivalences}
+
+点族から得られた開部分を追加の認識条件として用いると，
+残余圏の同値を古典族の同型と基底線束から記述できる。
+ここで点開部分の保存は仮定であり，任意のMorita同値が満たすとは主張しない。
+体上の全導来圏の認識にはBondal--Orlov
+\cite[Theorem~3.1]{BondalOrlov2001}が先行する。
+以下は相対点族と基点の貼合せを使い，その認識を残余圏へ適用するための証明である。
+
+$T$ を局所Noetherな $\C$-スキームとし，
+$q_X:X\to T$，$q_Y:Y\to T$ を滑らかな次数1 del Pezzo曲面の射影的な族とする。
+相対残余圏を $\mathcal K_X,\mathcal K_Y$，その包含を $j_X,j_Y$ と書き，
+\[
+ N_{0,X}=j_X^!\OO_X,\qquad N_{0,Y}=j_Y^!\OO_Y
+\]
+と置く。定理\ref{thm:ku-relative-point-open}の開部分を
+\[
+ \nu_X:X\hookrightarrow M^{\mathrm{simp}}_{\mathcal K_X/T},
+ \qquad
+ \nu_Y:Y\hookrightarrow M^{\mathrm{simp}}_{\mathcal K_Y/T}
+\]
+と書く。
+
+$\operatorname{Eq}^{\mathrm{pt}}_T(\mathcal K_X,\mathcal K_Y)$ は，
+perfect kernelで与えられる $T$-線型Morita同値 $\Phi$ のうち，
+単純対象モジュライに誘導する同型が $\nu_X(X)$ を $\nu_Y(Y)$ へ写すものの群oidとする。
+この条件は相対開部分の同一視として課し，許される任意の基底変更後にも保つ。
+射は核の自然同型である。
+$\operatorname{Pic}(T)$ は線束とその同型の群oidを表し，
+線束の同型類の集合だけを意味しない。
+
+\begin{theorem}[点開部分保存同値の相対的な古典性]
+\label{thm:ku-point-open-equivalence-recognition}
+自然な関手
+\begin{equation}\label{eq:ku-point-open-equivalence-groupoid}
+ \operatorname{Isom}_T(X,Y)\times\operatorname{Pic}(T)
+ \longrightarrow
+ \operatorname{Eq}^{\mathrm{pt}}_T(\mathcal K_X,\mathcal K_Y),
+ \qquad
+ (f,H)\longmapsto
+ \bigl(f_*|_{\mathcal K_X}\bigr)\otimes q_Y^*H
+\end{equation}
+は群oidの同値であり，許される基底変更と両立する。
+左辺の $\operatorname{Isom}_T(X,Y)$ は離散群oidとする。
+
+さらに $\Phi(N_{0,X})\simeq N_{0,Y}$ という同型を標識し，
+それを保つ自然同型を射とすると，式\eqref{eq:ku-point-open-equivalence-groupoid}の
+左辺は $\operatorname{Isom}_T(X,Y)$ だけとなる。
+\end{theorem}
+
+\begin{proof}
+古典族の同型は相対canonical束，mutation，点idealと基点を保つ。
+従って式\eqref{eq:ku-point-open-equivalence-groupoid}は実際に定まり，
+基底線束のtensorはスカラーrigidification上で点開部分への作用を変えない。
+
+逆に，$\Phi$ が与えられたとする。
+相対対象モジュライへの作用と点開埋込みから，一意な同型
+\begin{equation}\label{eq:ku-point-equivalence-induced-map}
+                         f:X\xrightarrow{\sim}Y
+\end{equation}
+を得る。これは単なる幾何点の対応ではなく，相対代数空間の同型である。
+相対反標準pencilの基点は古典族の同型に自然なので，
+$fz_X=z_Y$ である。
+命題\ref{prop:ku-relative-basepoint-normalization}と
+式\eqref{eq:ku-relative-open-gerbe}の中立化を基点断面へ引き戻すと，
+ある $T$ 上の線束 $H$ と同型
+\begin{equation}\label{eq:ku-point-equivalence-base-line}
+          \Phi(N_{0,X})\simeq N_{0,Y}\otimes q_Y^*H
+\end{equation}
+を得る。$H$ は相対Homによって
+\[
+ H\simeq\mathcal H^0\operatorname{RHom}_{\mathcal K_Y/T}
+                  (N_{0,Y},\Phi(N_{0,X}))
+\]
+と回収でき，その同型類と同型の群oidは中立化により一意である。
+ここで基底線束を一般の $Y$ 上の線束へ拡大してはいない。
+
+$\Phi'=\Phi\otimes q_Y^*H^{-1}$ とし，式
+\eqref{eq:ku-point-equivalence-base-line}で基点対象を同定する。
+相対半直交分解
+\[
+ \Perf(X)=\langle\mathcal K_X,\Perf(T)\otimes\OO_X\rangle,
+ \qquad
+ \Perf(Y)=\langle\mathcal K_Y,\Perf(T)\otimes\OO_Y\rangle
+\]
+の貼合せ加群は，それぞれ
+$\operatorname{RHom}_{\mathcal K_X}(-,N_{0,X})$ と
+$\operatorname{RHom}_{\mathcal K_Y}(-,N_{0,Y})$ である。
+従って $\Phi'$ と基点対象の同型を二つの対角部分および貼合せ加群に作用させると，
+実際の相対Morita同値
+\begin{equation}\label{eq:ku-point-equivalence-ambient-extension}
+ F:\Perf(X)\xrightarrow{\sim}\Perf(Y),
+ \qquad F|_{\mathcal K_X}=\Phi',\qquad F(\OO_X)\simeq\OO_Y
+\end{equation}
+を得る。これは三角dg代数の普遍性による構成であり，
+相対生成元上のHomと合成を保つ。
+基底上で局所的な三角模型を使っても，入力となる核と基点同型が全体で与えられるので
+比較は降下する。smooth proper性により得られる同値核はperfectである。
+
+古典族のcoherent圏は本稿の許容Abel族の条件を満たす。
+命題\ref{prop:ku-gluing-morita-heart}を式
+\eqref{eq:ku-point-equivalence-ambient-extension}に適用すると，
+$F$ の連続な延長は $t$-完全であり，
+構造対象付きの $T$-線型Abel同値
+\[
+             G:\operatorname{Qcoh}(X)\xrightarrow{\sim}
+                        \operatorname{Qcoh}(Y)
+\]
+を与える。さらに $F\simeq D(G)$ は自然変換と合成のcoherenceを保つ。
+
+このAbel同値を具体的に認識する。
+$L_X=\omega_{X/T}^{-1}$，$L_Y=\omega_{Y/T}^{-1}$ と置く。
+相対Serre関手と構造対象の比較から，積を保つ反標準環の同型
+\[
+ \bigoplus_{m\ge0}q_{X*}L_X^m
+        \xrightarrow{\sim}\bigoplus_{m\ge0}q_{Y*}L_Y^m
+\]
+を得る。相対ample性により，これらのrelative Projは $X,Y$ である。
+従ってこの環同型から得られる $Y\to X$ のrelative Proj同型の逆を取り，
+$T$-同型 $g:X\to Y$ を得る。
+任意のcoherent層 $E$ に対し，$G$ は反標準軌道上のHomとその積を保つので，
+\[
+ \bigoplus_{m\ge0}\operatorname{Hom}(L_X^{-m},E)
+ \quad\text{と}\quad
+ \bigoplus_{m\ge0}\operatorname{Hom}(L_Y^{-m},G(E))
+\]
+を上の環同型に沿って同定する。
+section加群からの層の復元により，この比較は対象と射に自然な
+$G(E)\simeq g_*E$ を与える。
+全quasi-coherent層についてはcoherent部分層のfiltered colimitを取る。
+これは基底のアフィン開上での議論であり，標準的な比較なので重なり上で一致する。
+導来延長の認識から $F\simeq g_*$ となる。
+
+$g_*$ が点開部分に誘導する写像は $g$ であり，$\Phi'$ の作用は $\Phi$ と同じ
+$f$ である。点開埋込みから $g=f$ を得る。
+従って $\Phi\simeq f_*|_{\mathcal K_X}\otimes q_Y^*H$ となり，本質的全射性が従う。
+
+充満忠実性も確認する。二つの核の自然同型は点開部分に同じ写像を誘導するので，
+まず $f=g$ が必要である。同じ $f$ の下では自然変換は
+恒等核の自己Homと $H^\vee\otimes H'$ によって計算される。
+相対Hochschild複体はperfectであり，定理\ref{thm:surface-ku-hochschild}の
+各幾何ファイバーの計算と単位射のconeのTor振幅から
+\[
+ \mathcal{HH}^{<0}(\mathcal K_Y/T)=0,
+ \qquad \mathcal{HH}^0(\mathcal K_Y/T)=\OO_T
+\]
+を得る。従って自然同型はちょうど線束の同型 $H\simeq H'$ である。
+基点対象への評価でも同じスカラーを得る。
+式\eqref{eq:ku-point-equivalence-base-line}の右辺を $N_{0,Y}$ と同定する標識は
+$H$ の自明化に等しいから，標識後には線束群oidの因子が消える。
+全構成はperfect核，点開部分，基点の中立化と反標準section復元によるため，
+許される任意の基底変更と両立する。
+\end{proof}
+
+\begin{corollary}[点開部分の安定化群]
+\label{cor:ku-point-open-stabilizer}
+$X$ を滑らかな複素次数1 del Pezzo曲面とする。
+$\operatorname{Aut}_{\mathrm{Mor}}(\mathcal K_X)$ を
+Morita自己同値の自然同型類の群とすれば，
+\[
+ \operatorname{Stab}_{\operatorname{Aut}_{\mathrm{Mor}}(\mathcal K_X)}
+                 \bigl(\nu_X(X)\bigr)
+                  \simeq\operatorname{Aut}(X).
+\]
+従って最大Abel実現開 $U_X^{\mathrm{Ab}}$ は $\operatorname{Aut}(X)$ の作用で保たれる。
+特にBertini対合で保たれる。
+\end{corollary}
+\begin{proof}
+$T=\operatorname{Spec}\C$ の場合に前定理を適用する。
+線束の同型類は一点なので自己同値の同型類群は $\operatorname{Aut}(X)$ となる。
+古典自己同型は普遍点族と三角貼合せを保ち，
+存在する構造対象付きAbel実現を引き戻すため，その存在開の合併を保つ。
+\end{proof}
+
+\begin{remark}[標識と認識条件の範囲]
+この安定化群の式は，スカラー自然自己同型を持つMorita群oidを離散群と同一視しない。
+また，残余圏の任意の自己同値が点開部分を保存することを示すものでもない。
+点開部分を保存しない同値，異なる点開部分の交叉，
+全非可換族からの古典companionの大域降下は別問題である。
+相対認識は局所Noether基底上の既存のheart認識とsection復元を使っており，
+その仮定を外した一般基底については主張しない。
+\end{remark}

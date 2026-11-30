@@ -1,6 +1,6 @@
 # 再現手順と検証範囲
 
-2026-11-30（JST） / v0.34
+2026-11-30（JST） / v0.35
 
 ## 組版
 
@@ -224,7 +224,9 @@ python3 computations/verify_kuznetsov_orbit_shadow.py --r 7 --configuration lega
 
 ## 検証の状態
 
-**現行の追加証明の確認範囲。** `kuznetsov_gluing_relative.tex` と `kuznetsov_gluing_nc_chart.tex` の証明を執筆し、別担当が独立に点検した。相対基点のdet V=z*L、N^canの正規化、任意平方零idealに対する点開埋込み、非被約基底上のAbel右射影の随伴射、古典Isomに関する自然性を確認した。三角dg族の対角解消、実companion chartからの共通étale近傍、反標準軌道による標準aisleの認識、heart制限と導来延長のcoherence、Abel族とperfect核の有効降下、内在的反標準環の有限表示も独立に点検した。Toën–Vaquié、Altman–Kleiman、Orlov、Bondal–Orlov、Mattis–Weißの一次本文で使用箇所と仮定を確認した。形式証明器、人間の通読、原稿全体の再監査、包括的新規性確認は未実施である。今回、既存の大規模orbit計算とQQ関係行列消去は再実行していない。
+**全点の変形・点開部分保存同値の点検。** `kuznetsov_gluing_deformations.tex` と `kuznetsov_gluing_point_equivalences.tex` の証明を執筆し、別担当が独立に点検した。三角対角からのHH完全三角、全点でのHH⁰/HH²、例外対象の持上げ、残余比較核の剛性、全通常Artin変形の実復元を確認した。相対点開からの古典同型、基点のcross-Homによる線束回収、全導来圏への拡張、relative Projの向き、相対HH⁰による充満忠実性も点検した。Kuznetsov Theorem 7.7/Remark 7.8とBondal–Orlov Theorem 3.1を一次本文で確認した。形式証明器・人間の通読・包括的新規性確認は未実施である。既存の大規模orbit計算は再実行していない。
+
+**相対点族とAbel降下の既存確認範囲。** `kuznetsov_gluing_relative.tex` と `kuznetsov_gluing_nc_chart.tex` の証明を執筆し、別担当が独立に点検した。相対基点のdet V=z*L、N^canの正規化、任意平方零idealに対する点開埋込み、非被約基底上のAbel右射影の随伴射、古典Isomに関する自然性を確認した。三角dg族の対角解消、実companion chartからの共通étale近傍、反標準軌道による標準aisleの認識、heart制限と導来延長のcoherence、Abel族とperfect核の有効降下、内在的反標準環の有限表示も独立に点検した。Toën–Vaquié、Altman–Kleiman、Orlov、Bondal–Orlov、Mattis–Weißの一次本文で使用箇所と仮定を確認した。形式証明器、人間の通読、原稿全体の再監査、包括的新規性確認は未実施である。今回、既存の大規模orbit計算とQQ関係行列消去は再実行していない。
 
 **保持する厳密計算と既存の点検。** `verify_kuznetsov_plucker_hilbert.py` を実行し、N=3,…,7の全関係QQ消去との一致と、五種の二次transvectant共通核の比較が全てPASS。平方零括弧商の表現分解、全多重次数の有限和、三角形socleと非level性の証明を別担当が独立に点検した。固定曲面の点gluingについて、単純対象モジュライへの開埋込み、相対Abel族の左右射影、例外断面上の線束次数とgerbe中立化を独立に点検した。Toën–Vaquié、Altman–Kleiman、Bedratyuk、Hering–Howardの使用箇所と適用範囲を一次資料で確認した。μ4では関係次数6の全orbit・全鎖検査・NC二次正規化を実行し、保存した五段核の独立checkerも複数担当がPASSを確認した。三次残差を許す抽出補題、単元minorによる持上げとGalois共役の証明を独立に点検した。実値と再現手順は「μ4三点の実四次非消滅」を参照する。形式証明器、人間の通読、原稿全体の再監査、包括的新規性確認は未実施。
 
@@ -273,7 +275,7 @@ orbitの有限体計算を標数零の二次乗法係数の出力へ読み替え
 
 orbit checkerは `verify_kuznetsov_gluing_normal_form.py`、点配置の `verify_surface_kuznetsov.py` などの既存helpersをimportする。配置の一般位置、普遍行列式・slice階数・tail jetの関連証明書もこの実行で再検算される。shadow抽出CLIは、三つのN×(N+1)行列をキー `matrices`、z²列の0始まり番号を `z2_column` とするJSONを受け取り、z²係数1/2の核の三つの係数列を返す。一般の入力行列を自動で生成する機能とは区別する。
 
-**組版の確認状態：** v0.34の相対点族・Abel右射影・実nc族の二節を含むLuaLaTeX・latexmk全体組版が通過し、450頁のPDFとSyncTeXを同じbuild出力先へ生成した。全75ソースの1,033ラベル、89文献キー、全input・参照・引用と主要Markdownのローカルリンクを確認し、欠落・重複はない。最終ログのTeXエラー、未解決参照・引用、overfull・underfull、欠落文字は零。既存の非致命的な和文倍率・フォント・旧式記法の警告は残る。表紙、序論の新定理、追加二節の全掲載頁の計14頁をPNGで点検し、数式・改頁・参照表示を確認した。全450頁の目視確認や数学的再監査を行ったという意味ではない。PDF・組版の中間生成物はGitで追跡しない。
+**組版の確認状態：** 現行追加節の全体組版・参照検査は実行待ち。直前の相対点族・Abel右射影・実nc族を含む450頁の全体組版では、全75ソースの1,033ラベル・89文献キーに欠落・重複はなく、表紙・序論の新定理・追加二節の計14頁のPNG点検も通過している。これを現行追加節の組版確認とは扱わない。PDF・組版中間物はGitで追跡しない。
 
 VS Code UI・SyncTeXクリック・形式証明器・人間の通読・外部査読・包括的新規性調査は今回実施していない。
 

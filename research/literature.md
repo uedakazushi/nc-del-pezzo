@@ -1,6 +1,6 @@
 # 文献・依存関係・新規性の範囲
 
-2026-11-30（JST） / v0.34。完全な書誌は [references.bib](../references.bib)。以下は使用する一次資料の具体的な箇所、現行論文での適用とその限界を示す。外部論文のPDFは収録しない。
+2026-11-30（JST） / v0.35。完全な書誌は [references.bib](../references.bib)。以下は使用する一次資料の具体的な箇所、現行論文での適用とその限界を示す。外部論文のPDFは収録しない。
 
 ## 1. 他研究からの数学的入力
 
@@ -235,6 +235,12 @@ Altman–Kleiman, *Compactifying the Picard scheme*, Advances in Mathematics **3
 | Mattis–Weiß, *The derived ∞-category of Cartier Modules*, [arXiv:2410.17102v2](https://arxiv.org/pdf/2410.17102v2), 17 February 2026、Appendix Proposition A.2, pp.32–33、Remark A.7 | Grothendieck圏からの余極限を保つt-exact導来関手と、heart上の余極限を保つ完全関手の圏の同値。標的t構造のright completeness、left separatedness、filtered-colimit compatibilityを確認して使用。これによりF=D(F^heart)を自然変換・合成・係数作用のcoherenceを含めて認識し、実Abel族とperfect核をČech降下する。著者稿と最新v2の該当本文を2026-11-30確認 |
 
 `kuznetsov_gluing_nc_chart.tex` の具体的な前進は、既存の実companion chartの固定古典ファイバーからS→Xを作り、点族のKS同型でétaleと示して、基点を含むZariski開上の実Abel族へ降ろすことにある。形式同型だけからheartや核の代数化を推論しない。既知のgluing・豊富列・導来普遍性と、この具体的な比較を区別する。最大Abel実現開の境界と包括的新規性は未確認である。
+
+### 全点の貼合せ変形と点開部分保存同値
+
+Kuznetsov, *Hochschild homology and semiorthogonal decompositions*, [arXiv:0904.4330](https://arxiv.org/abs/0904.4330), Theorem 7.7、Remark 7.8（PDFの印刷p.21）を2026-11-30に一次本文で確認した。二成分の半直交分解に対するHochschild完全列と、貼合せ関手の自己Extによる項の記述が既知入力である。本稿の `prop:ku-point-gluing-hochschild` は具体的な三角対角から複体の完全三角とscalar作用の差を直接導き、全点でのHHと相対束を計算する。`thm:ku-point-gluing-all-artin` の全通常Artin比較は、Toën–Vaquiéの対象持上げ、残余圏の古典復元、相対点開埋込み、比較核のHH¹剛性を追加して証明する。HH³消滅や次元の一致だけを分類の根拠としない。
+
+Bondal–Orlov, *Reconstruction of a variety from the derived category and groups of autoequivalences*, Theorem 3.1（[著者版](https://homepage.mi-ras.ru/~orlov/papers/rec.pdf), pp.11–13）を2026-11-30に一次本文で確認した。canonicalまたはanticanonical束がampleな滑らか射影多様体の自己同値群を扱う体上の先行結果である。本稿の `thm:ku-point-open-equivalence-recognition` は、点開部分と基点対象を用いて残余同値を全導来圏へ延長し、既存の相対heart認識とsection復元から局所Noether基底でIsom×Picを証明する。基底線束・自然自己同型を保持する相対主張を、同文献の一般基底版として引用しない。包括的新規性の確認は未了である。
 
 ### 逆被覆の分岐とモノドロミー
 

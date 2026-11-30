@@ -1,6 +1,6 @@
 # 研究作業指示 — 次数1・2の非可換del Pezzo多様体
 
-2026-11-30（JST） / v0.34
+2026-11-30（JST） / v0.35
 
 ## 入口と対象
 
@@ -39,6 +39,8 @@
 17. 短い零方向を通る二次零incidenceの横断sliceは `Q[[S,T]]/(S²+222T²)`、Q(√−222)上に二つの代数分枝を持つ。この二つの形式枝は、大域的には一つの幾何的既約成分に属する。残余μ₆のμ₂核と有効μ₃作用を保持し、実数上の非定数形式弧の不存在をArtin変形の不存在と取り違えない。rank 2をscheme論的に課したincidence上の四次切断により、節点を含む開集合で標識付き相対固定環は `R[[a,b]]/(ab,b²,a⁴)`、自由階数5となる。古典基底を動かす二分枝と各固定曲面のNC同時固定曲線は別であり、粗NCファイバー長は主張しない。`verify_kuznetsov_null_node.py` は有理数での係数・群作用・節点検算で、新しい実NC四次計算ではない。点模型の特異反標準曲線への拡張ではcoherent Serre双対を使い、非局所自由層にベクトル束のRiemann–Rochを直接適用しない。Abel対応はAltman–Kleiman (1980)の既知結果である。固定Xの点族の開埋込みと相対Abelの右射影は `kuznetsov_gluing_abel_blowdown.tex` で記述した。左右射影の族はO(−E₀)だけ異なり、右射影はN⊗pr₂*L⁻¹のblow-upへの引戻しとなる。開gerbeはX×B G_mである。`kuznetsov_gluing_relative.tex` は任意の非被約古典基底を扱う。V=f_*Lに対しdet V=z*L、N_z=N₀⊗det Vであり、N^can=N⊗pr₂*L⁻¹と正規化する。相対Abel右射影はb*N^canで、随伴射自体をperfect coneと導来Nakayamaで比較した。古典族の全Isomへの自然性によるstack降下と、全nc companionの大域降下を区別する。`kuznetsov_gluing_nc_chart.tex` では全X上のsmooth proper三角族と、基点を含むZariski開上の実Ku固定Abel族・実Morita核を構成する。O保存Morita同値は、反標準軌道が生成するInd圏内の標準aisleを保つ。Mattis–Weiß Proposition A.2によりheart制限の導来延長とcoherenceを認識し、Abel族と核を降下する。最大Abel実現開U_X^Abのheartは一意だが、U_X^Ab=X・全自己同値商・全nc companionの大域降下は未証明である。
 
 18. 滑らかな次数1曲面の全二次零incidence N は幾何的に整な4次元局所完全交叉で、方向保存群Hによる商stackは1次元である。rK≠0のsliceはC≠0上で絶対既約なP(p,v,1)=0へ有限双有理、rK=0の滑らかな補集合は2+3+6の11個のH軌道に尽きる。Nの稠密開で標識付き相対固定環の長さは5となる。全NCモジュライの既約性は主張しない。二次零古典曲面については、方向忘却の閉埋込みと還元群商を別に用いて実粗空間を構成する。全二次零対で階数2を証明し、方向忘却は閉埋込みとなる。商関数体の平面7次模型は6節点を持ち、正規化の種数9、c=1切片の種数40と決定した。明示的正規化と導手は `kuznetsov_null_curve.tex`、厳密検算は `verify_kuznetsov_null_curve.py`・`verify_kuznetsov_null_cover.py`・`verify_kuznetsov_null_rank.py`。rank checkerはSingular 4.4.1を要する。実二次零粗モジュライは閉アフィン整曲線で、短い例の唯一の通常節点を持ち、正規化は種数9曲線から明示13点を除く開集合。C=0の15点のうちr=0の2点は実モジュライに残す。四次値束は安定化群により粗空間へ無条件には降下しないが、零部分は節点を避ける有限有効Cartier因子となる。μ4三点の四次障害空間は3次元、長さ6はなく偶数長は8,12,…。全巡回族と短い例で消える追加共変式C₄ᴵがあり、多項式四次候補は八代表元・二Jacobian関係で六次元、指定巡回族較正後の五次元は三つのμ4点で同時に検出できる。ただし実四次差の多項式延長は未証明で、一例の較正だけから一般四次を決めない。μ4点t≡220 mod269の二次有限体blow-downとPoisson尺度を証明書に固定し、関係次数6までの全鎖検査・h²正規化・五段核・独立gaugeを実行して障害(166,45,134)≠0を得た。三次残差を許す完全二次像による抽出、Jacobian・二次像の単元minor、既約P₃のGalois共役により三点全ての四次非消滅と長さ5を証明した。剰余体の三次消滅を標数0で仮定しない。有限体の三成分を三つの複素曲面の値の閉式と取り違えない。証明は `kuznetsov_mu4_fourth.tex`、独立検算は `verify_kuznetsov_mu4_fourth.py`。長さ5を外れる零因子の支持・位数と高次固定環は未決定。証明は `kuznetsov_null_global.tex`、厳密検算は `verify_kuznetsov_null_global.py` と `verify_kuznetsov_null_boundary.py`。
+
+19. 点貼合せ圏C_pの全通常Artin Morita変形は、任意のpで点付き古典曲面(X,p)の変形に一致する。HHは次数0と2のみで、HH²はT_pXとH¹(T_X)の拡張。例外対象の持上げ、残余圏の古典復元、点開部分と比較核剛性による実復元を使い、HH³=0だけから全分類を結論しない。これは特殊ファイバーの枠を持つ同型類関手であり、スカラー2自己同型・未切断群oidを消さない。点開部分保存Morita同値の相対groupoidはIsom×Pic、基点対象の同型標識後はIsomである。局所Noether基底、perfect核、点開部分保存という仮定を保持する。体上の安定化群Aut(X)の認識と全自己同値群の分類は別である。証明は `kuznetsov_gluing_deformations.tex` と `kuznetsov_gluing_point_equivalences.tex`。
 
 ## 共同研究の運用
 

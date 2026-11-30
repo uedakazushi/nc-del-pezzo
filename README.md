@@ -2,7 +2,7 @@
 
 **大川新之介・植田一石の共同研究。** 研究プロジェクトの共同性を示すもので、論文の著者確定とは区別する。共有用の入口は [research-hub-okawa](https://github.com/uedakazushi/research-hub-okawa)。
 
-**2026-11-30（JST） / v0.34 — 現行研究一式**
+**2026-11-30（JST） / v0.35 — 現行研究一式**
 
 最初に [研究方針](00_research_plan.md) を読む。対象は一般の `n ≥ 2`、次数 `d=1,2`。構造対象 **Oだけを標識**し、射には全てのO保存完全Abel同値を採用する。GitHub mainが正本である。
 
@@ -121,6 +121,10 @@ rank 2の二次零incidence上では、四次商障害を有限型の標識付�
 
 実現が存在する全Zariski開の合併 `U_X^Ab` では、heartはC_Xと例外対象eから一意に決まる。`U_X^Ab=X` とその補集合は未決定である。smooth properなdg族の存在を、全点での反標準heartの存在と同一視しない。三角gluingと豊富列による認識は既知の原理であり、今回の具体的な開集合・核・相対化についても包括的新規性は未確認である。
 
+**点貼合せ圏の全通常Morita変形は、任意の点pで点付き古典曲面(X,p)の変形に一致する。** 例外対象eは一意な同型類で持ち上がり、残余圏の全Artin古典復元と相対点開埋込みから全変形を回収する。形式空間は10次元で滑らかであり、`0→T_pX→HH²(C_p)→H¹(T_X)→0`、`HH⁰=C`、他次数は零となる。Abel実現開への所属を仮定しない。未切断の高次群oidではなく、特殊ファイバーを標識した通常Artin同型類関手の定理である。[全点の変形](papers/sections/kuznetsov_gluing_deformations.tex) に証明を置く。
+
+**点開部分を保つMorita同値を、古典曲面族の同型と基底線束で認識した。** 局所Noether基底Tでは `Eq_T^pt(K_X,K_Y)≃Isom_T(X,Y)×Pic(T)`（Picは線束群oid）であり、基点対象j!Oの同型を標識すると線束因子が消える。体上の点開部分の安定化群はAut(X)で、最大Abel実現開はBertini対合を含む古典自己同型で保たれる。任意のMorita同値が点開部分を保つとは仮定しない。[同値の認識](papers/sections/kuznetsov_gluing_point_equivalences.tex) に証明を置く。
+
 **Kuを固定する全ての標識付き通常Artin変形には、3×3行列による形式正規形を与えた。** 固定blow-down点p_iと三次形式Pについて `μ_P(v)=C(v)+Hess(P)(v)`、`Ψ(P)=P+det Hess(P)/6` とすると、Ku固定ファイバーは `Ψ(P)(p_i)=0` の原点での完成であり、Ψによってp_iを通る三次形式の形式空間と同型になる。Auroux–Katzarkov–Orlovの既知の有限代数模型を非被約Artin基底へ移し、テンソルsliceとAbel Hochschild比較から全称性を証明した。反標準heartを任意の有限代数に仮定していない。この代数の四項Koszul解消から、全次数の反標準乗法を計算する有限複体を構成した。一次部分は `B₁≅T_P Z_p=(dΨ_P)⁻¹L_p` であり、生成元の二次補正を明示する。通常のPoisson方向Qに対応する行列入力は `μ=C+(h/6)Hess(Q) mod h³` である。次数2への全順序積の閉性を有理数上で検算し、次数2複体の階数・一次交換子は明記した有限体上で確認した。
 
 **shadowの二次類の回収には、生成元の古典還元を正規化すれば足りる。** その後の任意のliftから、次数1の22×23行列・次数2の21×22行列の核を三段の線型方程式で回収できる。恒等に還元する生成元置換に対し完全対称化がmod h³で可換な座標置換と両立することを証明した。h・h²の非可換正規化は二次Jacobian類には不要である。一方、古典的な非線型置換には二次の異常があり、任意liftのまま三次以降へ延ばせない。四次計算では、真の非可換正規形とmod h³で一致する生成元まで揃えれば、h³・h⁴のliftの選択はmod h⁵の可換変形類を変えない。短い例では必要な二次正規化を56×26系で実行し、その十分性を正規形を保つ三次元座標群の核から証明した。既知PBW二例について、実際のh依存生成元変更後の核と座標置換を厳密に照合した。
@@ -129,7 +133,7 @@ rank 2の二次零incidence上では、四次商障害を有限型の標識付�
 
 有限計算の基礎は [Poisson方向の規格化](papers/sections/kuznetsov_gluing_poisson_scale.tex)、[反標準生成元と有限乗法複体](papers/sections/kuznetsov_orbit_compute.tex)、[shadowの回収](papers/sections/kuznetsov_shadow_extraction.tex) に置く。
 
-曲面の一般Hessian二次公式、両次数全nのFermat同時固定環、次数2の全Hilbert関数、短い零方向とμ4三点の実四次非消滅・厳密長さ5は得た。全二次零incidenceの既約性と一般長さ5、実粗曲線の唯一の節点と13点境界も決定した。固定曲面のZariski開上の実Ku固定Abel族まで構成できたため、古典族が動く相対点族とAbel縮約の降下も得た。次は最大Abel実現開の境界と、点開部分を保つMorita同値の認識を優先する。四次零Cartier因子の残る支持・位数と、内在的点模型の実dg合成・orbit積による一般計算法は並行課題とする。高次元の一般係数の二次公式、古典モジュライstackへの大域的な射と比較核の貼合せは未解決である。
+曲面の一般Hessian二次公式、両次数全nのFermat同時固定環、次数2の全Hilbert関数、短い零方向とμ4三点の実四次非消滅・厳密長さ5は得た。全二次零incidenceの既約性と一般長さ5、実粗曲線の唯一の節点と13点境界も決定した。固定曲面のZariski開上の実Ku固定Abel族まで構成できたため、古典族が動く相対点族とAbel縮約の降下も得た。全点の通常Morita変形と点開部分を保つ同値の認識が得られたため、次は最大Abel実現開の境界と、点開部分を保たない同値によるchartの同一視を優先する。四次零Cartier因子の残る支持・位数と、内在的点模型の実dg合成・orbit積による一般計算法は並行課題とする。高次元の一般係数の二次公式、古典モジュライstackへの大域的な射と比較核の貼合せは未解決である。
 
 証明は [曲面の形式復元](papers/sections/kuznetsov_surface.tex)、[相対構成・étale局所幾何化](papers/sections/kuznetsov_relative.tex)、[二次差・同時固定交わり](papers/sections/kuznetsov_shadow_obstruction.tex)、[一般Poissonファイバーの分離](papers/sections/kuznetsov_cyclic_fibres.tex)、[内在的周期](papers/sections/kuznetsov_intrinsic_period.tex)、[次数2の条件付き剛性](papers/sections/kuznetsov_hessian_rigidity.tex)、[次数1の分類・反例](papers/sections/kuznetsov_hessian_counterexample.tex)、[次数2の節点延長判定](papers/sections/kuznetsov_nodal_extension.tex)、[次数1の節点延長判定](papers/sections/kuznetsov_degree_one_nodal_extension.tex)、[次数1候補の幾何](papers/sections/kuznetsov_degree_one_candidate_geometry.tex)、[有限Poisson対称性の限界](papers/sections/kuznetsov_poisson_symmetry_obstruction.tex)、[Ku固定ファイバーの有限行列正規形](papers/sections/kuznetsov_gluing_normal_form.tex)。各主張の既知入力と追加仮定を本文で明示する。一次資料・論理の独立点検と有理数・多項式の厳密計算を実施した。形式証明器による検証と包括的な新規性確認はしていない。
 

@@ -42,7 +42,7 @@
 \newcommand{\Perf}{\operatorname{Perf}}
 \newcommand{\rank}{\operatorname{rank}}
 \newcommand{\HH}{\operatorname{HH}}
-\newcommand{\Version}{0.34}
+\newcommand{\Version}{0.35}
 \title{次数1・2の非可換del Pezzo多様体\texorpdfstring{\\}{ }構造対象付き変形とモジュライの局所構造}
 \author{}
 \date{2026年11月30日\quad v\Version\quad 公表用研究稿}
@@ -176,6 +176,10 @@ evaluationとCartier制限の三角によって相対Abel右射影を直接計�
 基点を含むZariski開集合上で，残余圏を固定した実際の非可換del Pezzo族として実現する。
 構造対象を保つMorita同値の反標準軌道から標準heartを回収し，
 共通\'{e}tale chartのAbel族と比較核を開集合へ降下する。
+全ての点で，この貼合せ圏の通常Artin Morita変形を点付き古典曲面の変形と同定し，
+その形式空間が十次元で滑らかであることを示す。
+点開部分を保存する残余圏の相対同値は，古典曲面族の同型と基底線束から来る。
+従って体上の点開部分の安定化群は古典自己同型群に一致する。
 点加群の明示的行列因子化について，有限自由解消とShamash周期化から内部シフト $(2)$ が貼合せ対象を与えると同定する。
 この模型からの実際の軌道積と，四次零因子の支持・位数は未決定である。
 高次の一般復元式，高次元の一般係数公式と大域的な古典stackへの降下は残る。
@@ -885,6 +889,39 @@ $V=f_*L$，反標準基点断面 $z:T\to X$ に対して
 この同型と点開部分は任意の非被約基底変更・全古典同型に両立し，
 古典stackへ降下する。非可換族から選んだcompanionの大域降下とは異なる主張である。
 
+\begin{theorem}[全点での変形と点開部分の認識]
+\label{thm:main-ku-all-point-deformations}
+上の任意の $p\in X$ に対し，特殊ファイバーの標識を持つ通常Artin同型類関手には
+\[
+ \Def_{(X,p)}\simeq\Def^{\mathrm{Mor}}_{(\mathscr C_p,e)}
+                 \simeq\Def^{\mathrm{Mor}}_{\mathscr C_p}
+\]
+という自然同型があり，非標準的に $\C[[t_1,\ldots,t_{10}]]$ で表される。
+また $\HH^0(\mathscr C_p)=\C$，$\HH^1(\mathscr C_p)=0$，
+\[
+ 0\longrightarrow T_pX\longrightarrow\HH^2(\mathscr C_p)
+       \longrightarrow H^1(X,T_X)\longrightarrow0
+\]
+であり，残りのHochschild群は零である。
+
+局所Noether基底 $T$ 上の二つの古典曲面族 $X,Y$ について，
+相対点開部分を保つperfect-kernel Morita同値の群oidは
+\[
+ \operatorname{Eq}^{\mathrm{pt}}_T(\mathcal K_X,\mathcal K_Y)
+       \simeq\operatorname{Isom}_T(X,Y)\times\operatorname{Pic}(T)
+\]
+である。ここで $\operatorname{Pic}(T)$ は線束の群oidである。
+基点対象 $j_X^!\OO_X\mapsto j_Y^!\OO_Y$ の同型も標識すると線束因子は消える。
+特に体上では，点開部分を保つ自己同値の自然同型類の群は $\operatorname{Aut}(X)$ である。
+\end{theorem}
+\begin{proof}
+命題\ref{prop:ku-point-gluing-hochschild}，定理\ref{thm:ku-point-gluing-all-artin}，
+定理\ref{thm:ku-point-open-equivalence-recognition}と
+系\ref{cor:ku-point-open-stabilizer}による。
+\end{proof}
+全点での滑らかなMorita変形理論は，その全点でのAbel実現を含まない。
+点開部分を保つという同値の認識条件も，任意の同値に自動的には課さない。
+
 定理\ref{thm:main-ku-gluing-normal-form}の有限代数については，
 四項Koszul解消を双対化し，反標準軌道環を有限複体で計算する。
 逆双対化複体・逆Serre関手・tensor dg代数の一般原理は
@@ -1064,7 +1101,15 @@ Bondal--Orlov\cite[Appendix, Definition~A.1, Proposition~A.3]{BondalOrlov2001}�
 \cite[Proposition~A.2]{MattisWeiss2024}と合わせ，
 既存の実際のcompanion chartを曲面のZariski開上のAbel族へ降下する。
 この開近傍と実同値核の構成を，形式同型だけからの代数化と区別する。
-これは全非可換モジュライや全自己同値による商，古典companionの大域降下を決定するものではない。
+第\ref{sec:ku-gluing-deformations}節では，
+Kuznetsov\cite[Theorem~7.7, Remark~7.8]{KuznetsovHH2009}の
+Hochschild完全列の原理を三角対角から直接計算し，
+例外対象の持上げと相対点開部分を使って全点の通常Artin Morita変形を分類する。
+第\ref{sec:ku-point-equivalences}節の相対認識は，
+体上の全導来圏に対するBondal--Orlov\cite[Theorem~3.1]{BondalOrlov2001}の認識と比較される。
+本稿では基点対象で全導来圏へ同値を延ばし，相対section環から曲面同型を復元するため，
+局所Noether基底上の基底線束と自然自己同型も保持する。
+これらは全非可換モジュライや全自己同値による商，古典companionの大域降下を決定するものではない。
 
 Abdelgadir--Okawa--Uedaの三次曲面のコンパクトモジュライ\cite{AOU2024}は、
 例外集合に付随するquiverの関係式を標識したGIT問題である。
@@ -1374,6 +1419,8 @@ $(-(n-1))[n]$ と長さ $n+5$（次数1），$n+3$（次数2）のcompact生成�
 \input{sections/kuznetsov_gluing_abel_blowdown}
 \input{sections/kuznetsov_gluing_relative}
 \input{sections/kuznetsov_gluing_nc_chart}
+\input{sections/kuznetsov_gluing_deformations}
+\input{sections/kuznetsov_gluing_point_equivalences}
 \input{sections/kuznetsov_orbit_compute}
 \input{sections/kuznetsov_shadow_extraction}
 \input{sections/kuznetsov_orbit_reduction}
@@ -1453,8 +1500,10 @@ affine有限表示であることも与える。
 曲面が動く非被約基底と古典stackへこの同定を広げた。
 第\ref{sec:ku-gluing-nc-chart}節では，三角dg族を曲面全体に構成し，
 基点のZariski開近傍で実際の非可換Abel族と同定した。
-次はその反標準heartが存在する開範囲の境界と，
-相対幾何・有限点入力から一般の高次差への比較を調べる。
+第\ref{sec:ku-gluing-deformations}節では任意の点の全通常Morita変形を点付き曲面へ復元し，
+第\ref{sec:ku-point-equivalences}節では点開部分を保つ同値を古典同型と基底線束で認識した。
+次は反標準heartが存在する開範囲の境界と，
+点開部分を保たない同値による異なる点chartの同一視を調べる。
 曲面の残余圏については，第\ref{sec:kuznetsov-surface}・\ref{sec:kuznetsov-relative}節で
 相対構成，通常Artin変形の古典的復元，\'{e}tale局所幾何化と粗射を得た。
 第\ref{sec:kuznetsov-shadow-obstruction}・\ref{sec:kuznetsov-cyclic-fibres}節では，

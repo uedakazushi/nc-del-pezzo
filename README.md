@@ -2,7 +2,7 @@
 
 **大川新之介・植田一石の共同研究。** 研究プロジェクトの共同性を示すもので、論文の著者確定とは区別する。共有用の入口は [research-hub-okawa](https://github.com/uedakazushi/research-hub-okawa)。
 
-**2026-11-30（JST） / v0.40 — 現行研究一式**
+**2026-11-30（JST） / v0.41 — 現行研究一式**
 
 最初に [研究方針](00_research_plan.md) を読む。対象は一般の `n ≥ 2`、次数 `d=1,2`。構造対象 **Oだけを標識**し、射には全てのO保存完全Abel同値を採用する。GitHub mainが正本である。
 
@@ -16,7 +16,7 @@
 | --- | --- | --- |
 | I：モジュライ | [nc-del-pezzo.tex](papers/nc-del-pezzo.tex) | 全O保存Abel変形、有限型DM開、Poisson比較の次数5・4とモノドロミー、正規化境界 |
 | II：残余圏 | [kuznetsov-components.tex](papers/kuznetsov-components.tex) | 通常Kuznetsov成分の全Artin古典復元と、実核を持つétale局所幾何化 |
-| III：貼合せ | [surface-gluing.tex](papers/surface-gluing.tex) | 次数1の点模型、全通常Artin変形と非臨界開の相対section復元、最大Abel実現開の決定、点付き変形 |
+| III：貼合せ | [surface-gluing.tex](papers/surface-gluing.tex) | 次数1の点模型、全通常Artin変形と非臨界開の相対section復元、最大Abel実現開の決定、Euler数値六類と回転chart |
 | IV：高次比較 | [poisson-shadows.tex](papers/poisson-shadows.tex) | companionとshadowの二次差、同時固定環、四次障害、二次零粗曲線 |
 
 主要な証明依存は **I → II、I・II → III、I・II・III → IV**。後続の応用案内は証明入力と区別する。必要な定理・仮定とソースの所属は [四稿の依存表](research/paper_dependencies.md) を参照する。I・IIの公表準備は、IIIの全点chartの同一視やIVの四次零因子の問題と並行して進める。
@@ -162,6 +162,10 @@ rank 2の二次零incidence上では、四次商障害を有限型の標識付�
 
 **点開部分を保つMorita同値を、古典曲面族の同型と基底線束で認識した。** 局所Noether基底Tでは `Eq_T^pt(K_X,K_Y)≃Isom_T(X,Y)×Pic(T)`（Picは線束群oid）であり、基点対象j!Oの同型を標識すると線束因子が消える。体上の点開部分の安定化群はAut(X)で、最大Abel実現開はBertini対合を含む古典自己同型で保たれる。任意のMorita同値が点開部分を保つとは仮定しない。[同値の認識](papers/sections/kuznetsov_gluing_point_equivalences.tex) に証明を置く。
 
+**残余Euler格子の全整数等長群は `W(E₈)×C₆` であり、任意の自己同値が点数値類を送る先は六類である。** `K₀(K)=K_num(K)≅E₈⊥Z²` と分解し、後半のEuler行列は `[[-1,0],[-1,-1]]` となる。rotation `T=S_K⁻¹[2]` はE₈上で恒等、Z²上で `[[0,-1],[1,1]]` として作用する。従って任意のenhanced自己同値Φには、一意なk mod 6で `[T⁻ᵏΦ(N_p)]=[N_p]` となる正規化がある。全W(E₈)の実自己同値による実現や全自己同値群の分類は結論に含めない。[整数Euler格子と数値作用](papers/sections/kuznetsov_gluing_numerical_actions.tex) に直接証明を置く。
+
+**回転とshiftで移る点chartの交叉と実普遍族の比較を決定した。** 標準点開部分をUとすると、`Tᵃ[b]U∩U≠∅` は `a=3r, b=−r` と同値で、この場合は全体が一致し、点パラメータはBertini対合βʳで移る。`U_m=TᵐU` は互いに素で、`Tᵃ[b]U=U_(a+3b)` となる。shiftで移り合うこれらの開部分の軌道は三種類だが、全モジュライの成分数ではない。既知の `T³≃β*[1]` を実perfect核として用い、係数線束のgerbe・三重比較・固定Xの任意Noether係数拡大を保持した。幾何学的自己同型・T・shiftが生成する部分群は `Γ_X≅Aut(X)×Z` である。[回転chartの交叉と比較](papers/sections/kuznetsov_gluing_rotation_charts.tex) に証明を置く。Bertini公式はESS Lemma 3.17とKP/LRZを既知入力とし、包括的新規性は未確認である。
+
 **Kuを固定する全ての標識付き通常Artin変形には、3×3行列による形式正規形を与えた。** 固定blow-down点p_iと三次形式Pについて `μ_P(v)=C(v)+Hess(P)(v)`、`Ψ(P)=P+det Hess(P)/6` とすると、Ku固定ファイバーは `Ψ(P)(p_i)=0` の原点での完成であり、Ψによってp_iを通る三次形式の形式空間と同型になる。Auroux–Katzarkov–Orlovの既知の有限代数模型を非被約Artin基底へ移し、テンソルsliceとAbel Hochschild比較から全称性を証明した。反標準heartを任意の有限代数に仮定していない。この代数の四項Koszul解消から、全次数の反標準乗法を計算する有限複体を構成した。一次部分は `B₁≅T_P Z_p=(dΨ_P)⁻¹L_p` であり、生成元の二次補正を明示する。通常のPoisson方向Qに対応する行列入力は `μ=C+(h/6)Hess(Q) mod h³` である。次数2への全順序積の閉性を有理数上で検算し、次数2複体の階数・一次交換子は明記した有限体上で確認した。
 
 **shadowの二次類の回収には、生成元の古典還元を正規化すれば足りる。** その後の任意のliftから、次数1の22×23行列・次数2の21×22行列の核を三段の線型方程式で回収できる。恒等に還元する生成元置換に対し完全対称化がmod h³で可換な座標置換と両立することを証明した。h・h²の非可換正規化は二次Jacobian類には不要である。一方、古典的な非線型置換には二次の異常があり、任意liftのまま三次以降へ延ばせない。四次計算では、真の非可換正規形とmod h³で一致する生成元まで揃えれば、h³・h⁴のliftの選択はmod h⁵の可換変形類を変えない。短い例では必要な二次正規化を56×26系で実行し、その十分性を正規形を保つ三次元座標群の核から証明した。既知PBW二例について、実際のh依存生成元変更後の核と座標置換を厳密に照合した。
@@ -170,7 +174,7 @@ rank 2の二次零incidence上では、四次商障害を有限型の標識付�
 
 有限計算の基礎は [Poisson方向の規格化](papers/sections/kuznetsov_gluing_poisson_scale.tex)、[反標準生成元と有限乗法複体](papers/sections/kuznetsov_orbit_compute.tex)、[shadowの回収](papers/sections/kuznetsov_shadow_extraction.tex) に置く。
 
-曲面の一般Hessian二次公式、両次数全nのFermat同時固定環、次数2の全Hilbert関数、短い零方向とμ4三点の実四次非消滅・厳密長さ5は得た。全二次零incidenceの既約性と一般長さ5、実粗曲線の唯一の節点と13点境界も決定した。全点の通常Morita変形、点開部分を保つ同値の認識、全通常Artin変形と非臨界開全体のsection復元、最大Abel実現開の決定を基礎に、点開部分を保たない同値によるchartの同一視を優先する。四次零Cartier因子の残る支持・位数と、内在的点模型の実dg合成・orbit積による一般計算法は並行課題とする。古典族が動く相対点族・Abel縮約の自然性は得たが、その一般基底上のsection復元、高次元の一般係数の二次公式、全ncモジュライから古典モジュライstackへの大域的な射と比較核の貼合せは未解決である。
+曲面の一般Hessian二次公式、両次数全nのFermat同時固定環、次数2の全Hilbert関数、短い零方向とμ4三点の実四次非消滅・厳密長さ5は得た。全二次零incidenceの既約性と一般長さ5、実粗曲線の唯一の節点と13点境界も決定した。全点の通常Morita変形、点開部分を保つ同値の認識、全通常Artin変形と非臨界開全体のsection復元、最大Abel実現開の決定と標準部分群のchart分類を基礎に、C₆正規化後に同じ数値類を持つchartの認識を優先する。既知の偶数shiftによるchartを区別した上で、さらに別のchartが生じるかを問う。四次零Cartier因子の残る支持・位数と、内在的点模型の実dg合成・orbit積による一般計算法は並行課題とする。古典族が動く相対点族・Abel縮約の自然性は得たが、その一般基底上のsection復元、高次元の一般係数の二次公式、全ncモジュライから古典モジュライstackへの大域的な射と比較核の貼合せは未解決である。
 
 証明は [曲面の形式復元](papers/sections/kuznetsov_surface.tex)、[相対構成・étale局所幾何化](papers/sections/kuznetsov_relative.tex)、[二次差・同時固定交わり](papers/sections/kuznetsov_shadow_obstruction.tex)、[一般Poissonファイバーの分離](papers/sections/kuznetsov_cyclic_fibres.tex)、[内在的周期](papers/sections/kuznetsov_intrinsic_period.tex)、[次数2の条件付き剛性](papers/sections/kuznetsov_hessian_rigidity.tex)、[次数1の分類・反例](papers/sections/kuznetsov_hessian_counterexample.tex)、[次数2の節点延長判定](papers/sections/kuznetsov_nodal_extension.tex)、[次数1の節点延長判定](papers/sections/kuznetsov_degree_one_nodal_extension.tex)、[次数1候補の幾何](papers/sections/kuznetsov_degree_one_candidate_geometry.tex)、[有限Poisson対称性の限界](papers/sections/kuznetsov_poisson_symmetry_obstruction.tex)、[Ku固定ファイバーの有限行列正規形](papers/sections/kuznetsov_gluing_normal_form.tex)。各主張の既知入力と追加仮定を本文で明示する。一次資料・論理の独立点検と有理数・多項式の厳密計算を実施した。形式証明器による検証と包括的な新規性確認はしていない。
 
@@ -249,7 +253,7 @@ Veronese環の有限表示は右Noether性とaugmentationの有限syzygyから�
 
 ## 残る核心と確実性
 
-貼合せ稿IIIでは、固定Xの全非臨界開について、相対χ・実際のsection導来同値・heartとperfect核の有効降下を証明し、最大実現開を `U_X^Ab=U₀` と決定した。次は、選んだ点開部分を保たない残余Serre・mutation自己同値が普遍点対象をどこへ送るかを計算し、異なるpoint chartの交わりと実際の比較核を認識する。既知の点開部分保存同値の `Isom×Pic` 認識を、その仮定なしに全自己同値商へ拡張しない。全nc companionの大域降下と全モジュライの成分分類は未解決である。
+貼合せ稿IIIでは、固定Xの最大Abel実現開 `U_X^Ab=U₀` に加え、全自己同値の点数値類の六軌道、回転・shift chartの整数添字による交叉分類、標準部分群 `Γ_X≅Aut(X)×Z` を得た。次はC₆による数値的正規化の後、既知の偶数shiftを除いて任意の自己同値の点開部分を標準chartとして認識できるかを調べる。その全称的認識と全自己同値群のΓ_Xへの一致は同値だが、いずれも本稿では未証明である。任意のchartの非空交叉から全体の一致を推論せず、mutationを自己同値と呼ぶ前に実核を構成する。Elagin–Shinderの2026年11月12日の講演告知は小次数del Pezzoの部分圏の自己同値群計算を述べているため、対応する正確な定理・仮定の一次確認を優先する。これは文献全体で未知だという宣言ではない。出典と未確認点は [文献比較](research/literature.md) に置く。全nc companionの大域降下と全モジュライの成分分類は未解決である。
 
 最高活性部分の逆係数写像は、h=1の二係数族で次数1が5、次数2が4であり、両次数で全lowerを各top分枝に三角的に一意復元できる。規格化中心そのもののtorsor Tを用い、全方向族W→TのCasimir Jacobianからétale性を得る。全同値群oidの商は像の座標群飽和の商となり、元の中心パラメータの余分な多価性は消える。次数2はbinary quarticのV₄安定化群とnormalizer商S₃、次数1は源のy²-free ambientと終域のdepressed Weierstrass形を比較し、同じ全座標群のCartesian商図式から全モジュライの次数4・5を得た。次数1ではα=A₄(D)が内在的な原始元となり、既存の五次式が全関数体拡大を与える。証明は主原稿の最高活性計算、両次数の一般次数、一般モノドロミーの三節群に置く。
 

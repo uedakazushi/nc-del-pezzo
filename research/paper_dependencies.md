@@ -1,6 +1,6 @@
 # 公表用四稿の分担と証明依存
 
-2026-11-30（JST） / v0.40
+2026-11-30（JST） / v0.41
 
 本研究は一つのリポジトリで管理し、公表用原稿を中心結果ごとに四稿へ分ける。研究の入口は [研究方針](../00_research_plan.md)、数学的内容の正本は本repoのmainである。各証明を一稿だけに置き、他稿では必要な仮定・結論・出典を明示して使う。本書は現行の分担と依存を記し、作業履歴・主張台帳の複製は置かない。
 
@@ -10,7 +10,7 @@
 | --- | --- | --- | --- |
 | I | [nc-del-pezzo.tex](../papers/nc-del-pezzo.tex) | 全O保存Abel同値による有限型モジュライとPoisson比較 | 形式変形、全方向有限族、Noether性、認識、DM開、次数5・4、モノドロミー、有限正規化。全モジュライの被覆・代数性・成分数は未決定 |
 | II | [kuznetsov-components.tex](../papers/kuznetsov-components.tex) | 通常Kuznetsov成分からの古典companionの復元 | Iの全Artin表示と有限型族を入力とする。全次元のrotationと実比較核、曲面のtilting復元、étale局所幾何化。古典stack・比較核の大域降下は別問題 |
-| III | [surface-gluing.tex](../papers/surface-gluing.tex) | 固定残余圏との貼合せを古典点幾何から記述し、Abel実現範囲を判定する | IのAbel族・同値認識、IIの曲面復元と相対Kuを入力。全点の三角族、低次軌道、固定点の係数拡大・全通常Artin変形の復元に加え、固定した滑らかな複素次数一曲面Xの動くU₀族を任意Noether基底上で復元し、U_X^Ab=U₀を決定。全残余自己同値商・point chart間の全同一視・全nc companionの大域降下・一般基底でX自身も動く族は未解決 |
+| III | [surface-gluing.tex](../papers/surface-gluing.tex) | 固定残余圏との貼合せを古典点幾何から記述し、Abel実現範囲と点chartの対称性を判定する | IのAbel族・同値認識、IIの曲面復元と相対Kuを入力。固定した滑らかな複素次数一曲面Xの動くU₀族を任意Noether基底上で復元し、U_X^Ab=U₀を決定。全自己同値の点数値類を六種へ帰着し、rotation・shiftのchart交差と標準部分群Aut(X)×Zを決定。全残余自己同値群・全point chart同一視・全nc companionの大域降下・一般基底でX自身も動く族は未解決 |
 | IV | [poisson-shadows.tex](../papers/poisson-shadows.tex) | 古典companionとPoisson shadowの差を計算し、同時固定変形を判定する | Iの比較射・被覆、IIのcompanion、IIIの有限行列模型・Poisson尺度・軌道複体を入力とする。全曲面二次式、Fermat環、四次障害、二次零曲線。一般四次の多項式延長と残る零因子は未決定 |
 
 四稿は公表準備中の研究草稿である。分割・参照検査・組版と、数学的証明監査・包括的新規性確認・人間による確認・公表は別の状態として記録する。
@@ -30,6 +30,9 @@
 | III（内部） | `thm:ku-noncritical-positive-orbits`、`prop:ku-noncritical-central-curve`、`prop:ku-noncritical-strong-noether`、`thm:ku-noncritical-seven-generator` | 全正次数消滅、中央divisor、左右Noether性、七対象のclassical生成を、新節の `thm:ku-noncritical-section-reconstruction` へ入力する。商THCRのbalanced dualizing complexと中心拡大・χの文献入力は [literature.md](literature.md) に記す |
 | III（内部） | `prop:ku-relative-central-curve-quotient`、`thm:ku-relative-universal-noether`；I：`thm:simultaneous-relative-tails`、`thm:finite-relative-local-cohomology` | 実相対THCR商と普遍Noether性、基点付近の既存Abel atlasを `thm:ku-relative-local-cohomology` へ入力し、任意Noether基底の両側χ・有限コホモロジー次元を直接証明する。体上のnormal元持上げ定理を一般係数環へ読み替えない |
 | III（内部） | `cor:ku-relative-tails-cohomology`、`prop:ku-relative-seven-generator`、`prop:ku-relative-section-trace`、`prop:ku-gluing-morita-heart`、`thm:ku-boundary-critical-exclusion` | 相対消滅とcompact生成、実局所化unitとtraceの比較から `thm:ku-relative-section-reconstruction` を証明する。heartとperfect核の降下が許容Abel族を与え、臨界点の排除と合わせて `thm:ku-maximal-abel-noncritical` の最大開を決定する |
+| III | II：`prop:surface-ku-tilting`；DolgachevのPicard・E₈格子；曲面のRiemann–Roch | 整数K₀を自由群として同定し、`prop:ku-numerical-euler-lattice`、`thm:ku-numerical-euler-isometries` の非対称Euler格子と全整数等長群を計算する。`thm:ku-numerical-point-orbit` は既存の実mutation表示から全自己同値の点数値類を六種へ帰着する |
+| III（既知入力） | Elagin–Schneider–Shinder Lemma 3.17；Lin–Rampazzo–Zhang Proposition 4.1；Kuznetsov–Perry §1.6・Corollary 5.3 | enhancedなBertini恒等式 `T³≃β*[1]` を `lem:ku-rotation-bertini-parity` へ直接入力する。IVの周期節を経由せず、固定X上で選んだperfect核同型だけを係数拡大する |
+| III（内部） | `thm:ku-numerical-point-orbit`、`lem:ku-rotation-bertini-parity`、`thm:ku-relative-point-open`、`thm:ku-point-open-equivalence-recognition` | `thm:ku-rotation-point-charts` の全点chart交差、普遍族・係数線・gerbeの比較を得る。`cor:ku-rotation-standard-subgroup` は標準部分群Aut(X)×Zを計算する。非臨界Abel開への制限だけが `thm:ku-maximal-abel-noncritical` を追加で用いる |
 | IV | II：`thm:surface-ku-formal`、`prop:surface-ku-parity`、`thm:usual-ku-formal-companion`、`thm:usual-ku-etale-companion` | companion、二次差、偶性、全次元の形式・étale局所復元。一般高次元Torelliは仮定しない |
 | IV | III：`thm:ku-gluing-formal-universality`、`prop:ku-gluing-poisson-six`、`prop:ku-orbit-koszul`、`prop:ku-orbit-finite-products` | Ku固定Abel変形の有限行列模型、幾何Poisson方向の係数6、有限perfect軌道複体と積。点貼合せの全非臨界点のAbel実現は二次差の証明に使わない |
 | IV | I：`thm:poisson-shadow-etale`、`shadow_top_inverse.tex`、`degree_one_shadow_degree.tex`、`shadow_monodromy.tex` | shadowの比較、最高活性逆式、全lowerと全同値商を経た次数・モノドロミー。標識付き同時固定環の長さと混同しない |
@@ -46,7 +49,11 @@
 
 [相対section復元](../papers/sections/kuznetsov_gluing_relative_section.tex) の `thm:ku-relative-section-reconstruction` は、固定した滑らかな複素次数一曲面Xと任意の `Spec A→U₀` について、右環 `R_A=B_A^op` から `Ind(C_A)≃D(QGr_r R_A)` とcompact部分の同値を構成する。全剰余体による検出、Hodge線を保持したCartier三角、実局所化unitのtrace比較、sourceのSerre pairingを用い、任意Noether基底変更と実perfect Morita核を得る。`cor:ku-relative-admissible-abel` と既存のaisle認識・coherentな導来延長によりheartと核を降下し、`thm:ku-maximal-abel-noncritical` で `U_X^Ab=U₀=X\|Z|` を証明する。一般の非正則Aではcompact部分を `D^b(qgr_r R_A)` と同一視せず、その同定は幾何学的体ファイバーで述べる。
 
-相対二節の主要論証は複数のAI担当が独立に点検し、使用する一次資料の適用範囲を確認した。既存入力全体の再証明、形式証明器による検証、新たな数値計算、包括的新規性の確認とは区別する。全Artin実現の有限filtrationだけでは開族の存在を導けないという注意は引き続き有効であり、上の相対証明が固定Xの点族でその不足を補う。一般基底でX自身が動く族、全nc companionの大域降下、残余自己同値と異なるpoint chartの全同一視は、この結論の外にある。
+相対二節の主要論証は複数のAI担当が独立に点検し、使用する一次資料の適用範囲を確認した。既存入力全体の再証明、形式証明器による検証、新たな数値計算、包括的新規性の確認とは区別する。全Artin実現の有限filtrationだけでは開族の存在を導けないという注意は引き続き有効であり、上の相対証明が固定Xの点族でその不足を補う。一般基底でX自身が動く族、全nc companionの大域降下、全残余自己同値による異なるpoint chartの同一視は、この結論の外にある。
+
+[数値作用](../papers/sections/kuznetsov_gluing_numerical_actions.tex) は `K_num(K)≃E₈⊕Z²` と非対称Euler形式から全整数等長群 `W(E₈)×C₆` を計算する。全自己同値が点数値類を六種へ送ることと、W(E₈)の全元が実自己同値として存在することを区別する。[回転chart](../papers/sections/kuznetsov_gluing_rotation_charts.tex) は既知のBertini恒等式と点ideal層のcohomological次数を使い、`T^a[b]` による点開部分の交差が `a=3r,b=−r` のときだけ全体一致し、他は空であると証明する。実chartは整数 `a+3b` で区別され、数値類が同じ偶数shiftも保持する。固定Xの任意Noether係数変更、正規化した普遍族とスカラーgerbeの比較を含む。
+
+両節の一般証明と標準部分群Aut(X)×Z、固定X上のenhanced核同型、Bertiniのパラメータ変更を揃えた三重cocycleを独立AI点検した。補助的な厳密整数行列の検算と、一般証明・形式証明は別である。全自己同値群とこの標準部分群の一致は、全自己同値が標準点開部分を既知の整数chartの一つへ送るという追加の未証明条件に帰着する。一次入力の既知性と新規性調査の未完は [文献](literature.md)、実施検算と組版の状態は [再現手順](../docs/reproduction.md) に記す。
 
 ## 3. 分割ソースの所属
 
@@ -56,7 +63,7 @@
 
 **II（4ソース）。** `kuznetsov_surface`、`kuznetsov_rotation_deformations`、`kuznetsov_relative`、`kuznetsov_standard_relative`。
 
-**III（22ソース）。** `kuznetsov_gluing_normal_form`、`kuznetsov_gluing_poisson_scale`、`kuznetsov_intrinsic_point_gluing`、`kuznetsov_point_calibration`、`kuznetsov_gluing_abel_blowdown`、`kuznetsov_gluing_relative`、`kuznetsov_gluing_nc_chart`、`kuznetsov_gluing_boundary`、`kuznetsov_gluing_cubic`、`kuznetsov_gluing_noncritical`、`kuznetsov_gluing_presentation`、`kuznetsov_gluing_generation`、`kuznetsov_gluing_root_hearts`、`kuznetsov_gluing_section_reconstruction`、`kuznetsov_gluing_base_change`、`kuznetsov_gluing_deformations`、`kuznetsov_gluing_artin_section`、`kuznetsov_gluing_relative_noether`、`kuznetsov_gluing_relative_cohomology`、`kuznetsov_gluing_relative_section`、`kuznetsov_gluing_point_equivalences`、`kuznetsov_orbit_compute`。`kuznetsov_point_calibration` は `kuznetsov_intrinsic_point_gluing` から読む。本文の数学節は20節、Introductionと未解決課題を含めた通し節数は22である。
+**III（24ソース）。** `kuznetsov_gluing_normal_form`、`kuznetsov_gluing_poisson_scale`、`kuznetsov_intrinsic_point_gluing`、`kuznetsov_point_calibration`、`kuznetsov_gluing_abel_blowdown`、`kuznetsov_gluing_relative`、`kuznetsov_gluing_nc_chart`、`kuznetsov_gluing_boundary`、`kuznetsov_gluing_cubic`、`kuznetsov_gluing_noncritical`、`kuznetsov_gluing_presentation`、`kuznetsov_gluing_generation`、`kuznetsov_gluing_root_hearts`、`kuznetsov_gluing_section_reconstruction`、`kuznetsov_gluing_base_change`、`kuznetsov_gluing_deformations`、`kuznetsov_gluing_artin_section`、`kuznetsov_gluing_relative_noether`、`kuznetsov_gluing_relative_cohomology`、`kuznetsov_gluing_relative_section`、`kuznetsov_gluing_point_equivalences`、`kuznetsov_gluing_numerical_actions`、`kuznetsov_gluing_rotation_charts`、`kuznetsov_orbit_compute`。`kuznetsov_point_calibration` は `kuznetsov_intrinsic_point_gluing` から読む。
 
 **IV（23ソース）。** `kuznetsov_shadow_obstruction`、`kuznetsov_multicyclic`、`kuznetsov_fermat_plucker`、`kuznetsov_plucker_hilbert`、`kuznetsov_cyclic_fibres`、`kuznetsov_intrinsic_period`、`kuznetsov_hessian_rigidity`、`kuznetsov_nodal_extension`、`kuznetsov_hessian_counterexample`、`kuznetsov_degree_one_candidate_geometry`、`kuznetsov_degree_one_nodal_extension`、`kuznetsov_poisson_symmetry_obstruction`、`kuznetsov_shadow_extraction`、`kuznetsov_orbit_reduction`、`kuznetsov_shadow_polynomial_extension`、`kuznetsov_null_higher`、`kuznetsov_short_blowdown`、`kuznetsov_short_fourth`、`kuznetsov_mu4_blowdown`、`kuznetsov_mu4_fourth`、`kuznetsov_null_incidence`、`kuznetsov_null_global`、`kuznetsov_null_curve`。
 
@@ -66,6 +73,8 @@
 
 - **IIからIVへの案内。** `kuznetsov_surface` と `kuznetsov_relative` の二次差・一般Poissonファイバーへの参照は、形式復元やétale幾何化の証明には用いない。IVでの非一致・非同値という後続の帰結として引用する。
 - **IIIからIVへの案内。** `kuznetsov_intrinsic_point_gluing` の短い例の四次非消滅、`kuznetsov_orbit_compute` の反復縮約・較正への参照は後続計算の案内である。点MF、Serre cone、一般軌道複体の証明入力ではない。
+- **Bertini恒等式の所在。** IIIのrotation chartは既知のenhanced恒等式を原典から直接使う。IVに同じ恒等式が現れても、IIIからIVへの証明依存を作らない。固定Xの核同型の係数拡大と、X自身が動く族の大域的な線型化は区別する。
+- **数値類と実chart。** Euler格子のC₆は実rotationの位数ではなく、`T⁶≃[2]` の数値像である。標準部分群のchart交差定理を任意の残余自己同値へ拡張せず、任意の二つの開部分の非空交差から全体一致を推論しない。
 - **Hessian公式の二つの入力。** 多項式共変式の分類と有理較正は、延長が存在すれば係数が `s=0` になることを示す。一般判別式上の弱del Pezzo格子・Jacobian像の飽和性は別に多項式延長を示す。この二経路を合流させて `thm:ku-surface-hessian-formula` を得る。較正計算へ一般Hessian公式を入力しない。
 - **抽出と反復縮約。** `kuznetsov_shadow_extraction` の冒頭にある反復縮約への参照は適用先の案内である。抽出命題は既に与えられた乗法表からの線型代数として証明し、一般の単元消去・反復縮約はIIIの軌道複体から証明する。この二つを有理較正で使うので、ファイル間の相互参照は証明の循環を意味しない。
 - **有限計算と普遍定理。** QQの核・Jacobian証明書、有限体の全鎖検査、良い還元からの持上げ、全係数への延長は別の推論である。証明書の独立検算だけを普遍定理の検証と呼ばない。

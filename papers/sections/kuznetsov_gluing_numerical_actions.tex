@@ -1,0 +1,328 @@
+% !TeX root = ../surface-gluing.tex
+% 2026-11-30 / v0.41
+
+\section{残余Euler格子と点対象の六つの数値類}
+\label{sec:ku-gluing-numerical-actions}
+
+$X$ を滑らかな複素次数一del Pezzo曲面とし，
+$L=-K_X$，$\mathcal K=\OO_X^\perp$ と置く。
+本節では点開部分の保存を仮定せず，
+$\mathcal K$ の自己同値が点対象の数値類に及ぼす作用を求める。
+結論は全ての $X$ に適用でき，点 $p$ も $X$ 全体を動いてよい。
+非臨界開上のAbel実現は入力に用いない。
+
+Euler形式とEuler標数を
+\[
+ \chi(v,w)=\sum_i(-1)^i\dim_\C\operatorname{Hom}(v,w[i]),
+ \qquad \chi(v)=\chi(\OO_X,v)
+\]
+と書く。これらを $K_0$ 上へ双線型，線型に延長する。
+数値Grothendieck群はEuler形式のradicalによる商である。
+以下ではこのradicalが零であることも整数上で示す。
+Picard格子とその $E_8$ 根系は古典的な入力であり，
+本節の目的は，それを残余圏の非対称なEuler形式へ組み込み，
+全Euler等長群と実rotationの数値作用を比較することである。
+
+\subsection{整数Grothendieck群とEuler形式}
+
+\begin{lemma}[階数・第一Chern類・Euler標数による整数座標]
+\label{lem:ku-numerical-integral-kzero}
+自然な群準同型
+\begin{equation}\label{eq:ku-numerical-kzero-coordinates}
+ K_0(X)\longrightarrow
+ \mathbb Z\oplus\operatorname{Pic}(X)\oplus\mathbb Z,
+ \qquad v\longmapsto(r(v),c_1(v),\chi(v))
+\end{equation}
+は同型である。
+包含 $\mathcal K\hookrightarrow\Perf(X)$ は
+\begin{equation}\label{eq:ku-numerical-residual-kzero}
+ K_0(\mathcal K)
+   \simeq\ker\bigl(\chi(\OO_X,-):K_0(X)\to\mathbb Z\bigr)
+   \simeq\mathbb Z\oplus\operatorname{Pic}(X)
+\end{equation}
+を与える。特に $K_0(X)$ と $K_0(\mathcal K)$ は，それぞれ階数十一と十の自由群である。
+\end{lemma}
+\begin{proof}
+滑らかな次数一del Pezzo曲面のblow-up表示を一つ選ぶ。
+Picard格子のgeometric markingにより
+\begin{equation}\label{eq:ku-numerical-picard-marking}
+ \begin{gathered}
+ \operatorname{Pic}(X)=\mathbb Zh\oplus\bigoplus_{i=1}^{8}\mathbb Ze_i,
+ \qquad h^2=1,\quad e_i^2=-1,\\
+ h\cdot e_i=0,\quad e_i\cdot e_j=0\ (i\ne j),
+ \qquad L=3h-\sum_{i=1}^{8}e_i
+ \end{gathered}
+\end{equation}
+となる。ここで $h$ は平面の直線の引戻しであり，反標準類 $L$ とは区別する。
+この表示は \cite[Corollary~8.1.17 and the geometric marking,
+printed p.~392]{DolgachevCAGOnline} による。
+命題\paperref{NCDPKuznetsov}{II-prop:surface-ku-tilting}の証明にあるfull exceptional列
+\[
+ \langle J_1,\ldots,J_8,\OO_X(-2h),\OO_X(-h),\OO_X\rangle
+\]
+から，$K_0(X)$ はその十一個の類を基底とする自由群である。
+
+写像\eqref{eq:ku-numerical-kzero-coordinates}は全射である。
+実際，点 $p\in X$ を一つ選べば，任意の $(r,c,z)$ に対して
+\[
+ [\OO_X(c)]+(r-1)[\OO_X]
+   +\bigl(z-\chi(\OO_X(c))-r+1\bigr)[k(p)]
+\]
+は指定された三つの座標を持つ。
+両辺は同じ階数十一の自由群なので，この全射は同型である。
+ここでは半整数を取り得る $\operatorname{ch}_2$ を整数座標とはしていない。
+
+半直交分解 $\Perf(X)=\langle\mathcal K,\OO_X\rangle$ は
+$K_0(X)=K_0(\mathcal K)\oplus\mathbb Z[\OO_X]$ を与える。
+$\mathcal K$ 上で $\chi(\OO_X,-)=0$，かつ
+$\chi(\OO_X,\OO_X)=1$ なので，第一の同型
+\eqref{eq:ku-numerical-residual-kzero}を得る。
+式\eqref{eq:ku-numerical-kzero-coordinates}の最後の座標を零とすれば第二の同型も従う。
+\end{proof}
+
+\begin{proposition}[残余Euler格子の整直和]
+\label{prop:ku-numerical-euler-lattice}
+$v\in K_0(\mathcal K)$ に対し
+\[
+ r=r(v),\qquad d=c_1(v)\cdot L,\qquad
+ \alpha=c_1(v)-dL
+\]
+と置く。$E=L^\perp\subset\operatorname{Pic}(X)$ に正定値形式
+$\langle\alpha,\beta\rangle=-\alpha\cdot\beta$ を入れると，
+$(E,\langle-,-\rangle)$ は $E_8$ 格子であり，
+整数上の同型
+\begin{equation}\label{eq:ku-numerical-euler-decomposition}
+ K_0(\mathcal K)=K_{\mathrm{num}}(\mathcal K)
+       \simeq E\oplus\mathbb Z^2,
+ \qquad v\longleftrightarrow(\alpha;r,d)
+\end{equation}
+がある。この座標に関して
+\begin{equation}\label{eq:ku-numerical-euler-form}
+ \chi\bigl((\alpha;r,d),(\beta;r',d')\bigr)
+ =-\alpha\cdot\beta-rr'-r'd-dd'.
+\end{equation}
+従って最後の二座標のEuler行列は
+\begin{equation}\label{eq:ku-numerical-rank-two-matrix}
+ H=\begin{pmatrix}-1&0\\-1&-1\end{pmatrix}
+\end{equation}
+であり，このEuler格子はunimodularである。
+\end{proposition}
+\begin{proof}
+$L^2=1$ なので，任意の $c\in\operatorname{Pic}(X)$ は
+\[
+ c=(c-(c\cdot L)L)+(c\cdot L)L
+\]
+と整数上で一意に分解する。従って
+$\operatorname{Pic}(X)=E\oplus\mathbb ZL$ であり，有限指数の補正はない。
+式\eqref{eq:ku-numerical-picard-marking}において
+\[
+ e_1-e_2,\ldots,e_7-e_8,\quad h-e_1-e_2-e_3
+\]
+は $E$ の基底で，負の交点行列は $E_8$ のCartan行列である
+\cite[\S8.2.2, Lemma~8.2.6, printed pp.~398--399]{DolgachevCAGOnline}。
+その行列式は一である。これと前補題から，まず
+$K_0(\mathcal K)\simeq E\oplus\mathbb Z^2$ を得る。
+
+Euler形式は曲面のRiemann--Rochで計算する。
+$\operatorname{ch}(v)=(r,c,s)$，$\operatorname{ch}(w)=(r',c',s')$ と書くと，
+$\chi(\OO_X)=1$，$\operatorname{td}_1(X)=L/2$ より
+\[
+ \chi(v,w)=rr'+\frac{r d'-r'd}{2}+rs'+r's-c\cdot c'.
+\]
+$v,w\in K_0(\mathcal K)$ では $\chi(v)=\chi(w)=0$ だから
+\[
+ s=-r-\frac d2,\qquad s'=-r'-\frac{d'}2.
+\]
+従って $\chi(v,w)=-rr'-r'd-c\cdot c'$ であり，
+$c=\alpha+dL$，$c'=\beta+d'L$ を代入すると
+式\eqref{eq:ku-numerical-euler-form}となる。
+$E_8$ のGram行列と $H$ はともに行列式一なので，
+Euler形式の左右radicalは零である。
+従って数値商は何も除かず，式\eqref{eq:ku-numerical-euler-decomposition}の全てが従う。
+\end{proof}
+
+\subsection{全Euler等長群}
+
+$\Lambda=K_{\mathrm{num}}(\mathcal K)$ とし，
+$O(\Lambda,\chi)$ をEuler形式そのものを保つ整数群自己同型の群とする。
+対称化だけを保つ群とは区別する。
+
+\begin{theorem}[Euler等長群の直積分解]
+\label{thm:ku-numerical-euler-isometries}
+式\eqref{eq:ku-numerical-euler-decomposition}の二つの直和因子は
+Euler形式から内在的に認識される。
+階数二の因子を $P=\{(0;r,d)\}$ と書けば
+\begin{equation}\label{eq:ku-numerical-isometry-group}
+ O(\Lambda,\chi)
+   =O(E,\langle-,-\rangle)\times O(P,H)
+   \simeq W(E_8)\times C_6.
+\end{equation}
+ここで $C_6$ 因子は行列
+\begin{equation}\label{eq:ku-numerical-rotation-matrix}
+ M=\begin{pmatrix}0&-1\\1&1\end{pmatrix}
+\end{equation}
+によって生成される。
+数値Serre作用は $E$ 上で恒等，$P$ 上で $H^{-1}H^t=M^{-1}$ であり，
+全Euler等長写像はこの作用と可換する。
+\end{theorem}
+\begin{proof}
+交代部分を取ると
+\begin{equation}\label{eq:ku-numerical-alternating-radical}
+ \chi(v,w)-\chi(w,v)=rd'-r'd,
+ \qquad
+ \operatorname{rad}(\chi-\chi^t)=E.
+\end{equation}
+従って任意のEuler等長写像は $E$ を保つ。
+そのEuler直交補は左右ともに
+\[
+ E^{\perp_\chi}={}^{\perp_\chi}E=P
+\]
+である。実際，$E$ 上の形式は非退化であり，
+式\eqref{eq:ku-numerical-euler-form}には両因子の混合項がない。
+よって全等長写像は $P$ も保ち，式\eqref{eq:ku-numerical-isometry-group}の
+最初の直積分解を得る。逆に各因子の等長写像の直和は確かにEuler等長写像である。
+
+古典的な $E_8$ 格子の等長群はWeyl群に等しい
+\cite[Corollary~8.2.16, printed p.~403]{DolgachevCAGOnline}。
+これは根の集合を保存する等長写像をWeyl chamberの作用で正規化し，
+$E_8$ のDynkin図形の自己同型が自明であることからも分かる。
+
+残る $O(P,H)$ を整数上で計算する。
+自己Eulerの負号を除いた二次形式は
+\[
+ q(r,d)=r^2+rd+d^2.
+\]
+$q=1$ は $(2r+d)^2+3d^2=4$ と同値なので，その整数解は正確に
+\begin{equation}\label{eq:ku-numerical-short-rank-two-vectors}
+ (1,0),\ (0,1),\ (-1,1),\ (-1,0),\ (0,-1),\ (1,-1)
+\end{equation}
+である。直接計算により
+\[
+ M^tHM=H,\qquad M^3=-I_2,\qquad M^6=I_2
+\]
+であり，$M$ は上の六つのベクトルを順に巡回する。
+
+$A\in O(P,H)$ を取る。
+$H-H^t=\left(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\right)$
+も保存されるので，$\det A=1$ である。
+第一基底ベクトルの像は式\eqref{eq:ku-numerical-short-rank-two-vectors}のいずれかだから，
+ある $k$ について $M^{-k}A$ は第一基底ベクトルを固定する。
+従って $M^{-k}A=\left(\begin{smallmatrix}1&b\\0&1\end{smallmatrix}\right)$
+である。第一と第二の基底ベクトルのEuler値は零なので，$H$ の保存は $-b=0$ を与える。
+よって $A=M^k$ であり，$O(P,H)=\langle M\rangle\simeq C_6$ となる。
+
+最後に，数値Serre作用 $S_*$ は
+$\chi(v,w)=\chi(w,S_*v)$ により一意に定まる。
+Euler行列を $G$ とすると $S_*=G^{-1}G^t$ であり，
+本直和では $I_E\oplus(H^{-1}H^t)=I_E\oplus M^{-1}$ となる。
+Euler等長写像でこの関係を移送し，一意性を使えば $S_*$ との可換性も従う。
+\end{proof}
+
+\subsection{実rotationと自己同値の数値的正規化}
+
+\begin{proposition}[rotationと点対象の数値類]
+\label{prop:ku-numerical-actual-rotation}
+補題\ref{lem:ku-point-gluing-rotation}の実自己同値
+$T=S_{\mathcal K}^{-1}[2]$ は
+\begin{equation}\label{eq:ku-numerical-actual-rotation}
+ T_*(\alpha;r,d)=(\alpha;-d,r+d)
+\end{equation}
+として作用する。命題\ref{prop:ku-intrinsic-point-gluing}の点対象について
+\begin{equation}\label{eq:ku-numerical-point-class}
+ [I_p]=(0;1,0),\qquad [N_p]=[T I_p]=(0;0,1)
+ \qquad(p\in X)
+\end{equation}
+である。特に $[N_p]$ は $p$ によらない。
+\end{proposition}
+\begin{proof}
+補題\ref{lem:ku-point-gluing-rotation}のmutation表示から
+\[
+ [TF]=[F\otimes L]-\chi(F\otimes L)[\OO_X]
+\]
+を得る。$\chi(F)=0$ の下でRiemann--Rochを使うと
+$\chi(F\otimes L)=r+d$ である。
+従って $TF$ の階数は $-d$，第一Chern類は $c_1(F)+rL$，
+その $L$-次数は $r+d$ となる。
+$E$ 成分は
+\[
+ c_1(F)+rL-(r+d)L=c_1(F)-dL=\alpha
+\]
+なので式\eqref{eq:ku-numerical-actual-rotation}が従う。
+$I_p$ は階数一，第一Chern類零，Euler標数零であるから，
+式\eqref{eq:ku-numerical-point-class}も得る。
+\end{proof}
+
+$\operatorname{Aut}_{\mathrm{enh}}(\mathcal K)$ は，
+$\C$-線型exact enhanced自己同値の自然同型類の群を表すものとする。
+
+\begin{theorem}[点数値類の六軌道と一意な正規化]
+\label{thm:ku-numerical-point-orbit}
+$n=[N_p]$ と置く。
+$\operatorname{Aut}_{\mathrm{enh}}(\mathcal K)$ による $n$ の数値軌道は正確に
+\begin{equation}\label{eq:ku-numerical-point-six-orbit}
+ \begin{gathered}
+ n, T_*n,\ldots,T_*^5n,\\
+ (0;0,1),\ (0;-1,1),\ (0;-1,0),\\
+ (0;0,-1),\ (0;1,-1),\ (0;1,0)
+ \end{gathered}
+\end{equation}
+の六個からなる。
+さらに全射群準同型
+\begin{equation}\label{eq:ku-numerical-phase-homomorphism}
+ \kappa:\operatorname{Aut}_{\mathrm{enh}}(\mathcal K)
+        \longrightarrow\mathbb Z/6\mathbb Z,
+ \qquad \kappa(T)=1
+\end{equation}
+があり，任意の $\Phi$ に対して $k=\kappa(\Phi)$ は
+\begin{equation}\label{eq:ku-numerical-point-normalization}
+ [(T^{-k}\Phi)(N_p)]=[N_p]\qquad\text{for all }p\in X
+\end{equation}
+を満たす一意な剰余類である。
+この式では $k$ の任意の整数代表を取り，結論はその選択によらない。
+この正規化後の自己同値は $P$ 上で恒等に作用し，
+$E$ 上では $W(E_8)$ のある元として作用する。
+\end{theorem}
+\begin{proof}
+exact enhanced自己同値はEuler形式を保つ。
+従って定理\ref{thm:ku-numerical-euler-isometries}により
+\[
+ \Phi_*|_P=M^k
+\]
+となる一意な $k\in\mathbb Z/6\mathbb Z$ が存在する。
+これを $\kappa(\Phi)$ と定める。
+合成は $M$ の指数の加法に対応するので群準同型であり，
+命題\ref{prop:ku-numerical-actual-rotation}から $\kappa(T)=1$，従って全射である。
+
+$n=(0;0,1)$ の $E$ 成分は零なので，$W(E_8)$ 因子は $n$ を固定する。
+よって任意の $\Phi$ は $n$ を式\eqref{eq:ku-numerical-point-six-orbit}のいずれかへ送る。
+六個は相異なり，実自己同値 $T^k$ が全てを実現する。
+そのため軌道は正確に六個である。
+$n$ の $\langle M\rangle$ における安定化群は自明だから，
+式\eqref{eq:ku-numerical-point-normalization}の $k$ も剰余類として一意である。
+正規化後の各直和因子への作用はその定義から従う。
+\end{proof}
+
+\begin{remark}[数値的正規化とpoint chartの比較]
+\label{rem:ku-numerical-actions-scope}
+定理\ref{thm:ku-numerical-euler-isometries}は全\emph{整数Euler等長群}を計算している。
+$W(E_8)$ の全ての元が固定した $\mathcal K$ の実自己同値で実現することや，
+$\operatorname{Aut}_{\mathrm{enh}}(\mathcal K)$ 自体の分類を述べてはいない。
+また $C_6$ は数値作用の群であり，実関手 $T$ が位数六であるという主張ではない。
+式\eqref{eq:ku-noncritical-residual-period}の実周期は $T^6\simeq[2]$ である。
+従って式\eqref{eq:ku-numerical-point-normalization}で整数代表を六だけ変えると，
+正規化した実関手にはshift $[-2]$ が加わる。
+一意なのは指数の剰余類と数値作用の正規化である。
+
+shift $[1]$ は $\Lambda$ 全体に $-1$ を掛けるので，
+その作用は $E$ 上で $-I_E$，$P$ 上で $M^3$ となる。
+従って $\kappa([1])=3$ であり，例えば
+\[
+ [T^aN_p[b]]=[N_q]\quad\Longrightarrow\quad
+                         a+3b\equiv0\pmod6
+\]
+は必要条件である。
+この合同条件，または式\eqref{eq:ku-numerical-point-normalization}だけから，
+実際の対象の同型や点開部分の同一視は導かれない。
+数値作用を正規化した後に普遍点対象，shift，係数線と比較核を認識することが，
+定理\ref{thm:ku-point-open-equivalence-recognition}を適用するための別の課題である。
+\end{remark}

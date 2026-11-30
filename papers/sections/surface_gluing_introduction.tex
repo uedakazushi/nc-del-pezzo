@@ -1,5 +1,5 @@
 % !TeX root = ../surface-gluing.tex
-% 2026-11-30 / v0.40
+% 2026-11-30 / v0.41
 \section{Introduction}
 \label{intro:gluing}
 
@@ -212,6 +212,52 @@ heartと核は $U_0$ 上へ有効降下し，
 として認識する。基点対象の同型も標識すればPic因子が除かれる。
 点開部分を保つという仮定を外した全自己同値の分類は含まない。
 
+\subsection{数値的正規化と回転による点開部分}
+
+$\mathsf T=S_{\mathcal K}^{-1}[2]$ とし，点開部分を
+$\mathcal U=\{[N_p]\mid p\in X\}$ と書く。
+全自己同値を扱うためには，選んだ $\mathcal U$ を保つという仮定を外す必要がある。
+次の結果は，そのための数値的な制約と，標準的な自己同値による実際のchartを与える。
+
+\begin{theorem}[整数Euler格子と回転chart]
+\label{intro:gluing-numerical-rotation}
+残余圏のGrothendieck群は数値群に一致し，整数Euler格子として
+\[
+ (K_{\mathrm{num}}(\mathcal K),\chi)
+       \simeq E_8\mathbin{\perp}
+          \left(\mathbb Z^2,\begin{pmatrix}-1&0\\-1&-1\end{pmatrix}\right),
+ \qquad O(K_{\mathrm{num}}(\mathcal K),\chi)\simeq W(E_8)\times C_6
+\]
+となる。回転は $E_8$ 上で恒等に，$\mathbb Z^2$ 上で
+$M=\left(\begin{smallmatrix}0&-1\\1&1\end{smallmatrix}\right)$ として作用する。
+任意のenhanced自己同値 $\Phi$ に対して，一意な $k\bmod6$ が存在して
+$[(\mathsf T^{-k}\Phi)(N_p)]=[N_p]$ となる。
+
+さらに $\mathcal U_{a,b}=\mathsf T^a[b](\mathcal U)$ と置くと，
+\[
+ \mathcal U_{a,b}\cap\mathcal U\ne\varnothing
+ \quad\Longleftrightarrow\quad
+ (a,b)=(3r,-r)\text{ for some }r\in\mathbb Z.
+\]
+このとき開部分全体が一致し，パラメータの比較はBertini対合の冪 $\beta^r$ である。
+従って $\mathcal U_m=\mathsf T^m\mathcal U$ は互いに素な開部分で，
+$\mathcal U_{a,b}=\mathcal U_{a+3b}$ となる。
+普遍perfect族，係数線束のgerbe，三重交叉の比較を保持でき，
+固定 $X$ の任意のNoether係数基底変更と両立する。
+幾何学的自己同型，回転，shiftが生成する部分群は
+$\Gamma_X\simeq\operatorname{Aut}(X)\times\mathbb Z$ である。
+\end{theorem}
+
+整数格子と六類の証明は第\ref{sec:ku-gluing-numerical-actions}節，
+実際のchartと標準部分群の証明は第\ref{sec:ku-gluing-rotation-charts}節に置く。
+六類は数値軌道の個数であり，実際のchartは整数で添字付けられる。
+shiftで移り合うこれらの開部分を同一視すると三種類となるが，
+これは全モジュライの成分数を述べるものではない。
+また全 $W(E_8)$ の実自己同値による実現は主張しない。
+残る問題は，数値類を正規化し既知の偶数shiftを区別した後，
+任意の $\Phi(\mathcal U)$ を標準chartとして認識できるかどうかである。
+任意の二つのchartの非空交叉から，全体の一致を推論しない。
+
 \subsection{先行研究と他稿からの入力}
 
 曲面の古典companionと貼合せの構図はRainsの既知の結果である
@@ -225,6 +271,16 @@ simple対象のモジュライはTo\"en--Vaqui\'e
 \cite[Corollaries~3.15, 3.17, 3.21--3.22]{ToenVaquie2007}，
 smoothな三角貼合せはOrlov\cite[Proposition~3.8, Theorem~3.25]{OrlovGluing2016}
 を既知の入力とする。
+
+回転とBertini対合の公式 $\mathsf T^3\simeq\beta^*[1]$ は既知の入力である。
+Elagin--Schneider--Shinder\cite[Lemma~3.17]{ElaginSchneiderShinder2025}，
+Lin--Rampazzo--Zhang\cite[Proposition~4.1]{LinRampazzoZhang2026}を用い，
+その基礎となる巡回被覆の残余Serre公式は
+Kuznetsov--Perry\cite[Corollary~5.3]{KuznetsovPerry2021Residual}を参照する。
+整数Picard格子の $E_8$ 部分とその等長群は
+\cite[Lemma~8.2.6, Corollary~8.2.16]{DolgachevCAGOnline}による。
+本稿ではこれらを，点模型の整数Euler格子，実普遍族と点開部分保存同値の認識に結び付ける。
+この組合せによるchartの記述の包括的新規性や，全自己同値群についての優先権は未確認である。
 
 本稿で加えるのは，全Artin変形を扱う有限行列表示，構造対象を保つ点模型，
 相対族と実核，低次数積による臨界スキームの検出，および点付き変形と同値の認識である。

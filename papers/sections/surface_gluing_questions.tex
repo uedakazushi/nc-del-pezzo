@@ -1,5 +1,5 @@
 % !TeX root = ../surface-gluing.tex
-% 2026-11-30 / v0.40
+% 2026-11-30 / v0.41
 \section{点chartの同一視と大域的な貼合せの課題}
 
 定理\ref{thm:ku-maximal-abel-noncritical}により，固定した滑らかな次数一曲面では
@@ -12,13 +12,23 @@
 tails内のcompact像と相対核を扱う。
 Rainsの指定heartの非豊富性は，この内在的な別heartによるAbel実現と両立する。
 
-次の構造課題は，異なる点開部分の交叉と，
-点開部分を保たない残余圏自己同値によるchartの同一視である。
-点開部分を保つ同値の $\operatorname{Isom}\times\operatorname{Pic}$ という認識を出発点に，
-まず残余Serre作用と固定生成系のmutationが普遍点対象をどこへ移すかを計算する。
-像が再び点開部分に属するlocusを実際の相対Homと対象モジュライで判定し，
-交叉上の比較核とそのcoherenceを調べる。
-体上の一点chartの安定化群と，全自己同値群を同一視してはいけない。
+第\ref{sec:ku-gluing-numerical-actions}--\ref{sec:ku-gluing-rotation-charts}節により，
+全自己同値の点数値類は回転の六類に限られ，回転とshiftで移るchartの
+交叉・実普遍族・gerbeの比較も決まった。
+標準部分群は $\Gamma_X\simeq\operatorname{Aut}(X)\times\mathbb Z$ であり，
+その点chartの安定化群は古典自己同型群である。
+
+次の構造課題は，数値作用を $C_6$ で正規化した自己同値 $\Phi$ に対し，
+$\Phi(\mathcal U)$ が既知の $\mathcal U_{6k}=[2k]\mathcal U$ のいずれかになるかを
+認識することである。対象の数値類が一致しても，対象自体の同型は従わない。
+同じ数値類の単純対象のcohomological振幅，実相対Hom，
+点付き貼合せの構造を使って，普遍点族の特徴付けを探す。
+全ての $\Phi$ の像が標準chartとなることを示せば，
+既存の $\operatorname{Isom}\times\operatorname{Pic}$ 認識により
+全自己同値群が $\Gamma_X$ に一致する。
+これは本稿では未証明であり，任意のchartの非空交叉を全体の一致とみなさない。
+固定生成系のmutationを使う場合も，自己同値の実核を別途構成する必要がある。
+先行研究の全自己同値群に関する正確な定理・仮定との比較を先に行う。
 これらは全nc companionの大域降下と，chart全体の商を作るための入力となる。
 
 三次層のFittingイデアルが与える臨界スキームの厚みも，

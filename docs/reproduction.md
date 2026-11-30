@@ -1,6 +1,6 @@
 # 再現手順と検証範囲
 
-2026-11-30（JST） / v0.40
+2026-11-30（JST） / v0.41
 
 ## 組版
 
@@ -82,6 +82,30 @@ python3 computations/verify_degree_one_integral_curve.py
 python3 computations/verify_poisson_shadow.py
 python3 computations/verify_degree_one_shadow_top.py
 python3 computations/verify_degree_two_shadow_top.py
+```
+
+### 残余Euler格子とrotationの小行列
+
+`kuznetsov_gluing_numerical_actions.tex` の補助検算は、次のSymPyの厳密整数演算で再現できる。これはPicard基底変更・根Gram行列と階数二の作用を検査するもので、全整数Euler等長群や任意の自己同値についての一般証明は原稿に置く。
+
+```bash
+python3 - <<'PY'
+from sympy import Matrix, diag, eye
+basis = eye(9)
+h, e = basis[:, 0], [basis[:, i] for i in range(1, 9)]
+L = 3*h - sum(e, Matrix.zeros(9, 1))
+roots = [e[i]-e[i+1] for i in range(7)] + [h-e[0]-e[1]-e[2]]
+Q = diag(1, *([-1]*8))
+R = Matrix.hstack(*roots)
+H, M = Matrix([[-1,0],[-1,-1]]), Matrix([[0,-1],[1,1]])
+assert Matrix.hstack(L, *roots).det() == -1
+assert (-R.T*Q*R).det() == 1
+assert M.T*H*M == H and H.inv()*H.T == M.inv()
+assert M**3 == -eye(2) and M**6 == eye(2)
+point_orbit = [tuple(M**k*Matrix([0,1])) for k in range(6)]
+assert point_orbit == [(0,1),(-1,1),(-1,0),(0,-1),(1,-1),(1,0)]
+print('Integral lattice and rank-two rotation checks passed:', point_orbit)
+PY
 ```
 
 ### 実粗曲線・境界・四次対称性・MFの窓
@@ -228,17 +252,25 @@ python3 computations/verify_kuznetsov_orbit_shadow.py --r 7 --configuration lega
 
 ### 本版で実施した確認
 
-v0.40では第III稿の `kuznetsov_gluing_relative_cohomology.tex` と `kuznetsov_gluing_relative_section.tex` に、動く非臨界族の相対cohomologyと実際のsection復元を記載し、複数のAI担当が主要論証を独立に点検した。対象は固定した滑らかな次数1曲面Xの点貼合せ族と、その任意のNoether基底変更である。原稿の証明、今回の限定した数学点検、一次文献の適用確認、組版・参照検査は別の確認状態として扱う。四稿の組版・参照検査と、第III稿の指定頁の表示確認を完了した。実数と範囲は下記に記す。
+v0.41では第III稿の `kuznetsov_gluing_numerical_actions.tex` と `kuznetsov_gluing_rotation_charts.tex` に、残余Euler格子・全自己同値の点数値軌道・rotationとshiftによる点chartの交差・標準部分群の証明を記載し、複数のAI担当が主要論証を独立に点検した。対象は固定した滑らかな複素次数1曲面Xであり、普遍点族とgerbeの比較は任意のNoether係数基底変更を含む。原稿の証明、今回の限定した数学点検、一次文献の適用確認、有限行列検算、組版・画像確認は別の状態として扱う。四稿の最終組版・参照検査と、第III稿の指定20頁の画像確認を完了した。実数と確認範囲は下記に記す。
+
+**整数Euler格子と数値作用。** K₀の整数座標の全射と自由群の階数、Picard格子の整数直和、RRの非対称項、交代radicalによるE₈の内在性、両側直交補の保存を点検した。rank二形式の長さ一の全整数解とdet=1からC₆を得る一般証明、Serre行列の向き、mutationによる実rotation、点類の正確な六軌道を独立に確認した。W(E₈)の全元の実自己同値による実現は主張していない。上記の小行列検算をSymPyの厳密整数演算で実行し、Picard基底変更の行列式−1、根Gram行列式1、`MᵗHM=H`、Serre行列、`M³=−I`・`M⁶=I` と六軌道が一致した。
+
+**実際の点chart、普遍族と標準部分群。** 既知の `T³≃β*[1]` と点ideal層のcohomological次数から、交差条件 `a=3r,b=−r` を得る証明を点検した。非被約な射の一致を幾何点の一致だけで導かず、正規化普遍族の実際の同型を使う。canonical束のBertini線型化、係数線・スカラーgerbeの保持、共通パラメータ `q=β^(-b)p` へ引き戻した三重cocycle、固定したenhanced核同型の任意係数拡大を確認した。標準部分群Γ≃Aut(X)×Zと点開部分の安定化群Aut(X)、全自己同値群との一致に必要な追加条件も独立点検した。任意の自己同値像との非空交差からchart全体の一致を推論していない。X自身が動く族の大域的なBertini線型化はこの証明の範囲に含めない。
+
+**一次資料と未実施の確認。** Elagin–Schneider–Shinder Lemma 3.17、Kuznetsov–Perry §1.6のenhanced規約・§5.1・Corollary 5.3、Lin–Rampazzo–Zhang Proposition 4.1と直後のcoherence、DolgachevのPicard・E₈・Bertiniの記述を一次本文で確認した。Elaginの次数四の自己同値の記述は比較資料とし、次数一・二へ転用していない。small-degreeの全自己同値群を扱うElagin–Shinderの講演告知は確認したが、その具体的定理・証明を取得したものではなく、新規性・優先権は未確定である。今回、既存の大規模orbit計算、QQ関係行列消去、数学checker一式は再実行していない。形式証明器、人間の通読・査読、全上流証明の再検証も未実施である。
+
+### 既存結果に対する点検の保持範囲
+
+第III稿の `kuznetsov_gluing_relative_cohomology.tex` と `kuznetsov_gluing_relative_section.tex` の相対復元について、次の独立点検を保持する。対象は固定した滑らかな次数1曲面Xの点貼合せ族と、その任意のNoether基底変更である。以下を本版で全て再監査したという意味ではない。
 
 **任意Noether基底上の相対cohomology。** `kuznetsov_gluing_relative_cohomology.tex` では、Noetherな次数付きtorsion理論のinjective hullによる安定性、χを前提にしないlocalization三角、中央次数一正則商の二項解消を確認した。`Tor₁^R(R/R_{≥n},D)` が内部次数nだけに支持され、逆系の遷移で零になることから、商のlocal cohomologyとのcanonicalな比較を得る。曲線の相対Serre対応・二つのaffineによるcohomological dimensionの上界、`M[g⁻¹]/M` の正twist filtrationと各内部次数での有限段階の安定、有限生成syzygyとhyperExtによるχを点検した。有限cohomological dimensionを先に確立してからunbounded圏の直和・filtered colimitとの可換性と全twistのcompact生成へ進んでおり、これらを互いの仮定にする循環はない。
 
 **実際のsection同値と任意の導来基底変更。** `kuznetsov_gluing_relative_section.tex` では、全代数閉拡大体上の七生成、全素idealの剰余体によるunbounded複体の検出、perfectな第一変数のHom基底変更を確認した。複素閉点だけの検査や、基底の有限Krull次元は仮定しない。Cartier三角の両側で同じHodge線を保持し、曲線のderived sectionと随伴unitの自然性から、関手が実際に誘導するtrace比較を同定した。負twistのHom比較には、正twistの比較とsourceのSerre pairingから作る左逆、および全素idealでの同階数性を用いる。非平坦な係数変更では導来tensorがtorsion導来部分圏を保つことと反復基底変更のcoherenceを点検し、有限窓のactual dg代数写像からperfect Morita核を得る。graded section複体そのもののR-perfect性は仮定していない。
 
-**モジュライの全条件と最大Abel開。** `cor:ku-relative-admissible-abel` を第I稿の `def:ample-model`・`def:nc-dp-stack` の全条件と照合した。Flatなheartと構造対象、許容豊富列、相対proper性・Serre周期・有向ACM、compact部分とRHomの全基底変更を確認した。幾何学的ファイバーでは有限次元total Homとsmoothな対角から `Dᵇ(qgr)=D(QGr)ᶜ` を得て、Serre関手と非零traceからhomological dimensionがちょうど二となる。一般の非正則基底でこの等式を仮定しない。Tailsの忠実平坦降下、実際のperfect核のcoherentな降下、相対Ind圏内のample aisleによるheartの内在性を点検した。既存の臨界点の負Ext障害と合わせ、固定Xについて `U_X^Ab=U₀=X\|Z|` とU₀全体のAbel族を得る。異なる点chartの全同一視、残余圏の全自己同値による商、全nc族上の古典companionと比較核の大域降下は未解決である。
+**モジュライの全条件と最大Abel開。** `cor:ku-relative-admissible-abel` を第I稿の `def:ample-model`・`def:nc-dp-stack` の全条件と照合した。Flatなheartと構造対象、許容豊富列、相対proper性・Serre周期・有向ACM、compact部分とRHomの全基底変更を確認した。幾何学的ファイバーでは有限次元total Homとsmoothな対角から `Dᵇ(qgr)=D(QGr)ᶜ` を得て、Serre関手と非零traceからhomological dimensionがちょうど二となる。一般の非正則基底でこの等式を仮定しない。Tailsの忠実平坦降下、実際のperfect核のcoherentな降下、相対Ind圏内のample aisleによるheartの内在性を点検した。既存の臨界点の負Ext障害と合わせ、固定Xについて `U_X^Ab=U₀=X\|Z|` とU₀全体のAbel族を得る。rotation・shiftによる点chartの交差は上記で決定したが、全残余自己同値によるchartの同一視と商、全nc族上の古典companionと比較核の大域降下は未解決である。
 
-**一次資料と未実施の確認。** Keeler (2003) Proposition 7.2・Lemma 7.6の一般Noether基底での豊富列・section復元の仮定を一次本文で確認した。Yekutieli–Zhangのbalanced dualizing complexによるχ・有限次元性は体上の入力であり、一般Noether係数へそのまま移していない。Artin–Zhang Theorem 8.8の正確な一般基底の適用条件は未確認で、本版の相対証明の依存には含めない。Rainsの使用箇所と体の範囲も一次本文に照合したが、その構成全体や第I稿の全上流証明を再検証したものではない。形式証明器、人間の通読・査読、包括的な新規性・優先権の確定は未実施である。今回、既存の数学checker、数値・厳密計算、大規模orbit計算、QQ関係行列消去は再実行していない。以下の記載は再現資産と既存の確認範囲を保持するものであり、本版で全てを再監査したという意味ではない。
-
-### 既存結果に対する点検の保持範囲
+**相対復元の一次資料。** Keeler (2003) Proposition 7.2・Lemma 7.6の一般Noether基底での豊富列・section復元の仮定を一次本文で確認した。Yekutieli–Zhangのbalanced dualizing complexによるχ・有限次元性は体上の入力であり、一般Noether係数へそのまま移していない。Artin–Zhang Theorem 8.8の正確な一般基底の適用条件は未確認で、相対証明の依存には含めない。Rainsの使用箇所と体の範囲も一次本文に照合したが、その構成全体や第I稿の全上流証明を再検証したものではない。形式証明器、人間の通読・査読、包括的な新規性・優先権の確定は未実施である。
 
 **非臨界複素点のsection復元。** 第III稿の `kuznetsov_gluing_section_reconstruction.tex` に、右section環 `R=B(p)^op` と実際の関手 `C_p → D^b(qgr_r R)` を記載した。既存の全正次数消滅、中央曲線商、左右強Noether性、七対象生成を入力とし、両側χ・有限cohomology、非負dg orbitのrectification、Cartier三角とsectionのunitによる実traceの非消滅、Serre pairingによる完全忠実性、smoothなsourceと豊富性による本質的全射性を別担当が独立に点検した。新定理の証明は本文にあり、この点検は上流の全証明の再検証や形式証明器による検証ではない。一次入力はYekutieli (1992) Proposition 6.13・Theorem 7.3、Yekutieli–Zhang (1999) Theorems 5.1(1)・4.5、同 (1997) Theorem 4.2。詳細は [文献と依存](../research/literature.md) に置く。
 
@@ -315,9 +347,9 @@ orbitの有限体計算を標数零の二次乗法係数の出力へ読み替え
 
 orbit checkerは `verify_kuznetsov_gluing_normal_form.py`、点配置の `verify_surface_kuznetsov.py` などの既存helpersをimportする。配置の一般位置、普遍行列式・slice階数・tail jetの関連証明書もこの実行で再検算される。shadow抽出CLIは、三つのN×(N+1)行列をキー `matrices`、z²列の0始まり番号を `z2_column` とするJSONを受け取り、z²係数1/2の核の三つの係数列を返す。一般の入力行列を自動で生成する機能とは区別する。
 
-**組版の確認状態（2026-11-30、v0.40）：** 四稿全てのLuaLaTeX・latexmk組版が終了コード0で完了した。PDFはI 231頁、II 38頁、III 120頁、IV 142頁で、各稿と同名のSyncTeXを同じbuild出力先へ生成した。`scripts/check_papers.py` は四稿・96節ソース・1,270ラベル・153ローカルMarkdownリンクを検査し、inputの所属・root・参照・引用・文献キーの欠落や重複はない。論文間参照はI→II、I・II→III、I・II・III→IVの依存に従う。最終ログのTeXエラー、未解決参照・引用、overfull・underfull、欠落文字は零である。既存の非致命的な和文倍率・フォント・旧式記法の警告は残る。和文イタリックのFont Infoに含まれるfont shapeの代替通知は、未解決参照とは区別した。PDF・組版の中間生成物はGitで追跡しない。
+**組版の確認状態（2026-11-30、v0.41）：** 四稿全てのLuaLaTeX・latexmk組版が終了コード0で完了した。PDFはI 231頁、II 38頁、III 130頁、IV 142頁で、各稿と同名のSyncTeXを同じbuild出力先へ生成した。`scripts/check_papers.py` は四稿・98節ソース・1,312ラベル・168ローカルMarkdownリンクを検査し、inputの所属・root・参照・引用・文献キーの欠落や重複はない。論文間参照はI→II、I・II→III、I・II・III→IVの依存に従う。最終四ログのoverfull、未解決参照・引用、ラベル重複、欠落文字は零であり、`git diff --check` も成功した。既存の非致命的な和文倍率・フォント・旧式記法の警告は残る。和文イタリックのFont Infoに含まれるfont shapeの代替通知は、未解決参照とは区別した。PDF・組版の中間生成物はGitで追跡しない。
 
-画像による表示確認は、IIIの1・5–7・98–112・116–120頁の計24頁で行った。相対cohomologyと相対section復元の新二節は全頁を含み、概要・導入定理・既存計算との区別・残る課題・参考文献も確認した。定理18.4・系18.5、定理19.5・系19.6・定理19.7の本文と証明、任意基底の条件、参照番号を点検し、数式と日本語の欠落、はみ出し、重なり、未解決参照は見つからなかった。これは指定24頁の画像確認であり、四稿全531頁の目視や数学的再監査を意味しない。
+画像による表示確認は、IIIの1–4・7–9・115–123・127–130頁の計20頁で行った。残余Euler格子とrotation chartの新二節は全頁を含み、概要・導入定理・残る課題・参考文献も確認した。数式と日本語の欠落、はみ出し、重なり、未解決参照は見つからなかった。120頁末尾の定理見出しの孤立は改頁位置を補正し、最終版の120–123・128–130頁を再度画像で確認した。使用文献のarXiv識別子と内部四稿のv0.41表示も確認した。これは指定20頁の画像確認であり、四稿全541頁の目視や数学的再監査を意味しない。
 
 VS Code UI・SyncTeXクリック・形式証明器・人間の通読・外部査読・包括的新規性調査は今回実施していない。
 

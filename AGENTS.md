@@ -1,6 +1,6 @@
 # 研究作業指示 — 次数1・2の非可換del Pezzo多様体
 
-2026-11-30（JST） / v0.40
+2026-11-30（JST） / v0.41
 
 ## 入口と対象
 
@@ -8,7 +8,7 @@
 
 中心目標は、次数1・2の非可換del Pezzo n-foldを一般の n≥2 で扱い、構造対象Oだけを標識したモジュライ、Poissonモジュライとの比較、既約成分の構造を研究することである。基本偏極・豊富列・通常の次数付き表示は存在条件と選択データを区別し、射には全てのO保存完全Abel同値を入れる。
 
-最優先目標は研究全体の価値の最大化である。数学的重要性、新規性、理解の深化、応用可能性、正確性、実現可能性に基づき、個別課題の順序を柔軟に選ぶ。古典companion・貼合せ・Poisson shadowを結ぶ構造定理を優先し、個別計算は一般構造の判別や未確認仮定の検証に結び付ける。次数1の点貼合せでは全点のMorita変形、臨界点のAbel非実現、非臨界点の全正次数ACM、各ファイバー環の強Noether性、生成次数3・関係次数8の相対表示、七軌道対象のstrong生成を得た。各固定複素点p∈U₀(C)では右section環R=B(p)^opからC_p≃Dᵇ(qgr_r R)とNoetherな豊富heartを復元した。Rainsの指定heartの非豊富性とこの別heartは両立する。固定点の任意Noether係数拡大と全通常Artin Morita変形の許容Abel実現、動くU₀族の普遍左右・積Noether性も得た。固定Xの動くU₀全体では、任意Noether基底の相対χ、有限コホモロジー次元、実section同値、heartとperfect核の降下を証明し、最大Abel実現開U_X^Ab=U₀を決定した。次は点開部分を保たない残余Serre・mutation自己同値の普遍点対象への作用を調べ、異なる点chartの交わり・比較核とcoherenceを認識する。原稿の量や計算例の数を進展の基準にせず、証明の独立点検と一次文献の確認を公表可能性の条件とする。
+最優先目標は研究全体の価値の最大化である。数学的重要性、新規性、理解の深化、応用可能性、正確性、実現可能性に基づき、個別課題の順序を柔軟に選ぶ。古典companion・貼合せ・Poisson shadowを結ぶ構造定理を優先し、個別計算は一般構造の判別や未確認仮定の検証に結び付ける。次数1の点貼合せでは全点のMorita変形、臨界点のAbel非実現、非臨界点の全正次数ACM、各ファイバー環の強Noether性、生成次数3・関係次数8の相対表示、七軌道対象のstrong生成を得た。各固定複素点p∈U₀(C)では右section環R=B(p)^opからC_p≃Dᵇ(qgr_r R)とNoetherな豊富heartを復元した。Rainsの指定heartの非豊富性とこの別heartは両立する。固定点の任意Noether係数拡大と全通常Artin Morita変形の許容Abel実現、動くU₀族の普遍左右・積Noether性も得た。固定Xの動くU₀全体では、任意Noether基底の相対χ、有限コホモロジー次元、実section同値、heartとperfect核の降下を証明し、最大Abel実現開U_X^Ab=U₀を決定した。残余Euler格子の等長群W(E₈)×C₆、任意自己同値の点数値類の六軌道、回転とshiftによるchartの交叉とgerbe比較、標準部分群Γ_X≅Aut(X)×Zを証明した。次はC₆正規化と既知の偶数shiftの区別後に、同じ数値類を持つ一般の点chartを認識する。全自己同値群に関するElagin–Shinderの最近の講演告知に対応する一次定理の確認も優先する。原稿の量や計算例の数を進展の基準にせず、証明の独立点検と一次文献の確認を公表可能性の条件とする。
 
 `poisson-del-pezzo` の相対Jacobi錐と `nc-cubic-threefold` のO-marked Abel圏の枠組みを具体的な入力とする。輸入する結果は定理番号・ラベル・仮定・確認したcommitを記載する。関連repoの本文をここへ重複して移さず、必要な結果・証明・障害を本研究の論理に統合する。
 
@@ -47,6 +47,9 @@
 21. 非臨界反標準代数は全U₀上で生成次数3・関係次数8以下の相対有限表示を持ち、任意の基底変更に両立する。七対象e,…,σ⁶eはInd圏のcompact generator、compact圏のstrong generatorである。証明は `kuznetsov_gluing_presentation.tex` と `kuznetsov_gluing_generation.tex`。Rainsのheartにθ固定な球面層が実在して元の構造対象でχ=-1となる例を `kuznetsov_gluing_root_hearts.tex` に置く。線束Morita後のacyclicityを元の構造対象に戻してはいけない。指定heartの非豊富性は、別の豊富なsection heartの存在と両立する。根対象が異なるheartで同じcohomological次数にあると仮定しない。
 
 22. 固定複素点p∈U₀(C)について、右section環R=B(p)^opから構造対象付き同値C_p≃Dᵇ(qgr_r R)とNoetherな豊富heart・homological dimension 2を得た。Bの進行順積と右section積を区別する。`kuznetsov_gluing_base_change.tex` は任意Noether係数拡大後のInd/compact同値とM(C)の全条件を証明する。`kuznetsov_gluing_artin_section.tex` は全通常Artin Morita変形とその任意Noether係数変更について許容Abel族を実現し、その同型類を点付き古典変形へ同定する。任意flat Grothendieck変形全体との分類ではない。`kuznetsov_gluing_relative_noether.tex` はactual restriction・Hodge線・graph核・相対THCR商から、動くU₀上の環と積代数の普遍左右Noether性を証明する。`kuznetsov_gluing_relative_cohomology.tex` は中央商のpro-zero Tor比較と局所化から、任意Noether A→U₀で相対χ・cd Γ≤3・cd ω≤2・coherent有限性・Serre消滅・全twistのunbounded compact生成を証明する。`kuznetsov_gluing_relative_section.tex` は全素点の剰余体による検出、相対Cartier列の実unitによるtrace比較、負Homのsplit比較から、実際のπΓによるInd/compact同値、perfect Morita核、任意の非平坦な導来基底変更とcoherenceを証明する。許容Abel族と核を降下し、固定smooth complex d1曲面の最大実現開U_X^Ab=U₀を決定した。非正則基底のPerfとDb coh、graded section複体とtails内のcompact像を区別する。Db(qgr)=compactとhomological dimension 2は幾何学的ファイバー上で証明する。固定X上で点が動く族と、一般基底でX自体も動く族の全section復元を区別し、後者・全自己同値商・全nc companionの大域降下は未証明である。本文証明・限定した独立AI点検・一次確認を、形式証明や包括的新規性確認と区別する。
+
+
+23. 固定したsmooth complex d1曲面について、`kuznetsov_gluing_numerical_actions.tex` は整数K₀=数値群、Euler格子E₈⊥Z²、全整数等長群W(E₈)×C₆、実T作用と全自己同値の点数値六軌道を証明する。全W(E₈)の実関手による実現は主張しない。`kuznetsov_gluing_rotation_charts.tex` は既知のBertini公式T³≃β*[1]を一次文献から用い、Tᵃ[b]U∩Uが非空なのはa=3r,b=−rの場合だけであること、普遍族・gerbe・三重cocycle、Γ_X≅Aut(X)×Zを証明する。実chartは整数添字、shift軌道は三種類、数値類は六種類であり、全モジュライの成分数ではない。固定Xの任意Noether係数拡大とX自体が動く一般族を区別する。全Aut=Γ_X、同chargeの全chart認識、全nc降下は本稿では未証明。任意の二chartの非空交叉だけから全体の一致を結論しない。全aut分類の優先権や既知文献での未解決性を推測せず、Elagin–Shinderの講演告知と対応する一次原稿の未確認点を文献ノートに保持する。
 
 ## 共同研究の運用
 

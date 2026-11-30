@@ -1,0 +1,325 @@
+% !TeX root = ../surface-gluing.tex
+% 2026-11-30 / v0.41
+
+\section{回転で移る点開部分の交叉と比較}
+\label{sec:ku-gluing-rotation-charts}
+
+本節では滑らかな複素次数1 del Pezzo曲面 $X$ を固定する。
+数値類の六軌道を，単純対象モジュライ内の実際の開部分の比較へ進める。
+回転とshiftで得られる点開部分の交叉は，空集合か開部分全体のいずれかである。
+この主張は臨界点を含む全 $X$ 上で成立する。
+普遍族の比較には正規化した $\mathscr N^{\mathrm{can}}$ を用い，
+係数基底上の線束とスカラー自己同型を保持する。
+
+$L=\omega_X^{-1}$，$\mathcal K=\OO_X^\perp$ と置き，
+\[
+ \mathsf T=\mathsf L_{\OO_X}(-\otimes L)|_{\mathcal K}
+          =S_{\mathcal K}^{-1}[2],\qquad N_p=\mathsf T I_p
+\]
+と書く。$\beta:X\to X$ はBertini対合である。
+定理\ref{thm:ku-relative-point-open}の開埋込みとその像を
+\[
+ \nu:X\hookrightarrow M_{\mathcal K}^{\mathrm{simp}},
+ \qquad \mathcal U=\nu(X)
+\]
+と書く。$N_p$ と $\mathscr N^{\mathrm{can}}|_{X\times\{p\}}$ は
+一次元係数線のtensorだけ異なり，同じrigidified点を与える。
+
+\subsection{既知のBertini公式と普遍点族}
+
+\begin{lemma}[回転の三乗とBertini対合]
+\label{lem:ku-rotation-bertini-parity}
+enhanced関手の自然同型
+\begin{equation}\label{eq:ku-rotation-bertini-parity}
+ S_{\mathcal K}^{3}\simeq\beta^*[5],\qquad
+ \mathsf T^3\simeq\beta^*[1],\qquad
+ \mathsf T^6\simeq[2]
+\end{equation}
+がある。固定した $X$ 上で第一の同型を一つ選ぶと，
+これらをperfect核の同型として任意のNoetherな係数基底へ引き戻せる。
+\end{lemma}
+\begin{proof}
+第一式は既知の公式
+\cite[Lemma~3.17]{ElaginSchneiderShinder2025}，
+\cite[Proposition~4.1]{LinRampazzoZhang2026}である。
+後者の証明では，重み付き射影stack $\PP(1,1,2)$ への二重被覆の
+随伴とmutationから，この向きの回転に対する $\mathsf T^3\simeq\beta^*[1]$
+を得ている。$\mathsf T=S_{\mathcal K}^{-1}[2]$ と $\beta^2=\mathrm{id}_X$ からも
+第二式が従い，その二回の合成から第三式を得る。
+核としての比較には，前者の証明が用いる
+\cite[\S1.6, Corollary~5.3]{KuznetsovPerry2021Residual}の
+enhanced規約の下での随伴とmutationの構成を用いる。
+ここでは第三式の比較を，第二式と幾何学的な $\beta^2=\mathrm{id}_X$ の比較から取る。
+両辺はsmooth properな圏の可逆perfect双加群であり，
+その同型の係数拡大は合成および単位と両立する。
+これは固定した複素曲面の係数拡大についての主張である。
+\end{proof}
+
+$p_1,p_2:X\times X\to X$ を射影とし，
+$\mathsf T_1$ を第一因子の圏へ作用する相対回転とする。
+式\eqref{eq:ku-relative-universal-point}の族は
+\[
+ \mathscr N^{\mathrm{can}}
+   =\mathsf T_1(I_\Delta)\otimes p_2^*L^{-1}
+\]
+である。
+
+\begin{lemma}[正規化点族のBertini比較]
+\label{lem:ku-normalized-point-bertini}
+普遍perfect族の自然同型
+\begin{equation}\label{eq:ku-normalized-point-bertini}
+ (\beta\times\mathrm{id}_X)^*\mathscr N^{\mathrm{can}}
+   \simeq
+ (\mathrm{id}_X\times\beta)^*\mathscr N^{\mathrm{can}}
+\end{equation}
+があり，対合を二回施した比較は恒等となる。
+さらに補題\ref{lem:ku-rotation-bertini-parity}の比較を固定すれば，
+全ての $r\in\mathbb Z$ に対して実際の族の同型
+\begin{equation}\label{eq:ku-point-universal-third-rotation}
+ \mathsf T_1^{3r}\mathscr N^{\mathrm{can}}[-r]
+    \simeq
+ (\mathrm{id}_X\times\beta^r)^*\mathscr N^{\mathrm{can}}
+\end{equation}
+を選べる。これらは整数冪の合成と任意のNoether係数基底変更に両立する。
+従って任意のそのような基底 $A$ 上の点 $p:\operatorname{Spec}A\to X$ と
+線束 $H$ に対し，点開部分の中立化の下で
+\begin{equation}\label{eq:ku-point-third-rotation-gerbe}
+ \mathsf T_A^{3r}[-r]:(p,H)\longmapsto(\beta^r p,H)
+\end{equation}
+となる。線束の同型およびそのスカラー自己同型にも同じ比較が作用する。
+\end{lemma}
+\begin{proof}
+対角idealは $(\beta\times\beta)^*I_\Delta\simeq I_\Delta$ という自然な比較を持つ。
+canonical束の微分による線型化 $\beta^*L\simeq L$ は合成を保つ。
+左射影を定めるevaluationもこれらと両立するので，
+$\mathscr N^{\mathrm{can}}$ は対角Bertini作用に対してcoherentな線型化を持つ。
+ここでパラメータ側の $p_2^*L^{-1}$ にも同じcanonical束の比較を施す。
+これにより式\eqref{eq:ku-normalized-point-bertini}と二乗条件を得る。
+
+$B=\mathsf T^3[-1]$ と置き，一つの核同型 $\eta:B\xrightarrow{\sim}\beta^*$ を固定する。
+幾何学的な対合の作用を $\eta$ に沿って移せば，$B$ の二乗比較もcoherentに取れる。
+整数冪については $\eta$ を反復し，負冪には逆比較を用いる。
+これを第一因子に作用させ，式\eqref{eq:ku-normalized-point-bertini}で
+パラメータ側へ移すと式\eqref{eq:ku-point-universal-third-rotation}を得る。
+全てperfect核の合成と普遍族の引戻しからなるため，係数基底変更とも両立する。
+
+最後に $(\mathrm{id}_X\times p)^*$ を施す。
+係数線束 $H$ のtensorは全ての $A$-線型関手と可換するので，
+式\eqref{eq:ku-point-third-rotation-gerbe}が得られる。
+この構成は $H$ の自明化を選ばず，線束群oid全体の比較である。
+一方，最初の $\eta$ は選択を含む。
+選択なしで一意な線型化を主張するものではない。
+\end{proof}
+
+\subsection{交叉の完全な記述}
+
+$a,b\in\mathbb Z$ に対して
+\begin{equation}\label{eq:ku-rotation-point-chart-definition}
+ \mathscr N_{a,b}=\mathsf T_1^a\mathscr N^{\mathrm{can}}[b],\qquad
+ \nu_{a,b}=(\mathsf T^a[b])\circ\nu,\qquad
+ \mathcal U_{a,b}=\nu_{a,b}(X)
+\end{equation}
+と置く。自己同値は単純対象モジュライの同型を誘導するので，
+各 $\nu_{a,b}$ は開埋込みである。
+
+\pagebreak[3]
+\begin{theorem}[回転とshiftで移る点開部分の交叉]
+\label{thm:ku-rotation-point-charts}
+次が成り立つ。
+\begin{enumerate}
+ \item $\mathcal U_{a,b}\cap\mathcal U$ が非空であるための必要十分条件は
+ \begin{equation}\label{eq:ku-rotation-point-stabilizer-condition}
+               (a,b)=(3r,-r)\quad\text{となる }r\in\mathbb Z\text{ が存在すること}
+ \end{equation}
+ である。この場合 $\mathcal U_{a,b}=\mathcal U$ であり，
+ $\nu_{a,b}=\nu\circ\beta^r$ である。
+ \item 一般に，$\nu_{a,b}$ と $\nu_{c,d}$ のファイバー積は
+ \begin{equation}\label{eq:ku-rotation-chart-fiber-product}
+ X\mathbin{\times}_{M_{\mathcal K}^{\mathrm{simp}}}X
+ \simeq
+ \begin{cases}
+  \Gamma_{\beta^r}\subset X\times X,
+        &a-c=3r,\ b-d=-r,\\
+  \varnothing,&\text{そのような }r\text{ がない場合}
+ \end{cases}
+ \end{equation}
+ である。第一行のグラフでは，第一の点 $p$ に第二の点 $\beta^r p$ が対応する。
+ 特に交叉は空か，両開部分全体の一致のいずれかである。
+ \item この一致は式\eqref{eq:ku-point-universal-third-rotation}から得る
+ 実際の普遍perfect族の同型による。
+ 対象stackの上では，両点開部分の $\Gm$-gerbeを
+ $(p,H)\mapsto(\beta^r p,H)$ により比較できる。
+ 同時に複数の表示を比較する同型を，三重交叉のcocycle条件を満たすように選べる。
+ 全ての式と比較は，非被約なものを含む任意のNoether係数基底変更と両立する。
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+まず幾何点で必要条件を調べる。
+$\mathcal U_{a,b}\cap\mathcal U$ の幾何点があれば，
+ある代数閉拡大体 $K/\C$ と $p,q\in X(K)$ に対して
+\[
+                     \mathsf T_K^aN_p[b]\simeq N_q
+\]
+となる。一次元係数線はこの式の存在に影響しない。
+定理\ref{thm:ku-numerical-point-orbit}の六類
+\eqref{eq:ku-numerical-point-six-orbit}では，階数零のものは
+$a\equiv0,3\pmod6$ に限られる。従って $a=3r$ である。
+この計算はrankと反標準次数，およびmutationのEuler式によるため，
+上の代数閉拡大体への係数拡大後にもそのまま成立する。
+
+上式へ $\mathsf T_K^{-1}$ を施し，
+補題\ref{lem:ku-rotation-bertini-parity}で $\mathsf T_K^{3r}$ を置き換えると
+\begin{equation}\label{eq:ku-rotation-chart-sheaf-test}
+                       I_{\beta^r p}[r+b]\simeq I_q
+\end{equation}
+を得る。両idealは非零のcoherent層であり，標準的なcohomological次数は零である。
+従って $r+b=0$ が必要である。
+その後に二重双対を取ると，$\OO_{X_K}$ の非零スカラー自己同型の下で
+二つのidealが一致するので $q=\beta^r p$ となる。
+数値類だけが与える偶奇条件を，式\eqref{eq:ku-rotation-chart-sheaf-test}が
+整数としての条件 $r+b=0$ へ強めている。
+
+逆に $(a,b)=(3r,-r)$ なら，
+式\eqref{eq:ku-point-universal-third-rotation}は普遍族全体で
+$\nu_{a,b}=\nu\circ\beta^r$ を与える。
+従って開部分の像は等しい。
+必要条件が成り立たない場合，交叉という代数空間には幾何点がないので空である。
+この議論は幾何点の集合から非被約な二つの射の一致を推論していない。
+射の一致には既に構成した普遍族の同型を用いている。
+
+一般の二つの表示には，モジュライの自己同型 $\mathsf T^{-c}[-d]$ を施す。
+第一項から，非空交叉の必要十分条件は $a-c=3r$，$b-d=-r$ である。
+このとき普遍族の比較は
+\[
+ \mathscr N_{a,b}\simeq
+           (\mathrm{id}_X\times\beta^r)^*\mathscr N_{c,d}
+\]
+を与える。二つの射が開埋込みであることから，そのファイバー積は
+schemeとして表示したグラフであり，式\eqref{eq:ku-rotation-chart-fiber-product}が従う。
+
+最後にgerbeと三重交叉を確認する。
+$m=a+3b$ と置き，各整数 $m$ の標準表示を $\mathscr N_{m,0}$ とする。
+$\mathsf T^a[b]=\mathsf T^m(\mathsf T^3[-1])^{-b}$ であるから，
+補題\ref{lem:ku-normalized-point-bertini}は実際の族の同型
+\begin{equation}\label{eq:ku-rotation-chart-common-family}
+ \psi_{a,b}:\mathscr N_{a,b}
+       \xrightarrow{\sim}
+       (\mathrm{id}_X\times\beta^{-b})^*\mathscr N_{m,0}
+\end{equation}
+を与える。
+同じ $m$ を持つ表示間の比較を，共通の右辺へ移してから逆に戻す合成で定める。
+具体的には，各表示のパラメータ $p$ を $q=\beta^{-b}p$ として共通座標に移し，
+その三重ファイバー積へ全ての $\psi$ を引き戻して比較する。
+三つの表示を比較すると中間の $\psi$ と $\psi^{-1}$ が打ち消し合うので，
+三重交叉のcocycle条件が成立する。
+これは対象の同型類だけでなく，実際の族とその射の比較である。
+各族は定理\ref{thm:ku-relative-point-open}のgerbeを中立化するため，
+係数線束 $H,H'$ を付けた対象間の同型は，この比較の下で
+$H\simeq H'$ と正確に対応する。スカラー自己同型は残る。
+perfect核と族の全比較を引き戻すことにより，主張した任意の基底変更との両立も従う。
+\end{proof}
+
+\begin{corollary}[整数で添字付けられる回転chart]
+\label{cor:ku-rotation-chart-orbits}
+$\mathcal U_m=\mathcal U_{m,0}$ と置くと，
+\begin{equation}\label{eq:ku-rotation-chart-integer-index}
+ \mathcal U_{a,b}=\mathcal U_{a+3b},\qquad
+ \nu_{a,b}=\nu_{a+3b,0}\circ\beta^{-b}.
+\end{equation}
+$\{\mathcal U_m\}_{m\in\mathbb Z}$ は互いに素な開部分であり，各々 $X$ に同型である。
+回転 $\mathsf T$ は添字を $m\mapsto m+1$，shift $[1]$ は $m\mapsto m+3$ と移す。
+従って，この集合においてcohomological shiftで移り合う開部分を同一視すると，
+軌道は $m\bmod3$ の三種類である。
+\end{corollary}
+\begin{proof}
+式\eqref{eq:ku-rotation-chart-common-family}と
+定理\ref{thm:ku-rotation-point-charts}を用いる。
+特に $\mathcal U_m\cap\mathcal U_n\ne\varnothing$ なら，
+$m-n=3r$ と $0=-r$ より $m=n$ である。
+shiftについては $\mathsf T^3\simeq\beta^*[1]$ と $\beta(\mathcal U)=\mathcal U$ を使う。
+ここで述べた三種類は開部分の集合のshift軌道であり，
+モジュライ全体の商stackの存在や連結成分の個数についての主張ではない。
+\end{proof}
+
+\begin{corollary}[非臨界開への制限]
+\label{cor:ku-rotation-abel-chart-orbits}
+$U_0=X\setminus|Z|=U_X^{\mathrm{Ab}}$ とし，
+$\mathcal U_{a,b}^{\mathrm{Ab}}=\nu_{a,b}(U_0)$ と置く。
+定理\ref{thm:ku-rotation-point-charts}と
+系\ref{cor:ku-rotation-chart-orbits}の交叉およびgerbeの比較は，
+$X$ を $U_0$ に置き換えても成立する。
+\end{corollary}
+\begin{proof}
+Bertini対合は反標準pencilとその臨界零スキームを保つ。
+従って $\beta(U_0)=U_0$ である。
+定理\ref{thm:ku-maximal-abel-noncritical}の等式 $U_X^{\mathrm{Ab}}=U_0$ と，
+全 $X$ 上の実際の普遍族比較をこの開部分へ制限すればよい。
+\end{proof}
+
+\subsection{標準部分群と残る自己同値の認識問題}
+
+自然同型類の群 $\operatorname{Aut}_{\mathrm{Mor}}(\mathcal K)$ の中で
+\[
+ \Gamma_X=\langle f_*|_{\mathcal K}\ (f\in\operatorname{Aut}(X)),
+                         \mathsf T,[1]\rangle
+\]
+と置く。幾何学的作用にはpushforwardを用いるので，
+$f\mapsto f_*=(f^{-1})^*$ は群準同型である。
+
+\begin{corollary}[幾何学的自己同型と回転の標準部分群]
+\label{cor:ku-rotation-standard-subgroup}
+群の同型
+\begin{equation}\label{eq:ku-rotation-standard-subgroup}
+ \operatorname{Aut}(X)\times\mathbb Z
+       \xrightarrow{\sim}\Gamma_X,
+       \qquad(f,m)\longmapsto f_*\mathsf T^m
+\end{equation}
+がある。この表示で $[1]$ は $(\beta,3)$ に対応し，
+$\Gamma_X$ 内で $\mathcal U$ を保つ部分群は
+$\operatorname{Aut}(X)\times\{0\}$ である。
+特に標準点族の二対象間で，$\Gamma_X$ に属する残余自己同値が与える
+構造対象付き点貼合せの同一視は，古典自己同型によるものに限られる。
+\end{corollary}
+\begin{proof}
+canonical束，構造対象，evaluationの自然性から，
+$f_*$ は $\mathsf T$ と自然に可換する。
+従って式\eqref{eq:ku-rotation-standard-subgroup}は群準同型である。
+式\eqref{eq:ku-rotation-bertini-parity}より
+$[1]\simeq\beta^*\mathsf T^3=\beta_*\mathsf T^3$ なので全射となる。
+もし $f_*\mathsf T^m\simeq\mathrm{id}_{\mathcal K}$ なら，
+点開部分の像を比べて $\mathcal U_m=\mathcal U$ となる。
+系\ref{cor:ku-rotation-chart-orbits}から $m=0$，
+その後 $\nu\circ f=\nu$ と開埋込み性から $f=\mathrm{id}_X$ となり，単射性が従う。
+同じ議論は部分群の安定化群も決定する。
+
+構造対象を保つ三角貼合せの同値は，その右直交成分を保ち，
+残余部の同値 $\Phi$ と貼合せ対象の比較 $\Phi(N_p)\simeq N_q$ を誘導する。
+逆にこれらのデータは三角dg圏の同値を与える。
+$\Phi=f_*\mathsf T^m\in\Gamma_X$ についてこの比較があれば，
+開部分の交叉定理により $m=0$，その後 $q=f(p)$ である。
+普遍的には $\mathscr N^{\mathrm{can}}$ の古典同型に関する自然性を使い，
+基底線束とその同型を保って比較する。
+この群の記述は自然同型類についてであり，スカラー2自己同型を除去するものではない。
+\end{proof}
+
+\begin{remark}[全自己同値への帰着と未解決範囲]
+\label{rem:ku-rotation-full-auto-scope}
+系\ref{cor:ku-point-open-stabilizer}と合わせると，
+$\operatorname{Aut}_{\mathrm{Mor}}(\mathcal K)=\Gamma_X$ という等式は，
+全てのMorita自己同値 $\Phi$ が，ある $m\in\mathbb Z$ に対して
+$\Phi(\mathcal U)=\mathcal U_m$ を満たす，という主張と同値である。
+実際，この等式があれば $\mathsf T^{-m}\Phi$ は点開部分を保つので古典自己同型となる。
+逆向きは式\eqref{eq:ku-rotation-standard-subgroup}から従う。
+
+この全自己同値についての条件は未証明であり，
+任意の $\Phi(\mathcal U)$ と $\mathcal U_m$ の非空交叉だけから
+両者の全体が等しいとは結論しない。
+また数値類を標準点類へ戻した後にも，既に $[2k]\mathcal U=\mathcal U_{6k}$ という
+互いに異なる開部分がある。
+従って残る認識問題の核心は，これら既知の偶数shiftを除いた上で，
+同じ数値類を持つ他の点開部分が存在するかを決定することである。
+本節はこの標準部分群の作用を記述しており，
+全自己同値群の分類，mutationの任意の列が残余圏の自己同値になること，
+全非可換companionの大域降下を主張しない。
+全自己同値群についての先行研究との包括的比較も引き続き必要である。
+\end{remark}

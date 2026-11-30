@@ -1,5 +1,5 @@
 % !TeX root = ../surface-gluing.tex
-% 2026-12-01 / v0.52
+% 2026-12-01 / v0.53
 \section{三次軌道と臨界層の局所構造}
 \label{sec:ku-gluing-cubic}
 
@@ -1449,6 +1449,229 @@ $1,\tau$；$\tau,\tau^2$；$\tau^2,\tau^3$；$\tau^3$；零と取って
 $\phi$ で戻せば，式\eqref{eq:ku-cubic-cusp-five-ideals}となる。
 \end{proof}
 
+\begin{lemma}[三行表示の全局所環上の同変性]
+\label{lem:ku-cubic-cusp-equivariant-three-rows}
+補題\ref{lem:ku-cubic-cusp-actual-three-rows}の表示は，
+$R=\C[[a,c]]$ と
+\[
+ \beta(a)=-a,\qquad \beta(c)=c,\qquad
+ b=c^2u(c)+a^2v(c,a^2),\qquad u(c)\in\C[[c]]^\times
+\]
+を満たすように取れる。さらに，実最小行列 $D:R^2\to R^9$ の行空間を
+$P\subseteq R^2$ とすると，共通の一次元指標を除いた $R^2$ の基底 $e_1,e_2$ は
+$\beta(e_1)=e_1$，$\beta(e_2)=-e_2$ を満たし，
+\begin{equation}\label{eq:ku-cubic-cusp-equivariant-three-rowspace}
+ P_3=R(b,-a)+R(-ac,b)+R(-a^2,0)\subseteq P\subseteq I R^2,
+ \qquad I=(a,b)=(a,c^2)
+\end{equation}
+の全ての項は $\beta$ 安定である。
+\end{lemma}
+\begin{proof}
+点ideal，mutation，Serre評価の核は $\beta$ に自然なので，
+これらからなる複体と射を最初から $\beta$ 同変なperfect複体で表す。
+標数零では $R^\beta$ 線型の固有射影 $(1\pm\beta)/2$ を使って，
+各自由項の閉点での固有基底を平均化によって持ち上げられる。
+持ち上げた元はNakayamaの補題により自由基底となる。
+必要な $R$ 線型分裂は，$s$ を $(s+\beta s\beta^{-1})/2$ に置き換えると
+$R$ 線型のまま同変化できる。
+従って，微分の単位blockの像とその補空間を同変に選べるため，
+最小化と単位blockの消去も同変に行える。
+ここで微分を平均して別の複体を作るのではなく，
+同変複体の基底と直和分解を選んでいる。
+
+補題\ref{lem:ku-cubic-cusp-actual-three-rows}で用いた二つの固有基底は
+逆の指標を持つ。従って $\delta^0$ の第一成分の可逆な同変写像を用いて
+$\delta^0(v)=(v,Mv)$ とすると，$W$ 上の半線型作用を表す行列 $B$ に対して
+\[
+ \beta(M)=-BMB^{-1},\qquad
+ \beta(M_0)=-BM_0B^{-1},\qquad M_0=M-\operatorname{tr}(M)/2
+\]
+となる。$a$ は反不変，$b$ は不変であり，$M_0^2=c1_W$ より $c$ も不変である。
+
+次に，第三行を与える共変ベクトルを全 $R$ 上で確認する。
+補題\ref{lem:ku-cubic-second-relative-bertini-graph}により，
+$A^{(2)}$ の最小微分の成分idealは $(y)$ である。
+このidealは最小自由表示の変更によらないので，同変な最小表示でも
+$d_2=y\ell$ と書ける。
+この段階では，三回転の周期比較自体を同変に選ぶ必要はない。
+次数一の自由項は固有線であり，$y$ は反不変な非零因子だから，
+$d_2$ の同変性を $y$ で割ると $\ell$ 自体が固有共変ベクトルとなる。
+$\delta^0$ の第一成分の逆写像による $W$ への移送も同変である。
+従って $\ell M_0$ の指標は $\ell$ と逆である。
+既証の $\bar\ell|_{\ker M_p}\ne0$ により，$\ell,\ell M_0$ は閉点で独立であり，
+全 $R$ 上の同変な双対基底をなす。その基底では
+\[
+                 M_0=\begin{pmatrix}0&1\\c&0\end{pmatrix},
+                 \qquad \ell=(1,0).
+\]
+共通の指標を除けば二つの基底の指標は $+1,-1$ である。
+後続の単位消去も同変に行え，三つの可視行は消去される列上で零なので保存される。
+従って実行空間 $P$ と可視行空間 $P_3$ はともに安定である。
+
+$a=y\cdot R^\times$ で $a,y$ がともに反不変だから，$a/y$ は不変な単元である。
+第三行をこの単元倍により $(-a^2,0)$ としてよい。
+命題\ref{prop:ku-cubic-cusp-spectral-parameter}により
+$c\equiv\kappa x\pmod I$，$\kappa\ne0$ なので $a,c$ は形式座標である。
+$b$ の不変性と $(a,b)=(y,x^2)$ から
+$b\in\C[[c,a^2]]$，$b(c,0)=c^2u(c)$，$u(c)$ は単元となる。
+これで全ての主張を得る。
+\end{proof}
+
+\begin{theorem}[固定した実三行表示に関する尖点の十二候補]
+\label{thm:ku-cubic-cusp-twelve-modules}
+前補題の実係数 $a,b,c$ を固定する。
+尖点での完成三次層 $B_3$ は，次の十二組のいずれか一つについて
+\begin{equation}\label{eq:ku-cubic-cusp-twelve-presentations}
+ B_3\simeq R^4\oplus\operatorname{coker}
+ \left[
+ R^2\xrightarrow{D_{r,s}}R^5
+ \right],\qquad
+ D_{r,s}=\begin{pmatrix}
+ b&-a\\
+ -ac&b\\
+ -a^2&0\\
+ c^r a&0\\
+ c^s b&0
+ \end{pmatrix},
+ \qquad
+ \begin{gathered}
+ 0\le r\le4,\quad0\le s\le2,\\
+ r\le s+2
+ \end{gathered}
+\end{equation}
+という表示を持つ。表示の一部の行は冗長でよい。
+第二Fitting idealを定理\ref{thm:ku-cubic-cusp-five-fitting-ideals}の $J_d$ と書くと，
+\begin{equation}\label{eq:ku-cubic-cusp-module-invariants}
+ d=\min\{2r,2s+1,4\},\qquad
+ \ell(R/J_d)=6+d,\qquad
+ \ell(B_3^{\vee\vee}/B_3)=4+r+s.
+\end{equation}
+各候補の二つの長さは次のとおりであり，固定した実三行表示に対する十二候補は
+互いに非同型である。
+\[
+\begin{array}{c|c|c|c}
+ (r,s)&d&\ell(R/J_d)&\ell(B_3^{\vee\vee}/B_3)\\\hline
+ (0,0)&0&6&4\\
+ (0,1)&0&6&5\\
+ (0,2)&0&6&6\\
+ (1,0)&1&7&5\\
+ (2,0)&1&7&6\\
+ (1,1)&2&8&6\\
+ (1,2)&2&8&7\\
+ (2,1)&3&9&7\\
+ (3,1)&3&9&8\\
+ (2,2)&4&10&8\\
+ (3,2)&4&10&9\\
+ (4,2)&4&10&10
+\end{array}
+\]
+これは実際の残りの行が十二候補のどれを選ぶかを決めず，
+全候補の幾何学的実現も主張しない。
+また，異なる曲面の異なる実係数 $a,b,c$ を同一視した絶対的な分類ではない。
+\end{theorem}
+\begin{proof}
+まず可視行を除いた有限長加群
+\[
+                         M=I R^2/P_3
+\]
+を計算する。$U=ae_1$，$V=be_1=ae_2$ と置くと，
+三つの関係から $be_2=cU$，$aU=0$ となり，$U,V$ は $M$ を生成する。
+さらに
+\[
+ aV=bU=c^2u(c)U,\qquad a^2V=0,\qquad
+ bV=a(be_2)=acU=0
+\]
+なので $c^2V=0$，$c^4U=0$ である。
+ここでは $a^2$ が $U,V$ の両方に零として作用することを先に示した上で，
+$b=c^2u(c)+a^2v(c,a^2)$ を代入している。
+$b$ 自体を全局所環上で $c^2u(c)$ に置き換えてはいない。
+
+これらが全ての関係であることも直接確認できる。
+\[
+ M_0'=\bigl(\C[[c]]/(c^4)\bigr)U
+       \oplus\bigl(\C[[c]]/(c^2)\bigr)V
+\]
+に $aU=0$，$aV=c^2u(c)U$ と定めると $R$ 加群となり，$a^2M_0'=0$ である。
+$I R^2$ の生成元に対する写像
+\[
+ (ae_1,be_1,ae_2,be_2)\longmapsto(U,V,V,cU)
+\]
+は，二組のKoszul関係 $b(ae_i)=a(be_i)$ を満たす。
+従って $I R^2\to M_0'$ を定め，$P_3$ を零へ送る。
+得られる $M\to M_0'$ は，$U,V$ による上の全射 $M_0'\to M$ の逆である。
+ゆえに
+\begin{equation}\label{eq:ku-cubic-cusp-six-dimensional-module}
+ M\simeq\bigl(\C[[c]]/(c^4)\bigr)U
+       \oplus\bigl(\C[[c]]/(c^2)\bigr)V,
+ \qquad aU=0,\quad aV=c^2u(c)U
+\end{equation}
+であり，$\ell(M)=6$ となる。
+必要なら $U'=u(c)U$ と変えれば $aV=c^2U'$ となる。
+この単元変更は固有指標と各 $c$ 進部分加群を変えない。
+以下ではFitting写像との比較のため元の $U$ を用いる。
+
+前補題により $U$ は反不変，$V$ は不変である。
+$N=P/P_3\subseteq M$ は $\beta$ 安定なので固有部分の直和に分かれる。
+$\C[[c]]$ 上の巡回加群の部分加群は $c$ の冪による部分加群だけだから，
+\[
+                          N=c^r\C[[c]]U\oplus c^s\C[[c]]V
+\]
+と一意に書ける。$r=4$ または $s=2$ の対応する成分は零である。
+$a$ に関する安定性は $a(c^sV)=c^{s+2}u(c)U\in c^r\C[[c]]U$，
+すなわち $r\le s+2$ と同値である。
+従って表示された十二組が，全ての $\beta$ 安定な $R$ 部分加群を尽くす。
+逆像を取ると
+\[
+              P=P_3+R(c^ra,0)+R(c^sb,0)
+\]
+となるので，$D_{r,s}$ の行が $P$ を生成する。
+
+実行列の転置 $R^9\to P$ と，$D_{r,s}$ に四つの零行を加えた行列の転置は，
+同じ有限生成加群 $P$ への同じ階数の自由全射である。
+局所環上では両者とも最小自由被覆と零直和に分かれ，
+最小自由被覆は可逆な基底変更で同型になる。
+従って両行列は $R^9$ の基底変更で移り合い，
+式\eqref{eq:ku-cubic-cusp-twelve-presentations}を得る。
+
+Fitting idealは表示行列のminorから直接
+\[
+          J=K+(c^ra^2,c^rab,c^sab,c^sb^2)
+\]
+と計算できる。この式を既存の実写像で追跡する。
+定理\ref{thm:ku-cubic-cusp-five-fitting-ideals}の
+$\varphi:I^2/K\xrightarrow{\sim}\C[\tau]/(\tau^4)$ を用い，
+行 $(z_1,z_2)$ に $az_1+bz_2$ を対応させる。
+これは $P_3$ 上で零なので，$R$ 線型写像
+\[
+ \varphi^F:M\longrightarrow\C[\tau]/(\tau^4),\qquad
+ \varphi^F(U)=1,\quad\varphi^F(V)=\tau,\quad c\cdot1=\tau^2
+\]
+を定める。表示した四つの追加minorはそれぞれ
+$\tau^{2r},\tau^{2r+1},\tau^{2s+1},\tau^{2s+2}$ に写る。
+従って $J/K$ は $\tau^{2r}$ と $\tau^{2s+1}$ で生成されるidealへ写り，
+$d=\min\{2r,2s+1,4\}$ となる。
+
+各表示の二次minorは $\mathfrak m$-primaryな $K$ を含むので，余核は穿孔近傍で局所自由である。
+二項自由解消から深さは少なくとも一であり，従って有限長torsionを持たず，各候補はtorsion-freeである。
+最後にdouble-dual欠損を計算する。
+$Q=R^2/P$ とすると
+\[
+ 0\longrightarrow M/N\longrightarrow Q\longrightarrow(R/I)^2\longrightarrow0
+\]
+は完全である。$\ell(R/I)=2$，$\ell(M/N)=r+s$ なので
+$\ell(Q)=4+r+s$ となる。
+自由表示 $0\to R^2\xrightarrow{D}R^9\to B_3\to0$ を双対化すると
+$\operatorname{Ext}^1_R(B_3,R)=Q$ である。
+$Q$ は有限長で，$R$ は二次元正則局所環だから，もう一度双対化して
+\[
+ 0\longrightarrow B_3\longrightarrow B_3^{\vee\vee}
+ \longrightarrow\operatorname{Ext}^2_R(Q,R)\longrightarrow0
+\]
+を得る。局所双対により最後の加群の長さは $\ell(Q)$ に等しい。
+これで式\eqref{eq:ku-cubic-cusp-module-invariants}を得る。
+表の各行で二つの長さの組が異なるので，十二候補は互いに非同型である。
+\end{proof}
+
 \begin{corollary}[三次非自由スキームの有限な全長]
 \label{cor:ku-cubic-global-length-sixty}
 節点のうち指数 $r=3$ となる点の個数を $k$ とし，各尖点の前定理の整数を
@@ -1559,6 +1782,8 @@ Oneto--Zatiniの定理3.1 \cite{OnetoZatini1991}である。
 $d\in\{0,1,2,3,4\}$ の実際の値と三次層自身の加群型は，
 実Serre coneの残る $\eta$ 成分の計算を必要とする。
 尖点の五候補と長さ $6+d$，残余スキームのcurvilinear性は実際の導手代数と三行から得た。
+さらに，選んだ実三行表示に対する加群型は定理\ref{thm:ku-cubic-cusp-twelve-modules}の
+十二候補に限られる。残る選択は，長さ六の商加群内の二つの固有部分の最小 $c$ 進位数で決まる。
 節点から尖点への非平坦特殊化によってFitting idealを移したものではない。
 全局所環上のspectral二重被覆をBertini被覆と正準に同定したとも主張しない。
 

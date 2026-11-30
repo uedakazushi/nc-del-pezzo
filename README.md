@@ -16,7 +16,7 @@
 | --- | --- | --- |
 | I：モジュライ | [nc-del-pezzo.tex](papers/nc-del-pezzo.tex) | 全O保存Abel変形、有限型DM開、Poisson比較の次数5・4とモノドロミー、正規化境界 |
 | II：残余圏 | [kuznetsov-components.tex](papers/kuznetsov-components.tex) | 通常Kuznetsov成分の全Artin古典復元、実核を持つétale局所幾何化、次数1・2曲面の相対smooth proper dg族での幾何的locusの開性 |
-| III：貼合せ | [surface-gluing.tex](papers/surface-gluing.tex) | 次数1の一般点認識、動く非臨界族のAbel実現と全核、full幾何的Abel開の分類、companionの相対アフィン化と極境界、三次層の節点四型・尖点五イデアルと二指数、第四軌道torsion、Serre traceの条件付き充填障害 |
+| III：貼合せ | [surface-gluing.tex](papers/surface-gluing.tex) | 次数1の一般点認識、動く非臨界族のAbel実現と全核、full幾何的Abel開の分類、companionの相対アフィン化と極境界、三次層の節点四型・尖点十二表示と二指数、第四軌道torsion、Serre traceの条件付き充填障害 |
 | IV：高次比較 | [poisson-shadows.tex](papers/poisson-shadows.tex) | companionとshadowの二次差、同時固定環、四次障害、二次零粗曲線、full幾何的Abel開へのshadowの非延長と粗shadowの極境界 |
 
 主要な証明依存は **I → II、I・II → III、I・II・III → IV**。後続の応用案内は証明入力と区別する。必要な定理・仮定とソースの所属は [四稿の依存表](research/paper_dependencies.md) を参照する。I・IIの公表準備は、IIIの非幾何的残余境界・臨界弧のAbel充填やIVの四次零因子の問題と並行して進める。
@@ -25,7 +25,7 @@
 
 ## 中心となる到達点
 
-**次数1曲面では、幾何的残余圏を持つ全許容Abel対象を分類し、全モジュライ内の滑らかな10次元DM開部分を得た。** このfull部分 `A^(O,geom)≃𝓤` は古典曲面stack上の普遍非臨界開であり、任意の局所Noetherな許容族で幾何ファイバーから所属を判定できる。この開に属する任意の局所Noetherスキーム上の族には、古典companionと大域比較核が存在する。companionは普遍的な相対アフィン化であり、全𝓤上のaffine値不変量は可換零切断上の値だけで決まる。一方、既存のPoisson比較を持つ選んだ開 `W=𝔘^geom_(2,1)` は真部分であり、Θもshadowも全𝓤へ正則に延長しない。その粗射の最大正則域を非零の極因子の補集合として認識した。実三次層について相対Fitt₈=I_Zと第一Smith指数を決定した。固定曲面では実Bertini graphから節点のFitt₇=(st,s^r,t^r)の指数をr∈{2,3}へ絞り、completed moduleは四候補となる。尖点の第二Fitting idealは五候補J_d、d∈{0,1,2,3,4}で、局所長は6+d、全非局所自由スキームの長さは36以上60以下である。全臨界DVR弧で二指数はa≤b≤2aを満たし、第一blow-up後の有限残余スキームΔがb−aを測る。第四軌道では三次torsionの二つのコピーが実際の積で単射に移り、長さは少なくとも2(a+b)+2となる。比較dg関手と実Serre可換同型を仮定するとtrace倍率にv(λ)≥bが必要で、generic traceを保存する比較は延長できない。節点・尖点の実際の候補選択、尖点のcompleted module、第四以降の最大torsion指数の厳密増大、任意の許容Abel充填の存在・不存在は未解決である。
+**次数1曲面では、幾何的残余圏を持つ全許容Abel対象を分類し、全モジュライ内の滑らかな10次元DM開部分を得た。** このfull部分 `A^(O,geom)≃𝓤` は古典曲面stack上の普遍非臨界開であり、任意の局所Noetherな許容族で幾何ファイバーから所属を判定できる。この開に属する任意の局所Noetherスキーム上の族には、古典companionと大域比較核が存在する。companionは普遍的な相対アフィン化であり、全𝓤上のaffine値不変量は可換零切断上の値だけで決まる。一方、既存のPoisson比較を持つ選んだ開 `W=𝔘^geom_(2,1)` は真部分であり、Θもshadowも全𝓤へ正則に延長しない。その粗射の最大正則域を非零の極因子の補集合として認識した。実三次層について相対Fitt₈=I_Zと第一Smith指数を決定した。固定曲面では実Bertini graphから節点のFitt₇=(st,s^r,t^r)の指数をr∈{2,3}へ絞り、completed moduleは四候補となる。尖点のcompleted moduleは選んだ実係数に関する十二表示に限られ、第二Fitting idealは五候補J_d、d∈{0,1,2,3,4}で、局所長は6+d、全非局所自由スキームの長さは36以上60以下である。全臨界DVR弧で二指数はa≤b≤2aを満たし、第一blow-up後の有限残余スキームΔがb−aを測る。第四軌道では三次torsionの二つのコピーが実際の積で単射に移り、長さは少なくとも2(a+b)+2となる。比較dg関手と実Serre可換同型を仮定するとtrace倍率にv(λ)≥bが必要で、generic traceを保存する比較は延長できない。節点四候補・尖点十二候補からの実際の選択、第四以降の最大torsion指数の厳密増大、任意の許容Abel充填の存在・不存在は未解決である。
 
 **両次数・全n≥2で、滑らかな可換模型を全て含む全モジュライMの整な有限型DM開部分Uを構成し、そのPoisson比較Θの一般次数を次数1で5、次数2で4と決定した。一般モノドロミーはそれぞれS₅、S₄で、Galois閉包の次数は120、24である。** 全O保存完全Abel同値で割っても一般の五つ・四つの逆像は異なる。Θは開埋込みでなく、有理切断・非自明なdeck変換を持たない。次数1の一般逆像は根号でも選べない。Uは有限対角を持ち、粗空間M^ncは正規Cohen–Macaulayな準アフィンスキームである。全幾何学的点のframed Abel Artin変形は同じ有限中心商族が実現する。可換モジュライDへのshadow射は平坦全射で、相対次元は次数1でn、次数2で2n−1。構成近傍の外の全対象の被覆と全成分数は未決定である。
 
@@ -148,7 +148,9 @@ rank 2の二次零incidence上では、四次商障害を有限型の標識付�
 
 **節点の実三次層は四つの局所型に限られる。** 完備局所環R=C[[s,t]]の適切な座標で `J=Fitt₇(B₃)=(st,s^r,t^r)`、**r∈{2,3}** となる。可視blockの異なる固有値とBertini対合による同変性に加え、実際の回転核T³≃β*[1]から得る第三行を使い、`(st,s³,t³)⊆J` を証明した。completed moduleは各rについて `R⁶⊕J` または `R⁵⊕(s,t^(r−1))⊕(s^(r−1),t)` の二型で、合計四候補である。二重双対との差の長さはそれぞれ2r−1、2r−2、第二Fittingスキームの局所長は3または5となる。実際のrと二型の選択は未決定であり、抽象的に許される四模型の全てが実点貼合せで現れるとは主張しない。正本は `thm:ku-cubic-node-exponent-two-or-three` と `cor:ku-cubic-node-four-types`。
 
-**尖点の第二Fitting idealは五つの候補に限られる。** 局所座標でI=(x²,y)、β(x,y)=(x,−y)とする。非被約臨界スキーム上の実導手計算から、可視blockの係数cはc≡κx mod I（κ≠0）を満たす。実表示の生成元a₀,b₀はa₀/yが単元、(a₀,b₀)=Iとなり、`K=(b₀²−ca₀²,a₀²y,a₀b₀y)` に対してJは `I²`、`K+(a₀b₀,b₀²)`、`K+(b₀²,ca₀b₀)`、`K+(ca₀b₀)`、`K` のいずれかである。これらを順にJ_d（d=0,…,4）と書くと、局所長は6+d、第一blow-up上の残余Δは `Spec C[τ]/(τ^d)` となる。実際のdとcompleted moduleの分類は未決定である。`thm:ku-cubic-cusp-five-fitting-ideals` に証明を置く。
+**尖点の第二Fitting idealは五つの候補に限られる。** 局所座標でI=(x²,y)、β(x,y)=(x,−y)とする。非被約臨界スキーム上の実導手計算から、可視blockの係数cはc≡κx mod I（κ≠0）を満たす。実表示の生成元a₀,b₀はa₀/yが単元、(a₀,b₀)=Iとなり、`K=(b₀²−ca₀²,a₀²y,a₀b₀y)` に対してJは `I²`、`K+(a₀b₀,b₀²)`、`K+(b₀²,ca₀b₀)`、`K+(ca₀b₀)`、`K` のいずれかである。これらを順にJ_d（d=0,…,4）と書くと、局所長は6+d、第一blow-up上の残余Δは `Spec C[τ]/(τ^d)` となる。実際のdは、次の十二表示からどれが選ばれるかに依存する。`thm:ku-cubic-cusp-five-fitting-ideals` に証明を置く。
+
+**尖点のcompleted moduleは、選んだ実係数に関して十二の表示候補を持つ。** R=C[[a,c]]、β(a)=−a、β(c)=c、b=c²u(c)+a²v(c,a²)（uは単元）とする。共通三行の行空間を `P₃=R(b,−a)+R(−ac,b)+R(−a²,0)` とすると、`M=IR²/P₃` はU=ae₁とV=be₁=ae₂で生成される長さ6の加群である。Uは反不変、Vは不変なので、残る実行空間は `P/P₃=c^r C[[c]]U⊕c^s C[[c]]V`、`0≤r≤4, 0≤s≤2, r≤s+2` の十二組に限られる。三行に(c^r a,0)、(c^s b,0)を加えた5×2行列をD_(r,s)とすると、`B₃≃R⁴⊕coker D_(r,s)`。Fittingの添字は `d=min{2r,2s+1,4}`、二重双対の欠損長は4+r+sで、この二つの長さの組が全十二候補を区別する。実η成分の二つのc進最小位数r,sの計算が残る。これは固定した実表示a,b,cに関する分類であり、異なる実係数の高次項の普遍的除去や、全候補の幾何学的実現は主張しない。正本は `thm:ku-cubic-cusp-twelve-modules` と `eq:ku-cubic-cusp-twelve-presentations`。
 
 **全三次非局所自由スキームの長さは36以上60以下である。** r=3の節点数をk、各尖点の上の整数をd_pとすれば、正確に `length(O_X/J)=36+2k+Σ_p d_p≤60` となる。節点数+2×尖点数=12を使う帰結であり、端点や各候補の実現を証明したものではない。正本は `cor:ku-cubic-global-length-sixty`。
 
@@ -230,7 +232,7 @@ rank 2の二次零incidence上では、四次商障害を有限型の標識付�
 
 有限計算の基礎は [Poisson方向の規格化](papers/sections/kuznetsov_gluing_poisson_scale.tex)、[反標準生成元と有限乗法複体](papers/sections/kuznetsov_orbit_compute.tex)、[shadowの回収](papers/sections/kuznetsov_shadow_extraction.tex) に置く。
 
-曲面の一般Hessian二次公式、両次数全nのFermat同時固定環、次数2の全Hilbert関数、短い零方向とμ4三点の実四次非消滅・厳密長さ5、実粗曲線の唯一の節点と13点境界を保持する。IIIではfull幾何的Abel開とその相対アフィン化を基礎に、相対Fitt₈、節点のr∈{2,3}と四つのmodule候補、尖点の五つのFitting ideal候補、総長36以上60以下、固定Xの全臨界弧のa≤b≤2a、第四軌道のtorsion伝播を得た。blow-up後の残余Δ、balanced四条件、追加構造を仮定するSerre trace障害も保持する。次は実η係数から節点・尖点の候補を選び、尖点のcompleted module、第四以降の最大torsion指数、任意Abel充填と粗比較の極の具体式を調べる。四次零Cartier因子、moving parity核、高次元一般係数の二次公式は並行課題である。full幾何的部分が全Mを覆うか、全成分数、包括的新規性は未解決である。
+曲面の一般Hessian二次公式、両次数全nのFermat同時固定環、次数2の全Hilbert関数、短い零方向とμ4三点の実四次非消滅・厳密長さ5、実粗曲線の唯一の節点と13点境界を保持する。IIIではfull幾何的Abel開とその相対アフィン化を基礎に、相対Fitt₈、節点のr∈{2,3}と四つのmodule候補、尖点の五つのFitting idealと十二のmodule表示候補、総長36以上60以下、固定Xの全臨界弧のa≤b≤2a、第四軌道のtorsion伝播を得た。blow-up後の残余Δ、balanced四条件、追加構造を仮定するSerre trace障害も保持する。次は実η係数とc進最小位数から節点四候補・尖点十二候補を選び、第四以降の最大torsion指数、任意Abel充填と粗比較の極の具体式を調べる。四次零Cartier因子、moving parity核、高次元一般係数の二次公式は並行課題である。full幾何的部分が全Mを覆うか、全成分数、包括的新規性は未解決である。
 
 証明は [曲面の形式復元](papers/sections/kuznetsov_surface.tex)、[相対構成・étale局所幾何化](papers/sections/kuznetsov_relative.tex)、[二次差・同時固定交わり](papers/sections/kuznetsov_shadow_obstruction.tex)、[一般Poissonファイバーの分離](papers/sections/kuznetsov_cyclic_fibres.tex)、[内在的周期](papers/sections/kuznetsov_intrinsic_period.tex)、[次数2の条件付き剛性](papers/sections/kuznetsov_hessian_rigidity.tex)、[次数1の分類・反例](papers/sections/kuznetsov_hessian_counterexample.tex)、[次数2の節点延長判定](papers/sections/kuznetsov_nodal_extension.tex)、[次数1の節点延長判定](papers/sections/kuznetsov_degree_one_nodal_extension.tex)、[次数1候補の幾何](papers/sections/kuznetsov_degree_one_candidate_geometry.tex)、[有限Poisson対称性の限界](papers/sections/kuznetsov_poisson_symmetry_obstruction.tex)、[Ku固定ファイバーの有限行列正規形](papers/sections/kuznetsov_gluing_normal_form.tex)。各主張の既知入力と追加仮定を本文で明示する。一次資料・論理の独立点検と有理数・多項式の厳密計算を実施した。形式証明器による検証と包括的な新規性確認はしていない。
 
@@ -309,7 +311,7 @@ Veronese環の有限表示は右Noether性とaugmentationの有限syzygyから�
 
 ## 残る核心と確実性
 
-貼合せ稿IIIでは、実三次coneの残るη係数から有限候補を選ぶことを次の具体的課題とする。節点はr∈{2,3}と二つのmodule型、尖点はd∈{0,…,4}に絞れている。I/mIの二方向・一方向の階数検査で最小厚みを判定し、尖点では実minorをC[τ]/(τ⁴)へ移したidealからdを求める。尖点のcompleted moduleの分類も残る。第四軌道のtorsion伝播を出発点に、最大torsion指数が厳密に増えるか、全次数で非有界かを調べる。任意の許容Abel充填の存在・不存在は並行する核心であり、別latticeを許して検討する。比較関手と実Serre同型を持つ場合のtrace障害は得たが、その追加構造の存在は保証されない。次数別torsion除去のflatな環候補についてもNoether性・Serre条件・許容tailsは未証明である。blow-upによる三次層の局所自由化や、Wから欠落する幾何的Abel点を、非幾何的充填の構成と扱わない。粗Θ・粗shadowの極の具体的な支持・位数も調べる。着手順序は [研究方針](00_research_plan.md)、証明と未解決範囲は [研究ノート](research/research_notes.md) と第III稿を参照する。
+貼合せ稿IIIでは、実三次coneの残るη係数から有限候補を選ぶことを次の具体的課題とする。節点はr∈{2,3}と二つのmodule型、尖点は選んだ実係数に関する十二表示に絞れている。I/mIの二方向・一方向の階数検査で最小厚みを判定し、尖点では実行空間をM=IR²/P₃へ移し、そのBertini固有部分のc進最小位数r,sを求める。これがmodule表示とd=min{2r,2s+1,4}を同時に決める。第四軌道のtorsion伝播を出発点に、最大torsion指数が厳密に増えるか、全次数で非有界かを調べる。任意の許容Abel充填の存在・不存在は並行する核心であり、別latticeを許して検討する。比較関手と実Serre同型を持つ場合のtrace障害は得たが、その追加構造の存在は保証されない。次数別torsion除去のflatな環候補についてもNoether性・Serre条件・許容tailsは未証明である。blow-upによる三次層の局所自由化や、Wから欠落する幾何的Abel点を、非幾何的充填の構成と扱わない。粗Θ・粗shadowの極の具体的な支持・位数も調べる。着手順序は [研究方針](00_research_plan.md)、証明と未解決範囲は [研究ノート](research/research_notes.md) と第III稿を参照する。
 
 最高活性部分の逆係数写像は、h=1の二係数族で次数1が5、次数2が4であり、両次数で全lowerを各top分枝に三角的に一意復元できる。規格化中心そのもののtorsor Tを用い、全方向族W→TのCasimir Jacobianからétale性を得る。全同値群oidの商は像の座標群飽和の商となり、元の中心パラメータの余分な多価性は消える。次数2はbinary quarticのV₄安定化群とnormalizer商S₃、次数1は源のy²-free ambientと終域のdepressed Weierstrass形を比較し、同じ全座標群のCartesian商図式から全モジュライの次数4・5を得た。次数1ではα=A₄(D)が内在的な原始元となり、既存の五次式が全関数体拡大を与える。証明は主原稿の最高活性計算、両次数の一般次数、一般モノドロミーの三節群に置く。
 
@@ -319,7 +321,7 @@ Veronese環の有限表示は右Noether性とaugmentationの有限syzygyから�
 
 全Mの被覆、可換locusに接しない成分、中心増大層での追加同値も調べる。特殊な可換模型について `R_X^Aut(X)` を計算し、粗空間の特異層を記述する。中心元・smoothness・Casimir Jacobian・Hochschild階数の追加開条件の最小明示式、全有限パラメータの境界分類、全成分数は残る。形式的普遍性だけでは有限型表示へ移れない一般群oidの反例も、追加の持上げ・有限表示条件が必要な理由として保持する。
 
-原稿に証明を記述し、主要論点を独立したAI担当が点検した研究稿である。節点の四つの局所型、尖点の非被約導手計算と五つのFitting ideal、全長の上界、固定曲面の二指数上界、第四軌道のtorsion伝播、blow-upとbalanced同値、条件付きtrace障害も、この独立AI監査の対象とした。有限計算の実行、組版、GitHub反映は証明点検と別に確認し、実施状態は [再現手順](docs/reproduction.md) に記す。人間による全証明確認、形式証明器による検証、包括的な新規性・優先権調査は未了である。各定理の仮定・依存と確認範囲は方針・文献・再現手順を参照する。
+原稿に証明を記述し、主要論点を独立したAI担当が点検した研究稿である。節点の四つの局所型、尖点の非被約導手計算・五つのFitting ideal・同変行空間による十二表示、全長の上界、固定曲面の二指数上界、第四軌道のtorsion伝播、blow-upとbalanced同値、条件付きtrace障害も、この独立AI監査の対象とした。有限計算の実行、組版、GitHub反映は証明点検と別に確認し、実施状態は [再現手順](docs/reproduction.md) に記す。人間による全証明確認、形式証明器による検証、包括的な新規性・優先権調査は未了である。各定理の仮定・依存と確認範囲は方針・文献・再現手順を参照する。
 
 ## 読む順序
 

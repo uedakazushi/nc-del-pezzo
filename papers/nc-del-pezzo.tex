@@ -176,12 +176,20 @@ evaluationとCartier制限の三角によって相対Abel右射影を直接計�
 基点を含むZariski開集合上で，残余圏を固定した実際の非可換del Pezzo族として実現する。
 構造対象を保つMorita同値の反標準軌道から標準heartを回収し，
 共通\'{e}tale chartのAbel族と比較核を開集合へ降下する。
+このAbel実現が曲面全体へ延びないことも示す。
+逆Serre軌道の一次複体は全曲面上で接束に一致し，二次複体も階数四のベクトル束である。
+一方，反標準pencilの節点・尖点では一次部分の積に追加の二次関係が現れ，
+その重なりが三次軌道の少なくとも二次元の負Extへ単射する。
+従ってこれらの点は，指定した例外対象を構造対象とする非可換del Pezzo Abel実現を持たない。
+臨界スキームの長さは十二で，その台は六点以上十二点以下からなる。
+最大Abel実現開は基点を含み，この臨界集合を避ける真の開部分である。
 全ての点で，この貼合せ圏の通常Artin Morita変形を点付き古典曲面の変形と同定し，
 その形式空間が十次元で滑らかであることを示す。
 点開部分を保存する残余圏の相対同値は，古典曲面族の同型と基底線束から来る。
 従って体上の点開部分の安定化群は古典自己同型群に一致する。
 点加群の明示的行列因子化について，有限自由解消とShamash周期化から内部シフト $(2)$ が貼合せ対象を与えると同定する。
-この模型からの実際の軌道積と，四次零因子の支持・位数は未決定である。
+行列因子化から関係次数六までの全軌道積を実装することと，
+四次零因子の支持・位数の決定は残る。
 高次の一般復元式，高次元の一般係数公式と大域的な古典stackへの降下は残る。
 \end{abstract}
 \clearpage
@@ -873,8 +881,47 @@ $p_0$ のファイバーは $\Qcoh(X)$ であり，
 命題\ref{prop:ku-gluing-global-dg-family}，
 定理\ref{thm:ku-gluing-open-nc-family}による。
 \end{proof}
-ここで $U$ は全曲面とは限らず，無標識の全自己同値による商も取っていない。
-存在するheartの一意性と，その存在範囲の境界を分けて扱う。
+存在するheartは，固定した三角族と例外対象から一意に決まる。
+この実現を持つZariski開部分の合併を $U_X^{\mathrm{Ab}}$ と書く。
+次の結果は，その補集合に必ず現れる有限集合を与える。
+
+\begin{theorem}[三次軌道の負ExtとAbel実現の境界]
+\label{thm:main-ku-gluing-boundary}
+上の族に対し $\sigma=S_{\mathscr C/X}^{-1}[2]$，
+$\mathbf B_m=\operatorname{RHom}_{\mathscr C/X}(e,\sigma^m e)$ と置く。
+$Z\subset X\setminus\{p_0\}$ を反標準pencilの臨界零スキームとする。
+次が成り立つ。
+\begin{enumerate}
+ \item $\mathbf B_1\simeq T_X[0]$ であり，$\mathbf B_2$ は全 $X$ 上で
+       次数零に集中する階数四のベクトル束である。
+       一次部分の積は交換的で，階数は $X\setminus Z$ で三，$Z$ の点で二となる。
+ \item $Z$ の長さは十二である。
+       節点と尖点の個数をそれぞれ $n_{\mathrm{node}},n_{\mathrm{cusp}}$ とすると
+       $n_{\mathrm{node}}+2n_{\mathrm{cusp}}=12$ であり，
+       その台の点数は六以上十二以下である。
+ \item 任意の $p\in Z$ において
+       \[
+       \dim H^{-1}\operatorname{RHom}_{\mathscr C_p}(e,\sigma^3e)\ge2.
+       \]
+       従って $e$ を構造対象に送り，$\sigma$ をheartの完全自己同値として実現する
+       非可換del Pezzo Abel実現は存在しない。特に
+       \[
+                  p_0\in U_X^{\mathrm{Ab}}\subset X\setminus Z\subsetneq X
+       \]
+       である。
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+命題\ref{prop:ku-boundary-first-orbit}，
+定理\ref{thm:ku-boundary-quadratic-product}，
+補題\ref{lem:ku-boundary-critical-length}と
+定理\ref{thm:ku-boundary-critical-exclusion}による。
+\end{proof}
+二次関係の空間は，節点では $\langle uv,vu\rangle$，
+尖点では $\langle uv-vu,u^2\rangle$ となる。
+二次のHom次元は四のままだが，これらの関係の重なりが三次の負Extを与える。
+排除は例外対象 $e$ の標識を保つ実現についてのものであり，
+三角dg族のsmooth proper性は全点で保たれる。
 
 古典曲面族 $f:X\to T$ 自体も動かすときは，$L=\omega_{X/T}^{-1}$，
 $V=f_*L$，反標準基点断面 $z:T\to X$ に対して
@@ -919,7 +966,8 @@ $V=f_*L$，反標準基点断面 $z:T\to X$ に対して
 定理\ref{thm:ku-point-open-equivalence-recognition}と
 系\ref{cor:ku-point-open-stabilizer}による。
 \end{proof}
-全点での滑らかなMorita変形理論は，その全点でのAbel実現を含まない。
+全点での滑らかなMorita変形理論と，
+定理\ref{thm:main-ku-gluing-boundary}の臨界点でのAbel非実現は同時に成立する。
 点開部分を保つという同値の認識条件も，任意の同値に自動的には課さない。
 
 定理\ref{thm:main-ku-gluing-normal-form}の有限代数については，
@@ -1101,6 +1149,13 @@ Bondal--Orlov\cite[Appendix, Definition~A.1, Proposition~A.3]{BondalOrlov2001}�
 \cite[Proposition~A.2]{MattisWeiss2024}と合わせ，
 既存の実際のcompanion chartを曲面のZariski開上のAbel族へ降下する。
 この開近傍と実同値核の構成を，形式同型だけからの代数化と区別する。
+第\ref{sec:ku-gluing-boundary}節では，貼合せの実Serre coneから二次の関係写像を
+Yoneda合成として計算し，節点・尖点では正規化上の長さ二の値またはjetに同定する。
+二次関係の重なりを三次の負Extへ送る射もSerre関手の自然性から構成するため，
+cohomology次元やEuler形式だけをAbel実現の障害として用いていない。
+Rainsの $q\in\operatorname{Pic}^0(E)$ による貼合せに対し，
+ここで排除する点は特異曲線上の非局所自由な階数一層に対応する。
+この低次数計算と標識付き非実現の包括的新規性は，既知の曲面構成とさらに比較する必要がある。
 第\ref{sec:ku-gluing-deformations}節では，
 Kuznetsov\cite[Theorem~7.7, Remark~7.8]{KuznetsovHH2009}の
 Hochschild完全列の原理を三角対角から直接計算し，
@@ -1419,6 +1474,7 @@ $(-(n-1))[n]$ と長さ $n+5$（次数1），$n+3$（次数2）のcompact生成�
 \input{sections/kuznetsov_gluing_abel_blowdown}
 \input{sections/kuznetsov_gluing_relative}
 \input{sections/kuznetsov_gluing_nc_chart}
+\input{sections/kuznetsov_gluing_boundary}
 \input{sections/kuznetsov_gluing_deformations}
 \input{sections/kuznetsov_gluing_point_equivalences}
 \input{sections/kuznetsov_orbit_compute}
@@ -1453,6 +1509,13 @@ affine有限表示であることも与える。
 これらを出発点として，次を今後の問題とする。
 
 \begin{enumerate}
+\item \emph{点貼合せの残るAbel実現境界。}
+      全曲面上のsmooth properな三角族に対し，基点の開近傍で実Abel族を得た。
+      反標準pencilの長さ十二の臨界スキームは，三次軌道の負Extによって
+      最大Abel実現開から排除される。
+      次はその補集合に残る境界と，反標準軌道の豊富性・有限生成性を調べる。
+      $U_X^{\mathrm{Ab}}=X\setminus Z$ という等号は未証明である。
+      存在するheartの一意性，全点の滑らかなMorita変形，実際のAbel族の存在範囲を区別する。
 \item \emph{構成近傍の外側と全既約成分。}
       全モジュライの任意対象が構成近傍へ変形するか，
       可換部分に接しない成分が存在するかを調べる。
@@ -1500,9 +1563,12 @@ affine有限表示であることも与える。
 曲面が動く非被約基底と古典stackへこの同定を広げた。
 第\ref{sec:ku-gluing-nc-chart}節では，三角dg族を曲面全体に構成し，
 基点のZariski開近傍で実際の非可換Abel族と同定した。
+第\ref{sec:ku-gluing-boundary}節では一次・二次のHom複体を全曲面上で計算し，
+反標準pencilの臨界点では三次軌道の負Extが非零となることから，
+最大Abel実現開が全曲面より真に小さいことを証明した。
 第\ref{sec:ku-gluing-deformations}節では任意の点の全通常Morita変形を点付き曲面へ復元し，
 第\ref{sec:ku-point-equivalences}節では点開部分を保つ同値を古典同型と基底線束で認識した。
-次は反標準heartが存在する開範囲の境界と，
+次は臨界集合の補集合に残るAbel実現の境界と，
 点開部分を保たない同値による異なる点chartの同一視を調べる。
 曲面の残余圏については，第\ref{sec:kuznetsov-surface}・\ref{sec:kuznetsov-relative}節で
 相対構成，通常Artin変形の古典的復元，\'{e}tale局所幾何化と粗射を得た。

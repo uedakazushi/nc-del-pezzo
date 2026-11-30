@@ -1,0 +1,518 @@
+% !TeX root = ../nc-del-pezzo.tex
+% 2026-11-30 / v0.35
+
+\section{貼合せ族の低次反標準積と臨界点の非実現}
+\label{sec:ku-gluing-boundary}
+
+$X$ を滑らかな次数1 del Pezzo曲面，$L=\omega_X^{-1}$ とする。
+命題\ref{prop:ku-gluing-global-dg-family}のsmooth properな三角族を
+$\mathscr C_X=\langle\mathcal K_X,e\rangle$ と書く。
+本節では反標準heartの存在を仮定せず，このdg族の相対Serre関手から
+\[
+ \sigma=\mathsf S_{\mathscr C/X}^{-1}[2],\qquad
+ \mathbf B_m=\operatorname{RHom}_{\mathscr C/X}(e,\sigma^m e),
+ \qquad B_m=\mathcal H^0\mathbf B_m
+\]
+を定める。太字は全Hom複体を表す。
+これらはperfect複体であり，任意の導来基底変更と両立する。
+
+基点 $p_0$ の補集合上で反標準pencilが定める射を
+$\pi:X\setminus\{p_0\}\to\mathbb P^1$ と書き，
+その臨界零スキームを $Z$ とする。
+集合としては $p\in Z$ と，唯一の反標準曲線 $E_p$ が $p$ で特異であることは同値である。
+主な結論は，$\mathbf B_1,\mathbf B_2$ のcohomologyは全域で所定の階数を保つ一方，
+臨界点では $\mathbf B_3$ に負次数のcohomologyが生じる，というものである。
+
+\begin{lemma}[臨界スキームの長さ]
+\label{lem:ku-boundary-critical-length}
+$Z$ は空でない有限スキームで長さ十二を持つ。
+節点の個数を $n_{\mathrm{node}}$，尖点の個数を $n_{\mathrm{cusp}}$ とすると
+\[
+                   n_{\mathrm{node}}+2n_{\mathrm{cusp}}=12.
+\]
+$Z$ の局所長は節点で一，尖点で二である。
+\end{lemma}
+\begin{proof}
+第\ref{sec:definitions}節の可換模型に用いた通常の重み付き表示を
+\[
+ z^2=y^3+A_4(x,u)y+B_6(x,u)
+\]
+と書く。pencilの判別式は
+$\Delta=4A_4^3+27B_6^2\in H^0(\mathbb P^1,\OO(12))$ である。
+基点では $x,u$ が正則パラメータ系をなし，全pencil memberはそこで滑らかである。
+Bertiniの定理から一般memberも滑らかなので $\Delta\ne0$ である。
+
+基底の局所座標を $t$ とする。
+判別式の零点における特異点を $(y,z)=(r,0)$ と書けば，
+$A=-3r^2$，$B=2r^3$ である。
+$r\ne0$ なら節点，$r=0$ なら尖点である。
+全空間 $X$ の滑らかさにより
+$rA'+B'\ne0$ が成り立つ。
+節点では
+\[
+                    \Delta'=108r^3(rA'+B')\ne0
+\]
+だから判別式の零点は単純である。
+尖点では $B'\ne0$ であり，$\Delta$ の最低次項は
+$27(B')^2(t-t_0)^2$ となるので位数は二である。
+非零な次数十二の切断の零因子を数えると個数の式を得る。
+
+臨界スキームの局所長も同じである。
+上の局所方程式で $t$ を $y,z$ の関数として解くと，臨界idealは
+$(z,3y^2+A(t))$ である。
+節点では $y-r$ の一次項が非零なので長さ一である。
+尖点では $z=0$ 上で $t-t_0$ の位数は $y$ に関して三であり，
+第二の生成元は $y^2$ の単元倍となるため長さ二である。
+これで $Z$ 自身の長さも十二となる。
+\end{proof}
+
+\subsection{一次部分と二次関係のcone}
+
+\begin{proposition}[全曲面上の一次反標準束]
+\label{prop:ku-boundary-first-orbit}
+自然な同型 $\mathbf B_1\simeq T_X[0]$ がある。
+従って一次部分のcohomologyは，反標準pencilの特異点でも跳ばない。
+\end{proposition}
+\begin{proof}
+式\eqref{eq:ku-point-first-orbit-ext}は全 $X$ 上の相対三角族にも適用でき，
+\[
+ \mathbf B_1\simeq
+ \operatorname{Cone}\left(
+ \OO_X\longrightarrow
+ \operatorname{RHom}_{\mathcal K_X}(\mathscr N,\mathscr N)
+ \right)[1]
+\]
+である。
+定理\ref{thm:ku-gluing-point-open}の証明により，単位のconeは階数二のベクトル束の
+$[-1]$ シフトであり，その次数一cohomologyは点族のKodaira--Spencer写像によって $T_X$ と同定される。
+よって主張を得る。これはEuler特性だけの計算ではない。
+\end{proof}
+
+以下，点 $p\in X$ を固定し，
+\[
+ N=N_p=T(I_p),\quad T=S_{\mathcal K}^{-1}[2],\quad
+ W=\operatorname{Ext}^1(N,N)=T_pX,
+ \quad A_p=\operatorname{RHom}_{\mathcal K}(I_p,N)
+\]
+と置く。$\mathscr C_p$ のSerre関手を $S$ と書き，
+$C=Se=\operatorname{Cone}(jN\to e)$，$J=S_{\mathcal K}N=I_p[2]$ とする。
+
+\begin{lemma}[二次軌道の関係写像]
+\label{lem:ku-boundary-second-cone}
+自然な完全三角形
+\begin{equation}\label{eq:ku-boundary-second-cone}
+ A_p\xrightarrow{\ u_p\ }W\otimes W
+       \xrightarrow{\ \mu_{11}\ }\mathbf B_2(p)
+       \longrightarrow A_p[1]
+\end{equation}
+がある。第二の射は反標準軌道の次数一の積である。
+次数零の第一射は，Serre双対による
+$W^\vee=\operatorname{Ext}^1_{\mathcal K}(N,I_p)$ の同定の下で
+\begin{equation}\label{eq:ku-boundary-relation-yoneda}
+ u_p(a):W^\vee\longrightarrow W,
+ \qquad \eta\longmapsto a[1]\circ\eta
+ \quad\left(a\in\operatorname{Hom}(I_p,N)\right)
+\end{equation}
+というYoneda合成である。
+\end{lemma}
+\begin{proof}
+命題\ref{prop:ku-point-serre-cone}で，
+$\operatorname{RHom}(N,N)$ の単位成分を除くconeは $W[-1]$ である。
+$S(jN)\to Se=C$ は，Serre coneの式で
+$\operatorname{RHom}(N,N)^\vee\to\C$ という単位の双対から来る。
+この成分をoctahedral三角で消去すると
+\begin{equation}\label{eq:ku-boundary-second-object-triangle}
+ C\otimes W^\vee\xrightarrow{\lambda}jJ
+        \longrightarrow S^2e[-1]
+        \longrightarrow C\otimes W^\vee[1]
+\end{equation}
+を得る。$\lambda$ は
+$\operatorname{Hom}(C,jJ)=\operatorname{Ext}^1(N,I_p)=W^\vee$
+に対応する普遍evaluationである。
+これはdg coneの単位成分の消去であり，自己Ext代数を高次積を捨てた代数へ置換してはいない。
+
+この三角へ $\operatorname{RHom}(-,e)[2]$ を施す。
+$\operatorname{RHom}(C,e)[2]=W$ と
+$\operatorname{RHom}(jJ,e)[2]=A_p$ により，
+式\eqref{eq:ku-boundary-second-cone}を得る。
+境界射 $S^2e\to C\otimes W^\vee[2]$ の各成分は，
+$b:C\to e[2]$ のSerre像 $Sb:S^2e\to C[2]$ である。
+従って得られる $W\otimes W\to\mathbf B_2(p)$ は，
+本稿の右加群規約の積 $b[2]\circ S(c)$ に一致する。
+第一射は $\lambda$ との合成であり，貼合せの評価射 $jN\to e$ を使えば
+式\eqref{eq:ku-boundary-relation-yoneda}となる。
+\end{proof}
+
+\begin{lemma}[関係複体のcohomology]
+\label{lem:ku-boundary-relation-cohomology}
+$A_p$ のcohomologyは次数零と一にだけ存在し，その次元は
+\[
+ (h^0A_p,h^1A_p)=
+ \begin{cases}
+  (1,1),&p\notin Z,\\
+  (2,2),&p\in Z.
+ \end{cases}
+\]
+ここで第一の場合には $p=p_0$ も含む。
+\end{lemma}
+\begin{proof}
+$p=p_0$ では，一次元の係数線 $\det H^0(X,L)$ の自明化を選べば
+$N=j^!\OO_X$ である。従って随伴により
+$A_{p_0}=\operatorname{RHom}_X(I_{p_0},\OO_X)$ である。
+点のKoszul解消と $H^{>0}(\OO_X)=0$ から，その次数零，一はそれぞれ一次元である。
+
+$p\ne p_0$ では，命題\ref{prop:ku-point-gluing-integral-fibres}により
+$N=i_*(I_{p/E_p}\otimes L|_{E_p})$ は純一次元層である。
+$R\Gamma N=0$ と点idealの三角から
+\begin{equation}\label{eq:ku-boundary-relation-local-ext}
+              A_p\simeq\operatorname{RHom}_X(k_p,N)[1]
+\end{equation}
+を得る。
+滑らかな二次元局所環で，この $N$ は深さ一，射影次元一のCohen--Macaulay加群である。
+$E_p$ が $p$ で滑らかなら $N$ は局所的に一生成一関係である。
+特異なら，整な種数一曲線の特異点は一つの節点または尖点であり，
+$I_{p/E_p}$ は二生成二関係である。
+局所双対性，または点の二段Koszul複体により，
+一生成の場合の $\operatorname{Ext}^1(k_p,N),\operatorname{Ext}^2(k_p,N)$ は各一次元，
+二生成の場合は各二次元となる。他のExtは零である。
+式\eqref{eq:ku-boundary-relation-local-ext}により主張が従う。
+\end{proof}
+
+\subsection{節点と尖点における二次積}
+
+\begin{theorem}[全域で平坦な二次部分と臨界点の二次関係]
+\label{thm:ku-boundary-quadratic-product}
+$\mathbf B_2$ は次数零に集中する階数四のベクトル束である。
+積 $\mu_{11}:T_X\otimes T_X\to B_2$ は交換的で，その階数は
+$X\setminus Z$ で三，$Z$ の幾何点で二である。
+
+臨界点で $W$ の適切な基底 $u,v$ を選ぶと，
+$R_2(p)=\ker(W\otimes W\to B_2(p))$ は
+\begin{equation}\label{eq:ku-boundary-quadratic-relations}
+ R_2(p)=
+ \begin{cases}
+  \langle u\otimes v,\ v\otimes u\rangle,&E_p\text{ が節点を持つ場合},\\
+  \langle u\otimes v-v\otimes u,\ u\otimes u\rangle,
+                  &E_p\text{ が尖点を持つ場合}.
+ \end{cases}
+\end{equation}
+従って対称二次積には，節点で $uv$，尖点で $u^2$ という追加の関係が生じる。
+\end{theorem}
+
+\begin{proof}
+まず $p\ne p_0$ とし，$t\in H^0(X,L)$ を $t(p)\ne0$ となるように取る。
+乗法と左射影による射
+\[
+            a_t:I_p\xrightarrow{\ t\ }I_pL\longrightarrow T(I_p)=N
+\]
+を考える。
+$T^{-1}=j^!(-\otimes\omega_X)|_{\mathcal K}$ を用いると，
+\begin{equation}\label{eq:ku-boundary-poisson-relation}
+ T^{-1}a_t=j^!(I_p\omega_X\xrightarrow{\ t\ }I_p)
+\end{equation}
+である。実際，$T(I_p)$ を定めるmutation三角に $\omega_X$ をtensorし，
+$j^!\omega_X=0$ を使えばよい。
+従って式\eqref{eq:ku-boundary-relation-yoneda}の $a_t$ における写像は，
+相対Serre双対との自然な比較の下で
+\[
+ \operatorname{Ext}^1_X(I_p,I_p\omega_X)
+       \xrightarrow{\ t\ }\operatorname{Ext}^1_X(I_p,I_p)
+\]
+に一致する。
+点のKoszul解消ではこれは $t(p)$ 倍であり，非退化である。
+Serre pairingの次数一での符号により，対応する $W\otimes W$ の元は非零交代元となる。
+従って $u_p(a_t)$ は $\Lambda^2W$ を生成する。
+
+$p\notin Z\cup\{p_0\}$ では $h^0A_p=1$ なので，$H^0(u_p)$ は単射で像は $\Lambda^2W$ である。
+$p=p_0$ でも古典ファイバーの積
+$H^0(L)\otimes H^0(L)\to H^0(2L)$ の核は $\Lambda^2H^0(L)$ であり，同じ結論となる。
+
+次に $p\in Z$ とする。$E=E_p$ の正規化を $\nu:\mathbb P^1\to E$ と書く。
+$E$ の算術種数が一なので $\delta_p=1$ であり，
+節点または尖点の導手因子 $D$ は正規化上で長さ二を持つ。
+従って
+\[
+ I_{p/E}=\nu_*\OO_{\mathbb P^1}(-D),\qquad
+ N=i_*\nu_*\OO_{\mathbb P^1}(-1),\qquad
+ \mathcal End_E(I_{p/E})=\nu_*\OO_{\mathbb P^1}.
+\]
+ここで $\nu^*L|_E$ の次数は一であり，一次元の係数線は省略している。
+任意の $I_p\to N$ における $I_E\subset I_p$ の像は，$p$ の外では零である。
+実際，そこで $I_p=\OO_X$ であり，$E$ の方程式は $N$ を殺す。
+従ってこの像は $p$ に台を持ち，$N$ の純一次元性により零となる。
+よって任意の $I_p\to N$ は $I_{p/E}$ を経由する。
+よって
+\begin{equation}\label{eq:ku-boundary-normalization-sections}
+ H^0A_p
+  =\operatorname{Hom}_E(I_{p/E},I_{p/E}\otimes L|_E)
+  =H^0(\mathbb P^1,\nu^*L|_E)
+  \simeq H^0(\mathbb P^1,\OO(1)).
+\end{equation}
+また $H^1(\mathcal End_XN)=H^1(\mathbb P^1,\OO)=0$ なので，
+局所大域Ext完全列は $W$ を
+$H^0\mathcal Ext^1_X(N,N)$ と同定する。
+
+節点の完備局所環では $R=\C[[x,y]]$，$E=(xy=0)$ とでき，
+$N\simeq R/(x)\oplus R/(y)$ である。
+$\mathcal Ext^1_R(N,N)$ の点に台を持つ部分は，二つの枝間のExt
+\[
+ \operatorname{Ext}^1_R(R/(x),R/(y))\oplus
+ \operatorname{Ext}^1_R(R/(y),R/(x))\simeq\C^2
+\]
+である。全 $\dim W=2$ だから，これが $W$ 全体を与える。
+正規化上の関数による標的 $N$ への乗法は，この二つの成分上でそれぞれの枝の値として作用する。
+
+尖点では $R=\C[[x,y]]$，$E=(y^2-x^3=0)$，$x=s^2,y=s^3$ と置く。
+$N$ の局所表示は
+\[
+ 0\longrightarrow R^2
+  \xrightarrow{\ D\ }R^2\longrightarrow N\longrightarrow0,
+ \qquad D=\begin{pmatrix}-y&x^2\\x&-y\end{pmatrix}.
+\]
+$N\simeq\C[[s]]$ に同定して $\operatorname{Hom}_R(-,N)$ を施すと，
+\[
+ D^{\mathsf t}=s^2
+ \begin{pmatrix}-s&1\\s^2&-s\end{pmatrix},\qquad
+ \operatorname{im}D^{\mathsf t}
+      =s^2\C[[s]]\,(1,-s).
+\]
+従ってそのcokernelの点に台を持つ部分は
+$\C[[s]]/(s^2)$ である。ここでも全 $\dim W=2$ と
+$H^1(\mathcal End_XN)=0$ から，これが $W$ 全体となる。
+正規化上の関数はこの長さ二の加群へ通常の一階jetで作用する。
+
+選んだ $a_t$ は正規化の特異点の逆像で零とならない。
+任意の $a\in H^0A_p$ について，局所的な比 $a/a_t$ を取ると，
+$u_p(a)$ は非退化交代写像 $u_p(a_t)$ の後にこの比を乗じる写像である。
+式\eqref{eq:ku-boundary-normalization-sections}から，節点の二点での値，
+または尖点の逆像での長さ二jetへの写像は同型である。
+従って $H^0(u_p)$ は二次元単射である。
+節点では，非退化交代行列を二つの枝の値の対角行列で左から掛ける二次元空間となり，
+その像は $\langle u\otimes v,v\otimes u\rangle$ である。
+尖点では，階数一の冪零Jordan行列 $J_0$ により
+$(aI+bJ_0)J$（$J$ は非退化交代行列）という形となる。
+$J_0J$ は階数一の対称行列なので，基底を選べば第二の表示を得る。
+
+以上，全点で $H^0(u_p)$ は単射である。
+式\eqref{eq:ku-boundary-second-cone}と前補題から，
+$\mathbf B_2(p)$ は次数零にだけcohomologyを持ち，その次元は
+$4-h^0A_p+h^1A_p=4$ である。
+$\mathbf B_2$ はperfectなので，これは全 $X$ 上で階数四のベクトル束となる。
+各点で $\Lambda^2W$ は積の核に含まれるため，積は交換的である。
+積の階数と表示\eqref{eq:ku-boundary-quadratic-relations}も従う。
+\end{proof}
+
+\subsection{三次の負ExtによるAbel実現の排除}
+
+次の比較は，二次関係の重なりを実際の三次Hom複体へ埋め込む。
+二次積だけから三次積や高次演算を推測してはいない。
+
+\begin{lemma}[二次関係の重なりと三次の負cohomology]
+\label{lem:ku-boundary-cubic-overlap}
+点 $p$ において $\mathbf B_2(p)$ が次数零に集中すると仮定し，
+$R_2=\ker(W\otimes W\to B_2(p))$ と置く。
+さらに
+\[
+ A_p^{(2)}=\operatorname{RHom}_{\mathcal K}(I_p,T^2I_p),
+ \qquad H^{-1}A_p^{(2)}=0
+\]
+と仮定する。このとき自然な単射
+\begin{equation}\label{eq:ku-boundary-cubic-overlap-injection}
+ (W\otimes R_2)\cap(R_2\otimes W)
+           \lhook\joinrel\longrightarrow H^{-1}\mathbf B_3(p)
+\end{equation}
+がある。左辺の交わりは $W^{\otimes3}$ の中で取る。
+\end{lemma}
+\begin{proof}
+$E_p'=\operatorname{RHom}_{\mathscr C_p}(S(jJ),e)[4]$ と置く。
+$J=S_{\mathcal K}N$ に対するSerre coneにHomを施すと
+\begin{equation}\label{eq:ku-boundary-third-auxiliary-triangle}
+ E_p'\longrightarrow A_p^{(2)}\longrightarrow W\otimes A_p[1]
+            \longrightarrow E_p'[1]
+\end{equation}
+を得る。実際，
+$\operatorname{RHom}(J,N)=A_p[-2]$ と
+$\operatorname{RHom}(C,e)=W[-2]$ を使う。
+また式\eqref{eq:ku-boundary-second-object-triangle}へ $S$ を施してから
+$\operatorname{RHom}(-,e)[4]$ を取ると
+\begin{equation}\label{eq:ku-boundary-third-orbit-triangle}
+ E_p'\longrightarrow B_2(p)\otimes W\longrightarrow\mathbf B_3(p)
+              \longrightarrow E_p'[1]
+\end{equation}
+となる。
+第一の三角と $H^{-1}A_p^{(2)}=0$ から
+\[
+                 W\otimes H^0A_p\lhook\joinrel\longrightarrow H^0E_p'
+\]
+は単射である。
+
+この部分空間から $B_2(p)\otimes W$ への写像を確認する。
+貼合せの評価射を $u_N:jN\to e$ とし，
+$a\in H^0A_p$ を $a:jJ\to jN[2]$ と表示する。
+$b\in W=\operatorname{Hom}(C,e[2])$ に対し，$b\otimes a$ の $H^0E_p'$ 内の像は
+\[
+             b[2]\circ S\bigl(u_N[2]\circ a\bigr)
+                  :S(jJ)\longrightarrow e[4]
+\]
+である。
+$\lambda:C\to jJ$ を $W^\vee$ の元に対応させ，$S\lambda$ で前合成すると
+\[
+ b[2]\circ S\bigl(u_N[2]\circ a\circ\lambda\bigr)
+       =\mu_{11}\bigl(b,u_p(a)(\lambda)\bigr)
+\]
+を得る。従って求める写像は正確に
+\begin{equation}\label{eq:ku-boundary-overlap-product-map}
+ W\otimes H^0A_p
+    \xrightarrow{\ 1\otimes u_p\ }W^{\otimes3}
+    \xrightarrow{\ \mu_{11}\otimes1\ }B_2(p)\otimes W
+\end{equation}
+である。積は $\mu_{11}(b,c)=b[2]\circ S(c)$ という右加群の規約を用いた。
+これは実際のSerre関手の射への作用とその自然性による等式であり，
+cohomology代数の形式性を仮定していない。
+
+第二次の三角から $u_p:H^0A_p\xrightarrow{\sim}R_2$ である。
+式\eqref{eq:ku-boundary-overlap-product-map}の核は
+$(W\otimes R_2)\cap(R_2\otimes W)$ となる。
+一方，式\eqref{eq:ku-boundary-third-orbit-triangle}と
+$H^{-1}(B_2(p)\otimes W)=0$ により，
+$H^{-1}\mathbf B_3(p)$ は $H^0E_p'\to B_2(p)\otimes W$ の核である。
+以上を合わせると式\eqref{eq:ku-boundary-cubic-overlap-injection}を得る。
+\end{proof}
+
+\begin{theorem}[反標準pencilの臨界点はAbel実現を持たない]
+\label{thm:ku-boundary-critical-exclusion}
+任意の $p\in Z$ について
+\begin{equation}\label{eq:ku-boundary-negative-third}
+ \dim H^{-1}\operatorname{RHom}_{\mathscr C_p}(e,\sigma^3e)\ge2.
+\end{equation}
+従って $\mathscr C_p$ には，$e$ を構造対象とする非可換del Pezzo Abel実現は存在しない。
+特に最大Abel実現開は
+\[
+                         U_X^{\mathrm{Ab}}\subset X\setminus Z
+\]
+を満たす。全ての滑らかな次数1 del Pezzo曲面について
+$U_X^{\mathrm{Ab}}\ne X$ である。
+\end{theorem}
+\begin{proof}
+$p\in Z$ とし，$E=E_p$，$\nu:\mathbb P^1\to E$ とする。
+上の導手表示により
+\[
+ N\otimes L\simeq i_*\nu_*\OO_{\mathbb P^1}
+\]
+である。ここでも非零一次元の係数線は省略できる。
+その全導来大域切断は次数零の一次元であり，
+$T^2I_p=j^*(N\otimes L)$ は評価写像
+$\OO_X\to i_*\nu_*\OO_{\mathbb P^1}$ のconeである。
+評価のkernelは $I_E\simeq\omega_X$，cokernelは $k_p$ なので，
+一次元の線を保てば次の形の三角がある：
+\[
+           \omega_X[1]\longrightarrow T^2I_p\longrightarrow k_p
+                         \longrightarrow\omega_X[2].
+\]
+点ideal $I_p\in\mathcal K={}^{\perp}\omega_X$ だから
+\[
+                 A_p^{(2)}\simeq\operatorname{RHom}_X(I_p,k_p)
+\]
+となり，特に負次数のcohomologyは零である。
+従って前補題を適用できる。
+
+節点の場合，式\eqref{eq:ku-boundary-quadratic-relations}から
+\[
+ (W\otimes R_2)\cap(R_2\otimes W)
+      =\langle u\otimes v\otimes u,\ v\otimes u\otimes v\rangle
+\]
+は二次元である。
+尖点の場合には同じ交わりが
+\[
+ \left\langle
+ u\otimes u\otimes u,\quad
+ u\otimes u\otimes v-u\otimes v\otimes u+v\otimes u\otimes u
+ \right\rangle
+\]
+となり，やはり二次元である。
+よって式\eqref{eq:ku-boundary-negative-third}を得る。
+
+もし定義\ref{def:nc-dp-stack}のAbel実現が存在すれば，
+$\sigma$ はそのheartの完全自己同値 $\mathsf H$ の導来制限である。
+従って $e$ と $\sigma^3e$ はともにheartに入り，負のExtは零となる。
+これは式\eqref{eq:ku-boundary-negative-third}に矛盾する。
+この排除は重み付き超曲面表示の存在を仮定していない。
+最後に補題\ref{lem:ku-boundary-critical-length}により $Z\ne\varnothing$ なので，
+$U_X^{\mathrm{Ab}}\ne X$ となる。
+\end{proof}
+
+\begin{remark}[二次部分だけからの結論との区別]
+臨界点で $B_2$ の次元は四のままである。
+二次積の階数二だけを用いると，生成重み $(1,1,2,3)$ の超曲面表示には
+属さないことは分かるが，定義\ref{def:nc-dp-stack}の全Abel問題からの排除にはならない。
+前定理では，二次関係の実際の重なりを三次の負Extへ送る比較がその不足を埋めている。
+本節では $\dim H^{-1}\mathbf B_3(p)=2$ という等号や，
+$X\setminus Z$ の全点でのAbel実現はまだ主張しない。
+\end{remark}
+
+\subsection{例外曲線による最初の検査は退化しない}
+
+\begin{proposition}[例外曲線の貼合せHomと相対例外延長]
+\label{prop:ku-boundary-exceptional-curve}
+$R\subset X$ を $(-1)$-曲線とし，$F_R=\OO_R(R)$ と置く。
+$F_R$ は $\mathcal K$ の例外対象であり，全パラメータ上で
+\begin{equation}\label{eq:ku-boundary-exceptional-hom}
+ \operatorname{RHom}_{\mathcal K_X}(F_R,\mathscr N)
+        \simeq\OO_X(L-R)[-1]
+\end{equation}
+である。正規化した点族 $\mathscr N^{\mathrm{can}}=\mathscr N\otimes p_2^*L^{-1}$ では
+右辺は $\OO_X(-R)[-1]$ となる。
+従ってこのHomは，$p\in R$ や $p\in Z$ でも跳ばない。
+
+$H_R=\OO_X(L-R)$ とし，貼合せ評価から
+\[
+ e_R=\operatorname{Cone}(F_R\otimes H_R[-1]\longrightarrow e)
+\]
+を作ると，$e_R$ は相対例外対象である。
+正規化族の基点ファイバーでは $e_R$ は $\OO_X(R)$ を回復する。
+\end{proposition}
+\begin{proof}
+$R\simeq\mathbb P^1$ 上で $F_R=\OO_{\mathbb P^1}(-1)$ なので
+$R\Gamma F_R=0$ である。
+自己Extは $H^*(\OO_R)$ と $H^*(N_{R/X})[-1]$ から計算でき，
+$N_{R/X}=\OO_{\mathbb P^1}(-1)$ だから次数零の $\C$ だけとなる。
+
+$L-R$ と $R-L$ は $L$ との交点数が零の非自明な因子類であり，
+$L$ の豊富性から両線束の $H^0$ は零である。
+Serre双対側の $L$ 次数は $-1$ なので $H^2$ も零であり，
+Riemann--RochでEuler特性を計算すると零となる。
+従って $\OO_X(L-R)$ と $\OO_X(R-L)$ はともにacyclicである。
+列 $0\to\OO_X\to\OO_X(R)\to F_R\to0$ に左射影を施すと
+$j^*\OO_X(R)=F_R$ なので
+\[
+                       T^{-1}F_R=\OO_X(R-L).
+\]
+従って
+\[
+ \operatorname{RHom}_{\mathcal K}(F_R,N_p)
+   =R\Gamma\bigl(I_p(L-R)\bigr)
+   =(L-R)|_p[-1].
+\]
+普遍対角idealの列に同じ計算を行えば
+式\eqref{eq:ku-boundary-exceptional-hom}を自然な族の同型として得る。
+
+評価は $\operatorname{RHom}(F_R,e)=H_R[-1]$ 上の恒等を表すので，
+$\operatorname{RHom}(F_R,e_R)=0$ である。
+また半直交性から $\operatorname{RHom}(e,e_R)=\OO_X$ となる。
+三角 $e\to e_R\to F_R\otimes H_R\to e[1]$ に
+$\operatorname{RHom}(-,e_R)$ を施すと
+$\operatorname{RHom}(e_R,e_R)=\OO_X$ を得る。
+正規化族では $H_R$ を $\OO_X(-R)$ に置き換え，同じ評価coneを取る。
+基点では非自明な延長 $0\to\OO_X\to\OO_X(R)\to F_R\to0$ そのものとなる。
+\end{proof}
+
+\begin{remark}[臨界点と例外曲線]
+基点 $p_0$ はどの $(-1)$-曲線にも属さない。
+実際，もし $p_0\in R$ なら，$H^0(L)\to H^0(\OO_R(1))$ の像は
+$p_0$ で消える一次元部分に入り，核の反標準曲線は $R$ を成分として持つ。
+これは全反標準曲線の整性に反する。
+また $L\cdot R=1$ だから，各反標準曲線と $R$ の交点は滑らかな点での横断交点である。
+従って $Z$ も全ての $(-1)$-曲線を避ける。
+前命題の例外対象とその最初のmutationが保たれることは，
+反標準heartの存在の十分条件にはならない。
+\end{remark}

@@ -234,13 +234,30 @@ Altman–Kleiman, *Compactifying the Picard scheme*, Advances in Mathematics **3
 | Bondal–Orlov, *Reconstruction of a variety from the derived category and groups of autoequivalences*, Compos. Math. **125** (2001), 327–344, DOI [10.1023/A:1002470302976](https://doi.org/10.1023/A:1002470302976)。[著者稿](https://homepage.mi-ras.ru/~orlov/papers/rec.pdf) Appendix Definition A.1 / Proposition A.3, pp.14–15 | 豊富列からheartと導来自己同値を認識する先行原理。今回の相対補題はGrothendieck圏の全射的生成系とbrutal切断からaisleを直接回復する。非正則基底上の全coherent対象をperfectとする仮定は置かない。2026-11-30確認 |
 | Mattis–Weiß, *The derived ∞-category of Cartier Modules*, [arXiv:2410.17102v2](https://arxiv.org/pdf/2410.17102v2), 17 February 2026、Appendix Proposition A.2, pp.32–33、Remark A.7 | Grothendieck圏からの余極限を保つt-exact導来関手と、heart上の余極限を保つ完全関手の圏の同値。標的t構造のright completeness、left separatedness、filtered-colimit compatibilityを確認して使用。これによりF=D(F^heart)を自然変換・合成・係数作用のcoherenceを含めて認識し、実Abel族とperfect核をČech降下する。著者稿と最新v2の該当本文を2026-11-30確認 |
 
-`kuznetsov_gluing_nc_chart.tex` の具体的な前進は、既存の実companion chartの固定古典ファイバーからS→Xを作り、点族のKS同型でétaleと示して、基点を含むZariski開上の実Abel族へ降ろすことにある。形式同型だけからheartや核の代数化を推論しない。既知のgluing・豊富列・導来普遍性と、この具体的な比較を区別する。最大Abel実現開の境界と包括的新規性は未確認である。
+`kuznetsov_gluing_nc_chart.tex` の具体的な前進は、既存の実companion chartの固定古典ファイバーからS→Xを作り、点族のKS同型でétaleと示して、基点を含むZariski開上の実Abel族へ降ろすことにある。形式同型だけからheartや核の代数化を推論しない。既知のgluing・豊富列・導来普遍性と、この具体的な比較を区別する。最大Abel実現開は、下記の直接証明により全臨界点を避ける。残る境界の有無と包括的新規性は未確認である。
 
 ### 全点の貼合せ変形と点開部分保存同値
 
 Kuznetsov, *Hochschild homology and semiorthogonal decompositions*, [arXiv:0904.4330](https://arxiv.org/abs/0904.4330), Theorem 7.7、Remark 7.8（PDFの印刷p.21）を2026-11-30に一次本文で確認した。二成分の半直交分解に対するHochschild完全列と、貼合せ関手の自己Extによる項の記述が既知入力である。本稿の `prop:ku-point-gluing-hochschild` は具体的な三角対角から複体の完全三角とscalar作用の差を直接導き、全点でのHHと相対束を計算する。`thm:ku-point-gluing-all-artin` の全通常Artin比較は、Toën–Vaquiéの対象持上げ、残余圏の古典復元、相対点開埋込み、比較核のHH¹剛性を追加して証明する。HH³消滅や次元の一致だけを分類の根拠としない。
 
 Bondal–Orlov, *Reconstruction of a variety from the derived category and groups of autoequivalences*, Theorem 3.1（[著者版](https://homepage.mi-ras.ru/~orlov/papers/rec.pdf), pp.11–13）を2026-11-30に一次本文で確認した。canonicalまたはanticanonical束がampleな滑らか射影多様体の自己同値群を扱う体上の先行結果である。本稿の `thm:ku-point-open-equivalence-recognition` は、点開部分と基点対象を用いて残余同値を全導来圏へ延長し、既存の相対heart認識とsection復元から局所Noether基底でIsom×Picを証明する。基底線束・自然自己同型を保持する相対主張を、同文献の一般基底版として引用しない。包括的新規性の確認は未了である。
+
+相対section復元の一次資料として、[Stacks Tag 0C6J, Lemma 29.44.17](https://stacks.math.columbia.edu/tag/0C6J) と [Tag 01QJ, Lemma 28.29.3](https://stacks.math.columbia.edu/tag/01QJ) の本文を2026-11-30に確認した。前者はuniversally closed射と相対ample線束から相対Projによる復元を与え、本稿ではproper射へ適用する。後者はample線束のsection加群からquasi-coherent層を自然に回復し、基底のaffine開ごとに関手Gを古典pushforwardと認識するために使う。スキームの復元と関手の復元を区別する。
+
+### 点貼合せの境界とRainsの豊富性条件
+
+`kuznetsov_gluing_boundary.tex` の `lem:ku-boundary-critical-length`、`thm:ku-boundary-quadratic-product`、`lem:ku-boundary-cubic-overlap`、`thm:ku-boundary-critical-exclusion` は本稿の直接証明である。節点・尖点の局所ExtとSerre coneの実際の射を比較し、二次関係の重なりを三次軌道の負Extへ単射として送る。`dim H⁻¹RHom(e,σ³e)≥2` は反標準pencilの全臨界点を、重み付き表示を仮定せずAbel問題から排除する。臨界スキームの長さ12はWeierstrass判別式の次数と局所臨界idealから計算する。(−1)曲線に対応する最初の貼合せHomが全点で一定なことは `prop:ku-boundary-exceptional-curve` の直接計算であり、境界をそのHomの跳びで検出する方法の限界を示す。これらをRainsの既存の境界定理からの引用とは扱わない。証明を独立に点検したが、形式証明器による検証・包括的新規性の確認は未了である。
+
+以下はRains, *The (noncommutative) geometry of difference equations*, [arXiv:2504.16187v1の一次本文](https://arxiv.org/pdf/2504.16187v1)を2026-11-30に確認した範囲である。
+
+| 確認箇所（印刷頁） | 適用範囲 |
+|---|---|
+| Theorem 11.31、Remark 1（pp.231–232） | 古典companionと可逆なq∈Pic⁰(E)によるgluing。逆構成のheartにはblow-down構造を使う。非局所自由なcompactified Picard点のheartを与える記述ではない |
+| Definition 16.1、Theorem 16.2（p.285） | formal (−2)-curveの定義と、m≥1のruled blow-down表示での有効monoidの生成。Eの成分・formal (−1)/(−2)-curveを保持する |
+| Proposition 16.7（p.289） | 線束の差DがnefでD·E≥1なら高次Ext消滅、D·E≥2なら大域生成 |
+| §16.2冒頭（pp.288–289）、Theorem 16.10（p.291） | nef錐内部の整数類が豊富列を与える。nef錐の境界での豊富性の完全判定は述べていない |
+
+研究ノートのroot非共鳴条件 `O_E(α)∉⟨q⟩` は、この既知入力を本稿の点gluingへ適用するための条件付き案である。制限行列式・構造対象・heartを照合した上でのファイバーの十分条件と、Zariski近傍を持つ相対Abel実現は別段階である。これらの引用から `U_X^Ab=X\Z`、共鳴点の一律排除、全nc companionの大域降下を結論しない。
 
 ### 逆被覆の分岐とモノドロミー
 

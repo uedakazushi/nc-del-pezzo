@@ -113,13 +113,15 @@ rank 2の二次零incidence上では、四次商障害を有限型の標識付�
 
 曲面の古典companionと反標準曲線上の線束による貼合せは、Rainsの [Theorem 4.30](https://arxiv.org/abs/1907.11301v1)、統合原稿の [Theorem 11.31](https://arxiv.org/abs/2504.16187v1) の既知の構図である。本稿では全Artin比較、全nの通常block、指定shadowとの二次・四次差を区別して扱う。具体的な点模型・有限cone・較正の包括的新規性は未確認である。
 
-点模型は特異な反標準曲線にも延びる。全ての反標準曲線Eは整なGorenstein種数1曲線で、p₀はその滑らかな点であり、p≠p₀では `N_p=i_*(I_(p/E)⊗O_E(p₀))` となる。各Eの次数0・階数1・捩れなし層はこの形に一意に書け、自明層は射影後に共通のN_(p₀)となる。Abel対応自体はAltman–Kleiman (1980), Example 8.9(iii)の既知結果である。**固定した曲面の相対compactified Picardについては、右射影を基点blow-upの収縮へ同定した。** `p↦N_p` は固定Kuの単純対象モジュライへの開埋込みで、その開gerbeは `X×B G_m` となる。`S=Bl_(p₀)X`、例外断面E₀、相対Abel層Aについて、左右射影は `j!i_*A ≅ j*i_*A⊗O_S(−E₀)` で結ばれる。右射影族は `N⊗pr₂*L⁻¹` のSへの引戻しであり、任意の非被約基底変更にも両立する。[開モジュライと相対Abel縮約](papers/sections/kuznetsov_gluing_abel_blowdown.tex) に証明を置く。曲面全域でのAbel実現、全自己同値商、古典companionの大域降下は別問題である。
+点模型は特異な反標準曲線にも延びる。全ての反標準曲線Eは整なGorenstein種数1曲線で、p₀はその滑らかな点であり、p≠p₀では `N_p=i_*(I_(p/E)⊗O_E(p₀))` となる。各Eの次数0・階数1・捩れなし層はこの形に一意に書け、自明層は射影後に共通のN_(p₀)となる。Abel対応自体はAltman–Kleiman (1980), Example 8.9(iii)の既知結果である。**固定した曲面の相対compactified Picardについては、右射影を基点blow-upの収縮へ同定した。** `p↦N_p` は固定Kuの単純対象モジュライへの開埋込みで、その開gerbeは `X×B G_m` となる。`S=Bl_(p₀)X`、例外断面E₀、相対Abel層Aについて、左右射影は `j!i_*A ≅ j*i_*A⊗O_S(−E₀)` で結ばれる。右射影族は `N⊗pr₂*L⁻¹` のSへの引戻しであり、任意の非被約基底変更にも両立する。[開モジュライと相対Abel縮約](papers/sections/kuznetsov_gluing_abel_blowdown.tex) に証明を置く。曲面全域でのAbel実現は下記の三次障害により否定される。全自己同値商と古典companionの大域降下は別問題である。
 
 **古典曲面も動かす相対版では、任意の非被約基底に対して普遍族とAbel右射影を構成した。** `f:X→T`、`L=ω_(X/T)⁻¹`、`V=f_*L`、反標準pencilの基点断面zに対し、自然な同型 `det V≅z*L` がある。未正規化の点族は基点で `N_z≅j!O⊗f*(det V)` となるため、パラメータ側で `N^can=N⊗pr₂*L⁻¹` と正規化する。この族は相対単純対象モジュライの開gerbeを中立化し、相対blow-up `b:S=Bl_zX→X` 上のAbel族Aについて `j!i_*A≅b*N^can` が任意の基底変更と両立する。随伴射そのものの同型性を証明しているので、幾何点での一致だけを非被約基底へ延ばしてはいない。古典族の全同型に関する自然性から、古典モジュライstack上へ降下する。[動く古典族・正規化・相対Abel縮約](papers/sections/kuznetsov_gluing_relative.tex) に証明を置く。全nc companionの大域降下は依然として別問題である。
 
 **点gluingは、基点を含むZariski開集合上の実際の非可換del Pezzo族となる。** 点族Nから全X上にsmooth properな三角dg族C_Xを構成し、既存のétale古典companionの実ファイバーから全射étale比較S→U⊂Xと実Morita核を得た。O保存Morita同値は反標準軌道が生成する標準aisleを保つため、Abel同値に制限される。heart制限からの導来延長のcoherentな一意性を用いると、Abel族とperfect核がUへ降下し、KuはK_Uに相対的に同定される。基点の完成は既知のKu固定形式ファイバーに一致する。[代数的貼合せ族と実Abel実現](papers/sections/kuznetsov_gluing_nc_chart.tex) に完全な証明を置く。
 
-実現が存在する全Zariski開の合併 `U_X^Ab` では、heartはC_Xと例外対象eから一意に決まる。`U_X^Ab=X` とその補集合は未決定である。smooth properなdg族の存在を、全点での反標準heartの存在と同一視しない。三角gluingと豊富列による認識は既知の原理であり、今回の具体的な開集合・核・相対化についても包括的新規性は未確認である。
+実現が存在する全Zariski開の合併 `U_X^Ab` では、heartはC_Xと例外対象eから一意に決まる。**全ての滑らかな次数1曲面で `U_X^Ab≠X` と証明した。** 反標準pencilの臨界スキームZは長さ12で、節点数と尖点数は `n_node+2n_cusp=12` を満たす。従って支持は6〜12点であり、各p∈Zで `dim H^(−1)RHom(e,σ³e)≥2`、`σ=S_C^(−1)[2]` となる。この負のExtはeを構造対象とする反標準heartの存在を妨げるため、`p₀∈U_X^Ab⊂X\Z⊊X` である。
+
+この障害は、一次・二次のHom次元だけでは捉えられない。反標準一次束は全XでT_X、二次複体も全Xで次数0・階数4である一方、一次どうしの積の階数がZで3から2へ下がる。二次関係は節点で `⟨uv,vu⟩`、尖点で `⟨uv−vu,u²⟩` となり、その三次の重なりを実Serre coneを用いて負のExtへ埋め込む。重み付き超曲面表示を仮定せず、定義した全Abel問題から排除する。[低次反標準積と臨界点の非実現](papers/sections/kuznetsov_gluing_boundary.tex) に完全な証明を置く。`U_X^Ab=X\Z` かどうかは未決定であり、smooth proper性や形式変形の滑らかさとAbel実現を区別する。包括的新規性は未確認である。
 
 **点貼合せ圏の全通常Morita変形は、任意の点pで点付き古典曲面(X,p)の変形に一致する。** 例外対象eは一意な同型類で持ち上がり、残余圏の全Artin古典復元と相対点開埋込みから全変形を回収する。形式空間は10次元で滑らかであり、`0→T_pX→HH²(C_p)→H¹(T_X)→0`、`HH⁰=C`、他次数は零となる。Abel実現開への所属を仮定しない。未切断の高次群oidではなく、特殊ファイバーを標識した通常Artin同型類関手の定理である。[全点の変形](papers/sections/kuznetsov_gluing_deformations.tex) に証明を置く。
 
@@ -133,7 +135,7 @@ rank 2の二次零incidence上では、四次商障害を有限型の標識付�
 
 有限計算の基礎は [Poisson方向の規格化](papers/sections/kuznetsov_gluing_poisson_scale.tex)、[反標準生成元と有限乗法複体](papers/sections/kuznetsov_orbit_compute.tex)、[shadowの回収](papers/sections/kuznetsov_shadow_extraction.tex) に置く。
 
-曲面の一般Hessian二次公式、両次数全nのFermat同時固定環、次数2の全Hilbert関数、短い零方向とμ4三点の実四次非消滅・厳密長さ5は得た。全二次零incidenceの既約性と一般長さ5、実粗曲線の唯一の節点と13点境界も決定した。固定曲面のZariski開上の実Ku固定Abel族まで構成できたため、古典族が動く相対点族とAbel縮約の降下も得た。全点の通常Morita変形と点開部分を保つ同値の認識が得られたため、次は最大Abel実現開の境界と、点開部分を保たない同値によるchartの同一視を優先する。四次零Cartier因子の残る支持・位数と、内在的点模型の実dg合成・orbit積による一般計算法は並行課題とする。高次元の一般係数の二次公式、古典モジュライstackへの大域的な射と比較核の貼合せは未解決である。
+曲面の一般Hessian二次公式、両次数全nのFermat同時固定環、次数2の全Hilbert関数、短い零方向とμ4三点の実四次非消滅・厳密長さ5は得た。全二次零incidenceの既約性と一般長さ5、実粗曲線の唯一の節点と13点境界も決定した。固定曲面のZariski開上の実Ku固定Abel族まで構成できたため、古典族が動く相対点族とAbel縮約の降下も得た。全点の通常Morita変形と点開部分を保つ同値の認識が得られたため、臨界点を除いた残りのAbel実現範囲と、点開部分を保たない同値によるchartの同一視を優先する。四次零Cartier因子の残る支持・位数と、内在的点模型の実dg合成・orbit積による一般計算法は並行課題とする。高次元の一般係数の二次公式、古典モジュライstackへの大域的な射と比較核の貼合せは未解決である。
 
 証明は [曲面の形式復元](papers/sections/kuznetsov_surface.tex)、[相対構成・étale局所幾何化](papers/sections/kuznetsov_relative.tex)、[二次差・同時固定交わり](papers/sections/kuznetsov_shadow_obstruction.tex)、[一般Poissonファイバーの分離](papers/sections/kuznetsov_cyclic_fibres.tex)、[内在的周期](papers/sections/kuznetsov_intrinsic_period.tex)、[次数2の条件付き剛性](papers/sections/kuznetsov_hessian_rigidity.tex)、[次数1の分類・反例](papers/sections/kuznetsov_hessian_counterexample.tex)、[次数2の節点延長判定](papers/sections/kuznetsov_nodal_extension.tex)、[次数1の節点延長判定](papers/sections/kuznetsov_degree_one_nodal_extension.tex)、[次数1候補の幾何](papers/sections/kuznetsov_degree_one_candidate_geometry.tex)、[有限Poisson対称性の限界](papers/sections/kuznetsov_poisson_symmetry_obstruction.tex)、[Ku固定ファイバーの有限行列正規形](papers/sections/kuznetsov_gluing_normal_form.tex)。各主張の既知入力と追加仮定を本文で明示する。一次資料・論理の独立点検と有理数・多項式の厳密計算を実施した。形式証明器による検証と包括的な新規性確認はしていない。
 

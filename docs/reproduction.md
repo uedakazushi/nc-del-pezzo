@@ -224,7 +224,9 @@ python3 computations/verify_kuznetsov_orbit_shadow.py --r 7 --configuration lega
 
 ## 検証の状態
 
-**全点の変形・点開部分保存同値の点検。** `kuznetsov_gluing_deformations.tex` と `kuznetsov_gluing_point_equivalences.tex` の証明を執筆し、別担当が独立に点検した。三角対角からのHH完全三角、全点でのHH⁰/HH²、例外対象の持上げ、残余比較核の剛性、全通常Artin変形の実復元を確認した。相対点開からの古典同型、基点のcross-Homによる線束回収、全導来圏への拡張、relative Projの向き、相対HH⁰による充満忠実性も点検した。Kuznetsov Theorem 7.7/Remark 7.8とBondal–Orlov Theorem 3.1を一次本文で確認した。形式証明器・人間の通読・包括的新規性確認は未実施である。既存の大規模orbit計算は再実行していない。
+**低次反標準積と臨界点非実現の点検。** `kuznetsov_gluing_boundary.tex` を執筆し、B2のnode/cusp局所ExtとPoisson pairing、B3の二つのSerre三角・全シフト・実Yoneda合成・二次関係の重なりの単射を複数のAI担当が独立に導出した。critical点での評価coneのkernel ω_Xとcokernel k_p、負Extによる全Abel問題からの排除を点検した。判別式の次数12、node/cuspでの位数1/2とcriticalスキームの局所長、(-1)曲線からのHomの全域的な非跳躍も確認した。これらは本文の構造的証明の点検であり、数値実験や形式証明器の検証ではない。Z以外の全点のAbel実現・B3の負Ext次元の等号は未証明である。
+
+**全点の変形・点開部分保存同値の点検。** `kuznetsov_gluing_deformations.tex` と `kuznetsov_gluing_point_equivalences.tex` の証明を執筆し、別担当が独立に点検した。三角対角からのHH完全三角、全点でのHH⁰/HH²、例外対象の持上げ、残余比較核の剛性、全通常Artin変形の実復元を確認した。相対点開からの古典同型、基点のcross-Homによる線束回収、全導来圏への拡張、relative Projの向き、相対HH⁰による充満忠実性も点検した。Kuznetsov Theorem 7.7/Remark 7.8、Bondal–Orlov Theorem 3.1、Stacks Tags 0C6J・01QJのrelative Projとsection復元を一次本文で確認した。形式証明器・人間の通読・包括的新規性確認は未実施である。既存の大規模orbit計算は再実行していない。
 
 **相対点族とAbel降下の既存確認範囲。** `kuznetsov_gluing_relative.tex` と `kuznetsov_gluing_nc_chart.tex` の証明を執筆し、別担当が独立に点検した。相対基点のdet V=z*L、N^canの正規化、任意平方零idealに対する点開埋込み、非被約基底上のAbel右射影の随伴射、古典Isomに関する自然性を確認した。三角dg族の対角解消、実companion chartからの共通étale近傍、反標準軌道による標準aisleの認識、heart制限と導来延長のcoherence、Abel族とperfect核の有効降下、内在的反標準環の有限表示も独立に点検した。Toën–Vaquié、Altman–Kleiman、Orlov、Bondal–Orlov、Mattis–Weißの一次本文で使用箇所と仮定を確認した。形式証明器、人間の通読、原稿全体の再監査、包括的新規性確認は未実施である。今回、既存の大規模orbit計算とQQ関係行列消去は再実行していない。
 
@@ -275,7 +277,7 @@ orbitの有限体計算を標数零の二次乗法係数の出力へ読み替え
 
 orbit checkerは `verify_kuznetsov_gluing_normal_form.py`、点配置の `verify_surface_kuznetsov.py` などの既存helpersをimportする。配置の一般位置、普遍行列式・slice階数・tail jetの関連証明書もこの実行で再検算される。shadow抽出CLIは、三つのN×(N+1)行列をキー `matrices`、z²列の0始まり番号を `z2_column` とするJSONを受け取り、z²係数1/2の核の三つの係数列を返す。一般の入力行列を自動で生成する機能とは区別する。
 
-**組版の確認状態：** 現行追加節の全体組版・参照検査は実行待ち。直前の相対点族・Abel右射影・実nc族を含む450頁の全体組版では、全75ソースの1,033ラベル・89文献キーに欠落・重複はなく、表紙・序論の新定理・追加二節の計14頁のPNG点検も通過している。これを現行追加節の組版確認とは扱わない。PDF・組版中間物はGitで追跡しない。
+**組版の確認状態：** v0.35の臨界点非実現・全点変形・点開部分保存同値の三節を含むLuaLaTeX・latexmk全体組版が通過し、464頁のPDFとSyncTeXを同じbuild出力先へ生成した。全78ソースの1,078ラベル、1,611参照、373引用・89文献キー、77 inputと主要Markdownの84ローカルリンクを確認し、欠落・重複はない。最終ログのTeXエラー、未解決参照・引用、overfull・underfull、欠落文字は零。既存の非致命的な和文倍率・フォント・旧式記法の警告は残る。表紙・追加結果を含む概要・目次・序論、および追加三節の全掲載頁（1・3・4・24–26・336–349頁、計20頁）をPNGで実際に視覚点検し、文字・数式・改頁・参照表示を確認した。全464頁の目視確認や数学的再監査を行ったという意味ではない。PDF・組版の中間生成物はGitで追跡しない。
 
 VS Code UI・SyncTeXクリック・形式証明器・人間の通読・外部査読・包括的新規性調査は今回実施していない。
 

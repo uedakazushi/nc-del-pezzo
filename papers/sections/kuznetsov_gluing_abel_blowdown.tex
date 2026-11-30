@@ -1,0 +1,316 @@
+% !TeX root = ../nc-del-pezzo.tex
+% 2026-11-30 / v0.33
+
+\section{貼合せ対象の開モジュライと相対Abel写像の縮約}
+\label{sec:ku-gluing-abel-blowdown}
+
+本節でも $X$ は滑らかな次数1 del Pezzo曲面，
+$L=\omega_X^{-1}$，$\mathcal K=\OO_X^\perp$ とし，
+$j:\mathcal K\hookrightarrow D^b(X)$ と反標準基点 $p_0$ を固定する。
+命題\ref{prop:ku-intrinsic-point-gluing}の族を
+\[
+ \mathscr N\in\Perf(X\times X),\qquad
+ \mathscr N|_{X\times\{p\}}=N_p
+      =S_{\mathcal K}^{-1}(I_p)[2]
+\]
+と書く。二番目の因子がパラメータである。
+本節の目的は，この点族が単純対象のモジュライの開部分全体を与えることと，
+相対compactified Picardからこの開部分への射が基点のblow-downであることを，
+スカラーgerbeと基底線束の捻りを含めて示すことである。
+種数一曲線の相対Abel同型自体は
+Altman--Kleiman\cite[Example~(8.9)(iii), pp.~109--110]{AltmanKleiman1980}
+の既知結果である。
+
+\subsection{曲面全体による単純対象の開部分}
+
+$\mathfrak M_{\mathcal K}^{\mathrm{simp}}$ を，固定dg圏 $\mathcal K$ の
+perfect対象のうち，任意の基底変更の後も負の自己Extが零で，
+自己準同型が基底のスカラーだけであるもののstackとする。
+その\'{e}tale同型類層を $M_{\mathcal K}^{\mathrm{simp}}$ と書く。
+$\mathcal K$ はsmooth properなので，
+To\"en--Vaqui\'e\cite[Corollaries~3.15, 3.21--3.22]{ToenVaquie2007}
+により，後者は局所有限表示の代数空間であり，
+\[
+ \mathfrak M_{\mathcal K}^{\mathrm{simp}}
+       \longrightarrow M_{\mathcal K}^{\mathrm{simp}}
+\]
+は\'{e}tale局所的に自明な $\Gm$-gerbeである。
+ここでは $\mathcal K$ 自体の自己同値による商は取らない。
+
+\begin{theorem}[貼合せ対象の曲面開部分]
+\label{thm:ku-gluing-point-open}
+族 $\mathscr N$ が定める射
+\[
+ \nu:X\longrightarrow M_{\mathcal K}^{\mathrm{simp}},\qquad
+ p\longmapsto[N_p]
+\]
+は開埋込みである。この開部分上の対象stackには，$\mathscr N$ による同値
+\begin{equation}\label{eq:ku-gluing-point-open-gerbe}
+ \mathfrak M_{\mathcal K}^{\mathrm{simp}}
+       \mathbin{\times}_{M_{\mathcal K}^{\mathrm{simp}}}X
+       \simeq X\times B\Gm
+\end{equation}
+がある。
+具体的に，任意のスキーム $T$ 上のこの開部分に属する対象は，
+一意な射 $a:T\to X$ と $T$ 上の線束 $H$ によって
+\[
+ (\mathrm{id}_X\times a)^*\mathscr N\otimes p_T^*H
+\]
+と表される。線束の同型とそのスカラー自己同型は保持する。
+\end{theorem}
+
+\begin{proof}
+命題\ref{prop:ku-intrinsic-point-gluing}と $X$ が曲面であることから，各幾何点で
+\[
+ \Ext^i(N_p,N_p)=0\quad(i\ne0,1),\qquad
+ \End(N_p)=\C,\qquad\Ext^1(N_p,N_p)=T_pX
+\]
+である。普遍族の自己Hom複体の単位写像のconeは，各幾何ファイバーで
+次数一にだけ二次元のコホモロジーを持つperfect複体である。
+従って局所的に階数二のベクトル束を次数一に置いたものとなり，
+任意の基底変更の後も負のExt消滅とスカラーEndの条件が成立する。
+よって $\mathscr N$ は上の単純対象stackへの射を定める。
+
+対象の接複体は $R\Hom(N_p,N_p)[1]$ である
+\cite[Corollary~3.17]{ToenVaquie2007}。
+スカラーを除いた局所Artin変形では，$\Ext^2=0$ が全ての小拡大に対する
+障害消滅を与え，持上げの同型類は $\Ext^1$ を係数とするtorsorとなる。
+点族のKodaira--Spencer写像 $T_pX\to\Ext^1(N_p,N_p)$ は同型なので，
+定理\ref{thm:ku-point-gluing-formal}と同じ小拡大の帰納法を任意の $p$ に適用できる。
+従って $\nu$ は各幾何点で形式的\'{e}taleである。
+局所有限表示性により $\nu$ は\'{e}taleとなる。
+
+一方，任意の代数閉拡大体上で $N_p\simeq N_q$ なら，
+自己同値 $S_{\mathcal K}[-2]$ を施して $I_p\simeq I_q$ を得る。
+その二重双対は $\OO_X\simeq\OO_X$ であり，この同型は非零スカラー倍である。
+従って $I_p,I_q\subset\OO_X$ の余核の台は等しく，$p=q$ となる。
+よって $\nu$ は普遍的単射である。
+\'{E}taleかつ普遍的単射な代数空間の射は開埋込みなので第一主張を得る。
+
+この開部分上の $\Gm$-gerbeは実際の族 $\mathscr N$ という切断を持つ。
+従ってその中立化が式\eqref{eq:ku-gluing-point-open-gerbe}を与える。
+右辺の $T$-対象は射 $a$ と線束 $H$ の組であり，最後の記述も従う。
+\end{proof}
+
+\subsection{相対Abel族と二つの射影}
+
+$V=H^0(X,L)$，$B=\PP(V)$ とし，$B$ は $V$ の一次元部分空間を表す規約を取る。
+tautological列を
+\begin{equation}\label{eq:ku-gluing-pencil-quotient}
+ 0\longrightarrow\ell\longrightarrow V\otimes\OO_B
+       \longrightarrow Q\longrightarrow0
+\end{equation}
+と書く。$\ell=\OO_B(-1)$ であり，$Q$ は次数一の線束である。
+$Q\simeq(\det V)\otimes\OO_B(1)$ として，基底の体積形式を選ばずに記す。
+反標準pencilのincidence曲面は
+\[
+ S=\operatorname{Bl}_{p_0}X,\qquad
+ b:S\to X,\qquad f:S\to B
+\]
+である。例外曲線 $E_0\simeq B$ は $f$ の断面となる。
+引き戻したevaluationの共通因子 $E_0$ を除けば，
+式\eqref{eq:ku-gluing-pencil-quotient}の商が得られるので
+\begin{equation}\label{eq:ku-gluing-blowup-line}
+ b^*L\simeq\OO_S(E_0)\otimes f^*Q
+\end{equation}
+である。
+
+命題\ref{prop:ku-point-gluing-integral-fibres}により，$f$ の全幾何ファイバーは
+integralなGorenstein種数一曲線であり，$E_0$ はその滑らかな部分に入る。
+また $f$ は平坦で射影的である。
+例えば $S$ は滑らかな曲面，$B$ は滑らかな曲線で，各ファイバーは純一次元なので，
+局所的な平坦性判定から平坦性が従う。
+
+\[
+ D=S\mathbin{\times}_B S,\qquad r_1,r_2:D\to S,
+ \qquad\Delta_{S/B}\subset D
+\]
+とし，二番目の $S$ を対象のパラメータとする。
+incidenceの表示により
+\[
+ i=(b\circ r_1,r_2):D\hookrightarrow X\times S
+\]
+は閉埋込みであり，$D$ は相対反標準Cartier因子である。
+相対Abel層を
+\begin{equation}\label{eq:ku-gluing-relative-abel-sheaf}
+ \mathscr A=I_{\Delta_{S/B}}\otimes r_1^*\OO_S(E_0)
+\end{equation}
+と置く。その $s\in S$ でのファイバーは
+$I_{b(s)/E_{f(s)}}(p_0)$ である。
+$D$ と $\Delta_{S/B}$ はともに $r_2$ に関して平坦なので，
+$I_{\Delta_{S/B}}$，従って $\mathscr A$ も $S$ 上平坦である。
+$\mathscr A$ は特異点を表すパラメータでも定義され，局所自由性は仮定しない。
+$X\times S$ は滑らかなので $i_*\mathscr A$ はperfectである。
+
+$p_X:X\times S\to X$，$p_S:X\times S\to S$ を射影とし，
+$j_S^*,j_S^!$ を固定包含 $j$ の相対左・右射影とする。
+これらは全導来evaluation・coevaluationで定義され，基底変更と両立する。
+以下ではperfect複体の引戻しは導来引戻しとする。
+
+\begin{theorem}[相対Abel族の右射影とblow-down]
+\label{thm:ku-gluing-abel-blowdown}
+$\mathscr N_S=(\mathrm{id}_X\times b)^*\mathscr N$ と置く。
+$X\times S$ 上で次の同型が成り立つ。
+\begin{align}
+ j_S^*i_*\mathscr A
+   &\simeq\mathscr N_S\otimes p_S^*f^*Q^{-1},
+       \label{eq:ku-gluing-abel-left}\\
+ j_S^!i_*\mathscr A
+   &\simeq\mathscr N_S\otimes p_S^*b^*L^{-1}
+    \simeq(\mathrm{id}_X\times b)^*
+        (\mathscr N\otimes p_2^*L^{-1}).
+       \label{eq:ku-gluing-abel-right}
+\end{align}
+特に二つの射影は
+\begin{equation}\label{eq:ku-gluing-projection-twist}
+ j_S^!i_*\mathscr A
+       \simeq j_S^*i_*\mathscr A\otimes p_S^*\OO_S(-E_0)
+\end{equation}
+で結ばれる。これらは普遍族上の同型なので，任意の非被約基底変更にも両立する。
+\end{theorem}
+
+\begin{proof}
+まず
+\[
+ \mathscr A'=i_*I_{\Delta_{S/B}}\otimes p_X^*L
+           \simeq i_*\mathscr A\otimes p_S^*f^*Q
+\]
+を扱う。二番目の同型は式\eqref{eq:ku-gluing-blowup-line}による。
+$\Gamma_b\subset X\times S$ を $b$ のgraphとする。
+$\Gamma_b\subset D$ と普遍反標準切断から，exact列
+\begin{equation}\label{eq:ku-gluing-relative-evaluation}
+ 0\longrightarrow p_S^*f^*\ell
+  \longrightarrow I_{\Gamma_b}\otimes p_X^*L
+  \longrightarrow\mathscr A'\longrightarrow0
+\end{equation}
+を得る。
+実際，$I_D=p_X^*L^{-1}\otimes p_S^*f^*\ell$ であり，
+$I_{\Gamma_b}/I_D=i_*I_{\Delta_{S/B}}$ である。
+左射影は第一項を消すから
+\begin{equation}\label{eq:ku-gluing-primed-left}
+ j_S^*\mathscr A'\simeq\mathscr N_S.
+\end{equation}
+これで式\eqref{eq:ku-gluing-abel-left}が従う。
+
+$\mathscr P'=j_S^!\mathscr A'$ と置く。
+命題\ref{prop:ku-point-gluing-integral-fibres}から，その全幾何ファイバーは
+$N_{b(s)}$ と同型である。
+従って $\mathscr P'$ は単純対象の族であり，
+定理\ref{thm:ku-gluing-point-open}の開部分を通る射 $g:S\to X$ を定める。
+全閉点で $g(s)=b(s)$ である。
+$X$ は分離的で $S$ は被約なので，二射のequalizerを用いて $g=b$ を得る。
+ここでは幾何ファイバーの一致から任意の非被約基底上の二射の一致を
+結論しているのではなく，被約な普遍基底 $S$ 上で比較している。
+
+式\eqref{eq:ku-gluing-point-open-gerbe}により，一つの線束 $H$ があって
+\begin{equation}\label{eq:ku-gluing-unknown-base-line}
+ \mathscr P'\simeq\mathscr N_S\otimes p_S^*H
+\end{equation}
+となる。$U=S\setminus E_0$ 上では反標準曲線上の次数零層が非自明なので，
+$R\Gamma(\mathscr A'_s)=0$ である。
+相対複体への導来Nakayamaから $\mathscr A'|_{X\times U}$ は $\mathcal K_U$ に属し，
+左右の射影はともにこの対象自身となる。
+式\eqref{eq:ku-gluing-primed-left}は，従って $H|_U$ の自明化を与える。
+$S$ は滑らかで $E_0$ は既約Cartier因子だから，この自明化の因子を取ると
+$H\simeq\OO_S(mE_0)$ となる。
+
+$m$ を求めるため $E_0\simeq B$ に制限する。
+$D\times_SE_0$ は反標準pencilの普遍曲線であり，
+$\mathscr A|_{D\times_SE_0}\simeq\OO_{D\times_SE_0}$ である。
+従って
+\[
+ \mathscr A'|_{X\times E_0}
+       \simeq\OO_{D\times_SE_0}\otimes Q.
+\]
+普遍反標準列
+\[
+ 0\longrightarrow\omega_X\boxtimes\ell
+   \longrightarrow\OO_{X\times B}
+   \longrightarrow\OO_{D\times_SE_0}\longrightarrow0
+\]
+に右射影を施すと，$j^!\omega_X=0$ によって
+\[
+ \mathscr P'|_{X\times E_0}\simeq N_0\boxtimes Q
+\]
+を得る。他方，$\mathscr N_S|_{X\times E_0}$ は一定族 $N_{p_0}$ である。
+$N_{p_0}\simeq N_0$ と $\End(N_0)=\C$ から，
+式\eqref{eq:ku-gluing-unknown-base-line}の $H|_{E_0}$ の次数は一である。
+$E_0^2=-1$ なので $\deg\OO_S(mE_0)|_{E_0}=-m$，従って $m=-1$ となる。
+よって
+\begin{equation}\label{eq:ku-gluing-primed-right}
+ j_S^!\mathscr A'\simeq\mathscr N_S\otimes p_S^*\OO_S(-E_0).
+\end{equation}
+
+最後に $f^*Q^{-1}$ をtensorし，
+式\eqref{eq:ku-gluing-blowup-line}を使えば
+\[
+ \OO_S(-E_0)\otimes f^*Q^{-1}=b^*L^{-1}
+\]
+となり，式\eqref{eq:ku-gluing-abel-right}と
+式\eqref{eq:ku-gluing-projection-twist}を得る。
+これは $X\times S$ 上のperfect対象の同型であるから，
+任意の $T\to S$ へ引き戻せる。
+\end{proof}
+
+\subsection{compactified Picardとスカラーgerbeの同定}
+
+\begin{corollary}[相対Picardから対象モジュライへの縮約]
+\label{cor:ku-gluing-picard-contraction}
+$J=\overline{\operatorname{Pic}}^0(S/B)$ を，$f$ のファイバー上の
+次数零・階数一torsion-free層の，基底線束による捻りを除いた相対モジュライとする。
+相対Abel写像は同型
+\[
+ \alpha:S\xrightarrow{\sim}J,\qquad
+ s\longmapsto[I_{b(s)/E_{f(s)}}(p_0)]
+\]
+であり，右射影が定める $J\to M_{\mathcal K}^{\mathrm{simp}}$ は
+\[
+ J\xrightarrow{\alpha^{-1}}S\xrightarrow{b}X
+       \xrightarrow{\nu}M_{\mathcal K}^{\mathrm{simp}}
+\]
+に一致する。
+特に全ファイバーの自明層を表す零断面だけが $[N_0]$ へ縮約され，
+その補集合では $X\setminus\{p_0\}$ への同型となる。
+
+スカラーを保持した相対層のstackを $\mathfrak J$ と書けば，
+$\mathscr A$ はそのgerbeを中立化して $\mathfrak J\simeq S\times B\Gm$ を与える。
+標的の開gerbeを $\mathscr N\otimes p_2^*L^{-1}$ により中立化すると，
+右射影の射は
+\[
+ b\times\mathrm{id}_{B\Gm}:S\times B\Gm\longrightarrow X\times B\Gm
+\]
+そのものである。
+\end{corollary}
+
+\begin{proof}
+$f$ は平坦・有限表示・射影的で，全幾何ファイバーがintegralな算術種数一曲線である。
+従ってAltman--Kleimanの相対Abel同型
+\cite[Example~(8.9)(iii), pp.~109--110]{AltmanKleiman1980}
+を適用できる。同文献の次数 $-1$ の表示を $\OO_S(E_0)$ で捻ることで
+次数零の $\alpha$ を得る。
+普遍族は式\eqref{eq:ku-gluing-relative-abel-sheaf}である。
+右射影の射の同定は式\eqref{eq:ku-gluing-abel-right}による。
+零断面とその補集合の記述は $b$ が一点のblow-upであることから従う。
+
+階数一torsion-free層の相対モジュライでは，層自身を保持したstackから
+基底線束の捻りを除いたモジュライへの射はスカラーgerbeである。
+上の実際の普遍層はこれを中立化する。
+右射影は基底線束のtensorと両立するので，
+式\eqref{eq:ku-gluing-abel-right}はgerbe上でも所望の積写像を与える。
+\end{proof}
+
+\begin{remark}[射影の捻りと適用範囲]
+左射影も右射影も各幾何点では同じ同型類 $[N_{b(s)}]$ を与えるが，
+族としての差は式\eqref{eq:ku-gluing-projection-twist}の非自明な線束である。
+特に $E_0$ 上で左射影の線束因子の次数は $-1$，右射影は一定族 $N_0$ となる。
+この差を除かずに左右の射影を同じ普遍族として扱うことはできない。
+
+以上は固定した $\mathcal K$ と包含 $j$ に対する対象モジュライの結果である。
+得られた開部分が全連結成分や閉部分であるとは結論していない。
+単純対象の全モジュライの分離性を仮定せず，$X$ のproper性から閉性を導かない。
+また全自己同値による商，この開部分全体での非可換del PezzoのAbel heart，
+古典companionの大域的降下，および点座標とPoisson座標の高次比較は含まない。
+ここで同定したのは，既知の反標準貼合せと本稿の点模型を結ぶ相対対象族とそのgerbeであり，
+Rainsのcompanion・貼合せ定理\cite[Theorem~4.30]{RainsBirational2019}の
+新規な代替を主張するものではない。本節の具体的同定の包括的新規性は未確認である。
+\end{remark}

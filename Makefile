@@ -8,6 +8,7 @@ verify:
 	python3 computations/verify_kuznetsov_quadratic_symmetry.py
 	python3 computations/verify_kuznetsov_multicyclic.py
 	python3 computations/verify_kuznetsov_fermat_plucker.py
+	python3 computations/verify_kuznetsov_plucker_hilbert.py
 	python3 computations/verify_kuznetsov_null_obstruction.py
 	python3 computations/verify_kuznetsov_null_node.py
 	python3 computations/verify_kuznetsov_null_global.py
@@ -26,6 +27,7 @@ verify:
 	python3 computations/verify_kuznetsov_point_orbit.py
 	python3 computations/verify_kuznetsov_point_calibration.py
 	python3 computations/verify_kuznetsov_mu4_blowdown.py
+	python3 computations/verify_kuznetsov_mu4_fourth.py
 	python3 computations/verify_degree_one_period_quadratic.py
 	python3 computations/verify_degree_one_period_fibres.py
 	python3 computations/verify_degree_two_period.py

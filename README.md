@@ -2,7 +2,7 @@
 
 **大川新之介・植田一石の共同研究。** 研究プロジェクトの共同性を示すもので、論文の著者確定とは区別する。共有用の入口は [research-hub-okawa](https://github.com/uedakazushi/research-hub-okawa)。
 
-**2026-11-30（JST） / v0.32 — 現行研究一式**
+**2026-11-30（JST） / v0.33 — 現行研究一式**
 
 最初に [研究方針](00_research_plan.md) を読む。対象は一般の `n ≥ 2`、次数 `d=1,2`。構造対象 **Oだけを標識**し、射には全てのO保存完全Abel同値を採用する。GitHub mainが正本である。
 
@@ -46,13 +46,13 @@ Kuとshadowを同時に固定するFermat点の標識付き形式変形につい
 | 対象 | 厳密な局所環 | 長さ・Hilbert級数 |
 |---|---|---|
 | 次数1、全n≥2 | `C[[D₁,…,D_n]]/(D₁²,…,D_n²)` | 長さ `2^n`、`(1+t)^n` |
-| 次数2、全n≥2 | `C[[p_ij]]/(I_(2,n+1), 各p_ij²)`。`I_(2,n+1)` はPlückerイデアル | n=2,3,4,5の長さは8,35,161,716。n≥3の冪零指数はn+1 |
+| 次数2、全n≥2 | `C[[p_ij]]/(I_(2,n+1), 各p_ij²)`。`I_(2,n+1)` はPlückerイデアル | 任意nのHilbert級数と長さを有限和で決定。n=2,3,4,5,6の長さは8,35,161,716,3151。n≥3の冪零指数はn+1 |
 
-次数2では、平方を零にしたPlücker環のグラフ単項式について、長さ4以上のサイクル、三角形に接続する辺、二つの三角形の積を消す。これと有限対角群の指標から全高次項が平方イデアルに入り、二次成分とNakayamaの補題により厳密な環を得る。n≥3の最高非零通常次数はn、n=2の冪零指数は4である。n=3のHilbert級数は `1+6t+14t²+14t³`、n=4,5の値は有理数上の全関係行列から計算した。一般nのHilbert級数・長さの閉式は未決定であり、環の全次元表示とは区別する。これらの長さをPoisson比較の一般次数5・4や粗ファイバー長と混同しない。
+次数2では、平方を零にしたPlücker環のグラフ単項式について、長さ4以上のサイクル、三角形に接続する辺、二つの三角形の積を消す。これと有限対角群の指標から全高次項が平方イデアルに入り、二次成分とNakayamaの補題により厳密な環を得る。n≥3の最高非零通常次数はn、n=2の冪零指数は4である。さらに最高ウェイトを括弧のグラフで表し、葉を飾った道と三角形の消滅を使って、**任意nの全多重次数のHilbert関数と長さの有限和を証明した。** N=n+1≥6では最高次数N−1の次元は `N(N²−4N+5)/2`。三角形が生成するイデアルは次数 `3+floor((N−3)/2)` に非零socleを持つので、n≥5の固定環はlevelでない。N=3,…,7の全関係行列を有理数で消去し、一般式と一致することも確認した。N=7ではHilbert級数は `1+21t+175t²+735t³+1386t⁴+742t⁵+91t⁶`、長さ3151。一般式からのN=8の長さ13679は、独立消去を行った値とは区別する。これらの長さをPoisson比較の一般次数5・4や粗ファイバー長と混同しない。
 
 **nc-cubicの古典Torelliは、次数1三様体の無標識Kuの不一致にも使える。** 明示族 `z²/2+y³/3+x⁴y+x⁶+u⁶+v⁶=0` では `δ₂=−65[x⁶]/4≠0` となる。companionとshadowの二次類はcと−2cで、有限自己同型群では同一視されない。相対companionの代数化と古典Isomの有限性により一般複素ファイバーで古典三様体が非同型となり、nc-cubic v95の三重積核による古典Torelliから、通常の無標識Kuも非同値となる。全nの大域TorelliやArtin基底上のTorelliを仮定した主張ではない。
 
-証明は [多重巡回周期・全次元二次差](papers/sections/kuznetsov_multicyclic.tex) と [次数2のFermat全次元固定環](papers/sections/kuznetsov_fermat_plucker.tex)。本文の一般証明と独立AI点検、指標・Hessian恒等式・低次元Hilbert級数の有理数計算を区別する。後者の再現コードは [verify_kuznetsov_fermat_plucker.py](computations/verify_kuznetsov_fermat_plucker.py)。
+証明は [多重巡回周期・全次元二次差](papers/sections/kuznetsov_multicyclic.tex) と [次数2のFermat全次元固定環](papers/sections/kuznetsov_fermat_plucker.tex)。本文の一般証明と独立AI点検、指標・Hessian恒等式・低次元Hilbert級数の有理数計算を区別する。全Hilbert関数と三角形socleの証明は [平方零Plücker環の一般公式](papers/sections/kuznetsov_plucker_hilbert.tex)、対応する厳密検算は [verify_kuznetsov_plucker_hilbert.py](computations/verify_kuznetsov_plucker_hilbert.py)。新checkerは既存の全関係消去を再利用し、二次transvectantによる独立な表現分解の検査も行う。
 
 ## 曲面のKuznetsov成分
 
@@ -105,7 +105,7 @@ rank 2の二次零incidence上では、四次商障害を有限型の標識付�
 
 **残る四次問題は、粗曲線上の有限有効Cartier因子として定式化できる。** 値を取る階数6の束自体は安定化群の非自明な表現を持つため、同変格子を保って計算する。μ4三点では四次障害空間は3次元で、非零なら長さ5、長さ6はなく、偶数長は8,12,…に限られる。係数に多項式的な四次候補は八代表元・二Jacobian関係から六次元となる。指定した巡回族とその活性方向での値を固定すると、残る五次元空間は三つのμ4点での同時評価により単射に検出される。一方、短い例の実四次値を加えても、各μ4点の三成分を任意に変える四次候補が残る。実四次差の全係数への多項式延長は未証明であり、この条件付き較正と実NC計算を区別する。[多項式候補と三点較正](papers/sections/kuznetsov_null_higher.tex)を参照。零因子の支持・位数は未決定。
 
-**μ4点で実計算するための幾何入力も構成した。** `P₃(t)=3t³+944t²+143600t+4400000` の根 `t≡220 mod269` に対し、F₂₆₉[w]/(w²−2)上で八本の非交叉例外曲線と28本の直線曲線、八点blow-down、反標準生成元を独立に検証した。Poisson方向は `Q=Q_u/(258+155w)` と尺度まで固定される。全36本のグラフJacobianが単元であり、元の標数0曲面への非分岐持上げを与える。二次有限体対応の実orbitコードは次数2までの全鎖検査と既存素体入力の回帰確認を通過した。関係次数6の五段jetと四次商障害の確認は別工程である。[幾何入力と持上げ](papers/sections/kuznetsov_mu4_blowdown.tex)を参照。
+**μ4対称性を持つ三つの曲面すべてで、実四次障害は非零、厳密固定環の長さは5である。** `P₃(t)=3t³+944t²+143600t+4400000` の根 `t≡220 mod269` に対し、F₂₆₉[w]/(w²−2)上で八本の非交叉例外曲線と28本の直線曲線、八点blow-down、反標準生成元、Poisson尺度 `Q=Q_u/(258+155w)` を固定した。関係次数6までの全orbitと全鎖写像、生成元のh²正規化、22×23の五段対称化核を実計算し、独立な可換gaugeで四次商障害の三成分 `−Λ(G₄)=(166,45,134)≠0 mod269` を得た。Jacobian商・二次像の飽和性を単元minorで確かめ、三次残差を許す抽出補題により標数0へ移す。P₃の既約性とGalois共役から三点全ての固定環は `C[[a,b]]/(ab,b²,a⁴)` となり、四次零因子はこれらを含まない。この剰余ベクトルを三点の標数0での値の閉式とは扱わない。[幾何入力](papers/sections/kuznetsov_mu4_blowdown.tex)、[四次非消滅の証明](papers/sections/kuznetsov_mu4_fourth.tex)、[独立checker](computations/verify_kuznetsov_mu4_fourth.py)を参照。
 
 **有限の幾何学的Poisson対称性による奇数周期には、明確な検出限界がある。** 滑らかな反標準零因子Eを持つ有限Poisson群Gは、中心巡回群KとE[d]の部分群Hによる拡大となる。EとG作用を固定する族では、残余圏の奇数同変周期はH¹(E)の |K|−1 個のコピーで一定である。次数1の古典変形 `F+tR₁(D)=0` はこの周期では検出できず、非零の変形類なら内在的Bertini周期は検出する。群の取り方を増やすだけでは残存係数sは決まらない。
 
@@ -113,7 +113,7 @@ rank 2の二次零incidence上では、四次商障害を有限型の標識付�
 
 曲面の古典companionと反標準曲線上の線束による貼合せは、Rainsの [Theorem 4.30](https://arxiv.org/abs/1907.11301v1)、統合原稿の [Theorem 11.31](https://arxiv.org/abs/2504.16187v1) の既知の構図である。本稿では全Artin比較、全nの通常block、指定shadowとの二次・四次差を区別して扱う。具体的な点模型・有限cone・較正の包括的新規性は未確認である。
 
-点模型は特異な反標準曲線にも延びる。全ての反標準曲線Eは整なGorenstein種数1曲線で、p₀はその滑らかな点であり、p≠p₀では `N_p=i_*(I_(p/E)⊗O_E(p₀))` となる。各Eの次数0・階数1・捩れなし層はこの形に一意に書け、自明層は射影後に共通のN_(p₀)となる。Abel対応自体はAltman–Kleiman (1980), Example 8.9(iii)の既知結果である。相対compactified Picard全体の縮約やgerbeの大域同定までは主張しない。
+点模型は特異な反標準曲線にも延びる。全ての反標準曲線Eは整なGorenstein種数1曲線で、p₀はその滑らかな点であり、p≠p₀では `N_p=i_*(I_(p/E)⊗O_E(p₀))` となる。各Eの次数0・階数1・捩れなし層はこの形に一意に書け、自明層は射影後に共通のN_(p₀)となる。Abel対応自体はAltman–Kleiman (1980), Example 8.9(iii)の既知結果である。**固定した曲面の相対compactified Picardについては、右射影を基点blow-upの収縮へ同定した。** `p↦N_p` は固定Kuの単純対象モジュライへの開埋込みで、その開gerbeは `X×B G_m` となる。`S=Bl_(p₀)X`、例外断面E₀、相対Abel層Aについて、左右射影は `j!i_*A ≅ j*i_*A⊗O_S(−E₀)` で結ばれる。右射影族は `N⊗pr₂*L⁻¹` のSへの引戻しであり、任意の非被約基底変更にも両立する。[開モジュライと相対Abel縮約](papers/sections/kuznetsov_gluing_abel_blowdown.tex) に証明を置く。全自己同値商、全NC Abel heart、古典companionの大域降下は別問題である。
 
 **Kuを固定する全ての標識付き通常Artin変形には、3×3行列による形式正規形を与えた。** 固定blow-down点p_iと三次形式Pについて `μ_P(v)=C(v)+Hess(P)(v)`、`Ψ(P)=P+det Hess(P)/6` とすると、Ku固定ファイバーは `Ψ(P)(p_i)=0` の原点での完成であり、Ψによってp_iを通る三次形式の形式空間と同型になる。Auroux–Katzarkov–Orlovの既知の有限代数模型を非被約Artin基底へ移し、テンソルsliceとAbel Hochschild比較から全称性を証明した。反標準heartを任意の有限代数に仮定していない。この代数の四項Koszul解消から、全次数の反標準乗法を計算する有限複体を構成した。一次部分は `B₁≅T_P Z_p=(dΨ_P)⁻¹L_p` であり、生成元の二次補正を明示する。通常のPoisson方向Qに対応する行列入力は `μ=C+(h/6)Hess(Q) mod h³` である。次数2への全順序積の閉性を有理数上で検算し、次数2複体の階数・一次交換子は明記した有限体上で確認した。
 
@@ -123,7 +123,7 @@ rank 2の二次零incidence上では、四次商障害を有限型の標識付�
 
 有限計算の基礎は [Poisson方向の規格化](papers/sections/kuznetsov_gluing_poisson_scale.tex)、[反標準生成元と有限乗法複体](papers/sections/kuznetsov_orbit_compute.tex)、[shadowの回収](papers/sections/kuznetsov_shadow_extraction.tex) に置く。
 
-曲面の一般Hessian二次公式、両次数全nのFermat同時固定環、短い零方向の四次非消滅・厳密長さ5は得た。全二次零incidenceの既約性と一般長さ5に加え、明示的正規化と種数、全零方向対での二次階数2、実粗曲線の唯一の節点と13点境界も決定した。次は同変格子を保って四次零Cartier因子の支持・位数を求め、内在的点模型の実dg合成・orbit積による一般計算法を進める。次数2Fermat環の一般Hilbert閉式、高次元の一般係数の二次公式、古典モジュライstackへの大域的な射と比較核の貼合せは未解決である。
+曲面の一般Hessian二次公式、両次数全nのFermat同時固定環、次数2の全Hilbert関数、短い零方向とμ4三点の実四次非消滅・厳密長さ5は得た。全二次零incidenceの既約性と一般長さ5、実粗曲線の唯一の節点と13点境界も決定した。価値を最大化するため、固定曲面のgluing対象の開部分と実際のKu固定nc族の比較、曲面が動く際の同値・降下条件を優先する。四次零Cartier因子の残る支持・位数と、内在的点模型の実dg合成・orbit積による一般計算法は並行課題とする。高次元の一般係数の二次公式、古典モジュライstackへの大域的な射と比較核の貼合せは未解決である。
 
 証明は [曲面の形式復元](papers/sections/kuznetsov_surface.tex)、[相対構成・étale局所幾何化](papers/sections/kuznetsov_relative.tex)、[二次差・同時固定交わり](papers/sections/kuznetsov_shadow_obstruction.tex)、[一般Poissonファイバーの分離](papers/sections/kuznetsov_cyclic_fibres.tex)、[内在的周期](papers/sections/kuznetsov_intrinsic_period.tex)、[次数2の条件付き剛性](papers/sections/kuznetsov_hessian_rigidity.tex)、[次数1の分類・反例](papers/sections/kuznetsov_hessian_counterexample.tex)、[次数2の節点延長判定](papers/sections/kuznetsov_nodal_extension.tex)、[次数1の節点延長判定](papers/sections/kuznetsov_degree_one_nodal_extension.tex)、[次数1候補の幾何](papers/sections/kuznetsov_degree_one_candidate_geometry.tex)、[有限Poisson対称性の限界](papers/sections/kuznetsov_poisson_symmetry_obstruction.tex)、[Ku固定ファイバーの有限行列正規形](papers/sections/kuznetsov_gluing_normal_form.tex)。各主張の既知入力と追加仮定を本文で明示する。一次資料・論理の独立点検と有理数・多項式の厳密計算を実施した。形式証明器による検証と包括的な新規性確認はしていない。
 

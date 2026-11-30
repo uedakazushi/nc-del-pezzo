@@ -42,7 +42,7 @@
 \newcommand{\Perf}{\operatorname{Perf}}
 \newcommand{\rank}{\operatorname{rank}}
 \newcommand{\HH}{\operatorname{HH}}
-\newcommand{\Version}{0.32}
+\newcommand{\Version}{0.33}
 \title{次数1・2の非可換del Pezzo多様体\texorpdfstring{\\}{ }構造対象付き変形とモジュライの局所構造}
 \author{}
 \date{2026年11月30日\quad v\Version\quad 公表用研究稿}
@@ -108,8 +108,11 @@ rotation固定の $HH^2$ は幾何的接空間と一致し，余分な一次元�
 Fermat模型では全二次テンソルを決定し，一般古典点の全非零積分可能Poisson方向でも
 二次差が零でないことを得る。同時固定形式ファイバーは，次数1のFermat $n$-foldで
 各変数の平方を零とする長さ $2^n$ の環となる。
-次数2では全次元でPl\"ucker環を全座標の平方で割った環となり，
-$n=2,3,4,5$ の長さは $8,35,161,716$ である。
+次数2では全次元でPl\"ucker環を全座標の平方で割った環となる。
+二次元表現の最高ウェイトとグラフの消滅から全多重次数のHilbert関数を決定し，
+任意の次元の長さを二項係数の有限和で与える。
+$n=2,3,4,5,6$ の長さは $8,35,161,716,3151$ となる。
+三角形が生成するイデアルのsocleを記述し，$n\ge5$ では環がlevelでないことも示す。
 グラフ単項式の消滅と有限対角群の指標によって，全高次項を制御する。
 次数1三様体の明示族では，nc-cubicの古典Torelli入力により，
 一般複素ファイバーで通常Ku自体がshadowのKuと同値でないことも従う。
@@ -153,11 +156,18 @@ $c=1$ 切片は十五点で分岐する巡回三重被覆で，種数は四十�
 実際の二次零粗モジュライは古典アフィン粗空間内の閉な整曲線で，短い例の節点だけが特異点である。
 その正規化は種数九の射影曲線から明示した十三点を除いた開集合であり，節点を保つ完備化の算術種数は十となる。
 四次障害の値束は安定化群の作用により粗空間へ降下しないが，零部分は節点を避ける有限有効Cartier因子を定める。
-三つの $\mu_4$ 対称点では障害空間は三次元となり，長さ六を排除する。
+三つの $\mu_4$ 対称点では障害空間は三次元となる。
+一つの良い還元で実軌道積・生成元の二次正規化・四次gaugeを計算し，
+単元minorによる持上げとGalois共役から，三点すべてで四次障害が非零，
+厳密固定環の長さが五であることを証明する。
 巡回族と短い例の双方で消える追加の四次共変式により，一例の較正から一般四次式を決めることはできない。
 次数1曲面のKu固定形式ファイバーには，反標準基点での曲面の完成と
 点の理想層による内在的貼合せ模型も与える。
 点表示は特異な反標準曲線上の階数一torsion-free層まで含む。
+さらに曲面全体を固定残余圏の単純対象モジュライへ開埋込みし，
+その開部分のスカラーgerbeを中立化する。
+反標準pencilの相対compactified Picardからの右射影は，基点blow-upの収縮と一致する。
+普遍族の左右射影の差を例外曲線の線束として決定し，非被約基底変更にも両立する同型を与える。
 点加群の明示的行列因子化について，有限自由解消とShamash周期化から内部シフト $(2)$ が貼合せ対象を与えると同定する。
 この模型からの実際の軌道積と，四次零因子の支持・位数は未決定である。
 高次の一般復元式，高次元の一般係数公式と大域的な古典stackへの降下は残る。
@@ -564,7 +574,12 @@ $n\ge2$，$d=1,2$，$Y$ を滑らかな古典del Pezzo多様体とする。
  \]
  となる。$I_{2,N}$ はPl\"uckerイデアルである。
  $n\ge3$ の極大イデアルの冪零指数は $n+1$，
- $n=2,3,4,5$ の長さはそれぞれ $8,35,161,716$ である。
+ $n=2,3,4,5,6$ の長さはそれぞれ $8,35,161,716,3151$ である。
+ 任意の $N=n+1$ について全多重次数のHilbert関数は
+ 定理\ref{thm:ku-plucker-multigraded-hilbert}，全長さは
+ 式\eqref{eq:ku-plucker-all-hilbert}の有限和で与えられる。
+ $n\ge5$ では最高次数の次元は
+ $N(N^2-4N+5)/2$ であり，三角形から生じる低次数socleによりlevelでない。
 \end{enumerate}
 これらの長さは標識付きの同時固定交わりのものであり，粗ファイバー長や
 Poisson比較の一般次数5・4とは異なる。
@@ -578,6 +593,7 @@ Poisson比較の一般次数5・4とは異なる。
 これにより古典Jacobian変形の全指標がその商環に現れないことを証明する。
 詳細は定理\ref{thm:ku-fermat-one-exact-intersection}，
 \ref{thm:ku-fermat-two-exact-all-dimensions}と命題\ref{prop:ku-fermat-two-small-hilbert}による。
+全次元のHilbert関数と非level性は第\ref{sec:ku-plucker-hilbert}節で別に証明する。
 \end{proof}
 
 平方Pl\"ucker座標の像は，既知のsquared Grassmannianである。
@@ -586,7 +602,14 @@ Poisson比較の一般次数5・4とは異なる。
 本稿の環は平方写像のアフィン錐上の頂点ファイバーであり，
 本稿ではこれを残余圏とshadowの全高次の同時固定環へ同定する。
 像の既存の記述からこのカテゴリー的同定を結論しているのではない。
-環自体の詳細な組合せ論と，本稿の適用の包括的な優先権は未確認である。
+通常のPl\"ucker環の全多重次数Hilbert関数は
+\cite[Theorem~1.1, Remark~3.3]{HeringHoward2014}に既知であり，
+座標平方で割った本稿の商とは区別する。
+本稿の平方零商の公式に関する先行研究との重複と，
+カテゴリー的適用の包括的な優先権は未確認である。
+全Hilbert公式の既知入力である最高ウェイト生成と括弧の関係式には，
+\cite[Theorem~3]{Bedratyuk2009Nowicki}と
+\cite[pp.~91--93]{Bedratyuk2011Symbolic}の古典不変式論を用いる。
 
 次数1三様体の多重巡回族では，古典companionの二次類を $c\ne0$ とするとshadowの類は $-2c$ である。
 古典自己同型群は有限なので，両古典族は特殊ファイバーの標識を忘れても同型にならない。
@@ -767,6 +790,13 @@ $R[[a,b]]/(ab,b^2,a^4)$，$R$ 上自由階数五である。
 既存の $c=1$ 切片の種数四十と区別する。
 これらの古典的な原理を新結果とは扱わず，本稿で決定するのは実際の二次差から生じる係数曲線である。
 四次商障害の零点と標数零の四次値の閉式，そこでの高次固定環は未決定である。
+ただし定理\ref{thm:ku-mu-four-length-five}により，
+三つの $\mu_4$ 対称点はこの零集合に属さない。
+法 $269$ の一つの良い還元で得る四次障害の三成分は $(166,45,134)$ である。
+三次項を消す前でも二次像全体による商への四次類を抽出できる補題と，
+Jacobian商・二次像の単元minorによる飽和性を用いて標数零へ移す。
+これは三点の標数零での四次ベクトルの閉式を求めたという意味ではなく，
+実四次差の全係数への多項式延長や普遍四次公式も未確定である。
 候補直線全体の一般階数と零方向の例は，
 第\ref{sec:kuznetsov-hessian-counterexample}・\ref{sec:ku-d1-candidate-geometry}節に保持する。
 Hessian小行列式のJacobian商での研究には\cite{DimcaSticlaru2015}の既存の枠組みがあり，
@@ -962,7 +992,12 @@ $\OO^\perp$ の同値と $q$ による貼合せを記述する。
 Altman--Kleiman\cite[Example~8.9(iii), pp.~109--110]{AltmanKleiman1980}の既知結果である。
 本稿の命題\ref{prop:ku-point-gluing-integral-fibres}は，この表示と
 $N_p=S_{\operatorname{Ku}}^{-1}(I_p)[2]$ を結び，自明層の右射影が曲線によらず同じ貼合せ対象となることを示す。
-相対compactified Picardの大域縮約やgerbe全体の同定は主張しない。
+定理\ref{thm:ku-gluing-point-open}と\ref{thm:ku-gluing-abel-blowdown}では，
+To\"en--Vaqui\'e\cite[Corollaries~3.15, 3.17, 3.21--3.22]{ToenVaquie2007}
+の対象モジュライを用いて，この点族を開埋込みへ強める。
+固定した曲面の相対compactified Picardからの射は基点blow-upの収縮となり，
+右射影の普遍族とスカラーgerbeを基底線束の捻りまで同定する。
+これは全非可換モジュライや全自己同値による商，古典companionの大域降下を決定するものではない。
 
 Abdelgadir--Okawa--Uedaの三次曲面のコンパクトモジュライ\cite{AOU2024}は、
 例外集合に付随するquiverの関係式を標識したGIT問題である。
@@ -1257,6 +1292,7 @@ $(-(n-1))[n]$ と長さ $n+5$（次数1），$n+3$（次数2）のcompact生成�
 \input{sections/kuznetsov_shadow_obstruction}
 \input{sections/kuznetsov_multicyclic}
 \input{sections/kuznetsov_fermat_plucker}
+\input{sections/kuznetsov_plucker_hilbert}
 \input{sections/kuznetsov_cyclic_fibres}
 \input{sections/kuznetsov_intrinsic_period}
 \input{sections/kuznetsov_hessian_rigidity}
@@ -1268,6 +1304,7 @@ $(-(n-1))[n]$ と長さ $n+5$（次数1），$n+3$（次数2）のcompact生成�
 \input{sections/kuznetsov_gluing_normal_form}
 \input{sections/kuznetsov_gluing_poisson_scale}
 \input{sections/kuznetsov_intrinsic_point_gluing}
+\input{sections/kuznetsov_gluing_abel_blowdown}
 \input{sections/kuznetsov_orbit_compute}
 \input{sections/kuznetsov_shadow_extraction}
 \input{sections/kuznetsov_orbit_reduction}
@@ -1276,6 +1313,7 @@ $(-(n-1))[n]$ と長さ $n+5$（次数1），$n+3$（次数2）のcompact生成�
 \input{sections/kuznetsov_short_blowdown}
 \input{sections/kuznetsov_short_fourth}
 \input{sections/kuznetsov_mu4_blowdown}
+\input{sections/kuznetsov_mu4_fourth}
 \input{sections/kuznetsov_null_incidence}
 \input{sections/kuznetsov_null_global}
 \input{sections/kuznetsov_null_curve}
@@ -1340,7 +1378,9 @@ affine有限表示であることも与える。
 判別式境界への多項式延長を決定した。
 次数1の内在的な貼合せは第\ref{sec:ku-intrinsic-point-gluing}節で，
 曲面の基点完成と点の理想層によって具体化した。
-次はこの有限点入力を一般の高次差の計算へ移す。
+第\ref{sec:ku-gluing-abel-blowdown}節では，曲面全体を単純対象モジュライの開部分として実現し，
+相対Abel族の右射影を基点blow-upの収縮と同定した。
+次はこの相対幾何と有限点入力を一般の高次差の計算へ結ぶ。
 曲面の残余圏については，第\ref{sec:kuznetsov-surface}・\ref{sec:kuznetsov-relative}節で
 相対構成，通常Artin変形の古典的復元，\'{e}tale局所幾何化と粗射を得た。
 第\ref{sec:kuznetsov-shadow-obstruction}・\ref{sec:kuznetsov-cyclic-fibres}節では，
@@ -1364,7 +1404,8 @@ sliceの補集合の十一軌道を決定し，一般の標識付き長さ五を
 内部次数窓・mutation・Poisson尺度・合成を保持する比較がなお必要である。
 二次公式，巡回族，反標準楕円曲線の周期だけでは，
 命題\ref{prop:ku-fourth-polynomial-ambiguity}の四次共変式を排除できない。
-高次元では一般係数の二次差，Fermat固定環の一般Hilbert級数，
+Fermat固定環の全Hilbert級数は第\ref{sec:ku-plucker-hilbert}節で決定した。
+高次元では一般係数の二次差，
 大域古典stackへの降下と比較核の貼合せが残る。
 
 \begingroup

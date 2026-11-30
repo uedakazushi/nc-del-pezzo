@@ -1,6 +1,6 @@
 # 再現手順と検証範囲
 
-2026-11-30（JST） / v0.32
+2026-11-30（JST） / v0.33
 
 ## 組版
 
@@ -37,6 +37,7 @@ python3 computations/verify_surface_kuznetsov.py
 python3 computations/verify_kuznetsov_quadratic_symmetry.py
 python3 computations/verify_kuznetsov_multicyclic.py
 python3 computations/verify_kuznetsov_fermat_plucker.py
+python3 computations/verify_kuznetsov_plucker_hilbert.py
 python3 computations/verify_kuznetsov_null_obstruction.py
 python3 computations/verify_kuznetsov_null_node.py
 python3 computations/verify_kuznetsov_null_global.py
@@ -52,6 +53,7 @@ python3 computations/verify_kuznetsov_fourth_covariants.py
 python3 computations/verify_kuznetsov_point_orbit.py
 python3 computations/verify_kuznetsov_point_calibration.py
 python3 computations/verify_kuznetsov_mu4_blowdown.py
+python3 computations/verify_kuznetsov_mu4_fourth.py
 python3 computations/verify_degree_one_period_quadratic.py
 python3 computations/verify_degree_one_period_fibres.py
 python3 computations/verify_degree_two_period.py
@@ -105,6 +107,32 @@ python3 computations/verify_kuznetsov_mu4_blowdown.py
 
 実orbitコードは `--prime 269 --quadratic-nonresidue 2` を受け付け、スカラーを `[a,b]`（a+bw）で入出力する。`quadratic_finite_field.py` はこの係数演算のみを担い、Koszul・縮約・完全対称化・正規化の数学的手順は共通である。F₂₆₉²の全非零元の逆数を独立実装と照合した。幾何入力証明書と五段jetの出力は別物であり、後者から低次の可換gaugeと二次像の商を経て四次障害を得る。
 
+### μ4三点の実四次非消滅
+
+保存した幾何入力と正規化済み五段核を独立に検査する。
+
+```bash
+python3 computations/verify_kuznetsov_mu4_blowdown.py computations/certificates/ku_mu4_blowdown_p269_quadratic.json
+python3 computations/verify_kuznetsov_mu4_fourth.py
+```
+
+全orbit・全鎖写像・NC生成元の二次正規化を再生成する場合は次を使う。`--no-chain-check` は付けない。今回の実行では約25分を要した。
+
+```bash
+mkdir -p build
+python3 computations/verify_kuznetsov_orbit_higher.py \
+  --input computations/certificates/ku_mu4_blowdown_p269_quadratic.json \
+  --prime 269 --quadratic-nonresidue 2 --precision 5 --normalize-h2 \
+  --output build/ku_mu4_degree_one_fourth_p269_quadratic.json
+python3 computations/verify_kuznetsov_mu4_fourth.py build/ku_mu4_degree_one_fourth_p269_quadratic.json
+```
+
+今回、関係次数6までの全鎖写像、構造cornerの次元2,4,7,11,16,22、二段の56×26正規化行列の階数23と六交換子のh³までの一致、重み6の22×23対称化行列の全五段核を再生成した。jetの逆元3465回は全て単元、定数分母の剰余は1,…,6であった。保存する証明書から実行時間だけを除き、数学的な入力・核・検証データを保持する。
+
+`verify_kuznetsov_mu4_fourth.py` は標準ライブラリと幾何checkerの独立有限体クラスだけを使い、orbit producerの演算・消去をimportしない。幾何入力との全係数一致、五段の核、順序付き指数gauge、三次残差、完全二次像の商、単元minorを検算し、`−Λ(G₄)=(166,45,134)≠0 mod269`、拡大minor229、三成分の素体降下を確認する。三次残差c=0、負指標V係数0は整合式−8c²を満たす。保存核の検算は全orbitの再生成と区別する。
+
+`kuznetsov_mu4_fourth.tex` の三次残差を許す抽出補題とJacobian・二次像の飽和性により、有限体での三次消滅を標数0で仮定せずに四次非零を持ち上げる。P₃の既約性とGalois共役から、三つの複素曲面全てで固定環は `C[[a,b]]/(ab,b²,a⁴)`、長さ5となる。この算術的・形式的証明は独立担当が点検した。法269のベクトルを三曲面の標数0の値の閉式や普遍四次公式と読み替えない。
+
 ### 二次零incidenceの大域構造
 
 `verify_kuznetsov_null_global.py` は重み付きsliceの12係数式、E,G、resultantのC・P分解、主因子の47項・重み23・部分次数17/10、Q[p] content一、p=1・法71の10次式のFrobenius剰余とBézout恒等式を再生成する。さらにsubresultant次数列と一次係数の次数、有限射の最高係数恒等式、C=0の特異点、trace零の追加有理軌道の滑らかさを検査する。既約性を浮動小数点の根の近似から推測しない。
@@ -116,6 +144,8 @@ python3 computations/verify_kuznetsov_mu4_blowdown.py
 `verify_kuznetsov_null_node.py` は全二次零条件の12本の係数式を再構成し、16変数のJacobian階数11、非零minor−18289152000、群軌道とsliceの行列式6、全次数の多項式消去、E_p=−119、横断二次形式 `(8/85)(536400v²+7080vq+77q²)` を有理数で検査する。Hessian行列式115084800、分裂体Q(√−222)、全次数gauge、μ₆作用、二代数分枝のJacobian `−(112/5)(77k+3540)`、粗節点W²+222U²も検査する。符号付き浮動小数点や有限jetの推測ではない。形式Morse、局所群商、相対四次切断・自由階数5の一般証明は `kuznetsov_null_incidence.tex` に置く。新しいNC四次値を計算するcheckerではない。
 
 `verify_kuznetsov_fermat_plucker.py` は六つの独立な二次元ベクトルについて `2T₁₂₃T₄₅₆=det(p_ij²)` を全係数展開で確認する。平方零環の全単項式と全Plücker関係の倍数を多重次数別に列挙し、Fractionによる有理数上の行消去でN=3,…,6のHilbert級数と長さ8・35・161・716、Jacobian出力指標の消滅を検査する。全nの厳密な固定環と冪零指数の証明は `kuznetsov_fermat_plucker.tex` のグラフ消滅・指標・Nakayamaの議論であり、この有限計算からの外挿ではない。
+
+`verify_kuznetsov_plucker_hilbert.py` は標準ライブラリだけを使い、`kuznetsov_plucker_hilbert.tex` の全多重次数・Hilbert有限和を実装する。上記の既存QQ消去をimportし、N=3,…,7について全関係から求めた各Hilbert係数と一般式を比較する。長さは8,35,161,716,3151である。別経路として二次transvectantの共通核をQQ上で求め、多重次数(2,2,2)、(3,2,2)、(3,3,3)、(2,2,2,2)、(3,3,3,3)の表現分解を比較する。三角形の例外成分と最高次数次元も照合する。N=8の長さ13679などは一般式の評価であり、N≥8の全関係消去は実行していない。全Nの証明、有限範囲の厳密計算、完全socle分類を区別する。
 
 `verify_kuznetsov_null_obstruction.py` は短い次数1の零方向例について、Jacobian階数4、二次tensor階数2、μ₃指標別次元(3,2,3)、混合像を消す汎関数Λと非零小行列式126/5を検査する。さらに導分の可換性を仮定せず、順序付き指数作用による四次gauge補正式を自由な導分語で照合する。Jordan結合子と、r=1,…,4のHeisenberg模型の最初の対称化誤差 `h^(r+2)z²/6` も厳密に確認する。一般精度補題・偶固定環の三型分類・μ₃同変分類は本文の証明であり、有限例だけによる検証ではない。
 
@@ -194,11 +224,11 @@ python3 computations/verify_kuznetsov_orbit_shadow.py --r 7 --configuration lega
 
 ## 検証の状態
 
-**v0.32で実行・点検した範囲。** 多項式四次候補・三点較正、点orbitのTate次元、点chartとHesse楕円対数、μ4点の36曲線blow-downの各checkerをcanonicalファイルで実行し、全てPASS。Serre coneと右orbit積の規約、多項式分類・三点評価、幾何入力の持上げ条件を独立AI担当が点検した。二次有限体の演算を独立な幾何checkerと照合し、実orbitの次数2全鎖検査と既存素体入力の回帰を確認。関係次数6の全積と独立な四次gaugeの検証は別に記す。形式証明器、人間の通読、包括的新規性確認は未実施。
+**v0.33で実行・点検した範囲。** `verify_kuznetsov_plucker_hilbert.py` を実行し、N=3,…,7の全関係QQ消去との一致と、五種の二次transvectant共通核の比較が全てPASS。平方零括弧商の表現分解、全多重次数の有限和、三角形socleと非level性の証明を別担当が独立に点検した。固定曲面の点gluingについて、単純対象モジュライへの開埋込み、相対Abel族の左右射影、例外断面上の線束次数とgerbe中立化を独立に点検した。Toën–Vaquié、Altman–Kleiman、Bedratyuk、Hering–Howardの使用箇所と適用範囲を一次資料で確認した。μ4では関係次数6の全orbit・全鎖検査・NC二次正規化を実行し、保存した五段核の独立checkerも複数担当がPASSを確認した。三次残差を許す抽出補題、単元minorによる持上げとGalois共役の証明を独立に点検した。実値と再現手順は「μ4三点の実四次非消滅」を参照する。形式証明器、人間の通読、原稿全体の再監査、包括的新規性確認は未実施。
 
 種数9/40・全二次rank2の既存三checkerの成功結果を保持する。行列正規化の高さ2・CM性・錐の正規性、導手、弱三次曲面模型、方向忘却の閉埋込み、有限例外の証明を保持し、その全再実行・原稿全体の再監査は行っていない。
 
-相対長さ5には、現行原稿の四次切断と短い例の非零証明書を入力として使う。μ4曲面の全orbit再生成と四次gaugeの完了状態は本節冒頭に記す。上流全構成の一括再検証、形式証明器、人間の通読、外部査読、包括的新規性調査は未実施である。以下は現行の再現資産が保持する入力と既存の確認範囲であり、全てを今回再実行したという意味ではない。
+相対長さ5には、現行原稿の四次切断と短い例の非零証明書を入力として使う。μ4三点でも同じ長さ5を証明し、全orbit再生成と独立gaugeを確認した。上流全構成の一括再検証、形式証明器、人間の通読、外部査読、包括的新規性調査は未実施である。以下は現行の再現資産が保持する入力と既存の確認範囲であり、全てを今回再実行したという意味ではない。
 
 ### 保持する入力と既存の確認範囲
 
@@ -241,7 +271,7 @@ orbitの有限体計算を標数零の二次乗法係数の出力へ読み替え
 
 orbit checkerは `verify_kuznetsov_gluing_normal_form.py`、点配置の `verify_surface_kuznetsov.py` などの既存helpersをimportする。配置の一般位置、普遍行列式・slice階数・tail jetの関連証明書もこの実行で再検算される。shadow抽出CLIは、三つのN×(N+1)行列をキー `matrices`、z²列の0始まり番号を `z2_column` とするJSONを受け取り、z²係数1/2の核の三つの係数列を返す。一般の入力行列を自動で生成する機能とは区別する。
 
-**組版の確認状態：** 現行v0.32のLuaLaTeX・latexmk全体組版は通過し、PDFとSyncTeXを同じbuild出力先へ生成した。追加節の最終PNG確認は未完了。PDF・組版の中間生成物はGitで追跡しない。
+**組版の確認状態：** v0.33のgluing・Hilbert節を含むLuaLaTeX・latexmk全体組版を確認し、PDFとSyncTeXを同じbuild出力先へ生成した。μ4節を含む最終組版・追加節のPNG点検は実行後にここへ反映する。PDF・組版の中間生成物はGitで追跡しない。
 
 68個のTeXソース、914個のlabel、全参照・引用、82件の文献項目を静的に照合し、重複label・文献キー、未解決参照・引用、欠落inputはない。Markdownのローカルリンク71件も全て解決する。最終組版ログのTeXエラー・Overfull・Underfull・欠落文字・未解決参照と引用は0件。既存の非致命的警告6件（和文倍率、addjfontfeature、RSFSのサイズ代替、旧式のrm、分数記法overとサイズ要約）は保持し、組版環境の設定を変更していない。
 

@@ -1,0 +1,400 @@
+% !TeX root = ../nc-del-pezzo.tex
+\section{平方零Pl\"ucker環の全多重次数とHilbert級数}
+\label{sec:ku-plucker-hilbert}
+
+本節では前節の
+\[
+ A_N=\C[p_{ij}:1\le i<j\le N]/(I_{2,N},p_{ij}^2)
+\]
+について，任意の $N$ に対する多重次数別の次元を求める。
+有限個のHilbert級数からの外挿は用いない。
+証明の入力は，二次元表現の古典不変式論と
+補題\ref{lem:ku-plucker-square-cycles}のグラフ恒等式である。
+特に，最高ウェイトの生成については
+\cite[Theorem~3, p.~314]{Bedratyuk2009Nowicki}，
+または\cite[pp.~91--93]{Bedratyuk2011Symbolic}に記載された古典的結果を使う。
+これらの既知結果と，以下の平方零商の計算は区別する。
+通常のPl\"ucker環の全多重次数Hilbert関数は
+\cite[Theorem~1.1, Proposition~3.2, Remark~3.3]{HeringHoward2014}
+で計算されている。同文献は座標平方による商を取っていない。
+例えば多重次数 $(2,2,2,2)$ の次元は通常環では $3$ であるが，
+以下の公式による $A_4$ の同じ成分は零である。
+この商の全Hilbert級数・三角形部分のsocleについての先行結果との
+重複の有無は，現時点では確定していない。
+
+\subsection{二次元表現の平方括弧商}
+
+$V=\C^2$ とし，
+\[
+ P_r=\C[s_1,t_1,\ldots,s_r,t_r],\qquad
+ p_{ij}=s_it_j-s_jt_i,\qquad
+ B_r=P_r/(p_{ij}^2:i<j)
+\]
+と置く。$\mathrm{SL}_2$ は各組 $(s_i,t_i)$ に同時に作用する。
+$p_{ji}=-p_{ij}$ とし，各組に関する次数を多重次数と呼ぶ。
+括弧不変式環の記述と $\mathrm{SL}_2$ の線型簡約性により
+\begin{equation}\label{eq:ku-plucker-invariant-quotient}
+ B_N^{\mathrm{SL}_2}=A_N.
+\end{equation}
+実際，平方 $p_{ij}^2$ は不変式なので，Reynolds作用素を各係数に
+適用すれば $(p_{ij}^2)P_N\cap P_N^{\mathrm{SL}_2}
+=(p_{ij}^2)P_N^{\mathrm{SL}_2}$ を得る。
+従って不変式を取る操作で余分な関係は生じない。
+
+\begin{lemma}[最高ウェイトのグラフ表示]
+\label{lem:ku-plucker-highest-graphs}
+多重次数 $\mathbf d=(d_1,\ldots,d_r)$ を固定する。
+$B_{r,\mathbf d}$ の最高ウェイトベクトルの空間は，
+\begin{equation}\label{eq:ku-plucker-highest-monomial}
+ \prod_{i<j}p_{ij}^{e_{ij}}\prod_i s_i^{a_i},\qquad
+ a_i+\sum_{j\ne i}e_{\min(i,j),\max(i,j)}=d_i,
+\end{equation}
+の像で張られる。ここで $a_i,e_{ij}\ge0$ である。
+括弧の本数を $q=\sum e_{ij}$，$D=\sum d_i$ とすると，
+この単項式の最高ウェイトは $D-2q$ である。
+\end{lemma}
+
+\begin{proof}
+$P_r$ 上の上昇作用素は $E=\sum_i s_i\partial_{t_i}$ である。
+古典的な最高ウェイト生成定理
+\cite[Theorem~3]{Bedratyuk2009Nowicki}は
+$\ker E=\C[s_i,p_{ij}]$ と主張する。
+これは，補助の二次元ベクトルを一つ加えた
+$\mathrm{SL}_2$ 不変式の第一基本定理の共変式版である。
+各生成元は多重斉次なので，多重次数を固定しても
+表示\eqref{eq:ku-plucker-highest-monomial}が成り立つ。
+
+写像 $P_{r,\mathbf d}\twoheadrightarrow B_{r,\mathbf d}$ は
+有限次元 $\mathrm{SL}_2$ 表現の全射である。
+標数零での完全可約性により同変な分裂を持つため，
+商の任意の最高ウェイトベクトルは元の空間の最高ウェイトベクトルに持ち上がる。
+最後に，$s_i$ のウェイトは1，括弧のウェイトは0であるから，
+ウェイトは $\sum a_i=D-2q$ となる。
+\end{proof}
+
+\begin{lemma}[両端を飾った道の消滅]
+\label{lem:ku-plucker-decorated-path}
+相異なる頂点 $i_1,\ldots,i_\ell$ に対し，$\ell\ge3$ なら
+\begin{equation}\label{eq:ku-plucker-decorated-path}
+ s_{i_1}p_{i_1i_2}p_{i_2i_3}\cdots
+ p_{i_{\ell-1}i_\ell}s_{i_\ell}=0\quad\text{in }B_r.
+\end{equation}
+また，相異なる四頂点 $a,b,c,d$ に対し
+\begin{equation}\label{eq:ku-plucker-two-decorated-edges}
+ (s_ap_{ab}s_b)(s_cp_{cd}s_d)=0.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+$\ell=3$ の場合，恒等式
+$p_{ab}s_c+p_{bc}s_a=p_{ac}s_b$ を平方すると
+\[
+ 2s_ap_{ab}p_{bc}s_c
+   =p_{ac}^2s_b^2-p_{ab}^2s_c^2-p_{bc}^2s_a^2=0
+\]
+を得る。
+
+$\ell\ge4$ の場合は補助ベクトル $(s_0,t_0)$ を加え，
+\[
+ Q(i_1,\ldots,i_\ell)=
+ p_{0i_1}p_{i_1i_2}\cdots p_{i_{\ell-1}i_\ell}p_{i_\ell0}
+\]
+を考える。補助頂点0を含む平方は関係に加えない。
+連続する二つの道頂点 $b,c$ を交換するとき，その前後の頂点を
+$a,d$ と書けば，Pl\"ucker恒等式から
+\[
+ p_{ab}p_{bc}p_{cd}
+ \equiv p_{ac}p_{bc}p_{bd}
+ =-p_{ac}p_{cb}p_{bd}\pmod{(p_{bc}^2)}
+\]
+となる。両端の交換では $a=0$ または $d=0$ であるが，
+平方にした辺 $bc$ は常に道の内部辺である。
+従って $Q$ は商において $\ell$ 個の道頂点について
+$1/\ell!$ を掛けて正規化した完全交代化に等しい。
+交代化する各頂点での次数は2なので，その交代化は
+\[
+ \bigwedge^\ell\bigl(\Sym^2(V)\bigr)
+ \otimes\Sym^2(V)
+\]
+に属する。$\dim\Sym^2(V)=3$ より $\ell\ge4$ なら零である。
+$(s_0,t_0)=(0,1)$ を代入すれば
+\eqref{eq:ku-plucker-decorated-path}が従う。
+
+最後に $p_{cd}s_a=p_{ad}s_c-p_{ac}s_d$ より
+\begin{align*}
+ p_{ab}p_{cd}s_as_bs_cs_d
+ &=p_{ab}p_{ad}s_bs_ds_c^2
+   -p_{ab}p_{ac}s_bs_cs_d^2=0.
+\end{align*}
+右辺の二項にはそれぞれ長さ2の両端を飾った道が含まれる。
+\end{proof}
+
+\begin{lemma}[三角形の消滅因子]
+\label{lem:ku-plucker-triangle-annihilator}
+$T_{abc}=p_{ab}p_{bc}p_{ca}$ と置く。
+$i\in\{a,b,c\}$ なら $s_iT_{abc}=t_iT_{abc}=0$ である。
+任意の頂点 $j$ に対し
+\begin{equation}\label{eq:ku-plucker-triangle-vector-square}
+ s_j^2T_{abc}=s_jt_jT_{abc}=t_j^2T_{abc}=0
+ \quad\text{in }B_r.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+$p_{bc}s_a=p_{ac}s_b-p_{ab}s_c$ に $p_{ab}p_{ca}$ を掛けると，
+$T_{abc}s_a$ は $p_{ab}^2,p_{ac}^2$ の倍数の和となる。
+$t$ 座標でも同じ恒等式があり，他の二頂点は添字の置換で従う。
+
+次に $w_i=(s_i^2,s_it_i,t_i^2)$ と
+\[
+ K=\begin{pmatrix}0&0&1\\0&-2&0\\1&0&0\end{pmatrix},\qquad
+ W=\begin{pmatrix}w_a\\w_b\\w_c\end{pmatrix}
+\]
+を用いる。$w_iKw_j^{\mathsf t}=p_{ij}^2$，
+$\det W=-T_{abc}$，$\det K=2$ である。
+\[
+ WKw_j^{\mathsf t}=(p_{aj}^2,p_{bj}^2,p_{cj}^2)^{\mathsf t}
+\]
+に $\operatorname{adj}(W)$ を掛けると，$\det(W)Kw_j^{\mathsf t}$ の
+各成分が平方括弧のイデアルに入る。
+$K$ は可逆なので\eqref{eq:ku-plucker-triangle-vector-square}を得る。
+\end{proof}
+
+\begin{proposition}[次数2以上の各ブロックの表現]
+\label{prop:ku-plucker-high-blocks}
+$r\ge1$，$d_i\ge2$，$D=\sum_i d_i$ とする。
+$\mathrm{SL}_2$ 表現として
+\begin{equation}\label{eq:ku-plucker-high-blocks}
+ B_{r,\mathbf d}\cong
+ \Sym^D(V)\oplus
+ \bigl(\Sym^{D-2}(V)\bigr)^{\oplus(r-1)}
+ \oplus
+ \begin{cases}
+  \C,& r=3,\ \mathbf d=(2,2,2),\\
+  0,&\text{それ以外}
+ \end{cases}
+\end{equation}
+が成り立つ。直和分解の選択自体は標準的とは主張しない。
+例外の自明表現は $T_{123}$ が生成する。
+\end{proposition}
+
+\begin{proof}
+補題\ref{lem:ku-plucker-highest-graphs}の単項式を用いる。
+平方括弧は零なので，括弧のグラフは単純グラフとしてよい。
+補題\ref{lem:ku-plucker-square-cycles}により，零でない可能性があるのは
+森林，または一つの孤立三角形と森林の和だけである。
+
+まず森林の場合を考える。各葉 $i$ のグラフ次数は1なので
+$a_i=d_i-1\ge1$ である。
+三頂点以上の木成分があれば，その二つの葉を結ぶ道と両端の $s$ が
+単項式を割り，補題\ref{lem:ku-plucker-decorated-path}によって零となる。
+辺だけの成分が二つ以上あっても
+\eqref{eq:ku-plucker-two-decorated-edges}で零となる。
+従って残る森林は辺を持たないもの，または辺をちょうど一つ持つものだけである。
+それらの最高ウェイトはそれぞれ $D,D-2$ である。
+
+三角形がある場合，その頂点のどれかで $d_i>2$ なら
+補題\ref{lem:ku-plucker-triangle-annihilator}の一次消滅で零となる。
+三角形の外に頂点 $j$ があれば $d_j\ge2$ なので，
+各単項式を $(s_j,t_j)$ について展開して
+\eqref{eq:ku-plucker-triangle-vector-square}を適用すれば零となる。
+よって三角形が残り得るのは $r=3,\mathbf d=(2,2,2)$ だけで，
+その最高ウェイトは0である。以上で右辺が上界を与える。
+
+最高二つの表現は商で失われない。
+実際，$P_{r,\mathbf d}$ のウェイト $D$ の空間は1次元，
+ウェイト $D-2$ の空間は $r$ 次元であるから，
+最高ウェイト $D,D-2$ の重複度はそれぞれ $1,r-1$ である。
+一方，イデアルのこの多重次数成分は
+\[
+ \bigoplus_{i<j}p_{ij}^2P_{r,\mathbf d-2e_i-2e_j}
+ \longrightarrow P_{r,\mathbf d}
+\]
+の像である。各定義域の最高ウェイトは高々 $D-4$ なので，
+イデアルは最高ウェイト $D,D-2$ の成分を含まない。
+
+例外の場合の $T_{123}$ は零でない。
+これは\eqref{eq:ku-plucker-invariant-quotient}と
+$A_3=\C[p_{12},p_{13},p_{23}]/(p_{12}^2,p_{13}^2,p_{23}^2)$
+から従う。これで上界の全成分が実現した。
+\end{proof}
+
+\subsection{全多重次数の次元と有限和公式}
+
+$m,j\ge0$ に対して
+\begin{equation}\label{eq:ku-plucker-ballot}
+ \beta(m,j)=
+ \begin{cases}
+  \displaystyle\binom m{(m-j)/2}-\binom m{(m-j)/2-1},
+     &0\le j\le m,\ m-j\in2\mathbb Z,\\[3pt]
+  0,&\text{それ以外}
+ \end{cases}
+\end{equation}
+と置く。範囲外の二項係数は零とする。
+これは $V^{\otimes m}$ における $\Sym^j(V)$ の重複度であり，
+ウェイト $j$ と $j+2$ の次元差を取れば直ちに得られる。
+特に $\beta(2q,0)=C_q=\frac1{q+1}\binom{2q}q$ はCatalan数である。
+
+\begin{theorem}[全多重次数のHilbert関数]
+\label{thm:ku-plucker-multigraded-hilbert}
+$\mathbf a\in\mathbb Z_{\ge0}^N$ に対して
+\[
+ H=\{i:a_i\ge2\},\quad r=|H|,\quad
+ m=|\{i:a_i=1\}|,\quad D=\sum_{i\in H}a_i
+\]
+とする。$r=0$ なら
+\[
+ \dim_\C(A_N)_{\mathbf a}=\beta(m,0).
+\]
+$r\ge1$ なら
+\begin{equation}\label{eq:ku-plucker-multigraded-hilbert}
+ \dim_\C(A_N)_{\mathbf a}
+ =\beta(m,D)+(r-1)\beta(m,D-2)
+  +\mathbf1_{\{r=3,\ D=6\}}\,\beta(m,0).
+\end{equation}
+各非零成分の通常次数は $\frac12\sum_i a_i=(D+m)/2$ である。
+\end{theorem}
+
+\begin{proof}
+多重次数が1の頂点を含む平方括弧は，この多重次数成分の関係には現れない。
+従って，多重次数0の頂点を除けば
+\[
+ (B_N)_{\mathbf a}
+ = B_{r,(a_i)_{i\in H}}\otimes V^{\otimes m}
+\]
+である。$r=0$ では第一因子を $\C$ と読む。
+\eqref{eq:ku-plucker-invariant-quotient}により
+$\mathrm{SL}_2$ 不変部分を取り，
+命題\ref{prop:ku-plucker-high-blocks}と
+\eqref{eq:ku-plucker-ballot}を適用する。
+\end{proof}
+
+\begin{corollary}[全Hilbert級数と長さ]
+\label{cor:ku-plucker-all-hilbert}
+\[
+ M_q(t)=\sum_{j=0}^{\lfloor q/2\rfloor}\binom q{2j}C_jt^j
+\]
+と置く。$N\ge3$ に対し
+\begin{align}
+ H_{A_N}(t)
+ &=M_N(t)+\binom N3t^3M_{N-3}(t)\notag\\
+ &\quad+\sum_{r=1}^N\sum_{m=0}^{N-r}
+   \binom Nr\binom{N-r}m
+   \sum_{\substack{2r\le D\le m+2\\D+m\text{ even}}}
+   \binom{D-r-1}{r-1}\notag\\[-2pt]
+ &\hspace{42mm}\cdot
+   \bigl(\beta(m,D)+(r-1)\beta(m,D-2)\bigr)t^{(D+m)/2}.
+ \label{eq:ku-plucker-all-hilbert}
+\end{align}
+特に $\operatorname{length}(A_N)=H_{A_N}(1)$ はこの有限和で与えられる。
+$N\ge6$ では最高次数は $N-1$ で，その係数は
+\begin{equation}\label{eq:ku-plucker-top-dimension}
+ \dim_\C(A_N)_{N-1}
+ =N+\binom N2(N-3)=\frac{N(N^2-4N+5)}2.
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+次数2以上の頂点を $r$ 個，次数1の頂点を $m$ 個選ぶ方法は
+$\binom Nr\binom{N-r}m$ 通りである。
+$d_i\ge2$，$\sum d_i=D$ を満たす順序付き組の数は
+$\binom{D-r-1}{r-1}$ である。
+定理\ref{thm:ku-plucker-multigraded-hilbert}を合計する。
+非例外項で $D>m+2$ なら両方の $\beta$ が零なので，和は表示の範囲で足りる。
+
+最高次数については既知の零化指数
+系\ref{cor:ku-plucker-square-valence}も使えるが，式から直接確認できる。
+非例外項で $D+m=2N-2$ なら $D\le m+2$ より $m\ge N-2$ である。
+$r\ge1$，$r+m\le N$ から，非零となるのは
+$r=1,m=N-1,D=N-1$ と $r=2,m=N-2,D=N$ だけである。
+前者は $N$ 個の星型，後者は二つの次数 $d_1,d_2\ge2$ の和が $N$ となる
+$\binom N2(N-3)$ 個の多重次数で，各々1次元である。
+三角形例外の最大次数は $3+\lfloor(N-3)/2\rfloor$ なので，
+$N\ge6$ では $N-1$ に達しない。
+\end{proof}
+
+\begin{remark}[数値と計算の範囲]
+\label{rem:ku-plucker-general-hilbert-checks}
+式\eqref{eq:ku-plucker-all-hilbert}は
+$N=3,4,5,6$ の既存の級数をすべて与える。
+さらに
+\[
+ H_{A_7}(t)=1+21t+175t^2+735t^3+1386t^4+742t^5+91t^6,
+ \qquad\operatorname{length}(A_7)=3151
+\]
+であり，これは全平方自由単項式と全Pl\"ucker関係の有理数上の行消去でも確認した。
+$N=8$ では
+\[
+ H_{A_8}(t)=1+28t+308t^2+1736t^3+4830t^4+5012t^5+1616t^6+148t^7,
+ \qquad\operatorname{length}(A_8)=13679.
+\]
+後者は一般定理からの算出であり，本節の独立な全関係消去の実行範囲には含めない。
+一般定理の証明と，有限次元計算による照合を区別する。
+再現コードは \path{computations/verify_kuznetsov_plucker_hilbert.py} である。
+\end{remark}
+
+\subsection{三角形イデアルと低次数socle}
+
+$\mathcal T_N\subset A_N$ を，全ての三角形 $T_S$，$|S|=3$ が生成するイデアルとする。
+有限集合 $E$ に対して
+\[
+ K_E=\left(\bigotimes_{i\in E}(\C\oplus V_i)\right)^{\mathrm{SL}_2}
+\]
+と置く。各因子では $V_i^2=0$ として積を定め，
+二つのベクトル変数に関する不変括弧に次数1を与える。
+従って $H_{K_E}(t)=M_{|E|}(t)$ である。
+
+\begin{proposition}[三角形部分の正確なsocle]
+\label{prop:ku-plucker-triangle-socle}
+多重次数付き $A_N$ 加群として
+\begin{equation}\label{eq:ku-plucker-triangle-module}
+ \mathcal T_N\cong
+ \bigoplus_{\substack{S\subset\{1,\ldots,N\}\\|S|=3}}
+ T_S K_{S^c}.
+\end{equation}
+右辺の作用は，$S$ に接する辺を零とし，$S^c$ 上の辺を $K_{S^c}$ に
+写す作用である。$q=\lfloor(N-3)/2\rfloor$ と置くと
+\begin{equation}\label{eq:ku-plucker-triangle-socle-dimension}
+ \mathcal T_N\cap\operatorname{Soc}(A_N)
+ \text{ は次数 }3+q\text{ に集中し，その次元は }
+ \binom N3\binom{N-3}{2q}C_q
+\end{equation}
+である。特に $N\ge6$ の $A_N$ はlevelではない。
+これはsocle全体の分類ではない。
+\end{proposition}
+
+\begin{proof}
+補題\ref{lem:ku-plucker-triangle-annihilator}より，$T_S$ の倍数は
+$S$ 上で多重次数2，外部の各頂点で多重次数高々1のものだけが残る。
+この範囲で外部頂点を含む平方括弧の関係はない。
+$B_{3,(2,2,2)}$ の非零の自明表現 $\C T_S$ と外部の
+$V_i$ のテンソル積を取ることにより，$T_SK_{S^c}$ への写像は単射である。
+異なる $S$ は次数2の頂点集合が異なるので多重次数から互いに独立であり，
+\eqref{eq:ku-plucker-triangle-module}を得る。
+
+一つの $S$ を固定する。
+外部の使用頂点集合 $F\subset S^c$ は偶数個であり，その成分の次元は
+$C_{|F|/2}$ である。
+未使用の外部頂点が二つ以上あれば，その二点を結ぶ括弧を掛ける写像は
+新しい非零の不変テンソルとのテンソル積なので単射である。
+従ってこの成分にsocleはない。
+未使用頂点が高々一つなら，どの辺も $S$ または既使用の外部頂点に接し，
+前記の消滅により全ての辺がその成分を零にする。
+よって $|F|=2q$ の成分がちょうどsocleとの共通部分である。
+このような $F$ は $\binom{N-3}{2q}$ 通りあるから
+\eqref{eq:ku-plucker-triangle-socle-dimension}を得る。
+
+$N\ge6$ では $3+q<N-1$ であり，一方
+\eqref{eq:ku-plucker-top-dimension}は次数 $N-1$ に非零socleがあることを示す。
+従ってsocleは二つ以上の次数に現れる。
+\end{proof}
+
+\begin{remark}[Fermat同時固定ファイバーへの適用範囲]
+定理\ref{thm:ku-fermat-two-exact-all-dimensions}と合わせると，
+式\eqref{eq:ku-plucker-all-hilbert}は次数2のFermat $n$-foldにおける
+標識付きのshadow・通常Ku同時固定形式環の全Hilbert級数と長さを，
+$N=n+1$ として与える。
+次数1の長さ $2^n$ と異なり，次数2の環は $n\ge5$ ですでに非levelである。
+枠を忘れた粗ファイバーの長さ，Poisson比較射の一般次数4，
+Fermat以外の古典点における全高次同時固定環は，この計算からは決まらない。
+\end{remark}

@@ -1,6 +1,6 @@
 # 文献・依存関係・新規性の範囲
 
-2026-11-30（JST） / v0.32。完全な書誌は [references.bib](../references.bib)。以下は使用する一次資料の具体的な箇所、現行論文での適用とその限界を示す。外部論文のPDFは収録しない。
+2026-11-30（JST） / v0.33。完全な書誌は [references.bib](../references.bib)。以下は使用する一次資料の具体的な箇所、現行論文での適用とその限界を示す。外部論文のPDFは収録しない。
 
 ## 1. 他研究からの数学的入力
 
@@ -170,7 +170,7 @@ Wahlの局所同時解消を使う `rem:ku-nodal-root-lattice-obstruction` は�
 
 有限体F_1000003の旧seed1729・先頭7点／8点の各一例は `μ=C+h Hess(Q)`（幾何方向6Q）であり、新しいmoment配置・scale1/6の較正とは区別する。旧有限体計算も全鎖検査と独立行消去でδ₂=Hess/8、d1の[R₁]≠0を確認した計算的観察として保持する。境界checkerはPython 3とSymPy 1.14.0を使用するため、計算資産全体を標準ライブラリのみとは記載しない。
 
-**本稿の範囲と未解決点。** 曲面の二次有限決定性は少数変数の偶写像とArtin完全交叉から証明し、高次元の厳密環には上記の追加指標・Plücker計算を用いる。内在的対合、曲線の周期微分、固定点公式、反射的加群、同時解消の一般原理は上記の既知結果である。多重巡回全nのHess/8とFermat全tensor、両次数・全nのFermat厳密環、固定nc-cubic入力を使う三様体の無標識Ku不一致、両次数の一般節点DVR判定と極消滅、全曲面のHessian公式、d1の判別式因子と根格子障害、古典正規化のみからの二次jet回収は本文で証明する。残る課題は、高次のgluingからshadowへの係数変換、実際の零二次方向での高次障害、次数2のFermat固定環の一般Hilbert級数、高次元の一般係数公式、stack降下と境界全体である。偶Poisson座標の直線p=hπでは四次が次の候補となるが、補正p=hπ+h²π₂+…を許せば混合二次からh³も生じ得る。既存の非可換曲面・周期・変形理論との包括的な優先権調査は未了である。
+**本稿の範囲と未解決点。** 曲面の二次有限決定性は少数変数の偶写像とArtin完全交叉から証明し、高次元の厳密環には上記の追加指標・Plücker計算を用いる。内在的対合、曲線の周期微分、固定点公式、反射的加群、同時解消の一般原理は上記の既知結果である。多重巡回全nのHess/8とFermat全tensor、両次数・全nのFermat厳密環、固定nc-cubic入力を使う三様体の無標識Ku不一致、両次数の一般節点DVR判定と極消滅、全曲面のHessian公式、d1の判別式因子と根格子障害、古典正規化のみからの二次jet回収は本文で証明する。残る課題は、高次のgluingからshadowへの係数変換、実際の零二次方向での高次障害、高次元の一般係数公式、stack降下と境界全体である。偶Poisson座標の直線p=hπでは四次が次の候補となるが、補正p=hπ+h²π₂+…を許せば混合二次からh³も生じ得る。既存の非可換曲面・周期・変形理論との包括的な優先権調査は未了である。
 
 ### 平方Grassmann写像と次数2の全次元Fermat固定環
 
@@ -178,7 +178,11 @@ Devriendt–Friedman–Reinke–Sturmfels, *The two lives of the Grassmannian*, 
 
 本稿の `C_N=C[p]/I_(2,N)`、`A_N=C_N/(p_ij²)` は、有限なアフィン平方写像 `Spec C_N→Spec C[p_ij²]` の頂点ファイバーである。この像の名称・定義方程式・一般次数は上記の既存研究に帰属する。本稿の `thm:ku-fermat-two-exact-all-dimensions` は、全nの標識付きKu/shadow同時固定環が、高次項を含めてこのA_Nに同型となることを証明する。証明には平方零Plücker環のサイクル・二三角形消滅、全Jacobian指標の不在、既存の自然なPoisson錐比較、Nakayamaを使う。像の既知の定理だけからカテゴリー的同定を推論していない。
 
-`prop:ku-fermat-two-small-hilbert` の n=4,5 の長さ161,716は、全次数の関係行列を有理数で正確に消去した結果である。n≥3の最高非零次数nと冪零指数n+1は一般の証明を持つ。アフィン平方写像の一般次数は尺度の二つの平方根を含め `2^N` となるため、N=4,5,6の頂点長35,161,716はそれぞれ一般次数16,32,64より大きく、これらでは頂点で非平坦となる。これはPoisson比較射の次数4とは異なる。環の組合せ論自体の先行研究調査と一般Hilbert級数、カテゴリー的適用の包括的な優先権確認は未完了である。
+`prop:ku-fermat-two-small-hilbert` の n=4,5 の長さ161,716は、全次数の関係行列を有理数で正確に消去した結果である。n≥3の最高非零次数nと冪零指数n+1は一般の証明を持つ。アフィン平方写像の一般次数は尺度の二つの平方根を含め `2^N` となるため、N=4,5,6の頂点長35,161,716はそれぞれ一般次数16,32,64より大きく、これらでは頂点で非平坦となる。これはPoisson比較射の次数4とは異なる。一般Hilbert関数は `kuznetsov_plucker_hilbert.tex` で決定した。環の組合せ論自体とカテゴリー的適用について、包括的な優先権確認は未了である。
+
+全Hilbert公式で使う最高ウェイトの生成は、Bedratyuk, *A note about the Nowicki conjecture on Weitzenböck derivations*, Serdica Math. J. **35** (2009), 311–316、[刊行PDF](https://www.math.bas.bg/serdica/2009/2009-311-316.pdf), **Theorem 3, p.314**にある。標数0で `ker(Σs_i∂_(t_i))=C[s_i,s_it_j−s_jt_i]` とする定理である。同著者の *Weitzenböck derivations and classical invariant theory, II: The symbolic method*, Serdica Math. J. **37** (2011), 87–106、[刊行PDF](https://www.math.bas.bg/serdica/2011/2011-087-106.pdf), **pp.91–93**も、最高ウェイト・不変式と括弧の生成・関係を明記する。両一次資料の該当箇所を2026-11-30に確認した。本稿ではその平方零商をグラフの消滅で計算し、全多重次数式と三角形socleへ結ぶ。N≤7のQQ計算と全Nの証明は別であり、平方零商の包括的新規性は未確定である。
+
+通常のPlücker環の全多重次数Hilbert関数は、Hering–Howard, *The ring of evenly weighted points on the projective line*, Math. Z. **277** (2014), 691–708、DOI [10.1007/s00209-013-1272-4](https://doi.org/10.1007/s00209-013-1272-4)、[著者最終稿](https://www.pure.ed.ac.uk/ws/files/16949586/The_ring_of_evenly_weighted_points_on_the_projective_line.pdf)、**Theorem 1.1、Proposition 3.2、Remark 3.3**にある。2026-11-30に一次本文を確認した。同文献は全座標平方を零とする商を取らない。例えば多重次数(2,2,2,2)は通常環では3次元、本商では0である。通常環のHilbert公式、平方Grassmann写像の像の次数、本稿の頂点Artinファイバーの長さを区別する。今回確認した近接資料では本商の全公式との直接の重複は見つからなかったが、これを新規性の確定とは扱わない。
 
 ### 二次零方向の形式分類と四次障害
 
@@ -216,7 +220,9 @@ Eisenbud–Peeva Remark 4.1.5は、Koszul解消とShamash構成から得る剰�
 
 Altman–Kleiman, *Compactifying the Picard scheme*, Advances in Mathematics **35** (1980), 50–112, DOI [10.1016/0001-8708(80)90043-2](https://doi.org/10.1016/0001-8708(80)90043-2)。**Example 8.9(iii), pp.109–110**を2026-11-30に著者提供の[原論文](https://www.academia.edu/8352692/Compactifying_the_Picard_scheme)で確認した。平坦・有限表示・局所射影的で幾何学的に整な種数1ファイバーを持つ族では、第1 Abel射が次数−1のcompactified Picardと同型となる。滑らかな基点で捩れば次数0となる。このAbel対応の新規性を主張しない。
 
-本稿の `prop:ku-point-gluing-integral-fibres` は、次数1 del Pezzoの全反標準曲線の整性と基点の滑らかさを確認し、上の対応を `N_p=T(I_p)` と結ぶ。個々の層の証明にはχ(q(−p₀))=−1、H⁰=0とcoherent Serre双対を用いる。[Stacks Tag 0BS2](https://stacks.math.columbia.edu/tag/0BS2), Lemma 53.4.1(5)を同日に確認した。非局所自由な階数1捩れなし層にも適用するため、ベクトル束だけのRiemann–Rochを代用しない。特異点を含むp≠p₀の式と、自明層の右射影が共通のN₀になることを証明するが、相対compactified Picardの大域縮約・gerbeの全同定は含まない。
+本稿の `prop:ku-point-gluing-integral-fibres` は、次数1 del Pezzoの全反標準曲線の整性と基点の滑らかさを確認し、上の対応を `N_p=T(I_p)` と結ぶ。個々の層の証明にはχ(q(−p₀))=−1、H⁰=0とcoherent Serre双対を用いる。[Stacks Tag 0BS2](https://stacks.math.columbia.edu/tag/0BS2), Lemma 53.4.1(5)を同日に確認した。非局所自由な階数1捩れなし層にも適用するため、ベクトル束だけのRiemann–Rochを代用しない。特異点を含むp≠p₀の式と、自明層の右射影が共通のN₀になることを証明する。さらに `kuznetsov_gluing_abel_blowdown.tex` で、固定曲面の点族の開埋込みと、相対Abel族の左右射影の線束差、基点blow-upの収縮、開部分のgerbeを同定する。Abel対応とモジュライの一般表現可能性を本稿の新規結果とはしない。全自己同値商・companionの大域降下は含まない。
+
+点族の開モジュライでは、Toën–Vaquié, *Moduli of objects in dg-categories*, Ann. Sci. ENS **40** (2007), 387–444、[刊行PDF](https://www.numdam.org/article/ASENS_2007_4_40_3_387_0.pdf)のCorollaries **3.15, 3.17, 3.21–3.22**, pp.431–432,436を2026-11-30に確認した。smooth proper dg圏の対象stack、接複体RHom(E,E)[1]、universally negative-Ext-freeかつscalar Endのsimple locus、その代数空間へのétale局所G_m-gerbeが入力となる。本稿では点族のExt²消滅・KS同型・幾何点の一意性を追加して開埋込みを示す。普遍族を選んだ開gerbeの中立化と、全対象モジュライの分離性・全自己同値商は区別する。
 
 ### 逆被覆の分岐とモノドロミー
 
@@ -439,7 +445,7 @@ Hilbert–Burchは [Eisenbud–Sidman, Lectures on the Geometry of Syzygies, The
 
 通常Kuの全次元復元については上記の近接するTorelli・変形研究との比較を先に行う。その他の優先する比較・調査は次の六点である。
 
-1. **Kuznetsov成分の高次復元と既存模型の比較。** 曲面の一般Hessian公式、極消滅、s=0を入力に、実際の零二次方向での高次障害を調べる。shadow固定の偶Poisson座標の直線上の四次差と、補正方向を許す高次持上げ問題を区別する。高次元ではFermat固定環の一般Hilbert級数と一般係数公式、相対比較核の大域貼合せ・stack降下を扱う。一般延長に使うAKOの任意distinct点の例外列、弱del Pezzoの反標準環、実orbitの有理較正を、既存の非可換吹上げ・marked quiver・周期研究と比較する。全nの多重巡回二次差、Fermatの厳密環、nc-cubicの古典Torelliからの無標識不一致も含め、包括的な優先権を調べる。
+1. **Kuznetsov成分の高次復元と既存模型の比較。** 曲面の一般Hessian公式、極消滅、s=0を入力に、実際の零二次方向での高次障害を調べる。shadow固定の偶Poisson座標の直線上の四次差と、補正方向を許す高次持上げ問題を区別する。高次元では一般係数公式、相対比較核の大域貼合せ・stack降下を扱う。一般延長に使うAKOの任意distinct点の例外列、弱del Pezzoの反標準環、実orbitの有理較正を、既存の非可換吹上げ・marked quiver・周期研究と比較する。全nの多重巡回二次差、Fermatの厳密環、nc-cubicの古典Torelliからの無標識不一致も含め、包括的な優先権を調べる。
 2. **全方向中心構成の比較と明示化。** 同じambient上の全方向中心と有限中心商、同じ族のArtin完成を既存の形式中心持上げ・filtered楕円代数・全Abel変形理論と比較する。追加の主開条件の明示、中心元の選択の違い、既知の公式との関係を調べる。
 3. **全方向有限族と既存理論の比較。** 全topの退化曲線、強・積Noether性の零方向への降下、同じ族の相対tails・Serre・smooth proper開近傍を、既存のTHCR・filtered変形・圏の変形理論と比較する。Keelerのmultiple divisors論文の本文と正確な仮定を確認し、体上・相対基底上の適用範囲を整理する。同じ有限族の全Artin普遍性と、全O同値による有限型atlasを区別する。
 4. **滑らかな開集合の明示。** 得られた有限部分対角解消とHom複体から、具体的な係数の非消滅条件を計算する。開近傍の存在証明と、その判別式の明示は異なる状態である。

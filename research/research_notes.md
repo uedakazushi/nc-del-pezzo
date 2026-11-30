@@ -663,7 +663,7 @@ heart認識の核心は、Grothendieck圏を全射的に生成する反標準軌
 | rotationとshiftによる実際の開部分 | m=a+3b∈Zで添字付ける互いに素なU_m。`cor:ku-rotation-chart-orbits` |
 | 上の開部分のshift軌道 | [1]がm↦m+3と作用するので三種。全モジュライの商stackや成分数の主張ではない |
 | 全enhanced自己同値群 | AutMor(K)=Γ_X≅Aut(X)×Z、T=(id,1)、[1]=(β,3)。`thm:ku-full-autoequivalence-group` |
-| 数値作用のkernelと像 | kernel=〈[2]〉、image=Aut(X)|E₈×C₆。`cor:ku-full-numerical-kernel` |
+| 数値作用のkernelと像 | kernel=〈[2]〉、image=Aut(X)のE₈上の像×C₆。`cor:ku-full-numerical-kernel` |
 
 Γ_Xの記述は自然同型類の群についてである。Γ_X内のUの安定化群はAut(X)で、標準点族の二対象の同一視は古典自己同型によるものに限る。scalar 2自己同型は消していない。Bertiniは臨界スキームZを保つので、全ての比較はAbel実現開 `U₀=U_X^Ab` へ制限できる（`cor:ku-rotation-abel-chart-orbits`）。
 

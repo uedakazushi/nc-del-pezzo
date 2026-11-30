@@ -1,6 +1,6 @@
 # 研究ノート：次数1・2のnc del Pezzo n-fold
 
-2026-11-30（JST） / v0.42。証明本文は [四稿の依存表](paper_dependencies.md) が指定する担当原稿、一次資料の位置は [文献と依存](literature.md)。この文書は現在有効な知識と障害を整理する。以下の定理ラベルは維持し、モジュライをI、通常KuをII、貼合せをIII、shadowの高次比較をIVの正本で参照する。
+2026-11-30（JST） / v0.43。証明本文は [四稿の依存表](paper_dependencies.md) が指定する担当原稿、一次資料の位置は [文献と依存](literature.md)。この文書は現在有効な知識と障害を整理する。以下の定理ラベルは維持し、モジュライをI、通常KuをII、貼合せをIII、shadowの高次比較をIVの正本で参照する。
 
 ## 1. 形式局所環と数値
 
@@ -617,7 +617,7 @@ rank証明では12×6の実tensor行列の二つの6次minorから共通因子C�
 
 この構図の先行研究はRains 1907.11301v1 Theorem 4.30とRemarks 1–3、および統合原稿2504.16187v1 Theorem 11.31である。古典companion、反標準曲線上のqによる貼合せ、可換点のCone(tr)[−1]は既知であり、全Artin普遍性はRemark 3の示唆だけから引用しない。内在的点模型と今回の四次計算の包括的新規性は未確認。
 
-特異反標準曲線についても `prop:ku-point-gluing-integral-fibres` が適用できる。L·E=1から全Eは整で、Cartier・adjunctionによりGorenstein種数1、pencilの基点schemeの長さ1からp₀は各Eの滑らかな点となる。p≠p₀では `N_p=i_*(I_(p/E)(p₀))`。次数0の階数1捩れなし層qに対しχ(q(−p₀))=−1とH⁰=0を用い、coherent Serre双対からHom(q,O_E(p₀))を1次元とする。非零射の長さ1のcokernelが一意なpを定める。q=O_Eはp=p₀に対応し、右射影後は全Eについて共通のN₀となる。非局所自由層へベクトル束Riemann–Rochを適用しない。Abel対応はAltman–Kleiman Example 8.9(iii)に既知である。相対族の比較は `kuznetsov_gluing_abel_blowdown.tex` に完全な証明を置く。`p↦N_p` は固定Kの単純対象のrigidificationへ開埋込みで、普遍族Nがその開gerbeを `X×B G_m` へ中立化する。`S=Bl_(p₀)X`、`f:S→P(H⁰L)`、tautological商Qについて `b*L=O(E₀)⊗f*Q`。相対Abel族Aの射影は `j*i_*A=N_S⊗f*Q⁻¹`、`j!i_*A=N_S⊗b*L⁻¹` なので、右射影は `N⊗pr₂*L⁻¹` の引戻しとなる。相対Picardの零断面はN₀へ縮約され、適切な中立化でgerbeの射は `b×id_(B G_m)` となる。左射影のE₀上の線束次数−1を忘れて同じ普遍族とは扱わない。点開部分は縮約先のY開と部分的に重なるため、全simple moduliでは閉でなく、全成分でもない（`prop:ku-nonpoint-contraction-open`）。全相対自己同値商は未証明である。一方、曲面全域のNC Abel heartは、後述の臨界点での三次軌道障害により存在しない。
+特異反標準曲線についても `prop:ku-point-gluing-integral-fibres` が適用できる。L·E=1から全Eは整で、Cartier・adjunctionによりGorenstein種数1、pencilの基点schemeの長さ1からp₀は各Eの滑らかな点となる。p≠p₀では `N_p=i_*(I_(p/E)(p₀))`。次数0の階数1捩れなし層qに対しχ(q(−p₀))=−1とH⁰=0を用い、coherent Serre双対からHom(q,O_E(p₀))を1次元とする。非零射の長さ1のcokernelが一意なpを定める。q=O_Eはp=p₀に対応し、右射影後は全Eについて共通のN₀となる。非局所自由層へベクトル束Riemann–Rochを適用しない。Abel対応はAltman–Kleiman Example 8.9(iii)に既知である。相対族の比較は `kuznetsov_gluing_abel_blowdown.tex` に完全な証明を置く。`p↦N_p` は固定Kの単純対象のrigidificationへ開埋込みで、普遍族Nがその開gerbeを `X×B G_m` へ中立化する。`S=Bl_(p₀)X`、`f:S→P(H⁰L)`、tautological商Qについて `b*L=O(E₀)⊗f*Q`。相対Abel族Aの射影は `j*i_*A=N_S⊗f*Q⁻¹`、`j!i_*A=N_S⊗b*L⁻¹` なので、右射影は `N⊗pr₂*L⁻¹` の引戻しとなる。相対Picardの零断面はN₀へ縮約され、適切な中立化でgerbeの射は `b×id_(B G_m)` となる。左射影のE₀上の線束次数−1を忘れて同じ普遍族とは扱わない。点開部分は縮約先のY開と部分的に重なるため、全simple moduliでは閉でなく、全成分でもない（`prop:ku-nonpoint-contraction-open`）。固定Xの点模型の全相対自己同値商は下記の核モジュライにより構成する。一方、曲面全域のNC Abel heartは、後述の臨界点での三次軌道障害により存在しない。
 
 ### 古典族が動く場合の正規化とAbel右射影
 
@@ -627,7 +627,7 @@ rank証明では12×6の実tensor行列の二つの6次minorから共通因子C�
 
 非被約基底上の右射影は、対象の幾何点での一致から推論しない。S=Bl_zX、例外因子E₀、W=b*L、Q=W(−E₀)とし、A'=i_*A⊗Qと置く。グラフidealの完全列から `Rq_*A'=[Q→W]=k_*W_E[−1]`、射影三角から `j!A'→N_S→k_*(N₀,E⊗W_E)` を得る。最後の射の随伴をE₀へ制限すると、各幾何点で回転の逆を施した三角形のH⁰がI_pの非零スカラー自己同型を強制する。perfect coneと導来Nakayamaにより随伴射は任意の非被約E₀上で同型であり、Cartier制限三角から `j!A'=N_S(−E₀)`、従って `j!i_*A=b*N^can` となる。
 
-相対blow-upの任意基底変更との可換性は一般論として仮定せず、基点近傍がA²_Tのétale chartを持つことから証明する。Altman–Kleimanの相対Abel同型と上の右射影により、相対compactified Picardの零断面はzへ縮約され、gerbeの射は適切な中立化でb×idとなる。構成は古典族の全Isomに自然なので、古典モジュライstackへ降下する。Morita自己同値は一般には標準点開部分を保たず、下記のrotationが互いに異なるchartを与える。固定した複素Xの全自己同値による像chartはU_mへ分類した。相対全groupoidと全nc companionの大域降下は未解決である。
+相対blow-upの任意基底変更との可換性は一般論として仮定せず、基点近傍がA²_Tのétale chartを持つことから証明する。Altman–Kleimanの相対Abel同型と上の右射影により、相対compactified Picardの零断面はzへ縮約され、gerbeの射は適切な中立化でb×idとなる。構成は古典族の全Isomに自然なので、古典モジュライstackへ降下する。Morita自己同値は一般には標準点開部分を保たず、下記のrotationが互いに異なるchartを与える。固定した複素Xの全自己同値による像chartはU_mへ分類した。固定Xの相対全groupoidは下記で認識する。全nc companionの大域降下は未解決である。
 
 ### 点gluingの代数族と反標準heartの存在範囲
 
@@ -643,7 +643,7 @@ heart認識の核心は、Grothendieck圏を全射的に生成する反標準軌
 
 `kuznetsov_gluing_deformations.tex` では、全pで `Def_(X,p)≃Def_(C_p,e)^Mor≃Def_Cp^Mor` を通常Artin同型類関手として証明する。三角対角から `HH(C_p)→HH(K)⊕C→RHom(N_p,N_p)` を得て、中央の次数零写像はscalar作用の差である。従ってHH⁰=C、HH²は `0→T_pX→HH²(C_p)→H¹(T_X)→0`、他次数は零。全X上でもこれらはO_Xと階数10の束となる。全変形の復元にはeの一意な持上げ、残余圏の全Artin古典復元、単純対象の開埋込み、比較核のHH¹剛性を使う。局所Artin線束は自明化できるが、選択の1+m_Rとscalar 2自己同型は残す。
 
-`kuznetsov_gluing_point_equivalences.tex` は局所Noether基底の相対点開部分を保存する同値を `Isom_T(X,Y)×Pic(T)` と同定する。点開から得られる古典同型は反標準基点を保つ。基点対象のcross-Homの次数零は基底線束Hを回収し、Hを除けば全導来圏のO保存同値へ延ばせる。反標準aisleとsection環から古典pushforwardと認識し、HH⁰=O_Tによって自然同型も線束同型そのものと分かる。自己HomだけではHを検出できない。体上の点開部分の安定化群はAut(X)であり、U_X^AbはBertini対合でも保たれる。点開部分の保存は追加仮定である。固定した複素Xでは次項の全自己同値定理により像chartをU_mへ認識する。一般の非被約基底上で点開部分保存を導く段階は相対化の課題として残る。
+`kuznetsov_gluing_point_equivalences.tex` は局所Noether基底の相対点開部分を保存する同値を `Isom_T(X,Y)×Pic(T)` と同定する。点開から得られる古典同型は反標準基点を保つ。基点対象のcross-Homの次数零は基底線束Hを回収し、Hを除けば全導来圏のO保存同値へ延ばせる。反標準aisleとsection環から古典pushforwardと認識し、HH⁰=O_Tによって自然同型も線束同型そのものと分かる。自己HomだけではHを検出できない。体上の点開部分の安定化群はAut(X)であり、U_X^AbはBertini対合でも保たれる。点開部分の保存は追加仮定である。固定した複素Xでは次項の全自己同値定理により像chartをU_mへ認識する。固定Xの任意局所Noether基底では、次項の相対全群stack Γ_X×BG_mにより、標準点開全体の保存条件は局所定数の指数mが恒等的に零となることと同値である。X自身も動く族での全核比較が残る。
 
 ### 残余数値格子、全自己同値群と非点対象
 
@@ -664,14 +664,20 @@ heart認識の核心は、Grothendieck圏を全射的に生成する反標準軌
 | 上の開部分のshift軌道 | [1]がm↦m+3と作用するので三種。全モジュライの商stackや成分数の主張ではない |
 | 全enhanced自己同値群 | AutMor(K)=Γ_X≅Aut(X)×Z、T=(id,1)、[1]=(β,3)。`thm:ku-full-autoequivalence-group` |
 | 数値作用のkernelと像 | kernel=〈[2]〉、image=Aut(X)のE₈上の像×C₆。`cor:ku-full-numerical-kernel` |
+| 全相対自己同値群stack | underline(Γ_X)×B G_m。locNoether基底・基底変更・合成・線束の同型を保持。`thm:ku-relative-full-autoequivalences` |
+| O標識付き点模型のstack | [X/Aut(X)]、許容Abel部分は[U₀/Aut(X)]。étale局所的な点模型のstack化。`cor:ku-fixed-point-gluing-stack` |
 
 Γ_Xの記述は自然同型類の群についてである。Γ_X内のUの安定化群はAut(X)で、標準点族の二対象の同一視は古典自己同型によるものに限る。scalar 2自己同型は消していない。Bertiniは臨界スキームZを保つので、全ての比較はAbel実現開 `U₀=U_X^Ab` へ制限できる（`cor:ku-rotation-abel-chart-orbits`）。
 
 **全自己同値の認識。** [証明の正本](../papers/sections/kuznetsov_gluing_full_autoequivalences.tex) は `thm:ku-full-autoequivalence-group`。κ(Φ)を除くとrankと反標準次数が保たれ、E₈作用はLを固定するPicard等長写像wへ延びる。Kuleshov–Orlov Propositions 2.9–2.10から、Φ(J_i)は新しい(−1)曲線上のO(−1)の偶数shift、Φ(O(−h)),Φ(O(−2h))はO(−h′),O(−2h′)の偶数shiftとなる。8曲線の交点数零から新しい平面blow-downを得て、Extの唯一の非零次数が全shiftを同期させる。IIのtilting代数の評価核はordered 8点を回収し、幾何自己同型fを得る。残る矢のscalarは頂点の共役なのでinner、ordinary双加群のtruncationで関手全体を同定する。従ってΦ=f_*T^mが一意に得られ、O標識付き(C_p,e_p)と(C_q,e_q)はq=f(p)の場合に限り同値である。U₀では復元したsection heartのO保存Abel同値にも適用する。証明は論文に置き、ここでは再開に必要な構造だけを保持する。
 
+**全相対自己同値の認識。** [相対核の証明](../papers/sections/kuznetsov_gluing_relative_autoequivalences.tex) の `thm:ku-relative-full-autoequivalences` を参照する。固定Xの全相対perfect Morita自己同値は、任意の局所NoetherなC基底S上で、局所定数な(f,m)∈Aut(X)×Zと基底線束Hから `f_*T^m(-)⊗H` と一意に認識される。Pic(S)は線束と同型の群oidであり、群stackは `underline(Aut(X)×Z)×B G_m` となる。通常のスカラー剛性化をC上で先に同定するため、Sの被約性・正則性・有限型性は不要である。O標識付き点貼合せの相対同値群oidはq=fpを満たすfの離散群oidとなり、これらの局所模型をstack化すると `[X/Aut(X)]`、許容Abel部分は `[U₀/Aut(X)]` となる。 可逆核はΛ-bimoduleの対象stack内の開であり、二つの随伴射のperfect coneの消滅が開性を判定する。自己ExtはHH(Λ)なのでTV Corollaries 3.22,3.24から得る通常の剛性化は接空間零のC上lfp空間となり、étale・離散となる。Γの実核を選ぶだけでなく、canonical束とmutationのevaluationが与えるAut(X)-equivarianceにより積のpentagonも満たす。基底変更は最初にC上で同定したstackへ評価するため、Sの閉C点による検出を仮定しない。非qc Sではmの像に全体有界性を要求せず、perfect性はS局所の意味である。
+
+**点模型の商と残る相対障害。** `thm:ku-relative-point-gluing-groupoid` では同値Fと比較Fe_p≃e_qを標識し、その比較を保つ自然同型を射とする。三角模型から得るΦN_p≃N_qがm=0・q=fpとHの自明化を強制するため、線束群oidだけでなく残余スカラーも消える。商stackはこの局所型の族についての主張で、固定Kの大域標識付き問題や全NCモジュライとは異なる。HH²(K)=C⁸は非零であり、導来自己同値stackのétale性は従わない。またXも動く基底では体上のflatnessを使えず、相対HH¹=0だけで自己同値空間がétaleとは言えない。特殊点の古典自己同型の延長を、Isom層と核の層の形式比較で調べる必要がある。
+
 **直接の点対象認識を妨げる縮約模型。** [非点対象の節](../papers/sections/kuznetsov_gluing_nonpoint_models.tex) の `prop:ku-nonpoint-contraction-model` を参照する。(−1)曲線Eをπ:X→Yでqへ縮約し、F_E=Lπ*I_qと置くと、これはKの層であり、非分裂列 `0→O_E(−1)→F_E→O_X(−E)→0` を持つ。class(F_E)=class(I_p)、selfExt次元(1,2,0)だが、非零torsionがあるためI_pではない。普遍Y族Lπ*I_Δから対象moduliのY開を得て、X開との交叉はX\E≅Y\{q}。横断DVRの二つの特殊化により、剛性化したsimple対象moduliは非分離である（`cor:ku-point-moduli-nonseparated`）。Tを施してNの点数値類にも同じ障害を移せる。全自己同値は例外生成系全体と積を保つため、この非点対象の存在は全群分類と矛盾しない。
 
-**先行研究と族の射程。** KO原典のsmooth complex del Pezzoという仮定、次数1の基点の扱い、Propositions 2.9–2.10を確認した。Bertini公式と例外対象分類は既知入力であり、今回の全群分類の新規性は確定しない。Elaginの[2026-11-12講演告知](https://www.mathnet.ru/php/seminars.phtml?option_lang=rus&presentid=52682)にはShinderとの共同研究によるsmall-degree部分圏の自己同値群計算があるが、正確な次数・群・定理・証明は未確認である。固定Xの複素関手の自然同型類と、任意Noether基底の全関手・線束・2射のgroupoidを区別する。後者、Xも動く族でのparity核の大域比較、全nc companionの降下は未証明。本文の主要論証と入力格子を独立AIが点検したが、形式証明器・人間の包括的査読・優先権確認とは区別する。
+**先行研究と族の射程。** KO原典のsmooth complex del Pezzoという仮定、次数1の基点の扱い、Propositions 2.9–2.10を確認した。Bertini公式と例外対象分類は既知入力であり、今回の全群分類の新規性は確定しない。Elaginの[2026-11-12講演告知](https://www.mathnet.ru/php/seminars.phtml?option_lang=rus&presentid=52682)にはShinderとの共同研究によるsmall-degree部分圏の自己同値群計算があるが、正確な次数・群・定理・証明は未確認である。固定Xの複素関手の自然同型類と、任意Noether基底の全関手・線束・2射のgroupoidを区別する。後者は上記で認識した。Xも動く族の全核比較・parity核の大域比較、全nc companionの降下は未証明。本文の主要論証と入力格子を独立AIが点検したが、形式証明器・人間の包括的査読・優先権確認とは区別する。
 
 ### 臨界スキームの二次復元と三次軌道
 
@@ -791,7 +797,7 @@ root非共鳴条件 `O_E(α)∉⟨q⟩` は、上の行列式公式によりQ-di
 
 **非正則基底での対象の区別。** 上記の相対同値は大きい導来圏とそのcompact部分について述べる。例えばA=C[ε]/ε²ではQGr A[t]≃Mod Aだが、A/(ε)はcoherentであってもperfectではない。従って一般基底でPerf=Db cohとはしない。またgraded section複体Γ(M)は有限生成cohomologyを持ってもR上perfectとは限らない。必要なのはπΓ(M)のcompact性と実Morita核のperfect性である。
 
-**方法上の障害と残る範囲。** 全Artin実現は有限な冪零filtrationを使うため、それだけで代数的開近傍を供給しない。Abramovich–PolishchukとPolishchukのopen-heart/constant-family定理も、既存t構造または固定圏を仮定するので、変動する圏族にheartを構成する定理としては使えない。固定Xの本件は上の相対sectionで解決したが、この障害は他の族への拡張時に残る。具体的な文献の仮定は [文献ノート](literature.md) を参照する。固定した複素Xの全自己同値は前項でf_*T^mへ認識した。任意Noether基底の全自己同値groupoid、全nc companionの大域降下、全Mの被覆・成分数、X自身も動く任意一般基底での同じ相対復元とparity核の大域比較は未解決である。
+**方法上の障害と残る範囲。** 全Artin実現は有限な冪零filtrationを使うため、それだけで代数的開近傍を供給しない。Abramovich–PolishchukとPolishchukのopen-heart/constant-family定理も、既存t構造または固定圏を仮定するので、変動する圏族にheartを構成する定理としては使えない。固定Xの本件は上の相対sectionで解決したが、この障害は他の族への拡張時に残る。具体的な文献の仮定は [文献ノート](literature.md) を参照する。固定した複素Xの全自己同値は前項でf_*T^mへ認識した。固定Xの任意局所Noether基底の全自己同値groupoidと点模型の商stackは上記の相対分類で決定した。全nc companionの大域降下、全Mの被覆・成分数、X自身も動く任意一般基底での同じ相対復元とparity核の大域比較は未解決である。
 
 ### 全次元の通常Ku・rotation・古典companion
 
@@ -1237,7 +1243,7 @@ smooth properな有限窓dg代数Cでは、`HH=RHom_(C^e)(C,C)` が係数perfect
 
 ## 19. 優先する未解決点
 
-0. **全自己同値の相対認識と先行研究比較。** 固定した複素次数1曲面の全残余自己同値群Aut(X)×Z、数値kernel〈[2]〉、点貼合せのO保存同値類のAut(X)軌道分類を入力とする。`kuznetsov_gluing_full_autoequivalences.tex` と `kuznetsov_gluing_point_equivalences.tex` から再開し、任意Noether基底Sのperfect自己同値核について、整数mの局所定数性、正規化後の非被約基底上の普遍点族保存、Isom_S×Pic(S)による関手と2射の認識を順に示す。同じ数値類・selfExtの非点対象があるため、単純対象の数値的分類で代用しない。Elagin–Shinderの講演に対応する正確な全群定理と証明の確認も優先する。Xも動く一般族のparity核、基底線束・μ₂のcoherence、相対section復元と全nc降下は別課題。三次Fitting厚みの局所型は並行課題として保持する。
+0. **動く古典族の全核認識と先行研究比較。** 固定Xの全相対群stackとO標識付き点貼合せ商を入力とし、`kuznetsov_gluing_relative_autoequivalences.tex` と `kuznetsov_gluing_point_equivalences.tex` から再開する。滑らかな次数1族X→S,Y→Sの古典Isom層とMorita同値核の層を、IIの全Artin古典復元と比較核のHH¹剛性によって小拡大ごとに比較する。相対HH¹消滅だけではflatnessは保証されず、特殊ファイバーの自己同型の延長障害を保持する。Elagin–Shinderの正確な全群定理と証明の確認も優先する。動く族のparity核・基底線束・μ₂のcoherence、相対section復元と全nc降下は別課題。三次Fitting厚みの局所型は並行課題とする。
 
 1. **種数9曲線上の四次零集合。** 大域整性・明示的正規化・種数9/40・二次階数低下の不存在は解決した。次に13点境界を除いた正規化上で同変格子を保ち、四次障害の二次像全体による商への像を計算する。長さ5を外れ得る同型類は有限だが、その個数と所在は未決定。trace零の5軌道とr=0の2軌道は実計算の着手点である。点模型の8×8 MFは内部シフト(2)でN_pと同定済み。残るのはPoisson尺度と実dg合成・orbit積の照合である。全点四次非消滅や零点での高次固定曲線の不存在は未証明。
 

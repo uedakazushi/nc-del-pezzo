@@ -1,6 +1,6 @@
 % !TeX root = ../surface-gluing.tex
-% 2026-11-30 / v0.42
-\section{相対自己同値と大域的な貼合せの課題}
+% 2026-11-30 / v0.43
+\section{動く古典族と大域的な貼合せの課題}
 
 定理\ref{thm:ku-maximal-abel-noncritical}により，固定した滑らかな次数一曲面では
 最大Abel実現開が $U_X^{\mathrm{Ab}}=U_0=X\setminus|Z|$ と決まった。
@@ -20,19 +20,28 @@ Rainsの指定heartの非豊富性は，この内在的な別heartによるAbel�
 第\ref{sec:ku-gluing-nonpoint-models}節の縮約模型は，
 自己Extまで一致する非点対象と，部分的に重なる別の曲面chartを与える。
 
-次の構造課題は，この関手の認識を相対化することである。
-まず固定 $X$ と局所Noether基底 $S$ 上のperfect自己同値核について，
-各幾何点で得られる整数 $m$ の局所定数性を示し，
-$\mathsf T^{-m}$ による正規化後の普遍点族の保存を非被約基底上で証明する。
-その上で第\ref{sec:ku-point-equivalences}節の
-$\operatorname{Isom}\times\operatorname{Pic}$ 認識を適用し，
-基底線束とその同型を保持した相対groupoidを記述する必要がある。
-幾何点ごとの分類だけでは，実核の大域同型や2射の降下を結論しない。
+固定 $X$ の全相対核は，定理\ref{thm:ku-relative-full-autoequivalences}により
+局所定数な $(f,m)$ と基底線束へ認識される。
+定理\ref{thm:ku-relative-point-gluing-groupoid}では，
+構造対象の比較標識が線束とスカラーを消すため，
+点模型のstackは $[X/\operatorname{Aut}(X)]$，
+そのAbel実現部分は $[U_0/\operatorname{Aut}(X)]$ となる。
+これらは非被約な局所Noether基底と2射を含む結果であり，
+核モジュライの代数性・剛性と実標準核のcoherenceを使う。
+
+次の構造課題は，滑らかな次数一曲面族 $X\to S$，$Y\to S$ の
+全Morita同値核を古典Isom層，整数冪 $\mathsf T$，基底線束から認識することである。
+固定 $\mathbb C$ 上では体上のflatnessを使えたが，
+動く基底では相対 $\HH^1=0$ だけから自己同値層のflatnessや\'{e}tale性は従わない。
+特殊ファイバーの自己同型が延びるための障害を保持し，
+別稿\cite{NCDPKuznetsov}の全Artin古典復元と比較核の剛性により，
+古典Isom層から核の同値層への射を小拡大ごとに比較する必要がある。
+点開部分保存を課した場合の認識は第\ref{sec:ku-point-equivalences}節が与える。
 
 曲面 $X$ 自体が動く一般の族では，parity核の比較，
 基底線束と $\mu_2$ に関するcoherence，相対section復元を別途確認する。
-全nc companionの大域降下，全モジュライの被覆と成分数，
-全自己同値groupoidによる商stackの構成はなお未解決である。
+全nc companionの大域降下と，全モジュライの被覆・成分数はなお未解決である。
+固定 $X$ の点模型の商stackは，この全体を被覆するという主張を含まない。
 全自己同値群に関する先行研究の正確な定理・仮定との比較も公表前に必要である。
 
 三次層のFittingイデアルが与える臨界スキームの厚みも，

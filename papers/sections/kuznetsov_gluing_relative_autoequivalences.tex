@@ -1,0 +1,631 @@
+% !TeX root = ../surface-gluing.tex
+% 2026-11-30 / v0.43
+
+\section{固定曲面上の相対全自己同値とスカラー線束}
+\label{sec:ku-gluing-relative-autoequivalences}
+
+定理\ref{thm:ku-full-autoequivalence-group}を，固定した複素曲面の任意の
+局所Noetherな係数基底へ拡張する。
+複素点での自己同値の分類だけを各ファイバーへ適用するのではなく，
+可逆核のモジュライそのものを先に認識する。
+既知の対象モジュライとHochschild cohomologyの剛性から，
+その古典的なスカラーrigidificationは定数離散群となる。
+さらに幾何学的pushforwardと回転のcoherentな作用を使うと，
+全自己同値のgroup stackを基底線束とその同型を含めて記述できる。
+
+本節のperfect性は基底上局所的な意味で用いる。
+基底 $S$ は準コンパクトでなくてもよく，
+異なる開閉部分上で複体の振幅や回転の指数が異なることを許す。
+非準コンパクトな全体の $D(\operatorname{Qcoh})$ におけるcompact性とは同一視しない。
+
+\subsection{Hochschild剛性と可逆核の古典モジュライ}
+
+$A$ をsmooth properな $\C$ 上のdg代数とし，$A_S=A\otimes_\C\OO_S$ と置く。
+$\mathfrak A_A(S)$ を，$S$ 上perfectな $A_S$--$A_S$ 双加群 $M$ のうち
+\[
+ F_M=-\otimes_{A_S}^{L}M
+\]
+がMorita自己同値を与えるものと，その双加群同型の群oidとする。
+これらは係数の導来引戻しに関してstackをなす。
+以下で $\underline{\Gamma}$ は離散群 $\Gamma$ に対応する定数群スキーム
+$\coprod_{\gamma\in\Gamma}\Spec\C$ を表し，
+$\underline{\Gamma}(S)$ は $S$ 上の局所定数な $\Gamma$ 値関数である。
+$\operatorname{Pic}(S)$ は線束とその同型の群oidである。
+
+\begin{lemma}[固定圏の自己同値核の剛性]
+\label{lem:ku-autoequivalence-rigidity}
+$A$ が
+\begin{equation}\label{eq:ku-relative-auto-hh-hypotheses}
+ HH^{i}(A)=0\quad(i<0),\qquad
+ \C\xrightarrow{\sim}HH^0(A),\qquad HH^1(A)=0
+\end{equation}
+を満たすとする。
+$\Gamma_A=\operatorname{Aut}_{\mathrm{Mor}}(\Perf(A))$ を
+複素体上の自己同値の自然同型類の群とすると，次が成り立つ。
+\begin{enumerate}
+ \item $\mathfrak A_A$ はperfect双加群の対象モジュライの開部分であり，
+ スカラーrigidification $P_A$ は局所有限表示の古典代数空間である。
+ 自然な群同型
+ \begin{equation}\label{eq:ku-relative-auto-discrete-rigidification}
+                         P_A\simeq\underline{\Gamma_A}
+ \end{equation}
+ がある。
+ \item 各 $\gamma\in\Gamma_A$ の代表核 $K_\gamma$ を一つずつ選ぶと，
+ 任意の局所Noetherな $\C$-スキーム $S$ に対して，基底変更と両立する群oid同値
+ \begin{equation}\label{eq:ku-relative-auto-general-groupoid}
+  \underline{\Gamma_A}(S)\times\operatorname{Pic}(S)
+   \xrightarrow{\sim}\mathfrak A_A(S),\qquad
+  (\gamma,H)\longmapsto K_{\gamma,S}\otimes_{\OO_S}H
+ \end{equation}
+ を得る。ここで $K_{\gamma,S}$ は $\gamma$ の各開閉ファイバー上で
+ 対応する複素核を引き戻したものである。
+ \item 代表核の選択だけから，式\eqref{eq:ku-relative-auto-general-groupoid}の
+ 合成に関するmonoidal性は結論しない。
+ $K_\gamma K_\delta\simeq K_{\gamma\delta}$ の比較が単位とpentagonを満たす場合には，
+ 同式はmonoidalなstack同値
+ $\underline{\Gamma_A}\times B\Gm\simeq\mathfrak A_A$ となる。
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+これはTo\"en--Vaqui\'eの可逆核モジュライの一般論
+\cite[Corollaries~3.22, 3.24 and Lemma~3.25, pp.~436--438]{ToenVaquie2007}
+に式\eqref{eq:ku-relative-auto-hh-hypotheses}を適用するものである。
+非被約な係数基底で使う点を明示して証明する。
+
+まず $B=A^{\mathrm{op}}\otimes_\C A$ と置く。
+$B$ もsmooth properである。
+基底のアフィン開上で，$S$ 上perfectな $B_S$ 加群は $B_S$ 上もperfectである。
+実際，$B$ のperfect対角の有限cell表示をその加群にtensorすると，
+それは $B_S$ に基底上のperfect複体をtensorした有限cellの直和因子として得られる。
+逆に $B$ のproper性により，$B_S$ 上perfectな加群は基底上perfectである。
+従って，ここで扱う核は $\Perf(B)$ の対象モジュライが扱うpseudo-perfect対象と一致する。
+この確認はアフィン局所的であり，全体で共通の有限cell表示を要求しない。
+
+\paragraph{可逆性の開性と基底変更.}
+基底上perfectな双加群 $M$ に対し，右 $A_S$ 加群としての双対を用いて
+\[
+ M^R=R\underline{\Hom}_{\text{right }A_S}(M,A_S)
+\]
+と置く。$F_M$ の右随伴は $-\otimes_{A_S}^{L}M^R$ である。
+$M^R$ は基底上perfectで，その形成は任意の基底変更に両立する。
+これは $M$ の片側perfect性，$A$ のproper性と有限cell表示から従う。
+随伴のunitとcounitは，右加群の規約で
+\begin{equation}\label{eq:ku-relative-auto-adjunction-maps}
+ \eta_M:A_S\longrightarrow M\otimes_{A_S}^{L}M^R,
+ \qquad
+ \epsilon_M:M^R\otimes_{A_S}^{L}M\longrightarrow A_S
+\end{equation}
+となる。第一の終域は
+$R\underline{\Hom}_{\text{right }A_S}(M,M)$ とも同定できる。
+これらは任意の基底変更後にも実際の随伴のunitとcounitである。
+その二つのconeは，proper性によって基底上perfectである。
+従って両coneの幾何ファイバーが零となるlocusは開である。
+この開上ではperfect複体のNakayamaによりcone自体が零となり，
+$F_M$ とその右随伴は互いに逆となる。
+逆にMorita同値なら両coneは零である。
+これが\cite[Lemma~3.25]{ToenVaquie2007}の可逆性判定であり，
+$\mathfrak A_A$ が対象モジュライの開部分であることを示す。
+片方の随伴射だけから本質的全射性を推論していない。
+
+\paragraph{単純性とrigidification.}
+可逆な $M$ への片側tensorは双加群圏自体の同値を与えるので，
+その逆を用いると
+\begin{equation}\label{eq:ku-relative-auto-self-hom}
+ R\underline{\Hom}_{A_S\text{-}A_S}(M,M)
+ \simeq R\underline{\Hom}_{A_S\text{-}A_S}(A_S,A_S)
+ \simeq \mathbf{HH}(A)\otimes_\C\OO_S
+\end{equation}
+となる。第二の比較はsmooth対角のperfect性から得られ，
+任意の係数変更と両立する。
+単位を保つこの比較と式\eqref{eq:ku-relative-auto-hh-hypotheses}により，
+相対の負Extは零，自己準同型層は $\OO_S$ であり，
+同じことが任意の非被約な基底変更後も成り立つ。
+従って可逆核はuniversally simpleで，その自己同型群は $\Gm$ である。
+
+To\"en--Vaqui\'e\cite[Corollary~3.22]{ToenVaquie2007}の単純対象モジュライを使うと，
+そのスカラーrigidificationは局所有限表示の代数空間であり，
+対象stackからの射は\'{e}tale局所的に中立な $\Gm$-gerbeである。
+可逆性は基底線束のtensorで変わらないので，先の可逆開はrigidificationにも開として降下する。
+これを $P_A$ と書く。
+合成と逆核はこの空間にも降下し，$P_A$ は群代数空間となる。
+これは\cite[Corollary~3.24]{ToenVaquie2007}の $\operatorname{aut}(\Perf(A))$ である。
+
+\paragraph{古典空間の\'{e}tale性.}
+$\C$ は代数閉で，gerbeは\'{e}tale局所的に中立なので，
+$P_A(\C)$ の各点は実際の複素核によって代表される。
+複素点 $[M]\in P_A(\C)$ での接空間は
+\begin{equation}\label{eq:ku-relative-auto-zero-tangent}
+ T_{[M]}P_A=\Ext^1_{A\text{-}A}(M,M)=HH^1(A)=0
+\end{equation}
+である。最初の等式は対象の接複体
+$R\Hom(M,M)[1]$ \cite[Corollary~3.17, p.~431]{ToenVaquie2007}による。
+スカラーrigidificationはこの一次変形の空間を変えない。
+実際，双対数環の線束は自明で，スカラー共役は $\Ext^1$ に自明に作用する。
+
+$U\to P_A$ をスキームによる\'{e}tale被覆とする。
+$U$ は $\C$ 上局所有限型であり，その任意の閉点 $u$ では
+$\kappa(u)=\C$，$T_uU=0$ である。
+接空間による非分岐性判定
+\cite[Tag~0B2G, Lemma~33.16.8]{StacksProject}から，$U\to\Spec\C$ は $u$ でunramifiedである。
+体上のflat性は自動なので，\cite[Tag~02GU, Lemma~29.37.15]{StacksProject}より
+この射は $u$ で\'{e}taleである。
+同じ結論は，有限生成な極大idealが $\mathfrak m/\mathfrak m^2=0$ を満たすことと
+Nakayamaから局所環が $\C$ になることによっても分かる。
+\'{E}tale locusの補集合が非空なら，$U$ のJacobson性
+\cite[Tag~02J6, Lemma~29.16.10]{StacksProject}により，そこに閉点が存在して矛盾する。
+よって $U$，従って $P_A$ 全体が $\C$ 上\'{e}taleである。
+ここでJacobson性を使ったのは普遍モジュライの被覆 $U$ であり，係数基底 $S$ ではない。
+代数閉体上の\'{e}tale代数空間は $\Spec\C$ の非交和なので，
+その複素点である $\Gamma_A$ によって
+式\eqref{eq:ku-relative-auto-discrete-rigidification}を得る。
+合成から得る群構造もこの同定を保つ。
+
+この議論は古典的な切断 $P_A$ についてのものである。
+$HH^2(A)$ の消滅を仮定せず，導来対象モジュライが離散的になるとも主張していない。
+
+\paragraph{gerbeの中立化と全ての射.}
+各 $\gamma$ の代表核 $K_\gamma$ は対応する $\Gm$-gerbeの大域切断を与える。
+$S$ 上の任意の対象 $M$ の像は一意な
+$\gamma:S\to\underline{\Gamma_A}$ となる。
+その各開閉ファイバー上で中立化を引き戻すと，
+$M\simeq K_{\gamma,S}\otimes H$ となる線束 $H$ を得る。
+この $H$ は具体的には
+\begin{equation}\label{eq:ku-relative-auto-recovered-line}
+ H=\mathcal H^0R\underline{\Hom}_{A_S\text{-}A_S}(K_{\gamma,S},M)
+\end{equation}
+で回収され，evaluationが上の同型を与える。
+実際，gerbeの中立化上ではこのHom複体は
+$\mathbf{HH}(A)\otimes H$ であり，負Extの消滅と $HH^0(A)=\C$ が
+evaluationの定義と同型性を保証する。
+
+同じ $\gamma$ と線束 $H,H'$ に対して，式\eqref{eq:ku-relative-auto-self-hom}から
+\begin{equation}\label{eq:ku-relative-auto-isom-lines}
+ \operatorname{Isom}(K_{\gamma,S}\otimes H,K_{\gamma,S}\otimes H')
+       \simeq\operatorname{Isom}(H,H')
+\end{equation}
+となる。異なる局所定数写像の間に対象同型はない。
+従って式\eqref{eq:ku-relative-auto-general-groupoid}は全ての射を保つ同値である。
+とくに線束の同型類だけを取った集合への主張ではない。
+各構成は任意の基底変更に両立する。
+非準コンパクトな $S$ でも開閉ファイバーの集合は開被覆なので，
+局所perfect核と線束を貼り合わせればよく，$\gamma(S)$ の有限性は必要ない。
+
+最後に，代表核の積にcoherentな比較があれば，
+$S$-線型性により基底線束は核との合成と可換する。
+従って上の同値は，$\gamma$ の積と線束のtensor積を
+核の合成へ移すmonoidal同値となる。
+そのcoherenceは選んだ核の積比較のcoherenceそのものである。
+\end{proof}
+
+\subsection{幾何学的作用と回転核のcoherence}
+
+以下では滑らかな複素次数1 del Pezzo曲面 $X$ を固定し，
+$\mathcal K=\OO_X^\perp$，$L=\omega_X^{-1}$，
+$\mathsf T=\mathsf L_{\OO_X}(-\otimes L)|_{\mathcal K}$ とする。
+群
+\[
+                         \Gamma_X=\operatorname{Aut}(X)\times\mathbb Z
+\]
+の積は $(f,m)(g,n)=(fg,m+n)$ とする。
+
+\begin{lemma}[標準核のcoherentな群作用]
+\label{lem:ku-standard-kernel-coherence}
+$\gamma=(f,m)\in\Gamma_X$ に対するenhanced関手 $f_*\mathsf T^m$ のperfect核を
+$K_\gamma$ と書く。
+これらの核には，単位・積・逆関手に両立しpentagonを満たす比較を選べる。
+従って $\Gamma_X$ は $\mathcal K$ にcoherentに作用する。
+この構成は任意の係数基底変更後も成立する。
+\end{lemma}
+\begin{proof}
+幾何学的pushforwardには $(fg)_*\simeq f_*g_*$ という標準の比較があり，
+三つ以上の射の合成についてcoherentである。
+回転との交換について，Fourier--Mukai関手を
+$Rp_{2*}(p_1^*(-)\otimes P)$ と書く規約を用いる。
+ambient圏上の $\mathsf L_{\OO_X}(-\otimes L)$ の核は
+\begin{equation}\label{eq:ku-relative-auto-rotation-kernel}
+ P_{\mathsf T}
+   =\operatorname{Cone}\bigl(p_1^*L\longrightarrow\Delta_*L\bigr)
+   \simeq I_\Delta\otimes p_1^*L[1]
+\end{equation}
+である。最初の射は対角への制限であり，関手ではmutationのevaluationとなる。
+対角ideal $I_\Delta$ とcanonical束の $\operatorname{Aut}(X)$-線型化は群積と両立する。
+従って式\eqref{eq:ku-relative-auto-rotation-kernel}は対角作用に関するcoherentな線型化を持つ。
+これは $\mathcal K$ 上で自然な交換同型
+\begin{equation}\label{eq:ku-relative-auto-equivariant-rotation}
+ \delta_f:\mathsf T f_*\xrightarrow{\sim}f_*\mathsf T,
+ \qquad
+ \delta_{fg}=(f_*\delta_g)\circ(\delta_f g_*)
+\end{equation}
+を与える。最後の式では幾何学的合成の標準比較を省略した。
+evaluationの自然性から，これは単に各 $f$ ごとに選んだ交換同型ではない。
+
+$\mathsf T$ は $\mathcal K$ 上の自己同値なので，逆関手とunit，counitを一つ固定し，
+三角等式を満たす随伴同値として扱う。
+正の整数冪には合成，負の整数冪にはこの逆関手を使う。
+隣接する逆関手との相殺にはunitまたはcounitを用い，
+三角等式と関手合成のcoherenceにより
+$\mathsf T^m\mathsf T^n\simeq\mathsf T^{m+n}$ をcoherentに選べる。
+これは一つの可逆生成元から自由群 $\mathbb Z$ の作用を作る構成である。
+式\eqref{eq:ku-relative-auto-equivariant-rotation}の逆関手に対する比較は随伴のmateとして取り，
+unitとcounitの $\operatorname{Aut}(X)$-同変性を保つ。
+
+以上の比較を合成して
+\begin{equation}\label{eq:ku-relative-auto-kernel-product}
+ (f_*\mathsf T^m)(g_*\mathsf T^n)
+   \xrightarrow{\sim}(fg)_*\mathsf T^{m+n}
+\end{equation}
+を定める。
+三つの因子での二つの比較は，幾何学的合成のcoherence，
+式\eqref{eq:ku-relative-auto-equivariant-rotation}，整数冪の相殺の三角等式によって等しい。
+従ってpentagonと単位条件を満たす。
+smooth proper圏の核としての合成へ移しても同じ比較が成立する。
+全て実際のperfect核とその同型から構成したので，係数基底変更と両立する。
+この構成には $\mathsf T^3\simeq\beta^*[1]$ の比較の選択を入力する必要はない。
+\end{proof}
+
+\subsection{相対全自己同値のgroup stack}
+
+$\mathfrak{Aut}_{\mathcal K}$ を，固定圏 $\mathcal K$ の係数拡大に対する
+相対perfect Morita自己同値とその核同型のstackとする。
+合成を積とするmonoidalな群oidのstackとして扱う。
+
+\begin{theorem}[固定曲面の相対全自己同値]
+\label{thm:ku-relative-full-autoequivalences}
+固定した滑らかな複素次数1 del Pezzo曲面 $X$ に対して，
+補題\ref{lem:ku-standard-kernel-coherence}の比較を用いた射
+\begin{equation}\label{eq:ku-relative-full-autoequivalences}
+ \underline{\Gamma_X}\times B\Gm
+       \xrightarrow{\sim}\mathfrak{Aut}_{\mathcal K},
+ \qquad (\gamma,H)\longmapsto K_{\gamma}\otimes H
+\end{equation}
+はmonoidalなstack同値である。
+特に任意の局所Noetherな $\C$-スキーム $S$ 上の相対perfect Morita自己同値は，
+一意な局所定数写像
+\[
+ (f,m):S\longrightarrow\operatorname{Aut}(X)\times\mathbb Z
+\]
+と，その同型を含めて一意に定まる線束 $H$ により
+\begin{equation}\label{eq:ku-relative-auto-functor-normal-form}
+                   \Phi\simeq(f_*\mathsf T^m)_S\otimes H
+\end{equation}
+と表される。
+同じ $(f,m)$ の下での自然同型はちょうど線束の同型であり，
+合成は $(f,m)$ の群積と $H$ のtensor積に対応する。
+これらは非平坦なものを含む任意の局所Noether基底変更と両立する。
+\end{theorem}
+
+\begin{proof}
+IIの命題\paperref{NCDPKuznetsov}{II-prop:surface-ku-tilting}の
+二十九次元tilting代数 $\Lambda$ を用いて $\mathcal K\simeq\Perf(\Lambda)$ とする。
+定理\paperref{NCDPKuznetsov}{II-thm:surface-ku-hochschild}により
+\begin{equation}\label{eq:ku-relative-auto-surface-hh}
+ HH^i(\Lambda)=
+ \begin{cases}
+  \C,&i=0,\\
+  \C^8,&i=2,\\
+  0,&i\ne0,2.
+ \end{cases}
+\end{equation}
+IIの注意\paperref{NCDPKuznetsov}{II-rem:surface-ku-relative-bar}には，
+同じ消滅の有限代数による相対bar計算もある。
+従って補題\ref{lem:ku-autoequivalence-rigidity}の仮定を満たす。
+その離散群は，定理\ref{thm:ku-full-autoequivalence-group}により
+$\Gamma_\Lambda=\Gamma_X$ と同定される。
+ここで新たに一般の代数閉拡大体上の自己同値分類を仮定する必要はない。
+複素体上の古典代数空間自体が離散定数群であることを先に示したからである。
+
+補題\ref{lem:ku-autoequivalence-rigidity}は対象と全ての射について
+式\eqref{eq:ku-relative-full-autoequivalences}を与え，
+補題\ref{lem:ku-standard-kernel-coherence}はそのmonoidal性を与える。
+線束の回収と自然同型の記述は
+式\eqref{eq:ku-relative-auto-recovered-line}，
+式\eqref{eq:ku-relative-auto-isom-lines}である。
+自己同型 $f$ と整数 $m$ が各開閉部分上で一定なら，それらの関手と核をその上へ引き戻す。
+非準コンパクトな $S$ では値の集合が無限でもこの操作は局所的にperfectであり，
+開被覆の降下によって全体の核となる。
+全構成は係数変更に両立するため，非被約な基底も含めて主張が成立する。
+\end{proof}
+
+\begin{corollary}[相対点開部分への作用と整数指数]
+\label{cor:ku-relative-auto-point-charts}
+$S$ を局所Noetherな $\C$-スキームとし，
+$\Phi\simeq(f_*\mathsf T^m)_S\otimes H$ とする。
+正規化普遍点族 $\mathscr N^{\mathrm{can}}$ の $p:S\to X$ における引戻しを
+$N^{\mathrm{can}}_p$ と書く。
+任意の線束 $Q$ に対して自然な比較
+\begin{equation}\label{eq:ku-relative-auto-point-family-action}
+ \Phi(N^{\mathrm{can}}_p\otimes Q)
+   \simeq \mathsf T_S^{m}N^{\mathrm{can}}_{f_S(p)}\otimes(H\otimes Q)
+\end{equation}
+があり，核の合成と任意の基底変更に両立する。
+従ってrigidification上では $\Phi$ は各開閉部分で
+標準点開部分 $\mathcal U_S$ を $\mathcal U_{m,S}=\mathsf T^m\mathcal U_S$ へ送り，
+その点座標への作用は $f_S$ である。
+特に $S_0=\{s\in S\mid m(s)=0\}$ と置けば
+\begin{equation}\label{eq:ku-relative-auto-point-open-intersection}
+                  \Phi(\mathcal U_S)\cap\mathcal U_S=\mathcal U_{S_0}
+\end{equation}
+となる。
+標準点開部分全体を保つための必要十分条件は，$m$ が全体で零であることである。
+\end{corollary}
+
+\begin{proof}
+正規化族は
+$\mathscr N^{\mathrm{can}}=\mathsf T_1(I_\Delta)\otimes p_2^*L^{-1}$ である。
+対角idealとcanonical線束の線型化，mutationのevaluationは全て幾何学的同型に自然なので，
+$f_*N^{\mathrm{can}}_p\simeq N^{\mathrm{can}}_{f_S(p)}$ をcoherentに得る。
+補題\ref{lem:ku-standard-kernel-coherence}の交換同型と $S$-線型性により
+式\eqref{eq:ku-relative-auto-point-family-action}が従う。
+スカラーrigidificationでは $H\otimes Q$ は点座標を変えない。
+固定整数の点開部分は系\ref{cor:ku-full-point-chart-orbits}により互いに素であり，
+その基底変更も互いに素である。
+$m$ の開閉ファイバー上でこの事実を適用すれば
+式\eqref{eq:ku-relative-auto-point-open-intersection}を得る。
+一般の非連結基底では交叉が非空でも $S_0=S$ とは限らず，
+全体の保存条件は $m=0$ として課す必要がある。
+\end{proof}
+
+\subsection{構造対象を標識した点貼合せの全相対同値}
+
+引き続き滑らかな複素次数一del Pezzo曲面 $X$ を固定する。
+$S$ を局所Noetherな $\C$-スキーム，$p,q:S\to X$ を射とし，
+命題\ref{prop:ku-gluing-global-dg-family}の族の引戻しを
+$(\mathscr C_p,e_p)$，$(\mathscr C_q,e_q)$ と書く。
+貼合せ対象には両側で同じ族 $\mathscr N$ を用い，その引戻しを $N_p,N_q$ とする。
+従って
+\[
+ \mathscr C_p=\langle\mathcal K_S,\Perf(S)\otimes e_p\rangle,
+ \qquad R\Hom(K,e_p)=R\Hom_{\mathcal K_S}(K,N_p).
+\]
+
+$\operatorname{Eq}^{\OO}_S(\mathscr C_p,\mathscr C_q)$ を，perfect核による
+$S$-線型Morita同値 $F$ と実際の同型
+\[
+                       \alpha:F(e_p)\xrightarrow{\sim}e_q
+\]
+の組の群oidとする。
+$(F,\alpha)$ から $(F',\alpha')$ への射は，
+$\alpha'\circ\eta_{e_p}=\alpha$ を満たす核の自然同型 $\eta:F\xrightarrow{\sim}F'$ である。
+これはIの構造対象標識の規約と同じである。
+単に例外部分圏を保つ条件や，同型 $\alpha$ の存在だけを要求する条件とは区別する。
+
+$G_X=\underline{\operatorname{Aut}}(X)$ を，有限群 $\operatorname{Aut}(X)$ に対応する
+定数\'{e}tale群スキームとする。
+$\operatorname{Aut}(X)$ の有限性は，系\ref{cor:ku-full-numerical-kernel}の
+$E_8$ への作用の忠実性と $W(E_8)$ の有限性から従う。
+$f\in G_X(S)$ は局所定数な古典自己同型の族を表し，
+$f\cdot p$ はそれを $p$ に作用させて得る $S\to X$ とする。
+
+\begin{theorem}[構造対象付き点貼合せの相対同値群oid]
+\label{thm:ku-relative-point-gluing-groupoid}
+任意の局所Noetherな $\C$-スキーム $S$ と $p,q:S\to X$ に対して，自然な同値
+\begin{equation}\label{eq:ku-relative-point-gluing-equivalences}
+ \operatorname{Eq}^{\OO}_S(\mathscr C_p,\mathscr C_q)
+   \simeq
+ \bigl\{f\in G_X(S)\mid q=f\cdot p\bigr\}_{\mathrm{disc}}
+\end{equation}
+がある。右辺は離散群oidであり，左辺の自然自己同型も全て自明である。
+この同値は局所Noetherな基底間の任意の基底変更，恒等射と合成に両立する。
+特に $S$ は被約でなくてよい。
+\end{theorem}
+\begin{proof}
+\emph{三角貼合せからの同値データの回収。}
+同型 $\alpha$ により $F$ は $e_p^\perp$ を $e_q^\perp$ へ送るので，
+残余圏の $S$-線型Morita自己同値
+$\Phi:\mathcal K_S\xrightarrow{\sim}\mathcal K_S$ を誘導する。
+また $\alpha$ と右随伴の比較から同型
+\begin{equation}\label{eq:ku-relative-gluing-object-comparison}
+                           b:\Phi(N_p)\xrightarrow{\sim}N_q
+\end{equation}
+を得る。
+逆に $\Phi$ と $b$ が与えられると，
+式\eqref{eq:ku-gluing-triangular-algebra}の二つの対角部分に
+$\Phi$ と $\mathrm{id}_{\Perf(S)}$ を作用させ，
+非対角加群には $b$ が与えるYoneda比較を用いることで，
+$F$ と構造対象上の同型 $\alpha$ を構成できる。
+
+この対応は関手の同型類だけの対応ではない。
+$S$-線型関手の例外部分への制限は，$e_p$ 上での値と $\alpha$ によって
+$\mathrm{id}_{\Perf(S)}$ へ同定される。
+二つのデータ $(\Phi,b),(\Phi',b')$ の間の射は，ちょうど
+\begin{equation}\label{eq:ku-relative-gluing-morphism-compatibility}
+ \theta:\Phi\xrightarrow{\sim}\Phi',\qquad
+                       b'\circ\theta_{N_p}=b
+\end{equation}
+を満たす自然同型である。
+この記述は三角dg模型の関手と自然変換を両対角および非対角加群で比較することで得られ，
+基底上で局所的な生成元を選んでも，元の核と対象同型の記述として降下する。
+同値データの空間は，$\Phi\mapsto\Phi(N_p)$ の $N_q$ におけるhomotopy fiberである。
+ここで点対象の負の自己Extは普遍的に零なので，
+式\eqref{eq:ku-relative-gluing-morphism-compatibility}に余分な高次の同型選択は残らない。
+以上は実際のperfect双加群とその射による構成であり，合成にも両立する。
+
+\emph{全自己同値の相対分類の適用。}
+定理\ref{thm:ku-relative-full-autoequivalences}から，
+$\Phi$ は $f\in G_X(S)$，局所定数関数 $m:S\to\mathbb Z$，
+および $S$ 上の線束 $H$ によって
+\begin{equation}\label{eq:ku-relative-point-gluing-kernel-form}
+                      \Phi\simeq f_*\mathsf T_S^m\otimes H
+\end{equation}
+と表される。$m$ が異なる値を取る場合には，開閉部分ごとにこの式を用いる。
+任意の幾何点 $\bar s$ で式\eqref{eq:ku-relative-gluing-object-comparison}を取ると，
+点開部分の交叉定理\ref{thm:ku-rotation-point-charts}により $m(\bar s)=0$ である。
+従って局所定数関数 $m$ 自体が零であり，
+$\Phi\simeq f_*\otimes H$ となる。
+
+古典同型に関する対角ideal，canonical束とevaluationの自然性から，
+実際の族として
+\begin{equation}\label{eq:ku-relative-point-geometric-naturality}
+                             f_*N_p\simeq N_{f\cdot p}
+\end{equation}
+である。
+この比較と $b$ をscalar rigidificationへ送ると，
+定理\ref{thm:ku-relative-point-open}の開埋込みについて
+\[
+                         \nu_S(f\cdot p)=\nu_S(q)
+\]
+を得る。$\nu_S$ はmonomorphismなので $q=f\cdot p$ となる。
+幾何点での一致だけから非被約な射の一致を推論してはいない。
+まず $m$ を除き，その後で相対点開埋込みを使っている。
+
+\emph{線束とスカラーの消去。}
+$q=f\cdot p$ の下で式\eqref{eq:ku-relative-point-geometric-naturality}を用いると，
+$b$ は $N_q\otimes H\xrightarrow{\sim}N_q$ と書ける。
+定理\ref{thm:ku-relative-point-open}の証明により
+\begin{equation}\label{eq:ku-relative-point-scalar-end}
+ \mathcal H^{<0}R\Hom_{\mathcal K_S/S}(N_q,N_q)=0,\qquad
+ \mathcal H^0R\Hom_{\mathcal K_S/S}(N_q,N_q)=\OO_S
+\end{equation}
+であり，第二の同型は単位によるもので，全ての基底変更に両立する。
+従って $b$ を与えることは，線束の自明化
+\[
+                              \lambda:H\xrightarrow{\sim}\OO_S
+\]
+を与えることと同じである。
+実際，対応する射は $H^\vee$ の切断であり，
+対象上で可逆であることは各幾何ファイバーでそのスカラーが非零であること，
+従って線束の射として可逆であることと同値である。
+
+固定した $f$ の下で，二組 $(H,\lambda),(H',\lambda')$ の間の射は
+$\lambda'\circ u=\lambda$ を満たす線束同型 $u:H\xrightarrow{\sim}H'$ である。
+これは一意に存在する。
+従って線束とその自明化の群oidはcontractibleであり，
+特にその自己同型は恒等だけである。
+異なる $f$ の間には相対自己同値stackの異なる成分を結ぶ射はない。
+これで式\eqref{eq:ku-relative-point-gluing-equivalences}を得る。
+
+最後に，式\eqref{eq:ku-relative-point-geometric-naturality}の比較は
+補題\ref{lem:ku-standard-kernel-coherence}の幾何学的作用と両立する。
+三角模型で $e$ 上の恒等を用いて構成した代表の合成は，
+$G_X$ の群積に対応する。全比較が基底変更と可換し，
+標識後の自然自己同型が自明なので，これらの比較のcoherenceも一意に保たれる。
+\end{proof}
+
+\begin{remark}[点対象の正規化と構造対象の標識]
+\label{rem:ku-relative-point-gluing-marking}
+本証明では両側の貼合せに同じ $\mathscr N$ を用いた。
+正規化した族を用いる場合には
+\[
+                N_p^{\mathrm{can}}=N_p\otimes p^*L^{-1}
+\]
+であることを保持する。
+canonical束の自然な線型化は $p^*L\simeq(f\cdot p)^*L$ を与えるため，
+式\eqref{eq:ku-relative-point-geometric-naturality}は
+$f_*N_p^{\mathrm{can}}\simeq N_{f\cdot p}^{\mathrm{can}}$ にも成り立つ。
+従って両側で正規化を揃えれば結論は同じである。
+片側だけ表示を変える場合には対応する基底線束を残し，
+残余関手の係数線と合わせて比較しなければならない。
+
+また，線束とスカラーの因子が消えるのは構造対象上の実際の同型 $\alpha$ を標識したためである。
+例外部分圏だけを保つ同値の問題では，その部分の関手も基底線束で捻ることができる。
+定理\ref{thm:ku-relative-full-autoequivalences}の $B\Gm$ を，
+標識を変えないまま任意に取り除いたわけではない。
+\end{remark}
+
+\subsection{局所点模型の限定された商stack}
+
+$\mathscr P_X^{\mathrm{pre}}$ を次のfibered groupoidとする。
+局所Noetherな $S$ 上の対象は射 $p:S\to X$ であり，
+$p$ から $q$ への射は
+$\operatorname{Eq}^{\OO}_S(\mathscr C_p,\mathscr C_q)$ の自然同型類である。
+残余圏を $\mathcal K_S$ へ同定する追加の標識は課さない。
+前定理により，この自然同型による切断では非自明な2自己同型を失っていない。
+その\'{e}tale stackificationを $\mathscr P_X^{\OO,\mathrm{pt}}$ と定める。
+すなわちこれは，\'{e}tale局所的に上の点貼合せ模型で表される問題だけを扱う。
+
+同様に $\mathscr P_X^{\OO,\mathrm{Ab,pt}}$ は，
+$p:S\to U_0$ に対する既存の許容Abel族を対象とし，
+構造対象上の同型を標識した $S$-線型exact Abel同値を射として得る問題の
+\'{e}tale stackificationとする。
+
+\begin{corollary}[局所点貼合せ問題の商stack]
+\label{cor:ku-fixed-point-gluing-stack}
+局所Noetherな複素スキームの\'{e}tale site上で，自然なstackの同値
+\begin{equation}\label{eq:ku-relative-point-gluing-quotients}
+ \mathscr P_X^{\OO,\mathrm{pt}}\simeq[X/G_X],\qquad
+ \mathscr P_X^{\OO,\mathrm{Ab,pt}}\simeq[U_0/G_X]
+\end{equation}
+がある。これらはfppf stackでもあり，fppf stackificationを用いても同じ結果となる。
+第二の同値の下で，Abel族からMorita族への射は
+$[U_0/G_X]\hookrightarrow[X/G_X]$ という開埋込みに対応する。
+その像は，この局所点Morita問題の中で許容Abel実現を持つ対象の
+\emph{全}locusである。既に指定したsection heartによる実現だけに限定したlocusではない。
+\end{corollary}
+\begin{proof}
+定理\ref{thm:ku-relative-point-gluing-groupoid}は，
+$\mathscr P_X^{\mathrm{pre}}$ を実際の作用群oid
+\[
+                            G_X\times X\rightrightarrows X
+\]
+のprestackへ，恒等と合成を保って同定する。
+そのstackificationは定義により $[X/G_X]$ である。
+$G_X$ は有限\'{e}taleなので，全てのfppf $G_X$-torsorは\'{e}tale局所的に自明となる。
+従って\'{e}taleとfppfのいずれのstackificationでも同じ商stackを得る。
+具体的な $S$ 上の対象は，$G_X$-torsor $P\to S$ と
+$G_X$-equivariantな射 $P\to X$ からなる。
+普遍点貼合せに対するcoherentな幾何学的作用が，このデータに対応する
+構造対象付きの局所模型とその降下比較を与える。
+
+非臨界開 $U_0$ は $G_X$ で保たれる。
+系\ref{cor:ku-relative-admissible-abel}により，
+任意の局所Noether基底上の $p:S\to U_0$ に対し許容Abel族が存在する。
+命題\ref{prop:ku-gluing-morita-heart}は，この範囲の構造対象付きMorita同値群oidを
+構造対象付きexact Abel同値群oidへ，自然変換と合成のcoherenceを含めて同定する。
+逆向きはexact同値の導来延長である。
+従ってAbel側の作用群oidも $G_X\times U_0\rightrightarrows U_0$ であり，
+第二の同値と開埋込みの主張が従う。
+
+最後に，任意の許容Abel実現についてこのlocusが最大であることを確認する。
+局所点模型を持つ構造対象付きMorita族が許容Abel族 $\mathcal Q$ として実現されたとする。
+\'{E}tale局所的にその模型を $(\mathscr C_p,e_p)$，$p:S\to X$ と書く。
+各幾何ファイバーに定理\ref{thm:ku-boundary-critical-exclusion}を適用すると，
+$p$ の像は臨界点を含まない。
+同定理の排除を与える負の軌道Extは係数体拡大後も非零なので，
+この適用は複素閉点だけに限られない。
+従って $U_0\subset X$ が開部分であることから，
+非被約な $S$ も含めて $p$ は $U_0$ を経由する。
+相対section復元によりこの $p$ に対する許容Abel族 $\mathcal Q_p$ が存在する。
+$\mathcal Q$ と $\mathcal Q_p$ の間の構造対象付きMorita比較に
+命題\ref{prop:ku-gluing-morita-heart}を適用すると，
+両者の相対Ind圏の標準aisleが一致し，実際の構造対象付きAbel同値
+$\mathcal Q\simeq\mathcal Q_p$ を得る。
+これらの比較は自然変換と合成のcoherenceを保つため，重なり上で降下する。
+逆に $U_0$ 上の全局所模型は相対section復元とその降下により許容Abel実現を持つ。
+これで全許容Abel実現locusも正確に $[U_0/G_X]$ と分かる。
+この議論はInd圏のheartの一意性を用いており，
+非正則な $S$ 上で $D^b(\operatorname{coh})$ をcompact部分と同一視していない。
+\end{proof}
+
+\begin{remark}[固定曲面の局所模型という限定]
+\label{rem:ku-relative-point-quotient-scope}
+式\eqref{eq:ku-relative-point-gluing-quotients}は，
+固定した $X$ の点貼合せを局所模型とする問題のstackificationである。
+大域的な $G_X$-torsorを許すため，古典companionや残余圏を
+$X\times S$，$\mathcal K_S$ と大域的に同定することは追加のデータであり，
+このstackには課していない。
+一方，残余圏が局所的に $\mathcal K$ と同値である全ての非可換圏を
+点模型で尽くすという主張ではない。
+全非可換モジュライの連結成分または全既約成分との一致，
+および任意の古典曲面も動く族に対する全companionの降下は結論していない。
+\end{remark}
+
+\begin{remark}[固定係数族と動く古典族の区別]
+\label{rem:ku-relative-auto-scope}
+本節で使った可逆核の開性，simple rigidificationとその代数性は
+To\"en--Vaqui\'eの既知の一般論である。
+固定圏のHochschild剛性から古典自己同値空間の離散性を導き，
+前節の全群認識と標準回転核のcoherenceを組み合わせて，
+基底線束と全ての自然同型を保つ相対分類を得た。
+選択した代表核の存在だけからmonoidal splittingを主張してはいない。
+
+一方，式\eqref{eq:ku-relative-auto-surface-hh}の $HH^2\simeq\C^8$ は消えない。
+本節の\'{e}tale性は，固定圏の古典モジュライが体 $\C$ 上にあるため
+flat性が自動であることを使っている。
+$X$ 自身も動く一般基底上では，微小自己同値の消滅からunramified性が得られても，
+同値核の存在とflat性は別問題であり，その持上げには $HH^2$ の障害が残る。
+従って本節から動く全古典族の自己同値stackの\'{e}tale性や大域的な積への分解，
+全非可換companionの降下を結論しない。
+また本節は通常の係数スキーム上の群oidを分類しており，
+導来基底上の自己同値モジュライの全ての高次構造を離散化するものではない。
+\end{remark}

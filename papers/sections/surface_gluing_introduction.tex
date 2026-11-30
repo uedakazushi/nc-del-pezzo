@@ -1,5 +1,5 @@
 % !TeX root = ../surface-gluing.tex
-% 2026-11-30 / v0.42
+% 2026-11-30 / v0.43
 \section{Introduction}
 \label{intro:gluing}
 
@@ -282,8 +282,49 @@ $p,q\in U_0$ では，これは復元したsection heartの構造対象保存Abe
 Extの次数がshiftを揃え，tilting代数の積の核が平面内の八点配置を復元する。
 最後に残る代数自己同型がinnerであることを確認し，
 対象の同型だけでなく実際のperfect双加群の同型を得る。
-この定理は固定した複素曲面上の関手の自然同型類を扱い，
-任意基底上の自己同値groupoidやスカラー2自己同型の消去を主張しない。
+この定理は固定した複素曲面上の関手の自然同型類を扱う。
+相対核とその自然同型は，次の形で認識される。
+
+\begin{theorem}[全相対自己同値の核]
+\label{intro:gluing-relative-autoequivalences}
+$X$ を固定した滑らかな複素次数一del Pezzo曲面，
+$\Gamma_X=\operatorname{Aut}(X)\times\mathbb Z$ とする。
+任意の局所Noetherな $\mathbb C$-スキーム $S$ について，
+$\mathcal K_S$ の $S$-線型perfect Morita自己同値核とその自然同型の群oidは
+\[
+ \underline{\Gamma_X}(S)\times\operatorname{Pic}(S),
+ \qquad ((f,m),H)\longmapsto
+       f_*\mathsf T_S^m(-)\otimes H
+\]
+と同値である。ここで $(f,m)$ は局所定数，
+$\operatorname{Pic}(S)$ は線束とその同型の群oidである。
+この同値は合成と任意の基底変更に両立し，群stackとして
+\[
+ \mathfrak{Aut}_{\mathrm{Mor}}(\mathcal K)
+ \simeq\underline{\Gamma_X}\times B\mathbb G_m
+\]
+を与える。基底の被約性・正則性・有限型性は仮定しない。
+さらに $p,q:S\to X$ に対し，構造対象の比較を標識した点貼合せ同値の群oidは
+\[
+ \operatorname{Eq}^{\OO}_S((\mathscr C_p,e_p),(\mathscr C_q,e_q))
+ \simeq
+ \{f\in\underline{\operatorname{Aut}(X)}(S)\mid q=f\circ p\}_{\mathrm{disc}}
+\]
+である。この点模型に\'{e}tale局所的に同値な構造対象付き族のstackは
+$[X/\operatorname{Aut}(X)]$ であり，許容Abel族の部分は
+$[U_0/\operatorname{Aut}(X)]$ となる。
+\end{theorem}
+
+第\ref{sec:ku-gluing-relative-autoequivalences}節で証明する。
+To\"en--Vaqui\'eの自己同値群の代数性
+\cite[Corollary~3.24, Lemma~3.25]{ToenVaquie2007}と
+$\HH^1(\mathcal K)=0$ により，スカラー剛性化は $\mathbb C$ 上\'{e}taleとなる。
+その複素点を前定理で同定し，実際の $f_*\mathsf T^m$ の核を使って
+スカラーgerbeを中立化する。
+反標準束とmutationの自然性が積の比較を与えるため，
+関手の同型類だけでなく合成・基底線束・2射まで保持する。
+この一般的な剛性原理は既知の対象モジュライ理論の適用である。
+$\HH^2(\mathcal K)\ne0$ であり，導来自己同値stackそのものの\'{e}tale性を主張しない。
 
 同じ数値類と自己Extを持つ単純対象の全てを点ideal層として認識する方法は成立しない。
 第\ref{sec:ku-gluing-nonpoint-models}節では，$(-1)$-曲線を縮約する
@@ -300,8 +341,8 @@ $\pi:X\to Y$ と縮約点 $q$ から $L\pi^*I_q$ を作り，
 統合稿では\cite[Theorem~11.31]{Rains2025Difference}を参照する。
 種数1のAbel対応はAltman--Kleiman
 \cite[Example~8.9(iii)]{AltmanKleiman1980}，
-simple対象のモジュライはTo\"en--Vaqui\'e
-\cite[Corollaries~3.15, 3.17, 3.21--3.22]{ToenVaquie2007}，
+simple対象と自己同値のモジュライはTo\"en--Vaqui\'e
+\cite[Corollaries~3.15, 3.17, 3.21--3.22, 3.24, Lemma~3.25]{ToenVaquie2007}，
 smoothな三角貼合せはOrlov\cite[Proposition~3.8, Theorem~3.25]{OrlovGluing2016}
 を既知の入力とする。
 

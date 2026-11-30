@@ -1,0 +1,259 @@
+% !TeX root = ../surface-gluing.tex
+% 2026-11-30 / v0.48
+
+\section{層への集中と例外mutationによる候補の制限}
+\label{sec:ku-gluing-amplitude}
+
+定理\ref{thm:ku-abel-numerical-point-orbit}による数値的な正規化の後にも，
+対象が標準的なcoherent層のshiftとなるかという問題が残る。
+ここでは，曲面のhyperExt spectral sequenceが与える制約と，
+点idealを一つの例外対象に沿ってmutationする場合の完全な判定を示す。
+後者の構成は，数値類を保つ単純対象として点idealと既知の縮約層だけを与える。
+任意の単純対象をこの構成へ帰着することは仮定していない。
+
+\subsection{Cohomology層の自己拡大による制約}
+
+\begin{lemma}[曲面のhyperExt不等式]
+\label{lem:ku-amplitude-hyperext-bound}
+$X$ を滑らかな射影曲面，$F\in D^b(\coh X)$ とし，
+$H_i=\mathcal H^i(F)$ と置く。このとき
+\begin{equation}\label{eq:ku-amplitude-hyperext-bound}
+ \sum_i\dim\Ext^1_X(H_i,H_i)
+       \leq\dim\Ext^1_X(F,F)
+\end{equation}
+である。特に $\dim\Ext^1_X(F,F)=2$ なら，
+自己一次拡大を持つcohomology層は高々二つである。
+\end{lemma}
+\begin{proof}
+これは曲面の標準的なhyperExt不等式である
+\cite[Lemma~2.25 and Corollary~2.26, p.~10]{Pirozhkov2020Admissible}。
+適用箇所を明確にするため，spectral sequenceを記す。
+標準切断によるfiltrationは
+\[
+ E_1^{p,q}=\bigoplus_i\Ext_X^{2p+q}(H_i,H_{i-p})
+      \ \Longrightarrow\ \Ext_X^{p+q}(F,F)
+\]
+を与え，$d_1$ はcohomology層を貼り合わせる
+$\Ext^2(H_i,H_{i-1})$ の類との合成である。
+曲面では $E_2$ で退化する。
+$E_1^{0,1}=\bigoplus_i\Ext^1(H_i,H_i)$ に出入りする $d_1$ の他端は
+層の $\Ext^{-1}$ と $\Ext^3$ なので零である。
+従ってこの項は $\Ext^1(F,F)$ のsubquotientとなり，不等式を得る。
+\end{proof}
+
+\begin{proposition}[零次元torsionを持たないcohomology層の場合]
+\label{prop:ku-amplitude-three-cohomology-bound}
+$X$ を滑らかな複素del Pezzo曲面とする。
+$F\in D^b(\coh X)$ が
+\[
+ \End_X(F)=\C,\qquad
+ \dim\Ext^1_X(F,F)=2,\qquad \Ext^2_X(F,F)=0
+\]
+を満たし，全ての $H_i=\mathcal H^i(F)$ が
+非零の零次元部分層を持たないと仮定する。
+非零cohomology層の個数を $n$，
+$e=\sum_i\dim\Ext^1_X(H_i,H_i)$ とすると
+\begin{equation}\label{eq:ku-amplitude-three-cohomology-bound}
+                              n+e\leq3
+\end{equation}
+である。従って $F$ のcohomological amplitudeは高々二であり，
+$e=2$ なら $F$ は一つのcoherent層のshiftである。
+\end{proposition}
+\begin{proof}
+$h^j(A,B)=\dim\Ext^j_X(A,B)$ と書き，
+\[
+ \begin{gathered}
+ a=\sum_i h^0(H_i,H_i),\qquad
+ b=\sum_i h^2(H_{i+1},H_i),\\
+ c=\sum_i h^0(H_i,H_{i+1}),\qquad
+ d=\sum_i h^2(H_i,H_i)
+ \end{gathered}
+\]
+と置く。前補題のspectral sequenceにおいて，
+\[
+ \bigoplus_i\End(H_i)\longrightarrow
+       \bigoplus_i\Ext^2(H_{i+1},H_i)
+\]
+のkernelは $\End(F)$ のsubquotientなので $a\leq1+b$ である。
+また $\Ext^2(F,F)=0$ により
+\[
+ \bigoplus_i\Hom(H_i,H_{i+1})\longrightarrow
+       \bigoplus_i\Ext^2(H_i,H_i)
+\]
+は全射である。そのkernelと
+$\bigoplus_i\Ext^1(H_i,H_i)$ は
+$\Ext^1(F,F)$ の異なるgraded部分なので $c-d+e\leq2$ を得る。
+
+Kuleshov--Orlovの反標準比較
+\cite[Remark~2.5 and Corollary~2.6, pp.~484--485]{KuleshovOrlov1995}
+は，零次元torsionを持たない層について
+\[
+ h^2(H_{i+1},H_i)\leq h^0(H_i,H_{i+1}),\qquad
+ h^0(H_i,H_i)-h^2(H_i,H_i)\geq1\quad(H_i\ne0)
+\]
+を与える。次数一の反標準系に基点がある場合も，
+ここで課した零次元torsionの消滅が同文献の適用条件である。
+従って
+\[
+                  n+e\leq a-d+e\leq1+c-d+e\leq3.
+\]
+曲面の複体の標準切断の貼合せは，隣り合うcohomology層の
+$\Ext^2$ の類で決まる
+\cite[Lemma~2.21, pp.~8--9]{Pirozhkov2020Admissible}。
+非零cohomology層の間に空いた次数があれば，その箇所で $F$ は直和に分解する。
+$\End(F)=\C$ はこれを許さないため，非零次数は連続している。
+従ってamplitudeは $n-1\leq2$ であり，$e=2$ なら $n=1$ である。
+\end{proof}
+
+この命題の零次元torsionに関する仮定も，$e=2$ という条件も，
+数値的な点類と自己Ext形だけからは導いていない。
+特に例外対象についてのKuleshov--Orlovの層認識を，
+自己一次拡大が二次元の対象へそのまま適用することはできない。
+
+\subsection{点idealの数値類を保つ一回のmutation}
+
+以下では $X$ は滑らかな複素次数一del Pezzo曲面，
+$L=\omega_X^{-1}$，$\mathcal K=\OO_X^\perp$ とする。
+例外対象 $A\in\mathcal K$ に沿う左mutationの規約を
+\begin{equation}\label{eq:ku-amplitude-left-mutation}
+ \operatorname{RHom}_X(A,G)\otimes A
+       \longrightarrow G\longrightarrow\mathbb L_A G
+\end{equation}
+で固定する。これは $A^\perp$ への左射影であり，
+任意の整数 $t$ に対して $\mathbb L_{A[t]}\simeq\mathbb L_A$ である。
+
+\begin{theorem}[数値類を保つ単回mutationの認識]
+\label{thm:ku-point-single-exceptional-mutation}
+$p\in X$ と例外対象 $A\in\mathcal K$ が
+$\chi(A,I_p)=0$ を満たすとする。
+$F=\mathbb L_A I_p$ が単純，すなわち $\End_X(F)=\C$ なら，
+次のいずれかが成り立つ。
+\begin{enumerate}
+ \item $\operatorname{RHom}_X(A,I_p)=0$ であり，$F\simeq I_p$ である。
+ \item $p$ を通る $(-1)$-曲線 $C$ と整数 $t$ が存在し，
+ $A\simeq\OO_X(-C)[t]$ である。このとき $F$ は
+ \begin{equation}\label{eq:ku-point-single-mutation-extension}
+  0\longrightarrow\OO_C(-1)\longrightarrow F
+    \longrightarrow\OO_X(-C)\longrightarrow0
+ \end{equation}
+ の唯一の非分裂拡大であり，
+ $\pi_C:X\to Y_C$，$q_C=\pi_C(C)$ と置くと
+ $F\simeq L\pi_C^*I_{q_C}$ である。
+\end{enumerate}
+従ってこの構成で得られる単純な $F$ は，全て次数零のcoherent層である。
+\end{theorem}
+\begin{proof}
+Kuleshov--Orlovの分類
+\cite[Propositions~2.9--2.10, pp.~486--487]{KuleshovOrlov1995}
+とmutationのshift不変性により，$A$ は局所自由な例外層，
+または $(-1)$-曲線上の層 $\OO_C(a)$ としてよい。
+$A\in\mathcal K$ だから $R\Gamma(X,A)=0$ である。
+後者なら $a=-1$ だが，
+式\eqref{eq:ku-numerical-euler-form}は
+$\chi(\OO_C(-1),I_p)=-1$ を与え，仮定に反する。
+従って $A$ は階数 $r>0$ の局所自由層である。
+
+$[A]=(\alpha;r,d)$ と書く。
+式\eqref{eq:ku-numerical-euler-form}と $[I_p]=(0;1,0)$ から
+\[
+                  0=\chi(A,I_p)=-r-d,
+ \qquad 1=\chi(A,A)=\langle\alpha,\alpha\rangle-r^2
+\]
+を得る。$E_8$ 格子は偶なので $r$ は奇数である。
+
+二方向のHom複体を確認する。
+$A$ の非輪状性と局所自由性から，
+$0\to I_p\to\OO_X\to k(p)\to0$ に $\operatorname{RHom}_X(-,A)$ を施して
+\begin{equation}\label{eq:ku-single-mutation-reverse-hom}
+ \operatorname{RHom}_X(I_p,A)
+       \simeq\operatorname{RHom}_X(k(p),A)[1]
+       \simeq U[-1],\qquad \dim U=r
+\end{equation}
+となる。ここで点におけるdualizing線の自明化は選んでいない。
+また局所自由性によるHartogs延長から
+\[
+ \Hom_X(I_p,A\otimes\omega_X)=H^0(X,A\otimes\omega_X)=0
+\]
+である。最後の消滅は，非零の反標準切断による単射
+$A\otimes\omega_X\hookrightarrow A$ と $H^0(X,A)=0$ から従う。
+Serre双対により $\Ext^2_X(A,I_p)=0$ を得る。
+従って $V=\operatorname{RHom}_X(A,I_p)$ は次数零と一だけにcohomologyを持ち，
+$\chi(A,I_p)=0$ から
+\[
+             \dim H^0(V)=\dim H^1(V)=k
+\]
+と書ける。
+
+mutationの直交性 $\operatorname{RHom}_X(A,F)=0$ と
+式\eqref{eq:ku-amplitude-left-mutation}により
+$\operatorname{RHom}_X(F,F)\simeq\operatorname{RHom}_X(I_p,F)$ である。
+同じ三角形に $\operatorname{RHom}_X(I_p,-)$ を施すと，
+次数零と一次の部分に完全列
+\begin{equation}\label{eq:ku-single-mutation-end-bound}
+ 0\longrightarrow\C\operatorname{id}_F
+   \longrightarrow\End_X(F)
+   \longrightarrow H^0(V)\otimes U
+   \longrightarrow\Ext^1_X(I_p,I_p)
+\end{equation}
+を得る。最後の射は実際のYoneda合成である。
+$\dim\Ext^1_X(I_p,I_p)=2$ なので，$F$ の単純性は $kr\leq2$ を強制する。
+$k=0$ なら $V=0$ となり第一の場合を得る。
+$k>0$ なら $r$ が正の奇数であることから $r=1$ である。
+
+$A=\OO_X(D)$ と書けば，$D\cdot L=-1$ と
+$\chi(A)=0$ から $D^2=-1$ を得る。
+$C=-D$ と置くと $C\cdot L=1$，$C^2=-1$ である。
+Riemann--Rochから $\chi(\OO_X(C))=1$，
+$H^2(X,\OO_X(C))=H^0(X,\OO_X(K_X-C))^*=0$ なので $C$ は有効である。
+$L$ の豊富性と $C\cdot L=1$ により $C$ は被約かつ既約であり，
+随伴公式から算術種数零，従って滑らかな $(-1)$-曲線である。
+$h^0(\OO_X(C))=1$ であるから
+\[
+ k=h^0(X,I_p(C))=
+ \begin{cases}1,&p\in C,\\0,&p\notin C.\end{cases}
+\]
+今は $k>0$ なので $p\in C$ である。
+
+最後にmutationを実際の層として同定する。
+evaluationの次数零部分は通常の単射
+$\OO_X(-C)\to I_p$ であり，その余核は
+$I_{p/C}=\OO_C(-p)\simeq\OO_C(-1)$ である。
+mutation三角のcohomology完全列は，$F$ が次数零に集中し，
+式\eqref{eq:ku-point-single-mutation-extension}を持つことを示す。
+この列が分裂すれば $\Hom_X(A,F)$ に非零の射が存在し，
+mutationの直交性に反する。
+一方
+\[
+ \Ext^1_X(\OO_X(-C),\OO_C(-1))
+       =H^1(C,\OO_C(-2))=\C.
+\]
+従って唯一の非分裂拡大であり，
+命題\ref{prop:ku-nonpoint-contraction-model}の実際の拡大と同型である。
+これで導来引戻しとの同定も得た。
+\end{proof}
+
+\begin{corollary}[単回mutationに対する二次軌道の判定]
+\label{cor:ku-single-mutation-second-orbit}
+前定理の仮定の下で $N=\mathsf T F$ とする。このとき
+\[
+ H^{-2}\mathbf B_2(N)=0
+       \quad\Longleftrightarrow\quad F\simeq I_p
+       \quad\Longleftrightarrow\quad
+       \mathbf B_2(N)\text{ は次数零に集中する}.
+\]
+特にこの構成から得られた貼合せが構造対象を保つ許容Abel実現を持つなら，
+点模型であり，さらに $p\in U_0$ である。
+\end{corollary}
+\begin{proof}
+前定理の第二の場合には
+命題\ref{prop:ku-nonpoint-quadratic-obstruction}により
+$H^{-2}\mathbf B_2(N)\simeq\C$ である。
+第一の場合には点模型の二次軌道は次数零に集中する。
+許容Abel実現はこの集中を必要とし，点模型の最大Abel開は $U_0$ である。
+\end{proof}
+
+この系は一回の例外mutationという具体的な候補の構成を尽くす。
+複数回のmutation，別のheartの単純対象，
+あるいは一般の数値的な点対象がこの構成へ帰着することは示していない。
+既知のhyperExt・例外対象分類と，ここでの単回mutationの帰結を区別し，
+後者の包括的な新規性は未確認とする。

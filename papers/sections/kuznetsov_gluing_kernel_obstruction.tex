@@ -1,5 +1,5 @@
 % !TeX root = ../surface-gluing.tex
-% 2026-11-30 / v0.47
+% 2026-11-30 / v0.48
 
 \subsection{比較Morita核の大域化障害}
 \label{subsec:ku-gluing-kernel-obstruction}
@@ -533,8 +533,162 @@ $E_0=e$，$\sigma E_i\simeq E_{i-1}$ と書ける。
 主張した自己Extと $\varepsilon(N)=1-2=-1$ を得る。
 \end{proof}
 
+\begin{proposition}[変形障害のない単純対象による整数障害の消滅]
+\label{prop:ku-unobstructed-object-integer-obstruction}
+$N\in\mathcal A(S)$ を基底上局所的にperfectな大域対象とする。
+任意の幾何点 $s$ において
+\begin{equation}\label{eq:ku-unobstructed-object-profile}
+ \operatorname{Ext}^i(N_s,N_s)=0\quad(i<0),\qquad
+ \operatorname{End}(N_s)=\kappa(s),\qquad
+ \operatorname{Ext}^2(N_s,N_s)=0
+\end{equation}
+であると仮定する。このとき $a(\mathcal A/X)=0$ である。
+$S$ のnormal性や，$N$ がcoherent層のshiftであることは必要ない。
+さらに $\delta(N)=1$ なら，大域perfect比較核
+$\mathcal A\simeq\mathcal K_X$ が存在する。
+\end{proposition}
+\begin{proof}
+\emph{第一段階：単純対象の普遍モジュライ.}
+古典次数一del Pezzo stackを $\mathcal D=\mathcal D_{2,1}$ とする。
+補題\ref{lem:ku-moving-smooth-atlas}により $\mathcal D$ は
+$\C$ 上smoothかつlocally of finite typeであり，その対角は有限である
+\cite[定理9.2，\texttt{thm:affine-coarse-moduli}]{PoissonDP}。
+$\mathcal D$ 上で，曲面族 $g:Y\to B$ と
+$E\in\mathcal K_Y$ のうち，式\eqref{eq:ku-unobstructed-object-profile}を満たす
+relatively perfect対象を考える。
+負の自己Extが消える条件はuniversally gluable条件である。
+その複体stackは代数的であり，単純対象は開部分をなす
+\cite[Theorem~4.2.1 and Lemma~4.3.2]{LieblichComplexes2006}。
+$Rg_*E=0$ も開条件である。実際 $Rg_*E$ はperfectなので，
+その全cohomologyがファイバー上で消えるlocusは開である。
+さらに $Rg_*R\mathcal Hom(E,E)$ はperfectであるから，
+自己 $h^2=0$ は上半連続性により開となる。
+この議論は $i>2$ の自己Extの消滅を仮定しない。
+
+この開部分をscalar $\Gm$ でrigidifyしたstackを $\mathfrak M$ と書く。
+$\mathcal D$ の各scheme chart上では
+\cite[Corollary~4.3.3]{LieblichComplexes2006}の代数空間である。
+その構成は基底変更と曲面同型に自然なので，chart間で降下する。
+従って $\mathfrak M\to\mathcal D$ は代数空間で表現され，
+locally of finite presentationである。
+このrigidificationは基底線束によるtensorを同じ対象として扱う一方，
+曲面自身の同型は保持する。
+
+固定された曲面族のsquare-zero thickeningに対する対象の変形障害は
+$\operatorname{Ext}^2$ に属する
+\cite[Theorem~3.1.1]{LieblichComplexes2006}。
+幾何点でのsmall extensionではその障害群が零なので，
+infinitesimal lifting criterionとlocally finite presentationから
+$\mathfrak M\to\mathcal D$ はsmoothである。
+scalar gerbeのrigidification後も，smooth性はsmooth局所的に確認できる。
+従って $\mathfrak M$ は $\C$ 上smoothである。
+
+\emph{第二段階：回転商.}
+定理\ref{thm:ku-moving-full-equivalences}の相対回転は
+$\mathfrak M$ を保ち，coherentな $\underline{\mathbf Z}$ 作用を与える。
+商を
+\begin{equation}\label{eq:ku-unobstructed-rotation-quotient}
+                   \mathfrak Q=[\mathfrak M/\underline{\mathbf Z}]
+\end{equation}
+とする。離散群scheme $\underline{\mathbf Z}$ はétaleかつ
+locally of finite presentationなので，この商は代数stackである。
+射 $\mathfrak M\to\mathfrak Q$ は表現可能なétale全射であり，
+$\underline{\mathbf Z}$-torsorとなる。
+従って $\mathfrak Q$ は $\C$ 上smoothかつlocally of finite typeである。
+ここでは $\underline{\mathbf Z}$ や $\mathfrak M$ のquasi-compact性は用いない。
+
+\emph{第三段階：商の対角の準コンパクト性と分離性.}
+無限巡回群による商なので，この確認を別に行う。
+対角の性質は $\mathfrak M\times\mathfrak M$ へのétale引戻しと，
+その有限型affine chart上で検査できる。
+有限型affine test base $B$ 上の二つの対象 $(Y,E),(Z,F)$ を取る。
+scalar gerbeを中立化するétale被覆を細分し，
+$B$ のquasi-compact性によって有限個のaffineからなる被覆を選べば，
+$E,F$ を実際の複体として扱える。
+古典同型空間
+\[
+                     I=\operatorname{Isom}_{\mathcal D}(Y,Z)
+\]
+は $B$ 上finiteであり，$I$ 上には普遍同型 $h:Y_I\to Z_I$ がある。
+商のIsom空間は，整数 $n$ ごとのrigidified Isom空間
+\begin{equation}\label{eq:ku-unobstructed-quotient-isom}
+               \operatorname{Isom}_{\mathfrak M}
+                       \bigl(h_*T_Y^nE,F\bigr)
+\end{equation}
+の直和として記述される。
+各整数についてこの空間はfinite presentationかつquasi-compactである。
+実際，cross negative Extが両方向に消える開部分へ制限すれば，
+Homと逆射の合成方程式によりunrigidified Isomはaffineかつfinite presentationである
+\cite[Lemmas~99.16.1 and~99.16.5, Tags~0DLC and~0DLG]{StacksProject}。
+同型の存在するファイバーは必ずこの開部分に入り，
+Noetherianなtest base上ではその開部分はquasi-compactである。
+さらにfreeな $\Gm$ 商を取ってもfinite presentationとquasi-compact性は保たれる。
+
+非空となる整数成分が有限個であることを示す。
+$I$ はquasi-compactで，曲面族はproperなので，
+perfect複体 $F$ および $h_*T_Y^rE$ ($0\leq r<6$) の
+幾何ファイバーのcohomologyはそれぞれ共通の有限区間
+\[
+                           [c,d],\qquad[a_r,b_r]
+\]
+に含まれる。$n=6k+r$ と書けば，ファイバー上の $T^6\simeq[2]$ により
+$h_*T_Y^nE\simeq(h_*T_Y^rE)[2k]$ である。
+この周期関係は命題\ref{prop:ku-moving-seven-generator}の証明で用いた
+任意代数閉体上のgraded窓と行列因子化から得られる。
+両対象は非零なので，式\eqref{eq:ku-unobstructed-quotient-isom}が非空なら
+\begin{equation}\label{eq:ku-unobstructed-shift-bound}
+ [a_r-2k,b_r-2k]\cap[c,d]\ne\varnothing,
+ \qquad a_r-d\leq2k\leq b_r-c.
+\end{equation}
+従って許される $n$ は有限個であり，商の対角はquasi-compactとなる。
+ここでcohomologyの振幅が局所定数であるとは仮定していない。
+
+固定された古典同型 $h$ の上では，rigidified Isomは
+$\mathfrak M\to\mathcal D$ の代数空間による表現性からmonomorphismであり，
+従ってseparatedである。
+$I\to B$ はfiniteなのでseparatedであり，各整数成分の $B$ への射もseparatedとなる。
+その有限直和もseparatedなので，$\mathfrak Q$ の対角は
+quasi-compactかつseparatedである。
+この確認は有限型affine chart上で行えば十分であり，
+普遍モジュライ全体や元の $S$ 全体に共通する有限振幅は必要ない。
+
+\emph{第四段階：普遍整数torsorの自明性.}
+以上より $\mathfrak Q$ はnormal，locally Noetherian，quasi-separatedである。
+Brochardの消滅定理
+\cite[Theorem~4.3.2]{BrochardPicard2009}を適用すると
+\[
+                      H^1(\mathfrak Q,\underline{\mathbf Z})=0
+\]
+となる。ここでは同定理の任意の $\underline{\mathbf Z}$-torsorが自明であるという形を用いる。
+同論文のquasi-separatedは対角がquasi-compactかつseparatedであるという条件を含み，
+前段階はその条件を確認している。stack自体のquasi-compact性は仮定されない。
+従って式\eqref{eq:ku-unobstructed-rotation-quotient}の普遍torsor
+$\mathfrak M\to\mathfrak Q$ は自明である。
+この自明化は一般に標準的ではない。
+
+\emph{第五段階：与えられた大域対象への引戻し.}
+局所比較核 $P_i$ による $N_i=P_i(N)$ は $\mathfrak M$ の局所点を定める。
+重なり上では
+\[
+                         N_j\simeq T_X^{m_{ij}}N_i\otimes H_{ij}
+\]
+である。scalar rigidificationは $H_{ij}$ を消すので，
+$(X,N_i)$ は $\mathfrak Q$ への大域射 $u:S\to\mathfrak Q$ に降下する。
+この降下のcoherenceは，大域対象 $N$ と比較核の合成同型から得られる。
+引戻したtorsor
+\[
+                 S\times_{\mathfrak Q}\mathfrak M\longrightarrow S
+\]
+の局所切断は $(X,N_i)$ であり，その遷移整数は $(m_{ij})$ である。
+従ってこれは $a(\mathcal A/X)$ を表すtorsorであり，普遍torsorの自明性から $a=0$ となる。
+最後の $\delta(N)=1$ の主張は
+定理\ref{thm:ku-global-object-euler-gerbe-bound}と
+定理\ref{thm:ku-global-kernel-obstruction}による。
+\end{proof}
+
 \begin{corollary}[幾何化された許容Abel族の大域比較核]
 \label{cor:ku-normal-admissible-gluing-kernel}
+\label{cor:ku-admissible-global-kernel}
 $S$ を局所Noetherな複素スキームとし，
 $(\mathcal Q,e)\in\mathfrak M^{\OO}_{2,1}(S)$ を許容Abel族とする。
 その相対perfect圏の半直交分解を
@@ -542,22 +696,82 @@ $\mathscr C=\langle\mathcal A,e\rangle$ と書く。
 $\mathcal A$ が実際の相対perfect核によって\'{e}tale局所的に幾何化され，
 $X/S$ がその降下した滑らかな次数一companionであると仮定する。
 このとき，固定したcompanionの同一視を誘導する
-大域perfect Morita核 $\mathcal A\simeq\mathcal K_X$ が存在することと
+大域perfect Morita核 $\mathcal A\simeq\mathcal K_X$ が存在する。すなわち
 \[
-                         a(\mathcal A/X)=0
+                      a(\mathcal A/X)=b(\mathcal A/X)=0
 \]
-は同値である。特に $S$ がnormalなら，そのような大域比較核が存在する。
+であり，$S$ のnormal性は必要ない。
 \end{corollary}
 \begin{proof}
 右射影による $N=j^!e$ は大域perfect対象であり，
-前補題により $\varepsilon(N)=-1$ である。
-$a=0$ なら定理\ref{thm:ku-global-object-euler-gerbe-bound}から $b=0$ となり，
-定理\ref{thm:ku-global-kernel-obstruction}を適用できる。
-逆向きは同定理の必要条件である。
-normalの場合は系\ref{cor:ku-normal-kernel-obstruction}が $a=0$ を与える。
+補題\ref{lem:ku-admissible-gluing-self-ext}の自己Extは
+式\eqref{eq:ku-unobstructed-object-profile}を満たす。
+従って命題\ref{prop:ku-unobstructed-object-integer-obstruction}から $a=0$ である。
+さらに $\varepsilon(N)=-1$ なので
+定理\ref{thm:ku-global-object-euler-gerbe-bound}から $b=0$ となり，
+定理\ref{thm:ku-global-kernel-obstruction}が大域比較核を与える。
 ここでは局所幾何化を仮定しており，全許容Abel族の局所幾何化や
 貼合せ対象の点開部分への所属を結論してはいない。
 \end{proof}
+
+\begin{example}[perfect性と自己Eulerだけでは消えない整数障害]
+\label{ex:ku-perfect-object-nonzero-integer-obstruction}
+命題\ref{prop:ku-unobstructed-object-integer-obstruction}の対象に対する条件は，
+数値原始性や自己Euler $-1$ だけでは置き換えられない。
+例\ref{ex:ku-integer-obstruction-nodal}の曲線 $S$ と二開被覆 $U,V$ を用いる。
+$U=D(y)$ の座標 $a=x/y,b=z/y$ に対して
+$u=a-b^2,v=b$ と置けば
+\[
+                        U=\Spec\C[u,v]/(uv)
+\]
+である。交叉 $U\cap V$ は二成分 $W_\ell=D(u)$ と $W_c=D(v)$ に分かれ，
+前者は直線側，後者は二次曲線側であり，双方とも $\Gm$ と同型である。
+
+固定した滑らかな次数一del Pezzo曲面 $X_0$ について，
+$U,V$ 上の定数圏 $\mathcal K_{X_0}$ を，$U$ から $V$ への遷移
+\[
+ Q_{UV}=\begin{cases}
+                   T_{X_0}^6\simeq[2],&W_\ell,\\
+                   \operatorname{id},&W_c
+                  \end{cases}
+\]
+で貼り合わせる。実際のshiftとその逆関手のcoherenceを用いる。
+この降下データは，Ind圏に対する
+\cite[Theorem~2.4]{ToenDerivedAzumaya2012}のfpqc降下によって実現される。
+局所compact対象を取れば，相対smooth properなMorita圏の族 $\mathcal A$ を得る。
+smooth性とproper性は局所の定数族で確認できる。
+この $S$ はquasi-compactかつquasi-separatedなので，大域compact生成元も
+同論文のTheorem~3.7から存在するが，以下ではその選択を必要としない。
+companionは $X=X_0\times S$ で，整数遷移は二成分上で $6$ と $0$ である。
+$U,V$ は連結なので，その差を両成分で同時に消す整数定数は存在しない。
+従って $a(\mathcal A/X)\ne0$ であり，線束因子が自明なので $b=0$ である。
+
+点 $x_0\in X_0$ と $F=I_{x_0}\in\mathcal K_{X_0}$ を取り，
+$U$ 上に次数 $0,1,2$ のperfect複体
+\[
+                P_U=[\OO_U\xrightarrow{u}\OO_U\xrightarrow{v}\OO_U]
+\]
+を置く。$uv=0$ であり，
+\[
+            P_U|_{W_\ell}\simeq\OO[-2],\qquad
+            P_U|_{W_c}\simeq\OO
+\]
+となる。従って $N_U=F\boxtimes P_U$ と $N_V=F\boxtimes\OO_V$ は
+$N_V\simeq Q_{UV}(N_U)$ によって大域perfect対象 $N\in\mathcal A(S)$ へ降下する。
+全幾何ファイバーは非零であり，その局所数値類は常に $[I_{x_0}]$，
+自己Eulerは $-1$ である。
+$P_U$ の各ファイバーのEuler標数が $1-1+1=1$ なので，
+tensor積による自己Eulerは $\chi(F,F)\chi(P_{U,s})^2=-1$ となる。
+しかし $q\in U$ では
+\[
+                         N_q=F\oplus F[-1]\oplus F[-2]
+\]
+であり，単純でもuniversally gluableでもない。
+特に $\operatorname{Ext}^{-2}(N_q,N_q)\ne0$ である。
+この例は構成した一般の圏の形式に関するものであり，許容Abel族ではない。
+振幅の有界性やconstructible性，数値原始性，自己Eulerだけから
+整数障害を消す議論が成り立たないことを示す。
+\end{example}
 
 \begin{proposition}[shiftされた層による整数障害の消滅]
 \label{prop:ku-sheaf-normalized-kernel-obstruction}
@@ -617,18 +831,20 @@ $F_E=L\pi^*I_q$ は $(r,d)=(1,0)$ のcoherent層で，点idealではない。
 このような層またはその相対平坦族に局所像を取れる場合にも，
 前命題とdeterminantによる核の降下を適用できる。
 
-本小節の拘束には大域perfect対象 $N$ と明示した数値・層条件を用いた。
+本小節の拘束には大域perfect対象 $N$ と明示した自己Ext・数値・層条件を用いた。
 一般の $\mathcal A$ 全体についての
 注意\ref{rem:ku-kernel-obstruction-scope}の非torsionの留保を変更するものではない。
 一方，局所幾何化された許容Abel族では，
-補題\ref{lem:ku-admissible-gluing-self-ext}の $\varepsilon(N)=-1$ と
-正規化determinantによって，$a=0$ 後のスカラー障害は常に消える。
+補題\ref{lem:ku-admissible-gluing-self-ext}の自己Extと
+命題\ref{prop:ku-unobstructed-object-integer-obstruction}によって整数障害が消え，
+$\varepsilon(N)=-1$ と正規化determinantによってスカラー障害も消える。
+従って基底のnormal性によらず，系\ref{cor:ku-admissible-global-kernel}を適用できる。
 後の定理\ref{thm:ku-abel-numerical-point-orbit}は，さらに二次反標準軌道を使い，
 実際の許容Abel族について点数値型と $g(N)=1$ を証明する。
 従ってその場合には既存の $g(N)$ の制約だけからもスカラー障害を消せる。
 本小節の自己Euler数による証明はその数値認識に依存せず，
 許容Abel条件を仮定しない大域対象にも適用できる。
-いずれも前命題の層表示や，非正規基底上の整数障害の消滅を自動的には与えない。
+これらは前命題の層表示を証明するものではない。
 さらに縮約非点対象の例が示すように，大域比較核の存在と
 点対象の認識や許容Abel実現は別の問題である。
 \end{remark}

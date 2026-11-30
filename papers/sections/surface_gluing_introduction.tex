@@ -1,5 +1,5 @@
 % !TeX root = ../surface-gluing.tex
-% 2026-11-30 / v0.47
+% 2026-11-30 / v0.48
 \section{Introduction}
 \label{intro:gluing}
 
@@ -385,10 +385,30 @@ $\det N_i$ を $\det\mathbf Lz^*N_i$ により正規化すると，
 \]
 へ強められる（定理\ref{thm:ku-global-object-euler-gerbe-bound}）。
 許容Abel族の一次反標準軌道は階数二・次数零であり，
-一般のSerre coneからその貼合せ対象 $N=j^!e$ は自己Euler数 $-1$ を持つ。
-従って実際の核で局所幾何化された許容Abel族では，大域比較核の存在は $a=0$ と同値で，
-正規基底なら常に存在する（系\ref{cor:ku-normal-admissible-gluing-kernel}）。
-ここでは対象の数値対の原始性や点型を仮定しない。
+一般のSerre coneからその貼合せ対象 $N=j^!e$ の自己Ext次元は $(1,2,0)$ である。
+さらに，負の自己Extが消える単純対象で $\Ext^2(N_s,N_s)=0$ なら，
+基底のnormal性によらず $a=0$ となる
+（命題\ref{prop:ku-unobstructed-object-integer-obstruction}）。
+証明では，滑らかなscalar-rigidified対象モジュライを回転で割った普遍stackを作る。
+ファイバー上の $T^6=[2]$ と有限振幅からその対角の準コンパクト性・分離性を証明し，
+normal stack上の整数torsorの消滅を適用する。
+この普遍torsorを元の基底へ引き戻すことで，元の基底が非正規でも整数障害が消える。
+自己Euler数は $-1$ なのでスカラー障害も消え，次を得る。
+
+\begin{theorem}[局所幾何化されたAbel族の大域核]
+\label{intro:gluing-global-abel-kernel}
+$S$ を任意の局所Noetherな複素スキームとし，
+次数一の構造対象付き許容Abel族の残余圏 $\mathcal A$ が，
+実際の相対perfect核によって\'{e}tale局所的に古典幾何化されると仮定する。
+$X/S$ を降下した古典companionとすると，
+指定したcompanion同一視を誘導する大域perfect Morita核
+$\mathcal A\simeq\mathcal K_X$ が存在する。
+\end{theorem}
+
+証明は系\ref{cor:ku-admissible-global-kernel}に置く。
+数値対の原始性や対象の層表示を前提とせず，局所幾何化の存在そのものは仮定する。
+一般のperfect対象については，数値類が点型で自己Euler数が $-1$ でも
+整数障害が残る例\ref{ex:ku-perfect-object-nonzero-integer-obstruction}がある。
 非正規基底でも，同じ非零数値対を持つ平坦層の局所定数shiftとして局所像を取れる場合には，
 幾何ファイバーの $T^6=[2]$ から整数遷移がcoboundaryとなる
 （命題\ref{prop:ku-sheaf-normalized-kernel-obstruction}）。
@@ -452,6 +472,31 @@ $p\in U_0$，従って構造対象を保つ許容Abel実現の存在と同値に
 一般の許容Abel貼合せでは数値型は上の議論で正規化できる。
 残る問題は，適切な整数回転を選ぶと実際にcoherent層になるか，
 すなわち正規化対象のcohomological amplitudeの制御である。
+第\ref{sec:ku-gluing-amplitude}節では，この問題への二つの制約を与える。
+全cohomology層に零次元torsionがなければ，その個数 $n$ と
+自己一次拡大の総次元 $e$ は $n+e\leq3$ を満たす。
+さらに $\chi(A,I_p)=0$ を満たす例外対象 $A\in\mathcal K$ に沿う
+単回mutation $\mathbb L_A I_p$ は，単純なら $I_p$ または縮約層となる
+（定理\ref{thm:ku-point-single-exceptional-mutation}）。
+従ってこの構成の中では二次軌道の集中が点型を認識する。
+一般の単純対象を単回mutationへ帰着することや，
+零次元torsionの消滅をAbel条件から導くことは未解決である。
+
+第\ref{sec:ku-gluing-anticanonical-recognition}節では，
+層表示を仮定しない別の認識条件を与える。
+$F\in\mathcal K$，$[F]=[I_p]$ で，滑らかな反標準曲線 $C$ への
+導来制限が単純なら，$F\simeq I_q[2k]$，$q\notin C$ である
+（定理\ref{thm:ku-simple-anticanonical-restriction}）。
+これは曲線上のhereditary性と $R\Gamma(F)=0$ から導き，
+$F$ 自身の自己Ext形を仮定しない。
+自己Extが $(1,2,0)$ の場合には，反標準切断 $s$ が誘導する交代写像
+\[
+ \Pi_{F,s}:\Ext^1(F,F)^\vee\longrightarrow\Ext^1(F,F)
+\]
+が一つでも非零であることと，$F$ が基点以外の点idealの偶数shiftであることは同値である。
+従って一般認識の未解決部分は，全ての $s$ に対して $\Pi_{F,s}=0$ となる対象へ限られる。
+この部分には基点idealと縮約層がともに含まれ，二次・三次軌道の条件を併せる必要がある。
+
 
 \subsection{先行研究と他稿からの入力}
 
@@ -491,6 +536,22 @@ weightを持つ可逆層とperfect複体のdeterminantを用いる。
 この一般原理に対し，本稿では次数一残余圏のRiemann--Roch多項式と回転作用から
 最大公約数の制約，基点正規化determinantによる自己Euler数の制約，
 実際の許容Abel族への核の降下，層のshiftによる整数障害消滅を導く。
+基底のnormal性を使わない整数障害消滅には，
+Lieblich\cite[Theorems~3.1.1, 4.2.1, Corollary~4.3.3]{LieblichComplexes2006}の
+対象モジュライと変形障害理論，
+Brochard\cite[Theorem~4.3.2]{BrochardPicard2009}のnormal stack上の
+$\mathbf Z$-torsor消滅を用いる。
+本稿で追加するのは回転商の準分離性と，与えられた大域対象へのtorsorの引戻しである。
+また，振幅制限にはPirozhkov
+\cite[Lemma~2.25, Corollary~2.26]{Pirozhkov2020Admissible}の曲面hyperExtと
+Kuleshov--Orlov\cite[Remark~2.5, Corollary~2.6]{KuleshovOrlov1995}の反標準比較を用いる。
+これらの既知の一般不等式と，数値点型の単回mutationの分類を区別する。
+反標準切断による交代写像はBottacin
+\cite[Section~4 and Proposition~6.2]{Bottacin1995Poisson}と
+Li--Zhao\cite[Lemma~3.1]{LiZhao2019Poisson}の既知の構成である。
+本稿では同じ写像と導来制限の完全列から，非輪状な数値点型の非零部分を点idealへ認識する。
+Bridgeland安定性やモジュライ全体のPoisson構造を追加の仮定・結論として使わない。
+
 階数一層の分類にはtorsion除去，二重双対，曲面のRiemann--Rochを用い，
 有限軌道による点認識には本稿の縮約型の二次障害と点型の三次障害を組み合わせる。
 階数一層をtorsion部分と点idealを捻った商に分ける一般記述は既知である

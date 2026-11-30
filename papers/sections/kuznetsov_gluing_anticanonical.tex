@@ -1,0 +1,228 @@
+% !TeX root = ../surface-gluing.tex
+% 2026-11-30 / v0.48
+
+\section{反標準曲線への制限による点対象の認識}
+\label{sec:ku-gluing-anticanonical-recognition}
+
+$X$ を滑らかな複素次数一del Pezzo曲面とし，
+$L=\omega_X^{-1}$，$\mathcal K=\OO_X^\perp$，
+$\mathsf T=S_{\mathcal K}^{-1}[2]$ と置く。
+定理\ref{thm:ku-abel-numerical-point-orbit}により，
+残余圏を $\mathcal K$ と同定した許容Abel貼合せ対象は，
+実rotationの後にその逆回転 $F$ が $[I_p]$ の類を持つよう正規化できる。
+本節では，$F$ がcoherent層であることを仮定せず，
+滑らかな反標準曲線への導来制限が単純である場合の点認識を証明する。
+この条件は，反標準切断が自己Ext上に誘導する交代写像の非消滅と同値になる。
+全ての交代写像が零となる場合は別に残す。
+
+反標準切断によるcotangentからtangentへの写像そのものは既知である。
+Bottacin\cite[Section~4, equation~(4.2), and Proposition~6.2]{Bottacin1995Poisson}は
+安定層のモジュライでこれを用い，滑らかな反標準曲線への安定束の制限との関係を記述する。
+複体についての同じ交代性は
+Li--Zhao\cite[Section~3, Lemma~3.1]{LiZhao2019Poisson}に現れる。
+同論文のarXiv v2で訂正されたモジュライ全体のPoisson定理は，
+偏極が $K_X$ と数値的に平行であることと，指定したBridgeland安定性を仮定する。
+本節はその安定性やJacobi恒等式を入力にせず，
+一般perfect対象のSerre traceとCartier三角による直接計算を，
+次数一の非輪状・数値点型という条件と結び付ける。
+この認識結果の包括的な新規性は未確認である。
+
+
+\begin{theorem}[単純な反標準制限からの振幅と点の認識]
+\label{thm:ku-simple-anticanonical-restriction}
+$F\in\mathcal K$ が $[F]=[I_p]\in K_0(\mathcal K)$ を満たすとする。
+滑らかな反標準曲線 $i:C\hookrightarrow X$ があって
+\begin{equation}\label{eq:ku-simple-anticanonical-restriction}
+ \End_{D^b(C)}(\mathbf Li^*F)=\C
+\end{equation}
+となるなら，一意な点 $q\in X\setminus C$ と整数 $k$ によって
+\begin{equation}\label{eq:ku-simple-restriction-point-shift}
+                              F\simeq I_q[2k]
+\end{equation}
+と書ける。この定理では，$F$ 自身の自己Extの振幅や次元は仮定しない。
+\end{theorem}
+\begin{proof}
+$F_C=\mathbf Li^*F$ と置く。滑らかな曲線のcoherent圏では
+二次以上のExtが零なので，標準切断三角を順に分裂させることにより
+\[
+             F_C\simeq\bigoplus_a\mathcal H^a(F_C)[-a]
+\]
+を得る。式\eqref{eq:ku-simple-anticanonical-restriction}から，
+非零の直和因子は一つだけであり，それは単純なcoherent層のshiftである。
+$[F_C]=[\OO_C]$ は階数一かつ次数零であるため，
+そのshiftは偶数であり，層の階数は一である。
+滑らかな曲線上の階数一の層は，torsion部分層と線束との拡大である。
+線束から零次元層への一次Extは零なのでこの拡大は分裂し，
+単純性からtorsion部分は零となる。
+従って $F_C$ は次数零の線束の偶数shiftである。
+$F$ をその偶数だけshiftし直し，以下では $F_C$ が線束で次数零にあるとする。
+この変更は $R\Gamma(X,F)=0$ と $[F]=[I_p]$ を保つ。
+
+Cartier制限の完全三角形
+\[
+ F\otimes\OO_X(-C)\longrightarrow F\longrightarrow i_*F_C
+\]
+から，各整数 $a$ について単射
+\[
+          \mathcal H^a(F)\otimes\OO_C
+                \lhook\joinrel\longrightarrow\mathcal H^a(F_C)
+\]
+を得る。従って $a\ne0$ の $\mathcal H^a(F)$ の台は $C$ と交わらない。
+$C$ は豊富なので，これらの層は零次元の台を持つ。
+また $\mathcal H^1(F)$ の台も $C$ と交わらないため，制限の長完全列は
+\[
+                   G\otimes\OO_C\simeq F_C,
+                   \qquad G=\mathcal H^0(F)
+\]
+を与える。$G$ は階数一で，零次元層は第一Chern類に寄与しないことから
+$c_1(G)=0$ である。
+
+$T\subset G$ を最大torsion部分層とし，$Q=G/T$ と置く。
+$Q$ はtorsion-freeなので $C$ の方程式による乗法は $Q$ 上単射であり，
+\[
+ 0\longrightarrow T\otimes\OO_C\longrightarrow G\otimes\OO_C
+      \longrightarrow Q\otimes\OO_C\longrightarrow0
+\]
+は完全である。中項は線束で，右項は $C$ の一般点で階数一だから，
+左項は線束のtorsion部分層となり，零である。
+従って $T$ の台も $C$ と交わらず，零次元である。
+$Q$ は階数一，第一Chern類零のtorsion-free層なので，
+ある有限部分スキーム $W$ について $Q\simeq I_W$ となる。
+特に
+\begin{equation}\label{eq:ku-simple-restriction-h2}
+ H^2(X,G)=H^2(X,Q)=H^2(X,\OO_X)=0.
+\end{equation}
+
+hypercohomologyのspectral sequence
+\[
+ E_2^{u,v}=H^u(X,\mathcal H^v(F))
+       \Longrightarrow H^{u+v}(R\Gamma(X,F))
+\]
+を考える。$v\ne0$ の層は零次元であり，
+式\eqref{eq:ku-simple-restriction-h2}も成立するため，
+非零となり得る列は $u=0,1$ だけである。
+全ての高次微分は零であり，$R\Gamma(X,F)=0$ から
+$\mathcal H^v(F)=0$ $(v\ne0)$ と $R\Gamma(X,G)=0$ を得る。
+$H^0(X,G)=0$ によって零次元部分層 $T$ も零となる。
+最後に $G=I_W$，$\chi(G)=0$，$\chi(\OO_X)=1$ から
+$\operatorname{length}W=1$，従って $G=I_q$ である。
+
+もし $q\in C$ なら，点idealの制限は完全列
+\[
+ 0\longrightarrow k(q)\longrightarrow I_q\otimes\OO_C
+      \longrightarrow\OO_C(-q)\longrightarrow0
+\]
+を持つ。この列は分裂するので，その制限は線束ではない。
+従って $q\notin C$ である。元の偶数shiftを戻すと
+式\eqref{eq:ku-simple-restriction-point-shift}を得る。
+非零cohomologyの次数と二重双対への包含の余核から，$k$ と $q$ は一意に決まる。
+\end{proof}
+
+\begin{lemma}[反標準切断による交代写像と制限の自己Ext]
+\label{lem:ku-anticanonical-ext-pencil}
+$F\in\mathcal K$ が
+\[
+ \End_X(F)=\C,\qquad V=\Ext^1_X(F,F),\qquad\dim V=2,
+ \qquad \Ext^a_X(F,F)=0\quad(a\ne0,1)
+\]
+を満たすとする。
+$s\in H^0(X,L)$ とSerre双対によって定まる写像を
+\begin{equation}\label{eq:ku-anticanonical-ext-pencil}
+ \Pi_{F,s}:V^\vee
+   \simeq\Ext^1_X(F,F\otimes\omega_X)
+       \xrightarrow{\ s\ }\Ext^1_X(F,F)=V
+\end{equation}
+と書く。これは $s$ に関して線型であり，交代写像である。
+従って零写像または同型のいずれかである。
+
+$s\ne0$ の零因子を $i:C\hookrightarrow X$ とし，
+$F_C=\mathbf Li^*F$ と置く。この曲線の滑らかさは以下の計算には不要である。
+自然な完全列
+\begin{equation}\label{eq:ku-anticanonical-ext-sequence}
+ \begin{gathered}
+ 0\longrightarrow\C\longrightarrow\End_C(F_C)
+  \longrightarrow V^\vee\xrightarrow{\Pi_{F,s}}V\\
+  \longrightarrow\Ext^1_C(F_C,F_C)
+  \longrightarrow\C\longrightarrow0
+ \end{gathered}
+\end{equation}
+があり，他の次数の自己Extは零である。特に
+\begin{equation}\label{eq:ku-anticanonical-restriction-end-dimension}
+ \dim\End_C(F_C)=\dim\Ext^1_C(F_C,F_C)
+  =\begin{cases}1&\Pi_{F,s}\ne0,\\3&\Pi_{F,s}=0\end{cases}
+\end{equation}
+となる。
+\end{lemma}
+\begin{proof}
+Serre pairingを $V\times V^\vee\to\C$ と書く。
+次数一の二射 $a,b\in\Ext^1_X(F,F\otimes\omega_X)$ に対し，
+Serre traceの次数付き巡回性と $s$ による乗法の自然性から
+\[
+           \langle\Pi_{F,s}a,b\rangle
+               =-\langle\Pi_{F,s}b,a\rangle
+\]
+となる。従って $\Pi_{F,s}$ は交代写像であり，二次元ではその階数は零または二である。
+
+Cartier制限の三角形に $\operatorname{RHom}_X(F,-)$ を施し，
+導来随伴を使うと
+\[
+ \operatorname{RHom}_X(F,F\otimes\omega_X)
+  \longrightarrow\operatorname{RHom}_X(F,F)
+  \longrightarrow\operatorname{RHom}_C(F_C,F_C)
+\]
+を得る。Serre双対により第一項のcohomologyは次数一の $V^\vee$ と
+次数二の $\C$ だけである。
+第二項は仮定した自己Extであり，次数一の射は定義した $\Pi_{F,s}$ である。
+この三角形の長完全列が
+式\eqref{eq:ku-anticanonical-ext-sequence}と他次数の消滅を与える。
+交代写像の階数を代入すれば
+式\eqref{eq:ku-anticanonical-restriction-end-dimension}も従う。
+\end{proof}
+
+\begin{corollary}[反標準交代写像の非零部分の完全な点認識]
+\label{cor:ku-anticanonical-nonzero-point-recognition}
+前補題の $F$ について，さらに $[F]=[I_p]$ と仮定する。
+$p_0$ を反標準pencilの基点とすると，次の条件は同値である。
+\begin{enumerate}
+ \item ある $s\in H^0(X,L)$ について $\Pi_{F,s}\ne0$ である。
+ \item ある滑らかな反標準曲線 $C$ について
+       $\End_C(\mathbf Li^*F)=\C$ である。
+ \item ある $q\in X\setminus\{p_0\}$ と整数 $k$ により
+       $F\simeq I_q[2k]$ と書ける。
+\end{enumerate}
+従って，点idealの偶数shiftと認識できない対象は
+\begin{equation}\label{eq:ku-anticanonical-zero-pencil}
+          \Pi_{F,s}=0\qquad\text{for every }s\in H^0(X,L)
+\end{equation}
+を満たす部分に限られる。
+\end{corollary}
+\begin{proof}
+反標準pencilの滑らかなmemberは空でない開部分をなす。
+これは基点の滑らかさとBertiniの定理による。
+$s\mapsto\Pi_{F,s}$ は線型なので，第一条件があれば
+滑らかなmemberを定める $s$ で $\Pi_{F,s}\ne0$ となるものを選べる。
+前補題から第二条件が従う。
+第二条件から第三条件は
+定理\ref{thm:ku-simple-anticanonical-restriction}による。
+全ての反標準memberは $p_0$ を通るため，得られる $q$ は $p_0$ と異なる。
+逆に $q\ne p_0$ なら，$q$ を通らない滑らかな反標準memberを選べる。
+その上で $I_q[2k]$ の制限は $\OO_C[2k]$ であり，自己準同型は $\C$ である。
+前補題をもう一度使えば第一条件を得る。
+\end{proof}
+
+\begin{remark}[零pencilに残る認識問題]
+\label{rem:ku-anticanonical-zero-pencil-scope}
+基点の $I_{p_0}$ と，
+命題\ref{prop:ku-nonpoint-contraction-model}の縮約層 $F_E$ は，
+いずれも式\eqref{eq:ku-anticanonical-zero-pencil}を満たす。
+前者は全反標準memberが基点を通ることから，
+後者は前系と $F_E$ がどの点idealのshiftでもないことから従う。
+したがって零pencil条件そのものは点と非点を区別しない。
+縮約層は二次軌道の負Extによって許容Abel実現から排除される。
+
+許容Abel対象の数値的正規化に本節の非零判定を適用できれば，
+$\mathsf T^6=[2]$ によって偶数shiftも実rotationで除くことができ，
+点模型を得る。非臨界性は既存の三次軌道の判定から従う。
+一般の零pencil対象のcohomological amplitudeを決定することは未解決であり，
+本節から全許容Abel対象の点認識は結論しない。
+\end{remark}

@@ -1,4 +1,4 @@
-% !TeX root = ../nc-del-pezzo.tex
+% !TeX root = ../surface-gluing.tex
 % 2026-11-30 / v0.34
 
 \section{固定残余圏の代数的貼合せ族と非可換曲面の局所模型}
@@ -18,7 +18,7 @@ $\mathcal K_X$ の添字はパラメータとしての二番目の $X$ を表す
 本節では，まず $X$ 全体にわたる三角dg貼合せを構成し，
 次に既存の非可換del Pezzo族と実際の同値核を持つ共通\'{e}tale近傍を作る。
 後者では，形式同型からの代数化を仮定せず，
-定理\ref{thm:usual-ku-etale-companion}の代数族から貼合せ対象を取り出す。
+定理\paperref{NCDPKuznetsov}{II-thm:usual-ku-etale-companion}の代数族から貼合せ対象を取り出す。
 perfect bimoduleによる半直交貼合せとそのsmoothnessの一般論は
 Orlov\cite[Proposition~3.8, Theorem~3.25]{OrlovGluing2016}による。
 以下では，今回の片側が $\Perf(T)$ である場合の対角解消も示し，
@@ -146,7 +146,7 @@ $s_0$ のファイバーは $\mathcal Q_{s_0}=\operatorname{Qcoh}(X)$ であり�
 \end{theorem}
 
 \begin{proof}
-定理\ref{thm:usual-ku-etale-companion}を $[X]$ に適用する。
+定理\paperref{NCDPKuznetsov}{II-thm:usual-ku-etale-companion}を $[X]$ に適用する。
 得られるデータを $T\to\mathfrak U^{\mathrm{blk}}_{2,1}$，
 $\rho:T\to V$，$t_0\mapsto v_0$ と書く。
 $\rho$ は相対次元二の滑らかな射であり，
@@ -169,7 +169,7 @@ $V$ 上の古典族の $v_0$-ファイバーは $X$ である。
             N_{S_0}=\Phi(j_{S_0}^!\OO_{S_0})\in\mathcal K_{S_0}
 \]
 と置く。通常blockとその射影は任意の基底変更と可換する
-（命題\ref{prop:usual-block-full-descent}）ので，これはperfectな相対対象である。
+（命題\paperref{NCDPKuznetsov}{II-prop:usual-block-full-descent}）ので，これはperfectな相対対象である。
 その $t_0$-ファイバーは $N_{p_0}$ である。
 単純対象の開部分へ $S_0$ を縮め，さらに
 定理\ref{thm:ku-gluing-point-open}の開埋込みの逆像へ縮めると，
@@ -180,7 +180,7 @@ $V$ 上の古典族の $v_0$-ファイバーは $X$ である。
 を得る。特に $a(t_0)=p_0$ である。
 
 射 $a$ の $t_0$ での接写像は，Ku固定Abel変形から貼合せ対象の変形を取る写像である。
-定理\ref{thm:usual-ku-etale-companion}の完成の同定と
+定理\paperref{NCDPKuznetsov}{II-thm:usual-ku-etale-companion}の完成の同定と
 系\ref{cor:ku-point-gluing-fibre}により，これは
 \begin{equation}\label{eq:ku-gluing-chart-tangent}
  T_{t_0}S_0\xrightarrow{\sim}
@@ -292,7 +292,7 @@ $T$-線型の相対Morita同値
 \end{proposition}
 \begin{proof}
 主張は基底上局所的なのでaffine基底で証明する。
-定義\ref{def:nc-dp-stack}により，$D(\mathcal Q)$ と $D(\mathcal Q')$ はcompact生成される。
+定義\paperref{NCDPModuli}{I-def:nc-dp-stack}により，$D(\mathcal Q)$ と $D(\mathcal Q')$ はcompact生成される。
 従ってperfect部分のMorita同値は，全余極限を保つenhanced同値
 \[
                     \overline F:D(\mathcal Q)\xrightarrow{\sim}D(\mathcal Q')
@@ -332,7 +332,7 @@ heart上の余極限を保つ完全関手の圏への制限が同値であるこ
 任意の許された基底変更後にも，compact生成，相対Serre，反標準豊富性の各条件は成立する。
 従って同じ認識を引き戻した核へ適用でき，構成の一意性から基底変更の比較も両立する。
 具体的には反標準軌道上のHomと合成が基底変更と可換し，
-命題\ref{prop:full-moduli-affine-diagonal}の反標準環による全Abel同値の認識により，
+命題\paperref{NCDPModuli}{I-prop:full-moduli-affine-diagonal}の反標準環による全Abel同値の認識により，
 引戻した核のheartへの制限は $G$ の基底変更と一致する。
 \end{proof}
 
@@ -376,11 +376,11 @@ $G_{12}:\mathcal Q_1\simeq\mathcal Q_2$ の導来延長である。
 $G_{23}G_{12}\simeq G_{13}$ を得る。
 従ってこれは $\mathfrak M^{\OO}_{2,1}$ の有効な降下データである。
 構造対象の標識を保つ自然自己同型は自明なので
-（補題\ref{lem:marking-removes-two-aut}），
+（補題\paperref{NCDPModuli}{I-lem:marking-removes-two-aut}），
 同値類の水準へ移った後にも余分な二自己同型は残らない。
 fppf stackとしての降下により $(\mathcal Q_U,\OO_U)$ を得る。
 これは形式的な同値類だけの降下ではない。
-定理\ref{thm:finite-anticanonical-isom}の降下の証明を用いれば，
+定理\paperref{NCDPModuli}{I-thm:finite-anticanonical-isom}の降下の証明を用いれば，
 coherentなtails対象とその射を一つの十分大きい切断次数で代表し，
 有限表示次数付き加群の忠実平坦降下を行える。
 その後coherent部分圏のInd圏を取ることで，実際のGrothendieck Abel族を得る。
@@ -436,7 +436,7 @@ perfect bimoduleとその同型のfpqc降下を適用すれば，$U$ 上のperfe
 このheart上の自己同値を $\mathsf H_U$ とすれば，
 式\eqref{eq:ku-gluing-intrinsic-anticanonical-ring}は
 $\bigoplus_{m\ge0}\operatorname{Hom}(\OO_U,\mathsf H_U^m\OO_U)$ と同じ環である。
-補題\ref{lem:arbitrary-anticanonical-finite-presentation}を適用すれば，
+補題\paperref{NCDPModuli}{I-lem:arbitrary-anticanonical-finite-presentation}を適用すれば，
 次数部分の局所自由性，Noether性，有限表示性，およびtailsによる復元を得る。
 同補題と相対RHomの基底変更から，最後の主張も従う。
 \end{proof}

@@ -1,6 +1,6 @@
 # 研究作業指示 — 次数1・2の非可換del Pezzo多様体
 
-2026-11-30（JST） / v0.37
+2026-11-30（JST） / v0.38
 
 ## 入口と対象
 
@@ -58,13 +58,13 @@
 
 研究方針・研究ノート・公表用論文を中心とし、有効な知識と再現に必要な最小限のソース・入力・コード・書誌を保持する。日誌・過去の会話・旧原稿・旧bundle・バックアップ・作業ログ・大量の外部PDFを蓄積しない。価値ある証明を軽量化のために削除しない。主要文書は日付と版を付け、現在の内容へ置き換える。
 
-主原稿は必ず本文を持つ `papers/nc-del-pezzo.tex` とし、日本語LuaLaTeXで書く。分割稿は `papers/sections/`。独立論文には内容を表す名前を付け、役割をREADMEと方針に記載する。著者欄は空欄にする。
+研究repoは分割せず、公表用論文を四稿で管理する。主原稿 `papers/nc-del-pezzo.tex` はモジュライ稿の本文を持つ。独立稿は `papers/kuznetsov-components.tex`、`papers/surface-gluing.tex`、`papers/poisson-shadows.tex`。各稿を日本語LuaLaTeXで書き、著者欄は空欄にする。分割節は `papers/sections/`、共通の組版と記法は `papers/shared/preamble.tex`。証明は一稿にだけ置き、参照の正本と仮定を `research/paper_dependencies.md` に記す。各節のroot指定は所有する主稿に合わせる。原稿の分割をrepoの分割や公表の許可と読み替えない。
 
 通常コミットとmainへのpushは承諾を求めず実行する。15〜30分を目安に区切りのよいところで保存し、remote SHAと内容を照合する。他の作業者の変更を保持する。force push、履歴改変、GitHub Actionsの追加・起動は行わない。PDF・ZIP・中間物・キャッシュはGitで追跡しない。GitHub保存後はLibraryへの定常的二重保存を行わず、pushできない場合の緊急保存は両者が認めた非公開保存先に限り、利用できない場合は未保存範囲を報告する。既存Libraryファイルを無断で削除しない。
 
 ## 組版と検証
 
-research-hub-okawaの `papers/paper-template.tex`、`papers/README.md`、`.latexmkrc`、`.vscode/settings.json`、`.vscode/extensions.json` を参考にする。ルートの `latexmk` または `make pdf` で `build/nc-del-pezzo.pdf` と同じ場所のSyncTeXを生成する。主稿改名時はinput・文献・分割ソースのroot指定・README・方針・設定を揃える。
+research-hub-okawaとresearch-hubの `papers/paper-template.tex`、`papers/README.md`、`.latexmkrc`、`.vscode/settings.json`、`.vscode/extensions.json` を参考にする。ルートの `make pdf` または `latexmk` は四稿を依存順に組版する。単独稿は `python3 scripts/build_papers.py papers/<主稿>.tex` で必要な前稿も先に組版する。PDFとSyncTeXは `build/` に置き、xr-hyperによる他稿の参照は接頭辞と文献引用で区別する。`make check-papers` で節の単一所属・root指定・参照・引用・リンクを確認する。主稿改名時はinput・文献・root指定・README・方針・設定を揃える。
 
 保存前に必要ファイル・ローカル参照・TeXの参照と引用・必要範囲の計算・組版を確認する。VS Code UI操作とCLIのレシピ相当実行は区別する。未実施・失敗・依存環境の制約を `docs/reproduction.md` に正確に記す。
 

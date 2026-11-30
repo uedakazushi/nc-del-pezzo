@@ -2,12 +2,10 @@
   "latex-workshop.latex.tools": [
     {
       "name": "latexmk-project",
-      "command": "latexmk",
+      "command": "python3",
       "cwd": "%WORKSPACE_FOLDER%",
       "args": [
-        "-norc",
-        "-r",
-        "%WORKSPACE_FOLDER%/.latexmkrc",
+        "%WORKSPACE_FOLDER%/scripts/build_papers.py",
         "%DOC_EXT%"
       ]
     }

@@ -2,11 +2,26 @@
 
 **大川新之介・植田一石の共同研究。** 研究プロジェクトの共同性を示すもので、論文の著者確定とは区別する。共有用の入口は [research-hub-okawa](https://github.com/uedakazushi/research-hub-okawa)。
 
-**2026-11-30（JST） / v0.37 — 現行研究一式**
+**2026-11-30（JST） / v0.38 — 現行研究一式**
 
 最初に [研究方針](00_research_plan.md) を読む。対象は一般の `n ≥ 2`、次数 `d=1,2`。構造対象 **Oだけを標識**し、射には全てのO保存完全Abel同値を採用する。GitHub mainが正本である。
 
 **最優先目標は研究全体の価値の最大化。** 古典companion・例外blockとの貼合せ・Poisson shadowの関係を、族とモジュライの射として説明することを主軸とする。四次障害の実計算と全次元Fermat環の構造は、この問いを具体化する並行課題である。証明の点検範囲と先行研究との差を明示し、公表可能な成果へまとめる。
+
+## 公表用四稿と研究の入口
+
+研究は一つのリポジトリで管理し、公表用原稿を四稿に分ける。各証明は担当する一稿だけに置き、共通の研究方針・ノート・文献・計算資産を用いる。各稿は本文・証明・概要・Introduction・文献を持つ。分割は公表・投稿や著者の確定を意味しない。
+
+| 稿 | 主原稿 | 中心結果 |
+| --- | --- | --- |
+| I：モジュライ | [nc-del-pezzo.tex](papers/nc-del-pezzo.tex) | 全O保存Abel変形、有限型DM開、Poisson比較の次数5・4とモノドロミー、正規化境界 |
+| II：残余圏 | [kuznetsov-components.tex](papers/kuznetsov-components.tex) | 通常Kuznetsov成分の全Artin古典復元と、実核を持つétale局所幾何化 |
+| III：貼合せ | [surface-gluing.tex](papers/surface-gluing.tex) | 曲面のKu固定表示、次数1の点模型、低次軌道、反標準環、Abel実現と点付き変形 |
+| IV：高次比較 | [poisson-shadows.tex](papers/poisson-shadows.tex) | companionとshadowの二次差、同時固定環、四次障害、二次零粗曲線 |
+
+主要な証明依存は **I → II、I・II → III、I・II・III → IV**。後続の応用案内は証明入力と区別する。必要な定理・仮定とソースの所属は [四稿の依存表](research/paper_dependencies.md) を参照する。I・IIの公表準備を、IIIの大域Abel実現やIVの四次零因子の解決待ちにはしない。
+
+`make pdf` で四稿を依存順に組版する。一稿だけなら `python3 scripts/build_papers.py papers/surface-gluing.tex` のように指定でき、入力となる稿も先に組版する。出力は `build/<主原稿名>.pdf` と同名のSyncTeX。`make check-papers` は証明の単一所属、参照・引用、ローカルリンクを検査する。詳しくは [再現手順](docs/reproduction.md) を参照。
 
 ## 中心となる到達点
 
@@ -241,10 +256,10 @@ Veronese環の有限表示は右Noether性とaugmentationの有限syzygyから�
 | [研究方針](00_research_plan.md) | 一般原則と保存許可、現目標、到達点、次の着手方法 |
 | [研究ノート](research/research_notes.md) | 有効な補題、計算、反例・障害、残問 |
 | [文献と依存](research/literature.md) | 一次資料の参照箇所、他repoの固定commit、既知結果との比較 |
-| [主原稿](papers/nc-del-pezzo.tex) | 日本語LuaLaTeXによる本文と証明。分割節は `papers/sections/` |
+| [四稿の分担と依存](research/paper_dependencies.md) | Iの主原稿と三つの独立論文、それぞれの中心結果・証明の正本 |
 | [再現手順](docs/reproduction.md) | 組版、計算、依存関係、検証の実施範囲 |
 
-`latexmk` または `make pdf` で `build/nc-del-pezzo.pdf` とSyncTeXを生成する。有限チェックは `make verify`。PDF・ZIP・組版中間物はGitで追跡しない。
+`make pdf` または `latexmk` で四稿のPDFとSyncTeXを `build/` に生成する。参照と所属は `make check-papers`、有限計算は `make verify`。PDF・ZIP・組版中間物はGitで追跡しない。
 
 ## 研究間の関係
 

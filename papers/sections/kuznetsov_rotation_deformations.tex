@@ -1,4 +1,4 @@
-% !TeX root = ../nc-del-pezzo.tex
+% !TeX root = ../kuznetsov-components.tex
 % 2026-11-29 / v0.24
 
 \section{全次元の rotation と幾何的 Kodaira--Spencer 部分}
@@ -829,7 +829,7 @@ $I_a=\mathfrak m^a/\mathfrak m^{a+1}$ は剰余体上の加群なので，
 に入る。従って指定された還元射を順に持ち上げられる。
 持ち上げた射のconeは係数上perfectで還元が零なので，
 導来Nakayamaにより零である。
-これは補題\ref{lem:diagonal-bimodule-rigidity}の二圏版である。
+これは補題\paperref{NCDPModuli}{I-lem:diagonal-bimodule-rigidity}の二圏版である。
 $P_A,Q_A$ 自体の存在は仮定しており，
 未構成のbimoduleの $\Ext^2$ 障害を消したわけではない。
 \end{proof}
@@ -963,14 +963,14 @@ $E_{i,A}\simeq\mathsf T_A^i\OO_A$ である。
 \end{proposition}
 \begin{proof}
 各線対象の持上げとその同型類の一意性は
-命題\ref{prop:directed-section-deformation}による。
-系\ref{cor:all-artin-weighted-hypersurface-presentation}で中心商表示を一つ選べば，
+命題\paperref{NCDPModuli}{I-prop:directed-section-deformation}による。
+系\paperref{NCDPModuli}{I-cor:all-artin-weighted-hypersurface-presentation}で中心商表示を一つ選べば，
 その次数移動 $\mathsf T_A$ はこれらの線対象を結ぶ。
 この表示はrotationの持上げの存在を示すために選ぶだけで，
 追加の変形標識にはしない。
 
 $\mathcal C_A=\operatorname{Perf}(\mathcal D_A)$ は
-定理\ref{thm:artin-smooth-proper}によりsmooth properである。
+定理\paperref{NCDPModuli}{I-thm:artin-smooth-proper}によりsmooth properである。
 $0\le j<i\le r-1$ に対し，$\ell=i-j$ と置くと
 \[
  R\Hom_Y(\OO_Y(iH),\OO_Y(jH))
@@ -1016,7 +1016,7 @@ $1\le j\le r$ について
            \big|_{\mathcal K_A}
 \]
 を得る。$j=r$ が式\eqref{eq:usual-ku-rotation-serre}の第一の同型である。
-命題\ref{prop:serre-from-smooth-proper-lift}は
+命題\paperref{NCDPModuli}{I-prop:serre-from-smooth-proper-lift}は
 $S_{\mathcal C_A/A}\simeq\mathsf T_A^{-r}[n]$ を与える。
 許容的部分圏の相対Serre関手の随伴公式により
 \[
@@ -1154,7 +1154,7 @@ $r_Y=\mathrm{KS}_{\mathcal K}\circ d\widehat\rho_Y$ である。
 両次数の被覆対合を $\sigma$ とする。標準形では $z\mapsto-z$ であり，
 全古典方程式族に延長するため，$\mathrm{Def}_Y$ のframed同型類関手には
 自明に作用する。一方，Poisson接方向は
-式\eqref{eq:poisson-shadow-bivectors}の
+式\papereqref{NCDPModuli}{I-eq:poisson-shadow-bivectors}の
 \[
  \iota_{dF}(D\wedge\partial_y\wedge\partial_z)\quad(d=1),
  \qquad \iota_{dF}(P\wedge\partial_z)\quad(d=2)
@@ -1165,8 +1165,8 @@ $\widehat\rho_Y$ はこの作用に関して同変である。
 従って $d\widehat\rho_Y$ はPoisson方向を零へ送る。
 式\eqref{eq:usual-ku-hh2-restriction}と余核の主張が従う。
 
-形式環の表示を確認する。定理\ref{thm:abel-formal-ring}と
-命題\ref{prop:poisson-shadow-formal-comparison}により，
+形式環の表示を確認する。定理\paperref{NCDPModuli}{I-thm:abel-formal-ring}と
+命題\paperref{NCDPModuli}{I-prop:poisson-shadow-formal-comparison}により，
 元の形式環を $R=S_Y[[p]]/J(p)$ と書ける。
 次数1では $p=(D_1,\ldots,D_n)$ とし $J=0$，
 次数2では $J$ は表示したPl\"ucker idealとする。
@@ -1183,7 +1183,7 @@ $J$ はPoisson変数だけに依存するので，
  t_i\longmapsto f_i,\quad p_{ij}\longmapsto p_{ij}
 \]
 は連続局所自己準同型である。次数1では同じ式で $D_i\mapsto D_i$ とする。
-余接写像は恒等なので，補題\ref{lem:formal-endomorphism-inverse}より $\Phi$ は同型である。
+余接写像は恒等なので，補題\paperref{NCDPModuli}{I-lem:formal-endomorphism-inverse}より $\Phi$ は同型である。
 これは $S_Y$ からの構造射を $\widehat\rho_Y^*$ に変えたときの
 式\eqref{eq:usual-ku-formal-fibre-one}，\eqref{eq:usual-ku-formal-fibre-two}を与える。
 sourceが特異な場合にも同じ完備Noether局所環の自己準同型として議論しており，
@@ -1277,7 +1277,7 @@ $g=\tau$ に適用すれば後半を得る。
 両射の全次数での一致を主張しない。
 \end{proposition}
 \begin{proof}
-命題\ref{prop:poisson-shadow-formal-comparison}の全形式比較は
+命題\paperref{NCDPModuli}{I-prop:poisson-shadow-formal-comparison}の全形式比較は
 被覆対合と両立し，Poisson側では可換模型を固定して括弧の符号を反転する。
 よって表示した座標を取れる。
 また，shadowに沿う任意の相対形式座標 $q_i$ に対して

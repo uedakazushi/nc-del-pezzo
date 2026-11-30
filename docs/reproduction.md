@@ -1,24 +1,26 @@
 # 再現手順と検証範囲
 
-2026-11-30（JST） / v0.37
+2026-11-30（JST） / v0.38
 
 ## 組版
 
 リポジトリ直下で実行する。
 
 ```bash
-latexmk
+make pdf
+# 一稿を指定し、参照先の稿も必要な順に組版する場合
+python3 scripts/build_papers.py papers/surface-gluing.tex
+# 全四稿の所属・ラベル・引用・ローカルリンク
+make check-papers
 ```
 
-または `make pdf`。主原稿は `papers/nc-del-pezzo.tex`、出力は `build/nc-del-pezzo.pdf`、SyncTeXも同じ場所。`.latexmkrc` はmainを基準に入力と文献の相対パスを解決する。
+四つの主稿は `papers/nc-del-pezzo.tex`、`papers/kuznetsov-components.tex`、`papers/surface-gluing.tex`、`papers/poisson-shadows.tex`。`build/<主稿名>.pdf` と同名のSyncTeXを生成する。証明本文は各稿に一度だけ読み込む。共通preambleは `papers/shared/preamble.tex`、文献はルートの `references.bib`。他稿への定理参照は文献引用と接頭辞付きのxr-hyperラベルを使う。
 
-必要な環境：LuaLaTeX、latexmk、BibTeX、luatexja、luatexja-preset、amsmath/amsfonts/amsthm、mathtools、mathrsfs、geometry、booktabs、longtable、hyperref、原ノ味明朝・原ノ味角ゴシック（HaranoAji）。TeX Live相当の環境を想定する。主原稿は `\usepackage[haranoaji]{luatexja-preset}` を使い、システム側のNotoフォントを要求しない。TeXは外部PDFや非公開データを読み込まない。
+`latexmk` 単独でも四稿を依存順に組版するよう `.latexmkrc` の既定対象を指定している。参照先のauxがまだない新しいcheckoutから一稿だけ組版する場合は、上のPython入口を使う。これは各主稿の `externaldocument` 宣言から必要な入力稿を先に組版する。aux・PDFは再生成物でありGitには含めない。
 
-VS Codeでは推奨拡張LaTeX Workshopを入れる。recipeはworkspace rootを作業ディレクトリとして `.latexmkrc` を明示指定する。実質的に同じCLIは次の通り。
+必要な環境：Python 3、LuaLaTeX、latexmk、BibTeX、luatexja、luatexja-preset、amsmath/amsfonts/amsthm、mathtools、mathrsfs、geometry、booktabs、longtable、hyperref、xr-hyper、原ノ味明朝・原ノ味角ゴシック（HaranoAji）。TeX Live相当の通常インストールを想定する。原稿は `haranoaji` presetを使い、OS固有のNotoフォントや外部PDFを読み込まない。
 
-```bash
-latexmk -norc -r .latexmkrc papers/nc-del-pezzo.tex
-```
+VS CodeのLaTeX Workshopは `scripts/build_papers.py` に選択中の主稿を渡す。内部のlatexmkは `.latexmkrc` を一度明示的に読み、LuaLaTeX・BibTeX・SyncTeXを実行する。章ファイルのrootは担当稿を指す。出力先は全稿で `build/`。エディタUIそのものの操作と、レシピ相当CLIの実行は別の確認状態とする。
 
 ## 有限計算
 

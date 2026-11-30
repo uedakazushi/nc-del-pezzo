@@ -1,6 +1,9 @@
-.PHONY: pdf verify clean
+.PHONY: pdf check-papers verify clean
 pdf:
-	latexmk
+	python3 scripts/build_papers.py
+
+check-papers:
+	python3 scripts/check_papers.py
 
 verify:
 	python3 computations/verify_rotation_deformations.py

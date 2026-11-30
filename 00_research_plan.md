@@ -1,6 +1,6 @@
 # 研究方針：次数1・2の非可換del Pezzo n-fold
 
-**2026-11-30（JST） / v0.37。再開時に最初に読む。**
+**2026-11-30（JST） / v0.38。再開時に最初に読む。**
 
 正本は [uedakazushi/nc-del-pezzo](https://github.com/uedakazushi/nc-del-pezzo) のmain。本共同研究の入口は [research-hub-okawa](https://github.com/uedakazushi/research-hub-okawa)。続いて [研究ノート](research/research_notes.md)、[主原稿](papers/nc-del-pezzo.tex)、[再現手順](docs/reproduction.md) を読む。
 
@@ -22,6 +22,16 @@
 本研究は大川新之介・植田一石の共同研究として運用する。共有用の概要はresearch-hub-okawa、数学的内容は本repoのmainを正本とする。個人の研究・会話・私的評価を共有資料へ移さず、共同研究の未公表情報を個人hubや個人Library、外部公開先へ自動転記しない。GitHub以前またはpush失敗時の保存先も両者が認めた共有範囲内に限る。通常の研究・保存は進めるが、大幅な目標変更、公開範囲・権限、著者・謝辞・公表・投稿は両者の合意を要する。論文著者欄は未確定のまま空欄とし、AI点検・人間による確認・外部査読を分ける。個人hubの更新を共同研究者への義務にせず、適用される共有用AGENTS.mdに従って対象repo→共同研究hubの順に保存する。
 
 ## B. この研究の目標と定義
+
+### 公表用原稿の分担
+
+研究と計算資産は本repoに保ち、論文を四稿へ分ける。I [nc-del-pezzo.tex](papers/nc-del-pezzo.tex) は全O保存モジュライとPoisson比較、II [kuznetsov-components.tex](papers/kuznetsov-components.tex) は通常残余圏の古典復元、III [surface-gluing.tex](papers/surface-gluing.tex) は曲面の貼合せとAbel実現、IV [poisson-shadows.tex](papers/poisson-shadows.tex) は二つの古典模型の高次の差と同時固定変形を担う。主原稿の指定パスにはIの実際の本文を置き、索引にはしない。
+
+四稿を分ける理由は、問い・中心定理・必要な前提・未解決部分がそれぞれ異なるためである。共有する定義・計算資産・訂正の伝播は一repoで管理する。元の全モジュライの成分分類は未解決のまま保持するが、その解決をI・IIの公表準備の条件にはしない。各証明の正本を一稿に定め、他稿は仮定・結論・定理参照を明記する。主たる証明依存はI→II、I・II→III、I・II・III→IVである。詳細は [四稿の依存表](research/paper_dependencies.md) に置く。
+
+研究はIIIのsection復元を主軸とし、並行してI・IIの中心定理の点検と先行研究比較、IVの有限四次零因子の解析を進める。単なるファイル分割を公表可能性の達成とは扱わず、全四稿の組版・参照整合、原稿の証明、今回点検した論理、実行した計算と新規性確認を分けて記録する。
+
+### 中心目標と現在の数学的範囲
 
 **研究固有の選択基準。** 中心となる問いは、構造対象付き非可換del Pezzo圏から何が内在的に復元され、非可換方向がどこに記録されるかである。古典companion・例外blockとの貼合せ・Poisson shadowの関係を、実際の族と射の定理で説明することを優先する。新たな個別計算は、この構造を判別する、一般公式の自由度を減らす、または未確認の仮定を検証する場合に進める。既存の主張の証明点検と一次文献の比較を公表可能性の条件とし、計算例・ファイル数・原稿の頁数の増加を達成基準にしない。
 

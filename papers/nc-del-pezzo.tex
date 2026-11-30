@@ -42,7 +42,7 @@
 \newcommand{\Perf}{\operatorname{Perf}}
 \newcommand{\rank}{\operatorname{rank}}
 \newcommand{\HH}{\operatorname{HH}}
-\newcommand{\Version}{0.36}
+\newcommand{\Version}{0.37}
 \title{次数1・2の非可換del Pezzo多様体\texorpdfstring{\\}{ }構造対象付き変形とモジュライの局所構造}
 \author{}
 \date{2026年11月30日\quad v\Version\quad 公表用研究稿}
@@ -190,6 +190,12 @@ $3\times3$ 小行列式は尖点での長さ二も含めて臨界スキームを
 全ての非負次数の軌道複体が所定の階数で次数零に集中する。
 従ってこの点貼合せ族では，全次数集中の条件は三次の検査と同値である。
 各非臨界ファイバーの反標準環は，中央な次数一の正則元と曲線の切断環によって左右強Noether性を持つ。
+全非臨界開上で，この環は生成次数三・関係次数八以下の相対有限表示を持ち，
+その表示は任意の基底変更と両立する。
+また七つの反標準軌道対象はunbounded圏のcompact generator，
+従ってcompact圏のstrong generatorとなる。
+一方，Rainsの指定heartでは球面的な根対象が反標準豊富性を妨げる具体例があり，
+別のheartによるsection圏との比較が必要となる。
 最大Abel実現開は基点を含み，この臨界集合を避ける真の開部分である。
 臨界集合の補集合全体での反標準豊富性とAbel族の実現は未解決である。
 全ての点で，この貼合せ圏の通常Artin Morita変形を点付き古典曲面の変形と同定し，
@@ -965,8 +971,41 @@ $B(p)=\bigoplus_{m\ge0}H^0\mathbf B_m(p)$ は左右強Noetherである。
 Rains \cite[Theorem~11.31, Remark~1; Theorem~16.2; Proposition~16.7]{Rains2025Difference}
 の既知の構成と消滅定理を，構造対象を保つ実際の貼合せ同値を通じて適用する。
 非臨界点のNoether heartと反標準関手の完全性は得られるが，
-反標準列の豊富性はこの結論に含まれない。
-従って上の全次数条件と $U_X^{\mathrm{Ab}}$ への所属の同値は，なお未証明である。
+そのheartでの反標準豊富性は一般には成立しない。
+上の全次数条件と $U_X^{\mathrm{Ab}}$ への所属の同値は，なお未証明である。
+
+\begin{theorem}[有限表示・強生成・指定heartの限界]
+\label{thm:main-ku-presentation-generation}
+$U_0=X\setminus Z$ 上の反標準代数 $B=\bigoplus_{m\ge0}B_m$ について，
+$\mathcal V=B_1\oplus B_2\oplus B_3$ と
+$\mathcal J_d=\ker(T(\mathcal V)_d\to B_d)$ を用いて
+\[
+ B\simeq T_{\OO_{U_0}}(\mathcal V)
+          /\left\langle\bigoplus_{1\le d\le8}\mathcal J_d\right\rangle
+\]
+と表示できる。各 $\mathcal J_d$ は有限局所自由であり，この表示は任意の基底変更と両立する。
+任意の $p\in U_0$ に対し
+\[
+                  G_p=\bigoplus_{r=0}^{6}\sigma_p^r e_p
+\]
+は $\operatorname{Ind}(\mathscr C_p)$ のcompact generator，
+また $\mathscr C_p$ のstrong generatorである。
+
+一方，滑らかな次数一del Pezzo companionを持つ非臨界点でも，
+Rainsのheartに $\theta$-固定な球面的coherent対象 $M$ が存在し，
+$\chi(e,M)=-1$ となる例がある。そのheartでは $(e,\sigma)$ はample pairではない。
+\end{theorem}
+\begin{proof}
+定理\ref{thm:ku-presentation-relative}，
+\ref{thm:ku-noncritical-seven-generator}と
+\ref{thm:ku-root-nonample-rains-heart}による。
+\end{proof}
+有限表示は各次数の束と曲線のpencil列から得る。
+生成性は，反標準divisorによる完全局所化，Ind上のSerre双対，
+および残余圏の周期 $S_{\mathcal K}^6=[10]$ を使ってunbounded対象まで検出する。
+根対象の存在はRainsの既知のblowup構成によるが，
+元の構造対象に戻すとEuler標数が変わることを制限行列式から確認する。
+この例は別のheartでのAbel実現を排除するものではない。
 
 古典曲面族 $f:X\to T$ 自体も動かすときは，$L=\omega_{X/T}^{-1}$，
 $V=f_*L$，反標準基点断面 $z:T\to X$ に対して
@@ -1522,6 +1561,9 @@ $(-(n-1))[n]$ と長さ $n+5$（次数1），$n+3$（次数2）のcompact生成�
 \input{sections/kuznetsov_gluing_boundary}
 \input{sections/kuznetsov_gluing_cubic}
 \input{sections/kuznetsov_gluing_noncritical}
+\input{sections/kuznetsov_gluing_presentation}
+\input{sections/kuznetsov_gluing_generation}
+\input{sections/kuznetsov_gluing_root_hearts}
 \input{sections/kuznetsov_gluing_deformations}
 \input{sections/kuznetsov_gluing_point_equivalences}
 \input{sections/kuznetsov_orbit_compute}
@@ -1616,9 +1658,13 @@ affine有限表示であることも与える。
 臨界点での二次元の負ExtによってAbel実現を排除した。
 第\ref{sec:ku-gluing-noncritical}節では，非臨界点の全正次数ACMと
 各ファイバーの反標準環の左右強Noether性を証明した。
+第\ref{sec:ku-gluing-presentation}節では，任意の基底変更に両立する
+生成次数三・関係次数八以下の有限表示を得た。
+第\ref{sec:ku-gluing-generation}節は七軌道対象のcompact生成とstrong生成を，
+第\ref{sec:ku-gluing-root-hearts}節は指定したRains heartの非豊富性の実例を与える。
 第\ref{sec:ku-gluing-deformations}節では任意の点の全通常Morita変形を点付き曲面へ復元し，
 第\ref{sec:ku-point-equivalences}節では点開部分を保つ同値を古典同型と基底線束で認識した。
-次は臨界集合の補集合での反標準豊富性と実Abel族への比較，および
+次は反標準環のsection圏から別のheartを構成して実Abel族と比較すること，および
 点開部分を保たない同値による異なる点chartの同一視を調べる。
 曲面の残余圏については，第\ref{sec:kuznetsov-surface}・\ref{sec:kuznetsov-relative}節で
 相対構成，通常Artin変形の古典的復元，\'{e}tale局所幾何化と粗射を得た。

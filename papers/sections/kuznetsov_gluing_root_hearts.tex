@@ -1,0 +1,316 @@
+% !TeX root = ../nc-del-pezzo.tex
+% 2026-11-30 / v0.37
+
+\section{根対象とRainsのheartにおける豊富性の限界}
+\label{sec:ku-gluing-root-hearts}
+
+第\ref{sec:ku-gluing-noncritical}節の全次数消滅は，
+構造対象と反標準自己同値がRainsのcoherent heartに属することを使う。
+そのheartで反標準類が常にnef錐の内点となる，という強化は成り立たない。
+本節では，滑らかな古典的del Pezzo曲面をcompanionに持つ場合にも，
+実際の球面的な根対象が存在し，選んだheartでのample条件を妨げる例を示す。
+根対象の構成自体はRainsの既知の結果を用いる。
+ここで区別すべき点は，線束によるMorita同値が構造対象を取り替えることと，
+元の構造対象に関するEuler標数を保つこととは異なる，ということである。
+本節の結論は選んだheartに関するものであり，
+別のheartを用いた同じ構造対象付き貼合せのAbel実現を排除するものではない。
+
+\subsection{制限行列式と構造対象に関するEuler標数}
+
+$X$ を滑らかな複素有理曲面，$E\subset X$ を滑らかな反標準曲線とする。
+blowdown構造を固定し，Rainsの三つ組 $(X,E,q)$ から得られる
+非可換有理曲面を $Y$，その反標準曲線を $i:Q\hookrightarrow Y$ と書く。
+古典曲面への埋込みは $\iota:E\hookrightarrow X$ と書く。
+$Q=E$ と同定し，$e=\OO_Y$，$\theta=S_Y[-2]$，$\sigma=\theta^{-1}$ と置く。
+数値Grothendieck群とN\'eron--Severi群は，固定したblowdown基底で
+$Y$ と $X$ の間を同定する。
+特に $D=c_1(M)$ は $X$ 上のdivisor類としても読める。
+$X$ は有理曲面なので，この類から $\OO_X(D)$ は一意に定まる。
+
+\begin{lemma}[companionに関する行列式公式]
+\label{lem:ku-root-restriction-determinant}
+$M\in\Perf(Y)$ に対し，$r=\operatorname{rk}(M)$，
+$D=c_1(M)$，$\chi=\chi(\OO_Y,M)$ と置く。このとき
+\begin{equation}\label{eq:ku-root-restriction-determinant}
+ \det(\mathbf L i^*M)
+       \simeq \OO_E(D)\otimes q^{\otimes(\chi-r)}.
+\end{equation}
+ここで $q$ の向きはRainsの貼合せ式
+\[
+ \operatorname{RHom}_Y(A,\OO_Y)
+   \simeq\operatorname{RHom}_X(\kappa A,\iota_*q),
+       \qquad A\in\OO_Y^\perp,
+\]
+で固定する。
+\end{lemma}
+
+\begin{proof}
+Rains\cite[Theorem~11.31の証明，式~(11.69)--(11.71)，
+pp.~231--232]{Rains2025Difference}の比較を，
+固定したblowdown構造から得られる例外生成系で用いる。
+最後の対象 $\OO_Y$ を除く各生成元について，
+$\kappa$ による像の $E$ への制限は，元の $Q$ への制限を $q$ でtensorしたものである。
+blowupで加わる生成元の制限は点層であり，
+そのtensorは同じ点層を与える。
+従って全ての $A\in\OO_Y^\perp$ に対し，行列式の同型
+\begin{equation}\label{eq:ku-root-kappa-determinant}
+ \det\bigl((\kappa A)|_E^{\mathbf L}\bigr)
+   \simeq \det(\mathbf L i^*A)\otimes q^{\otimes\operatorname{rk}(A)}
+\end{equation}
+が成り立つ。
+この主張には制限関手全体の指定した同型は必要なく，
+生成元の $K_0(E)$ における等式と行列式の加法性で十分である。
+
+同じ生成元の対応は階数，第一Chern類，およびEuler標数を保つ。
+階数はline bundle生成元上で一，例外曲線の生成元上で零である。
+$\OO$ 以外の生成元のEuler標数は両側で零であり，$\chi(\OO)=1$ である。
+また $q$ の次数が零なので，生成元間のEuler形式も同じである。
+従ってこの比較は標準の点類を保ち，
+第一Chern類の定義から上記のN\'eron--Severi群の同定と整合する
+\cite[\S14.1，Definitions~14.2--14.3，p.~265]{Rains2025Difference}。
+
+左射影の三角
+\[
+ \operatorname{RHom}(e,M)\otimes e\longrightarrow M\longrightarrow A
+\]
+を取ると，$A\in e^\perp$ で
+\[
+ [A]=[M]-\chi[e],\qquad
+ \operatorname{rk}(A)=r-\chi,\qquad c_1(\kappa A)=D.
+\]
+$\mathbf L i^*e=\OO_E$ の行列式は自明なので，
+$\det(\mathbf L i^*A)=\det(\mathbf L i^*M)$ である。
+一方，古典曲面上の完全複体について
+$\det((\kappa A)|_E^{\mathbf L})=\OO_E(D)$ である。
+式\eqref{eq:ku-root-kappa-determinant}を代入すれば
+式\eqref{eq:ku-root-restriction-determinant}を得る。
+\end{proof}
+
+\begin{corollary}[点の移動と根対象のperiod条件]
+\label{cor:ku-root-period-euler}
+$\theta$ が $Q=E$ 上の点に誘導する自己同型を $\tau$，すなわち
+$\theta(i_*k_x)\simeq i_*k_{\tau x}$ と書く。このとき
+\begin{equation}\label{eq:ku-root-point-translation}
+                         q\simeq\OO_E(x-\tau x)
+                         \qquad(x\in E)
+\end{equation}
+である。また $\operatorname{rk}(M)=0$，$c_1(M)=\alpha$，
+$\mathbf L i^*M=0$ なら
+\begin{equation}\label{eq:ku-root-euler-period}
+                       \OO_E(\alpha)\simeq q^{\otimes(-\chi(e,M))}.
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+点層 $i_*k_x$ の数値不変量は $(r,D,\chi)=(0,0,1)$ である。
+divisorの自己交差の二項複体から
+\[
+ [\mathbf L i^*i_*k_x]=[k_x]-[k_{\tau x}]
+                 \quad\text{in }K_0(E)
+\]
+を得る。これは反標準divisorのCartier三角の制限でもある
+\cite[Lemma~11.18，式~(11.34)，p.~223]{Rains2025Difference}。
+行列式を取って前補題を適用すると
+式\eqref{eq:ku-root-point-translation}が従う。
+最後の等式は同じ補題で $r=0$ と $\mathbf L i^*M=0$ を用いればよい。
+\end{proof}
+
+\begin{lemma}[滑らかなdel Pezzo companionの根は非自明に制限される]
+\label{lem:ku-root-classical-restriction}
+$X$ を滑らかな次数一del Pezzo曲面，$E\in|-K_X|$ を滑らかな曲線とする。
+$\alpha^2=-2$，$K_X\cdot\alpha=0$ なら
+\begin{equation}\label{eq:ku-root-classical-nontrivial}
+                              \OO_E(\alpha)\not\simeq\OO_E.
+\end{equation}
+従ってこの $X$ をcompanionに持つ $Y$ 上で，
+階数零，第一Chern類 $\alpha$，$\mathbf L i^*M=0$ を満たす対象は
+$\chi(e,M)\ne0$ である。
+\end{lemma}
+
+\begin{proof}
+$L=-K_X$ はampleで，$L\cdot\alpha=L\cdot(-\alpha)=0$ である。
+非零の有効divisorは $L$ と正に交わるので
+$H^0(X,\OO_X(\alpha))=H^0(X,\OO_X(-\alpha))=0$ である。
+また $L\cdot(\alpha+K_X)=-1$ だから
+$H^0(X,\OO_X(\alpha+K_X))=0$ であり，Serre双対からその $H^2$ も零である。
+Riemann--Rochにより
+\[
+ \chi(\OO_X(\alpha+K_X))
+     =1+\tfrac12(\alpha+K_X)\cdot\alpha=0
+\]
+なので $H^1(X,\OO_X(\alpha+K_X))=0$ である。
+完全列
+\[
+ 0\longrightarrow\OO_X(\alpha+K_X)
+  \longrightarrow\OO_X(\alpha)
+  \longrightarrow\OO_E(\alpha)\longrightarrow0
+\]
+から $H^0(E,\OO_E(\alpha))=0$ を得る。
+特にこの次数零の可逆層は自明でない。
+最後の主張は式\eqref{eq:ku-root-euler-period}による。
+\end{proof}
+
+\subsection{同一軌道の二つの中心からの具体例}
+
+\begin{theorem}[滑らかなcompanionを持つ非豊富なRains heart]
+\label{thm:ku-root-nonample-rains-heart}
+滑らかな平面三次曲線 $E$ 上の相異なる八点 $x_1,\ldots,x_8$ を，
+$X=\operatorname{Bl}_{x_1,\ldots,x_8}\mathbf P^2$ が滑らかな次数一del Pezzo曲面となり，
+\[
+                  q=\OO_E(x_7-x_8)
+\]
+が非torsionとなるように取る。
+$e_i$ を例外曲線の類，$\alpha=e_7-e_8$ とし，
+最初の点を吹き上げた $\mathbb F_1$ へのblowdown構造を固定する。
+$p_0$ を反標準pencilの基点とし，
+$q=\OO_E(p_0-p)$ を満たす点を $p\in E$ とする。
+このとき $p\ne p_0$ かつ $p\notin Z$ であり，
+$\mathscr C_p\simeq\Perf(Y)$ に対応するRainsのheartには
+coherent対象 $M\ne0$ が存在して
+\begin{gather}
+ \mathbf L i^*M=0,\qquad \theta M\simeq M,\qquad
+ \operatorname{RHom}_Y(M,M)\simeq\C\oplus\C[-2],
+ \label{eq:ku-root-spherical-object}\\
+ \operatorname{rk}(M)=0,\qquad c_1(M)=\alpha,\qquad
+                         \chi(e,M)=-1
+ \label{eq:ku-root-marked-euler}
+\end{gather}
+となる。
+特に $Q$ はnef錐の内点ではなく，このheartで $(e,\sigma)$ はample pairではない。
+さらに，$p$ は類 $-K_X-\alpha$ の古典的 $(-1)$-curve上にある。
+\end{theorem}
+
+\begin{proof}
+この八点の条件は実現できる。
+八点をdel Pezzoとなる一般位置に選ぶ条件は非空なZariski開条件であり，
+$x_7-x_8$ がtorsionとなる条件は，$E^8$ の可算個の真の閉部分集合に含まれる。
+複素数体上でこの双方を避けて選べばよい。
+滑らかな種数一曲線上で $p\mapsto\OO_E(p_0-p)$ は $E\simeq\operatorname{Pic}^0(E)$
+を与えるので，$p$ は一意に存在する。
+$q\ne\OO_E$ より $p\ne p_0$ であり，$E$ が滑らかなので $p\notin Z$ である。
+補題\ref{lem:ku-noncritical-rains-heart}により，構造対象付きの貼合せは
+この三つ組から構成される $Y$ と一致する。
+
+式\eqref{eq:ku-root-point-translation}に $x=x_7$ を代入すると
+\[
+                  \OO_E(x_7-\tau x_7)=\OO_E(x_7-x_8)
+\]
+なので $\tau x_7=x_8$ である。
+滑らかな中心のblowupでは，$E$ は変わらず $q$ も同じ可逆層である
+\cite[Theorem~11.31の証明末尾，p.~232]{Rains2025Difference}。
+従って式\eqref{eq:ku-root-point-translation}は各段階で同じ $\tau$ を与える。
+従って最後の二つの中心は同じ無限 $\tau$ 軌道に属する。
+Rains\cite[\S11.3，Theorem~11.26直後，p.~229]{Rains2025Difference}の構成を用いる。
+そこでは例外方向の線束によるMorita同値で二つの中心を一致させた後，
+coherent層の単射
+\[
+             0\longrightarrow\OO_{e_8}(-1)
+              \longrightarrow\OO_{e_7}(-1)
+              \longrightarrow M_0\longrightarrow0
+\]
+を構成している。
+$M_0$ は球面的であり，反標準曲線への導来制限が零で，
+$\theta M_0\simeq M_0$ を満たす。
+ここで最初の例外曲線の対象は二回目のblowupへの適切なpullbackである。
+
+このexactなMorita同値を逆にして $M_0$ を $Y$ へ移し，$M$ とする。
+線束によるtwistはcoherent heart間の同値で，point sheafをpoint sheafへ移す
+\cite[Definition~12.1直後，p.~241]{Rains2025Difference}。
+従って $M$ はcoherentである。
+また球面性と $\theta=S[-2]$ に関する周期性はMorita同値に不変である。
+反標準曲線とのdisjointnessも保たれる。
+実際，$\mathbf L i^*M_0=0$ は全ての反標準曲線上の点層への導来Homの消滅を意味する。
+twistはこれらの点層を全単射で移すので，同じ消滅が $M$ について成り立ち，
+滑らかな $E$ 上の点層による検出から $\mathbf L i^*M=0$ を得る。
+
+階数零の対象の第一Chern類は，線束によるtwistでは変わらない。
+これは数値Grothendieck群の定義からも従い，
+Rains\cite[Proposition~14.18，式~(14.19)--(14.21)，p.~268]{Rains2025Difference}
+の変換公式とも一致する。
+従って $c_1(M)=e_7-e_8=\alpha$ である。
+ただしEuler標数はこのtwistでは不変ではない。
+元の構造対象 $e=\OO_Y$ に関して式\eqref{eq:ku-root-euler-period}を使うと
+\[
+                        q=\OO_E(\alpha)=q^{\otimes(-\chi(e,M))}.
+\]
+$q$ は非torsionなので $\chi(e,M)=-1$ である。
+これにより，twistの方向や線束記法に依存せず符号が確定する。
+
+$M$ は階数零で非零の第一Chern類を持つcoherent層なので，
+$\alpha$ はRainsの意味で有効である
+\cite[Definition~14.5，p.~270]{Rains2025Difference}。
+一方，$Q\cdot\alpha=0$，$\alpha^2=-2$ である。
+$\varepsilon>0$ に対して
+$(Q+\varepsilon\alpha)\cdot\alpha=-2\varepsilon<0$ だから，
+$Q$ はnef錐の内点でない。
+また $Q$ の整性と $Q^2=1$，および有効モノイドの生成定理
+\cite[Theorem~16.2，p.~285]{Rains2025Difference}から，
+少なくとも一つのformal $(-2)$-curveが存在する。
+ここでは $M$ 自身のirreducibilityや，$\alpha$ 自身がformal $(-2)$-curveであることは必要ない。
+
+このheartでのample条件の失敗を直接示す。
+階数零のcoherent層に対して
+$\operatorname{Ext}^2(e,M)=0$ である
+\cite[Corollary~14.25，p.~271]{Rains2025Difference}。
+従って $\chi(e,M)=-1$ より
+\[
+       \dim\operatorname{Ext}^1(e,M)=\dim\operatorname{Hom}(e,M)+1>0.
+\]
+非零の拡張類 $\eta\in\operatorname{Ext}^1(e,M)$ を取り，
+$0\to M\to F\to e\to0$ で表す。
+反標準divisorの自然変換を $g:\theta\to\mathrm{id}$ とする。
+$\mathbf L i^*M=0$ なので $g_M:\theta M\to M$ は同型である。
+自然性から，任意の $n\ge0$ について
+\[
+ \eta\circ g_e^{(n)}
+       =g_{M[1]}^{(n)}\circ\theta^n(\eta)\ne0,
+       \qquad g_e^{(n)}:\theta^ne\longrightarrow e.
+\]
+従って
+\[
+ \operatorname{Hom}(\sigma^{-n}e,F)
+       \longrightarrow\operatorname{Hom}(\sigma^{-n}e,e)
+\]
+はどの $n$ についても全射でない。
+これはample pairのeventual Hom-surjectivity条件に反する。
+
+最後に $C=-K_X-\alpha$ と置くと $C^2=-1$，$(-K_X)\cdot C=1$ である。
+Riemann--Rochと $H^2(X,\OO_X(C))=0$ から $C$ は有効である。
+$-K_X$ がampleで交点数が一なので，この有効divisorは既約かつ被約である。
+算術種数は零だから滑らかな有理曲線であり，自己交点数が負なので一意である。
+さらに
+\[
+       \OO_E(C)=\OO_E(p_0)\otimes q^{-1}=\OO_E(p).
+\]
+$C\cdot E=1$ なので，その唯一の交点は $p$ である。
+\end{proof}
+
+\begin{remark}[数値共鳴とheartの変更]
+\label{rem:ku-root-heart-scope}
+式\eqref{eq:ku-root-euler-period}は根対象の存在に必要な制限行列式条件であり，
+任意の根 $\alpha$ と整数 $n$ について
+$\OO_E(\alpha)=q^{\otimes n}$ だけから有効性を結論してはいけない。
+前定理では，最後の二つの爆発点が同一軌道にあることから
+Rainsの実際のcoherent対象を構成している。
+
+二つの中心を一致させた標識では $\chi(\OO,M_0)=0$ であるが，
+元の標識へ戻した $M$ では $\chi(e,M)=-1$ である。
+この変化はRainsのBetti数計算法でも明示されている。
+根を有効にするtwistの後には，切断空間を
+$\operatorname{Hom}(\OO(\ell e_{i+1}),\OO(D+\ell e_{i+1}))$
+として計算する必要がある
+\cite[\S16.3，pp.~293--294，式~(16.15)--(16.20)]{Rains2025Difference}。
+従って $\theta$-固定であることと，元の $e$ に直交することを混同してはいけない。
+前定理の $M$ は $e$ に直交せず，
+命題\ref{prop:ku-noncritical-finite-spanning}の七対象による検出と矛盾しない。
+
+また $Q$ がnef錐の内点でないことだけからample条件の失敗を推論しているわけではない。
+Rains\cite[\S16.2冒頭，pp.~288--289，Theorem~16.10，p.~291]{Rains2025Difference}
+は内点性を十分条件として証明し，境界を一般には分類していない。
+前定理では固定したheartのepimorphismに対する全射性を直接否定した。
+このheartが別の構造対象付きAbel実現のheartと一致することは示していないため，
+その点 $p$ が $U_X^{\mathrm{Ab}}$ に属さないという結論は本節からは出ない。
+全正次数のcohomology集中および各fiber環の強Noether性は，
+この例でも第\ref{sec:ku-gluing-noncritical}節のまま成立する。
+本節の標識付き比較と具体例の包括的な新規性は未確認である。
+\end{remark}

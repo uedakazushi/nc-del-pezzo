@@ -1,6 +1,6 @@
 # 再現手順と検証範囲
 
-2026-11-30（JST） / v0.36
+2026-11-30（JST） / v0.37
 
 ## 組版
 
@@ -230,9 +230,13 @@ python3 computations/verify_kuznetsov_orbit_shadow.py --r 7 --configuration lega
 
 **全非臨界点の全次数消滅と各ファイバーの強Noether性。** `kuznetsov_gluing_noncritical.tex` では `N_p=i_*O_E(p₀−p)` とRainsの貼合せを構造対象付きで比較し、Noetherなbounded heartとσの完全性を得る。整な反標準類Qのnef性、`Ext^{>0}(θᵐO,O)=0` への適用、全次数の階数 `1+m(m+1)/2`、任意導来基底変更と両立するベクトル束を複数のAI担当が独立に点検した。三次計算と合わせて `V₃=⋂ₘVₘ=X\|Z|` を確認した。中心正則元とTHCR商、Keelerの一般Noether係数基底への適用、全次数ごとに有限であるg進初期項消去により、各B(p)の左右強Noether性を証明した。Rains Theorem 11.31/Remark 1、Corollary 11.9、Propositions 11.11・11.19–11.20、Definition 12.1、Proposition 13.1・13.4/Corollary 13.5/Theorem 13.7、Theorem 16.2/Proposition 16.7/§16.4と、Keeler Proposition 7.3/Theorems 7.13–7.14の一次本文・仮定を確認した。詳しい頁と適用範囲は [文献と依存](../research/literature.md) を参照する。
 
-**七対象によるbounded圏上の有限検査。** 窓の `(6)=[2]` と `T=S_K⁻¹[2]` から `S_K⁶=[10]` を得る段階、`RHom(σʳe,M)=0` と六段のSerre軌道がK内にあることの同値、`j!S_Cj=S_K` の反復、`σ⁶M=M[2]` とboundedな完全heartによる矛盾を複数のAI担当が独立に点検した。結論は `e,σe,…,σ⁶e` の共同conservativityに限定し、Ind圏上の生成や豊富性へ読み替えていない。
+**七対象によるcompact・classical・strong生成。** `kuznetsov_gluing_generation.tex` で、窓の周期 `S_K⁶=[10]` をInd圏へ拡張し、七対象への直交を全整数軌道への直交へ移す。曲線への制限を消して中心元gを可逆化し、rank一の像のChern類とnef性からg局所化heartのExt²を消す。完全なtelescope局所化と有限振幅評価により、unbounded複体の各cohomologyも直交することを証明する。最後に残余Serre周期との矛盾で零と判定し、dg Moritaとsmooth diagonalでstrong生成を得る。三担当が独立に論理を点検し、Rains Lemmas 11.18・11.21・17.11、Corollary 17.12、Proposition 17.13の一次本文と適用を確認した。bounded圏上の検出だけからclassical生成を推論していない。
 
-以上は本文の構造的証明と一次資料への適用の点検であり、数値実験や形式証明器による検証ではない。今回、新しい大規模orbit計算は行っていない。Z以外での全次数集中と各ファイバーの強Noether性は証明済みである一方、反標準豊富性、section関手のAbel同値、全 `X\|Z|` 上の相対Noether性・Abel降下と `U_X^Ab=X\Z` は未証明である。
+**生成次数3・関係次数8の一様表示。** `kuznetsov_gluing_presentation.tex` の曲線pencil列、評価核のfiltration、`M_n C₂=M_(n+2)`（n≥7）、最初の一文字による自由代数kernelの完全列、正則中心元の持上げ、各次数の局所分裂とNakayamaを独立に再導出した。任意基底変更での関係束の同定と三次の最小生成元条件τ²P=Pも確認した。大きな関係行列を計算して上界を推測した結果ではない。
+
+**根対象と指定heartの非豊富性。** `kuznetsov_gluing_root_hearts.tex` ではRains Theorem 11.31の生成元比較から `det Li* M=O_E(c₁M) q^(χ−rk)` を導き、点の移動の符号とrootのEuler条件を確認した。Rainsの同一軌道上の二点blowupによる球面層、coherent heart間の線束Morita、rank零のChern類不変性を一次本文で確認した。元の構造対象に戻したχ=−1、全gⁿ引戻しで非零な拡張類、古典(-1)曲線上の点の同定を複数担当が独立に点検した。別heartのAbel実現の不存在は主張していない。
+
+以上は本文の構造的証明と一次資料への適用の点検であり、数値実験や形式証明器による検証ではない。今回、新しい大規模orbit計算は行っていない。全次数集中、各ファイバーの強Noether性、相対有限表示と七対象のstrong生成は証明済みである。一方、別heartによるsection復元、全 `X\|Z|` 上の相対Noether性・Abel降下と `U_X^Ab=X\Z` は未証明である。Rainsの指定heartの反標準豊富性には実例による障害がある。
 
 **全点の変形・点開部分保存同値の点検。** `kuznetsov_gluing_deformations.tex` と `kuznetsov_gluing_point_equivalences.tex` の証明を執筆し、別担当が独立に点検した。三角対角からのHH完全三角、全点でのHH⁰/HH²、例外対象の持上げ、残余比較核の剛性、全通常Artin変形の実復元を確認した。相対点開からの古典同型、基点のcross-Homによる線束回収、全導来圏への拡張、relative Projの向き、相対HH⁰による充満忠実性も点検した。Kuznetsov Theorem 7.7/Remark 7.8、Bondal–Orlov Theorem 3.1、Stacks Tags 0C6J・01QJのrelative Projとsection復元を一次本文で確認した。形式証明器・人間の通読・包括的新規性確認は未実施である。既存の大規模orbit計算は再実行していない。
 
@@ -285,7 +289,7 @@ orbitの有限体計算を標数零の二次乗法係数の出力へ読み替え
 
 orbit checkerは `verify_kuznetsov_gluing_normal_form.py`、点配置の `verify_surface_kuznetsov.py` などの既存helpersをimportする。配置の一般位置、普遍行列式・slice階数・tail jetの関連証明書もこの実行で再検算される。shadow抽出CLIは、三つのN×(N+1)行列をキー `matrices`、z²列の0始まり番号を `z2_column` とするJSONを受け取り、z²係数1/2の核の三つの係数列を返す。一般の入力行列を自動で生成する機能とは区別する。
 
-**組版の確認状態（2026-11-30、v0.36）：** LuaLaTeX・latexmkによる全体組版が通過し、476頁のPDFとSyncTeXを同じbuild出力先へ生成した。全80ソースの1,121ラベル、1,661参照、386引用・89文献キー、79 inputに欠落・重複はなく、主要Markdownのローカルリンクにも参照切れはない。最終ログのTeXエラー、未解決参照・引用、overfull・underfull、欠落文字は零である。既存の非致命的な和文倍率・フォント・旧式記法の警告は残る。表紙・概要・目次・序論と二次scheme復元・三次完全計算・非臨界点の全次数結果の掲載頁（1・3・4・24–26・341–355頁、計21頁）をPNGで視覚点検した。全476頁の目視確認や数学的再監査を行ったという意味ではない。PDF・組版の中間生成物はGitで追跡しない。
+**組版の確認状態（2026-11-30、v0.37）：** LuaLaTeX・latexmkによる全体組版が通過し、490頁のPDFとSyncTeXを同じbuild出力先へ生成した。全83ソースの1,163ラベル、1,705参照、404引用・89文献キー、82 inputに欠落・重複はなく、主要Markdownの101個のローカルリンクにも参照切れはない。最終ログのTeXエラー、未解決参照・引用、overfull・underfull、欠落文字は零である。既存の非致命的な和文倍率・フォント・旧式記法の警告は残る。表紙・概要・目次・序論と有限表示・compact生成・根対象の掲載頁（1・3・4・25–26・356–368頁、計18頁）をPNGで視覚点検した。全490頁の目視確認や数学的再監査を行ったという意味ではない。PDF・組版の中間生成物はGitで追跡しない。
 
 VS Code UI・SyncTeXクリック・形式証明器・人間の通読・外部査読・包括的新規性調査は今回実施していない。
 

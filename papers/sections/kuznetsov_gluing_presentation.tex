@@ -1,0 +1,323 @@
+% !TeX root = ../nc-del-pezzo.tex
+% 2026-11-30 / v0.37
+
+\section{非臨界反標準環の一様な有限表示}
+\label{sec:ku-gluing-presentation}
+
+前節と同じく $U_0=X\setminus |Z|$ とし，
+\[
+ B=\bigoplus_{m\ge0}B_m|_{U_0},\qquad
+ B_m=\mathcal H^0\operatorname{RHom}_{\mathscr C_X/X}(e,\sigma^m e)
+\]
+を積を備えた次数付き $\OO_{U_0}$-代数とする。
+定理\ref{thm:ku-noncritical-positive-orbits}により，各 $B_m|_{U_0}$ は
+階数 $1+m(m+1)/2$ のベクトル束であり，任意の導来基底変更と両立する。
+本節では，この族に一様な生成次数三と関係次数八の上界を与える。
+次数とは元の反標準次数であり，tensor代数の語長とは異なる。
+この証明には，中心元の相対的な選択や，Rainsのheartの相対降下を用いない。
+
+\subsection{次数一の曲線環の生成と関係}
+
+$E$ を射影的な整Gorenstein種数一曲線，
+$\mathcal L$ を次数一の可逆層，$\tau\in\operatorname{Aut}(E)$ とする。
+以下，基礎体は $\C$ である。
+\[
+ \mathcal L_0=\OO_E,\qquad
+ \mathcal L_n=\mathcal L\otimes\tau^*\mathcal L\otimes\cdots
+                    \otimes(\tau^{n-1})^*\mathcal L,
+ \qquad C_n=H^0(E,\mathcal L_n)
+\]
+と置き，$C=\bigoplus_{n\ge0}C_n$ の積を
+$a\cdot b=a\,\tau^{m*}b$（$a\in C_m$）で定める。
+
+\begin{lemma}[曲線環の一様な生成次数]
+\label{lem:ku-presentation-curve-generation}
+$C$ は $C_1\oplus C_2\oplus C_3$ により生成される。
+\end{lemma}
+\begin{proof}
+まず，$E$ の正次数 $d$ の可逆層 $M$ について
+\[
+                    H^1(E,M)=0,\qquad h^0(E,M)=d
+\]
+である。実際，$\omega_E\simeq\OO_E$ とSerre双対により，
+高次cohomologyは負次数の可逆層の切断へ帰着し，Riemann--Rochが次元を与える。
+
+次数二の可逆層 $M$ は大域生成である。
+この主張は $E$ の特異点でも成り立つ。
+閉点 $x$ のidealを $I_x$ とすると，Gorenstein双対により
+\[
+ 0\longrightarrow\OO_E\longrightarrow
+ \mathcal Hom(I_x,\OO_E)\longrightarrow k(x)\longrightarrow0
+\]
+となる。従って $\mathcal Hom(I_x,\OO_E)\otimes M^{-1}$ は
+次数 $-1$ の階数一捩れなし層であり，非零切断を持たない。
+Serre双対から $H^1(E,I_x\otimes M)=0$ となるので，
+$H^0(E,M)\to M|_x$ は全射である。
+これは全ての閉点について成り立つ。
+
+特に $V_2=H^0(E,\mathcal L_2)$ は二次元で，pencilの完全列
+\begin{equation}\label{eq:ku-presentation-pencil}
+ 0\longrightarrow(\det V_2)\otimes\mathcal L_2^{-1}
+  \longrightarrow V_2\otimes\OO_E\longrightarrow\mathcal L_2
+  \longrightarrow0
+\end{equation}
+を持つ。$n\ge3$ についてこの列を $\tau^{2*}\mathcal L_n$ でtensorする。
+左端の可逆層の次数は $n-2>0$ なので，切断の積
+\[
+                           C_2\otimes C_n\longrightarrow C_{n+2}
+\]
+は全射である。
+
+残る次数四を調べる。$C_1$ の非零切断の零因子を $P$ とする。
+$P$ は長さ一の有効Cartier因子なので滑らかな点であり，
+\[
+ C_1C_3=H^0(E,\mathcal L_4(-P))\subset C_4
+\]
+は三次元の部分空間である。
+$\mathcal L_2$ と $\tau^{2*}\mathcal L_2$ はともに大域生成なので，
+その切断の積には $P$ で非零となるものがある。
+従って
+\[
+                           C_1C_3+C_2C_2=C_4.
+\]
+これと前段の全射を用いた次数帰納により，主張を得る。
+\end{proof}
+
+\begin{lemma}[曲線環の一様な関係次数]
+\label{lem:ku-presentation-curve-relations}
+$V=C_1\oplus C_2\oplus C_3$ に各成分の元の次数を入れる。
+全射 $T_\C(V)\to C$ のkernelは，次数八以下の部分により両側idealとして生成される。
+\end{lemma}
+\begin{proof}
+$V_i=C_i$ とし，曲線上の評価射のkernelを $\mathcal K$ と書く：
+\begin{equation}\label{eq:ku-presentation-evaluation-kernel}
+ 0\longrightarrow\mathcal K\longrightarrow
+ \bigoplus_{i=1}^3V_i\otimes\mathcal L_i^{-1}
+ \longrightarrow\OO_E\longrightarrow0.
+\end{equation}
+$i=2$ の成分だけでも評価は全射なので，$\mathcal K$ はベクトル束である。
+式\eqref{eq:ku-presentation-pencil}を使うと
+\begin{equation}\label{eq:ku-presentation-kernel-filtration}
+ 0\longrightarrow(\det V_2)\otimes\mathcal L_2^{-2}
+ \longrightarrow\mathcal K
+ \longrightarrow
+ (V_1\otimes\mathcal L_1^{-1})\oplus
+ (V_3\otimes\mathcal L_3^{-1})
+ \longrightarrow0
+\end{equation}
+を得る。従って次数五以上の任意の可逆層 $D$ に対して
+\begin{equation}\label{eq:ku-presentation-kernel-vanishing}
+                         H^1(E,\mathcal K\otimes D)=0
+\end{equation}
+である。実際，式\eqref{eq:ku-presentation-kernel-filtration}の左右の項を
+$D$ でtensorした各可逆層の次数は，それぞれ少なくとも一，四，二となる。
+
+右 $C$-加群の積写像
+\[
+ \bigoplus_{i=1}^3V_i\otimes C(-i)\longrightarrow C_{\ge1}
+\]
+のkernelを $M$ とする。各次数 $n$ で，$\tau^{i*}$ による同定
+\[
+ C_{n-i}\simeq H^0(E,\mathcal L_n\otimes\mathcal L_i^{-1})
+ \qquad(n\ge i)
+\]
+を使うと，評価列から
+\begin{equation}\label{eq:ku-presentation-syzygy-sections}
+                              M_n=H^0(E,\mathcal K\otimes\mathcal L_n)
+\end{equation}
+を得る。$n<i$ の項は両辺とも零であり，同じ記述が全 $n\ge0$ で有効である。
+
+この同定は右乗法を保つ。
+具体的に，$V_i\otimes C_{n-i}$ の第二成分を $\tau^{i*}$ で移した後，
+右から $b\in C_2$ を掛ける操作は，全ての $i$ について共通に
+$\tau^{n*}b$ を掛ける操作となる。
+そこで $\tau^{n*}\mathcal L_2$ のpencil列を
+$\mathcal K\otimes\mathcal L_n$ でtensorする。
+左端のcohomologyは
+\[
+ H^1\bigl(E,\mathcal K\otimes\mathcal L_n
+                   \otimes(\tau^{n*}\mathcal L_2)^{-1}\bigr)
+\]
+であり，$n\ge7$ なら式\eqref{eq:ku-presentation-kernel-vanishing}により零である。
+従って実際の右 $C$-加群の積
+\begin{equation}\label{eq:ku-presentation-syzygy-multiplication}
+                         M_n\otimes C_2\longrightarrow M_{n+2}
+\end{equation}
+は $n\ge7$ で全射となる。
+これにより $M$ は $\bigoplus_{d\le8}M_d$ から右 $C$-加群として生成される。
+
+最後に，加群の関係から代数の両側idealの関係へ移す。
+$T=T_\C(V)$，$J=\ker(T\to C)$ と置く。
+正次数の語を最初の一文字で分ける同型 $T_{\ge1}=V\otimes T$ は，完全列
+\begin{equation}\label{eq:ku-presentation-first-letter}
+                0\longrightarrow V\otimes J\longrightarrow J
+                         \longrightarrow M\longrightarrow0
+\end{equation}
+を与える。右端への全射は，$M$ の元の係数を $C$ から $T$ へ持ち上げれば分かる。
+次数八以下の $M_d$ の基底を $J_d$ の元へ持ち上げ，その集合を $\mathcal R$ とする。
+任意の斉次元 $r\in J$ の $M$ への像は，$\mathcal R$ の像の右 $C$-線型結合である。
+係数を $T$ へ持ち上げて対応する右線型結合を引くと，残りは $V\otimes J$ に入る。
+その各係数の次数は $r$ の次数より真に小さい。
+次数帰納により $r$ は $\mathcal R$ の生成する両側idealに属する。
+従って $J$ は次数八以下で生成される。
+\end{proof}
+
+\subsection{中心拡大と相対表示}
+
+\begin{lemma}[一次の正則中心拡大の関係]
+\label{lem:ku-presentation-central-extension}
+$A$ を連結次数付き $\C$-代数とし，$g\in A_1$ を正則な中心元とする。
+$A/(g)$ が前二補題の曲線環 $C$ ならば，$A$ は次数三以下で生成され，
+$T_\C(A_1\oplus A_2\oplus A_3)\to A$ のkernelは次数八以下で生成される。
+\end{lemma}
+\begin{proof}
+各 $C_i$（$1\le i\le3$）の基底を $A_i$ へ持ち上げる。
+これらと $g$ は $A$ を生成する。
+実際，任意の斉次元を $C$ へ移し，補題\ref{lem:ku-presentation-curve-generation}で
+得た多項式を引くと，残りは $gA$ に入るので次数を一つ下げられる。
+
+$g$ と選んだ持上げを文字とする自由代数を $F$ とする。
+まず $g$ と各持上げとの交換子を関係に入れる。その次数は高々四である。
+次に補題\ref{lem:ku-presentation-curve-relations}で得た
+$C$ の斉次関係 $r$（次数 $d\le8$）を同じ語で $F$ へ持ち上げる。
+その $A$ での像は $gA_{d-1}$ に入るので，
+$A_{d-1}$ の係数を表す斉次多項式 $h$ を選び，$r-gh$ を関係に入れる。
+その次数はやはり $d$ である。
+
+これらの関係による商を $A'$ とすると，$A'\to A$ は全射であり，
+$A'/(g)\to A/(g)=C$ は同型である。
+斉次元 $a\in\ker(A'\to A)$ は，この同型により $a=gb$ と書ける。
+$g$ は $A$ で正則なので，$b$ もkernelに属する。
+次数を一つ下げる帰納から $a=0$ となる。
+従って $A'=A$ であり，選んだ生成元について次数八以下の関係が全kernelを生成する。
+
+全 $A_1\oplus A_2\oplus A_3$ を生成空間に使う場合は，
+選んだ持上げと $g$ をこの空間の斉次基底へ拡張する。
+追加した各文字を，既に選んだ文字の同次数の多項式で表す関係を加えればよい。
+これらの追加関係の次数は高々三なので，上界八は変わらない。
+\end{proof}
+
+\begin{theorem}[生成次数三・関係次数八の相対有限表示]
+\label{thm:ku-presentation-relative}
+$\mathcal V=B_1\oplus B_2\oplus B_3$ を $U_0$ 上の次数付きベクトル束とし，
+\[
+ \mathcal T=T_{\OO_{U_0}}(\mathcal V),\qquad
+ \mathcal J_n=\ker(\mathcal T_n\longrightarrow B_n)
+\]
+と置く。このとき $\mathcal T\to B$ は全射であり，
+各 $\mathcal J_n$ は有限局所自由である。さらに
+\begin{equation}\label{eq:ku-presentation-relative-presentation}
+ B\simeq
+ T_{\OO_{U_0}}(B_1\oplus B_2\oplus B_3)
+ \big/\left\langle\bigoplus_{1\le d\le8}\mathcal J_d\right\rangle.
+\end{equation}
+従って $B$ は相対的に有限表示な次数付き代数である。
+
+この表示は任意の基底変更 $f:S\to U_0$ と両立する。
+すなわち，$f^*B=\bigoplus f^*B_m$ に対しても生成次数三・関係次数八の同じ上界が成り立ち，
+その各次数の関係束は $f^*\mathcal J_n$ である。
+ここでは $S$ のNoether性や被約性を仮定しない。
+\end{theorem}
+\begin{proof}
+各複素点 $p\in U_0$ で，命題\ref{prop:ku-noncritical-central-curve}が
+正則な一次中心元と，整種数一曲線上の次数一のTHCR商を与える。
+これは古典点 $p_0$ にも適用できる。
+従って前補題から，$B(p)$ は次数三以下で生成され，
+全 $B_1(p)\oplus B_2(p)\oplus B_3(p)$ を生成空間とした関係は次数八以下で生成される。
+中心元の選択を $p$ に関して貼り合わせる必要はない。
+
+各 $n$ に対し $\mathcal T_n$ と $B_n$ は有限局所自由である。
+射 $\mathcal T_n\to B_n$ は全ての閉点のファイバーで全射なので，
+そのcoherent余核は零となる。
+従って
+\begin{equation}\label{eq:ku-presentation-degreewise-exact}
+ 0\longrightarrow\mathcal J_n\longrightarrow\mathcal T_n
+          \longrightarrow B_n\longrightarrow0
+\end{equation}
+は局所的に分裂する完全列であり，$\mathcal J_n$ も有限局所自由となる。
+この列は任意の基底変更後も完全である。
+
+$\mathcal J=\bigoplus\mathcal J_n$ の中で
+$\bigoplus_{d\le8}\mathcal J_d$ が生成する両側idealを $\mathcal I$ とする。
+固定した次数 $n$ では，$\mathcal I_n$ は有限個の乗法写像
+\[
+ \mathcal T_a\otimes\mathcal J_d\otimes\mathcal T_b
+       \longrightarrow\mathcal J_n,
+ \qquad a+d+b=n,\quad1\le d\le8
+\]
+の像の和である。従って $\mathcal J_n/\mathcal I_n$ はcoherentである。
+式\eqref{eq:ku-presentation-degreewise-exact}により，
+$\mathcal J_n$ のファイバーはその点の自由代数表示のkernelと一致する。
+体上の関係次数の上界から，$\mathcal J_n/\mathcal I_n$ の全閉ファイバーは零である。
+Nakayamaの補題によりこの余核は零となるので，$\mathcal I=\mathcal J$ を得る。
+
+任意の $f:S\to U_0$ について，
+式\eqref{eq:ku-presentation-degreewise-exact}の引戻しは完全であり，
+$\mathcal T_n$ の引戻しは $T_{\OO_S}(f^*\mathcal V)_n$ である。
+また，関係を生成する上の有限個の写像の全射性は引戻し後にも保たれる。
+従って同じ表示と関係束の同定が $S$ 上でも成立する。
+生成束と次数八以下の関係束はいずれも有限局所自由だから，
+アフィン局所で有限個の生成元と有限個の関係式による表示となる。
+\end{proof}
+
+\subsection{三次の最小生成元と主張の範囲}
+
+\begin{proposition}[三次生成元が必要となる条件]
+\label{prop:ku-presentation-minimal-generators}
+点 $p\in U_0$ で一次の正則中心元 $g$ を選び，
+$B(p)/(g)=C(E,\tau,\mathcal L)$ と書く。
+$\mathcal L$ の非零切断の零点を $P$ とする。
+次数 $d$ の分解不能生成空間を
+\[
+ Q_d(B(p))=B_d(p)\Big/\sum_{a=1}^{d-1}B_a(p)B_{d-a}(p)
+ \qquad(d\ge2)
+\]
+と置くと，
+\begin{equation}\label{eq:ku-presentation-minimal-generator-dimensions}
+ \dim Q_2(B(p))=1,\qquad
+ \dim Q_3(B(p))=
+ \begin{cases}
+ 1,&\tau^2(P)=P,\\
+ 0,&\tau^2(P)\ne P.
+ \end{cases}
+\end{equation}
+また $Q_d(B(p))=0$（$d\ge4$）である。
+従って一次生成元は二個，二次生成元は一個であり，
+三次生成元が一個必要かどうかを上の条件が決める。
+\end{proposition}
+\begin{proof}
+$d\ge2$ では $gB_{d-1}(p)\subset B_1(p)B_{d-1}(p)$ なので，
+中心商は同型 $Q_d(B(p))\simeq Q_d(C)$ を誘導する。
+$\dim C_2=2$，$\dim C_1C_1=1$ より二次の主張を得る。
+
+三次では積の規約から
+\[
+ C_1C_2=H^0(E,\mathcal L_3(-P)),\qquad
+ C_2C_1=H^0(E,\mathcal L_3(-\tau^{-2}P))
+\]
+であり，いずれも二次元である。
+$P=\tau^{-2}P$ なら両部分空間は一致する。
+二点が異なるなら，その共通部分は
+\[
+               H^0(E,\mathcal L_3(-P-\tau^{-2}P))
+\]
+であり，次数一の可逆層の切断空間なので一次元である。
+従って和の次元はそれぞれ二または三となり，三次の式を得る。
+次数四以上の消滅は生成次数三の上界から従う。
+一次部分の次元は $\dim B_1(p)=2$ である。
+\end{proof}
+
+\begin{remark}[有限表示と相対Noether性の区別]
+\label{rem:ku-presentation-scope}
+本節の上界八は一様な十分上界であり，最小の関係次数を主張していない。
+また命題\ref{prop:ku-presentation-minimal-generators}の $\tau$ は
+曲線商の実際の誘導自己同型である。
+この条件を $q_p$ のtorsion条件へ翻訳するには，両者の規約の比較が別に必要となる。
+
+定理\ref{thm:ku-presentation-relative}は，$U_0$ 全体と任意の基底変更上での
+有限生成・有限表示を与える。
+その証明は各次数の有限局所自由性と一様な関係次数を使っており，
+各ファイバーのNoether性から相対Noether性を推論していない。
+相対代数の任意のNoether基底変更後の左右Noether性，反標準豊富性，
+およびsection関手によるheartの復元は，この有限表示定理だけの結論には含まれない。
+\end{remark}

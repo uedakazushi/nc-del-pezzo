@@ -1,0 +1,306 @@
+% !TeX root = ../nc-del-pezzo.tex
+% 2026-11-30 / v0.37
+
+\section{七つの反標準軌道対象によるcompact生成}
+\label{sec:ku-gluing-generation}
+
+第\ref{sec:ku-gluing-noncritical}節の記法を用い，
+$p\in U_0=X\setminus |Z|$ を固定する。
+本節では命題\ref{prop:ku-noncritical-finite-spanning}のboundedな検出性を，
+unboundedな準連接導来圏のcompact生成へ強める。
+有限個の対象によるboundedな検出性だけからclassical生成を結論するのではなく，
+反標準divisorの外への局所化と，その上でのcohomologyの制御を用いる。
+ここでの結論はRainsのheartにおける反標準豊富性を含まない。
+
+補題\ref{lem:ku-noncritical-rains-heart}で得た非可換有理曲面を $Y$ と書き，
+$p=p_0$ のときは $Y=X$ とする。
+以下では構造対象の標識を用いて $e=\OO_Y$ と同定し，
+\[
+ \mathcal A=\operatorname{Qcoh}(Y),\qquad
+ \mathcal D=D(\mathcal A)\simeq\operatorname{Ind}(\mathscr C_p),\qquad
+ \theta=\sigma^{-1},\qquad S=\theta[2]
+\]
+と置く。
+このInd同定ではcompact対象が $\Perf(Y)=D^b(\coh Y)$ である。
+実際，quasi-ruled模型のcompact生成とblowupの半直交分解，
+およびcoherent対象のperfect性を使う
+\cite[Proposition~11.15の後の議論，Proposition~13.4，
+Corollary~13.5，pp.~222, 256]{Rains2025Difference}。
+$\mathcal A$ は局所NoetherなGrothendieck圏で，
+$\theta$ と $\sigma$ はその完全な自己同値である。
+従ってこれらのInd拡張は $\mathcal D$ の標準$t$構造について完全である。
+
+反標準曲線の包含を $i:Q\hookrightarrow Y$ とする。
+$p=p_0$ では滑らかな反標準memberを一つ選び，
+それ以外では $Q=E_p$ とする。
+いずれも $Q$ は整なGorenstein曲線であり，
+その数値類はnefで $Q^2=1$ である。
+divisorの自然変換を
+\[
+                         g:\theta\longrightarrow\mathrm{id}
+\]
+と書く。これは $\theta$ と可換する。
+以下で使うdivisorの随伴と三角は，
+weak line bundleによる生成を仮定したRainsのLemma~11.18による
+\cite[pp.~222--223]{Rains2025Difference}。
+この仮定はquasi-ruled模型からblowupで保たれる
+\cite[Lemma~11.21, p.~225]{Rains2025Difference}。
+特にunbounded導来圏上に
+\begin{equation}\label{eq:ku-generation-divisor-triangles}
+ \theta M\xrightarrow{g_M}M\longrightarrow i_*Li^*M\longrightarrow,
+ \qquad
+ i_*Ri^!M\longrightarrow M\longrightarrow\sigma M\longrightarrow
+\end{equation}
+がある。
+第二の三角は第一の三角の右随伴を取っても得られる。
+ここでは $i_*$ を表示し，曲線上の対象とそのpushforwardを区別した。
+
+\begin{lemma}[compact対象に対するInd上のSerre双対]
+\label{lem:ku-gluing-ind-serre}
+任意の $C\in\mathscr C_p=\mathcal D^c$ と $M\in\mathcal D$ に対し，
+自然な同型
+\begin{equation}\label{eq:ku-generation-ind-serre}
+ \operatorname{RHom}(C,M)^\vee
+       \simeq\operatorname{RHom}(M,SC)
+\end{equation}
+がある。左辺は $\C$ 上の導来線形双対である。
+特に $H\in\mathcal A$ に対して
+\[
+ \operatorname{Ext}^i(e,H)=0\quad(i<0\text{ または }i>2),\qquad
+ \operatorname{Ext}^2(e,H)^\vee\simeq\operatorname{Hom}(H,\theta e).
+\]
+\end{lemma}
+
+\begin{proof}
+$M$ をcompact対象 $M_a$ のfiltered colimitとして表示する。
+$C$ のcompact性，線形双対がcolimitをlimitへ移すこと，
+および第一変数の写像複体がcolimitをlimitへ移すことから，
+\[
+ \begin{split}
+ \operatorname{RHom}(C,M)^\vee
+ &\simeq\left(\mathop{\operatorname{colim}}_a
+                 \operatorname{RHom}(C,M_a)\right)^\vee\\
+ &\simeq\mathop{\operatorname{lim}}_a
+                 \operatorname{RHom}(C,M_a)^\vee\\
+ &\simeq\mathop{\operatorname{lim}}_a
+                 \operatorname{RHom}(M_a,SC)
+ \simeq\operatorname{RHom}(M,SC).
+ \end{split}
+\]
+中間のSerre同型はproperなcompact圏上のものである。
+ここでは $M$ のHom空間が有限次元であるとは仮定していない。
+$C=e$ とし $Se=\theta e[2]$ を使うと，
+$i>2$ の双対はheart対象間の負のExtなので零である。
+$i<0$ の消滅もheartの性質であり，$i=2$ が最後の同型を与える。
+\end{proof}
+
+\begin{lemma}[反標準中心元に関する分離]
+\label{lem:ku-gluing-central-separation}
+$H\in\mathcal A$ が $g_H:\theta H\to H$ に関して局所化されている，
+すなわち $g_H$ が同型であるとする。
+このとき
+\begin{equation}\label{eq:ku-generation-localized-ext-two}
+               \operatorname{Hom}(H,\theta e)=0,
+               \qquad\operatorname{Ext}^2(e,H)=0
+\end{equation}
+である。
+\end{lemma}
+
+\begin{proof}
+写像 $f:H\to\theta e$ を取り，その像を $I$ とする。
+$\theta e$ はNoetherなline bundleなので，$I$ はcoherentである。
+またline bundleはtorsion-freeかつ階数一であり
+\cite[Proposition~17.13とその直後，pp.~303--304]{Rains2025Difference}，
+$I\ne0$ なら $I$ もtorsion-freeかつ階数一である。
+
+$g$ の自然性と $g_H$ の可逆性から，任意の $n\ge0$ に対し
+\[
+ f=g_{\theta e}^{(n)}\circ\theta^n(f)\circ
+                  \bigl(g_H^{(n)}\bigr)^{-1}
+\]
+と書ける。ここで $g^{(n)}$ は自然変換 $\theta^n\to\mathrm{id}$ である。
+従って $I$ は，$\theta^{n+1}e\hookrightarrow\theta e$ の像の部分対象である。
+line bundle上でこれらの射が単射であることはdivisor列による。
+$I\ne0$ とすれば，任意の $n$ について
+$I\hookrightarrow\theta^{n+1}e$ が得られる。
+階数一torsion-free層の非零写像に対するChern類の有効性
+\cite[Lemma~17.11, Corollary~17.12, p.~303]{Rains2025Difference}から，
+\[
+                     -(n+1)Q-c_1(I)
+\]
+は有効でなければならない。
+$Q$ はnefで $Q^2=1$ なので，これは
+\[
+                       -(n+1)-Q\cdot c_1(I)\ge0
+\]
+を全ての $n$ について要求し，矛盾する。
+従って $I=0$，すなわち $f=0$ である。
+第二の消滅は補題\ref{lem:ku-gluing-ind-serre}による。
+\end{proof}
+
+\begin{lemma}[局所化した複体のcohomologyによる検査]
+\label{lem:ku-gluing-localized-cohomology}
+$\mathcal D_g\subset\mathcal D$ を，$g_M:\theta M\to M$ が同型となる
+対象の全部分圏とする。
+$M\in\mathcal D_g$ が $\operatorname{RHom}(e,M)=0$ を満たすなら，
+任意の $a\in\mathbb Z$ に対して
+\begin{equation}\label{eq:ku-generation-cohomology-orthogonality}
+                  \operatorname{RHom}(e,H^aM)=0
+\end{equation}
+である。
+\end{lemma}
+
+\begin{proof}
+まずunbounded複体でのtruncationを正当化する。
+$\mathcal A_g\subset\mathcal A$ を $g$ が可逆なheart対象の圏とする。
+$\sigma$ が完全でありfiltered colimitが完全なので，
+\[
+ L_g(H)=\mathop{\operatorname{colim}}_{n\ge0}
+          \bigl(H\longrightarrow\sigma H\longrightarrow
+                         \sigma^2H\longrightarrow\cdots\bigr)
+\]
+は $\mathcal A_g$ への完全な局所化関手である。
+$\mathcal A_g$ の包含も完全であり，$L_g$ の右随伴である。
+これらを複体へ項別に適用すると
+\[
+                         D(\mathcal A_g)\simeq\mathcal D_g
+\]
+を得る。実際，derived unitが同型である条件は
+全cohomologyで $g$ が可逆であることに等しい。
+従って $\mathcal D_g$ は標準truncationで閉じている。
+
+$F=\operatorname{RHom}(e,-)|_{\mathcal D_g}$ と置く。
+前二補題から $H\in\mathcal A_g$ に対し $F(H)$ は次数 $0,1$ にのみ
+cohomologyを持つ。
+$e$ はcompactなので $F$ は任意直和とそのhomotopy colimitを保つ。
+従って
+\begin{equation}\label{eq:ku-generation-localized-amplitude}
+ F(\mathcal D_g^{\le a})\subset D(\C)^{\le a+1},\qquad
+ F(\mathcal D_g^{\ge a})\subset D(\C)^{\ge a}
+\end{equation}
+である。
+第一の包含を具体的に見るには，次数 $\le a$ の実際の複体で対象を代表し，
+有限なbrutal下切断の自然な包含からなる可算列を取ればよい。
+各有限切断はheart対象のshiftと有限回の拡大から作られ，
+そのhomotopy colimitは元の複体である。
+$\mathcal A_g$ のfiltered colimitの完全性により，この回収はcohomologyでも成り立つ。
+第二の包含は $e$ がambient heartに属することから直接従う。
+
+この振幅評価は，任意のunboundedな $M\in\mathcal D_g$ について
+\begin{equation}\label{eq:ku-generation-two-row-sequence}
+ 0\longrightarrow\operatorname{Ext}^1(e,H^{a-1}M)
+ \longrightarrow H^aF(M)
+ \longrightarrow\operatorname{Hom}(e,H^aM)
+ \longrightarrow0
+\end{equation}
+を与える。
+実際，$\tau^{\le a-1}M\to M\to\tau^{\ge a}M$ に $F$ を適用し，
+式\eqref{eq:ku-generation-localized-amplitude}で長完全列の両端を消せばよい。
+さらに一段ずつtruncationすると，左端と右端が表示したExtとHomに同定される。
+これはhypercohomology spectral sequenceの $p=0,1$ の二列が退化した形である。
+上の導出は有限の振幅評価だけを用いるので，unbounded spectral sequenceの
+収束や$t$構造の完備性を別途仮定していない。
+
+$F(M)=0$ なら式\eqref{eq:ku-generation-two-row-sequence}により
+全ての $a$ について $\operatorname{Hom}(e,H^aM)=
+\operatorname{Ext}^1(e,H^aM)=0$ である。
+次数二は補題\ref{lem:ku-gluing-central-separation}で既に零であり，
+その他の次数は補題\ref{lem:ku-gluing-ind-serre}で零である。
+これが式\eqref{eq:ku-generation-cohomology-orthogonality}を与える。
+\end{proof}
+
+\begin{theorem}[七軌道対象のcompact生成とclassical生成]
+\label{thm:ku-noncritical-seven-generator}
+任意の $p\in U_0$ に対し
+\[
+                       G_p=\bigoplus_{r=0}^{6}\sigma_p^r e_p
+\]
+は $\operatorname{Ind}(\mathscr C_p)$ のcompact generatorである。
+従って $G_p$ は $\mathscr C_p$ のclassical generatorであり，
+さらにstrong generatorである。
+\end{theorem}
+
+\begin{proof}
+各 $\sigma^r e$ はcompactなので $G_p$ もcompactである。
+$M\in\mathcal D$ が $\operatorname{RHom}(G_p,M)=0$ を満たすとする。
+半直交分解とその射影はInd圏へ拡張され，
+\[
+ e^\perp=\operatorname{Ind}(\mathcal K),\qquad
+ j^!Sj=S_{\mathcal K},\qquad S_{\mathcal K}^6=[10]
+\]
+を満たす。最後の周期は式\eqref{eq:ku-noncritical-residual-period}である。
+従って命題\ref{prop:ku-noncritical-finite-spanning}の最初の議論は
+boundednessなしに適用でき，
+\[
+ M,SM,\ldots,S^6M\in\operatorname{Ind}(\mathcal K),\qquad
+ S^6M\simeq M[10],\qquad \sigma^6M\simeq M[2]
+\]
+となる。
+この周期から
+\[
+ \operatorname{RHom}(\sigma^{r+6}e,M)
+   \simeq\operatorname{RHom}(\sigma^re,\sigma^{-6}M)
+   \simeq\operatorname{RHom}(\sigma^re,M)[-2]
+\]
+を得るので，$M$ は全ての整数 $r$ の $\sigma^re$ に直交する。
+
+$\mathcal L_r=Li^*(\sigma^re)$ と置く。
+式\eqref{eq:ku-generation-divisor-triangles}のconeを使うと
+\[
+                    \operatorname{RHom}(i_*\mathcal L_r,M)=0
+                            \qquad(r\in\mathbb Z)
+\]
+である。
+命題\ref{prop:ku-noncritical-central-curve}の記述により，
+$\mathcal L_r$ は $Q$ 上の次数 $r$ の可逆層であり，
+自己同型と次数一の可逆層から作られるtwisted orbitである。
+次数への自己同型の作用は恒等なので，この列は $Q$ 上の豊富列である
+\cite[Theorems~7.13--7.14]{Keeler2003}。
+従って $\{\mathcal L_r\}_{r\in\mathbb Z}$ は $D(\operatorname{Qcoh}Q)$ を
+compact生成する。
+これは，任意のcoherent層を十分負の $\mathcal L_r$ の有限直和で商表示し，
+核について繰り返して解消を作り，有限brutal切断のhomotopy colimitを取ることでも分かる。
+quasi-coherent層はcoherent層のfiltered colimitなので同じ結論が成り立つ。
+
+随伴から $Ri^!M=0$ であり，
+式\eqref{eq:ku-generation-divisor-triangles}によって $M\in\mathcal D_g$ となる。
+補題\ref{lem:ku-gluing-localized-cohomology}を適用すると，
+各 $H=H^aM$ は $\operatorname{Ind}(\mathcal K)$ に属する。
+また $g_H$ は同型なので $\theta H\simeq H$，従って $SH\simeq H[2]$ である。
+これを六回適用し，残余圏の周期と比較すると
+\[
+                    H[12]\simeq S^6H
+                       \simeq jS_{\mathcal K}^6H\simeq H[10]
+\]
+となる。
+$H$ はheart対象なので $H\simeq H[2]$ は $H=0$ を強制する。
+全cohomologyが零になり，$M=0$ が従う。
+
+最後に，$A=\operatorname{RHom}(G_p,G_p)$ と置く。
+随伴対
+\[
+ -\otimes_A^{\mathbf L}G_p:D(A)\rightleftarrows\mathcal D:
+                         \operatorname{RHom}(G_p,-)
+\]
+はMorita同値である。
+実際，unitは自由加群 $A$ 上で同型であり，両関手がcolimitを保つので
+全ての $A$-加群上で同型である。
+counitのconeは $G_p$ に直交するから，上で証明した検出性により零である。
+従ってcompact部分は $\Perf(A)$ であり，$G_p$ の有限coneと直和因子で生成される。
+
+$\mathscr C_p$ はsmooth properなので，$A$ の対角双加群はperfectである。
+その有限のcone・直和因子による表示を任意のperfect右 $A$-加群とtensorすると，
+proper性により各項は $A$ の有限直和のshiftとなる。
+coneの回数は対角の一つの表示により一様に抑えられるので，strong生成も得られる。
+\end{proof}
+
+\begin{remark}[生成性と反標準豊富性の区別]
+前定理は反標準軌道から有限個の対象を選んで，
+全導来圏を実際に生成できることを述べる。
+heartの任意の対象が十分負の反標準軌道の有限直和の商となることや，
+それらに対する高次Extの最終的消滅は，この証明の結論ではない。
+従ってRainsのheartと $\operatorname{qgr}B(p)$ のAbel同値，
+あるいは $U_X^{\mathrm{Ab}}=U_0$ はここからは結論しない。
+一方，section関手を構成して軌道対象間の全導来Homを比較する際には，
+boundedな検出性だけに依存せず，前定理のclassical生成を使える。
+\end{remark}

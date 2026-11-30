@@ -1,5 +1,5 @@
 % !TeX root = ../surface-gluing.tex
-% 2026-11-30 / v0.38
+% 2026-11-30 / v0.39
 \section{Introduction}
 \label{intro:gluing}
 
@@ -112,7 +112,52 @@ Cartier三角とsectionのunitを比較し，負twistのtraceが非零に移る�
 この比較と七対象生成から完全忠実性を，smoothなsourceと豊富性から本質的全射性を導く。
 軌道Extの次元の一致だけを同値の根拠にしていない。
 Rainsの指定heartの非豊富性は，この別のheartの存在と両立する。
-ただし結論は固定複素点上であり，相対Noether性，任意Noether基底変更およびheartの降下を伴う
+
+\begin{theorem}[係数拡大とArtin変形の許容Abel実現]
+\label{intro:gluing-relative-section}
+固定した $p\in U_0(\C)$ と任意の可換Noether $\C$-代数 $A$ に対して，
+構造対象と反標準自己同値を保つ同値
+\[
+ \operatorname{Ind}(\mathscr C_p)\otimes_{D(\C)}D(A)
+       \simeq D\bigl(\operatorname{QGr}_r(R_p\otimes_\C A)\bigr)
+\]
+があり，compact部分と任意の導来基底変更にも両立する。
+従って $(\operatorname{QGr}_rR_p,\mathcal O)$ は
+$\mathfrak M^{\mathcal O}_{2,1}(\C)$ の全条件を満たす。
+
+さらに，剰余体 $\C$ の局所Artin複素代数 $A$ 上の任意のsmooth properな
+$\mathcal O$-標識付きMorita変形 $(\mathscr D_A,e_A)$ に対し，
+実際のsection環 $R_A$ は許容Abel族
+$(\operatorname{QGr}_rR_A,\mathcal O_A)\in\mathfrak M^{\mathcal O}_{2,1}(A)$ を与える。
+任意の可換Noether $A$-代数 $T$ について
+\[
+ \operatorname{Ind}(\mathscr D_T)\simeq
+ D\bigl(\operatorname{QGr}_r(R_A\otimes_A T)\bigr)
+\]
+となり，compact部分，同値の核，Serre構造および基底変更を保つ。
+\end{theorem}
+
+証明は第\ref{sec:ku-gluing-base-change}節と
+第\ref{sec:ku-gluing-artin-section}節に置く。
+一定族ではexactな忘却随伴と七軌道のdg自己準同型代数を使い，
+Artin変形では冪零idealの有限filtrationに沿って実際のHom比較写像を持ち上げる。
+非正則基底ではcompact部分と有界coherent部分を同一視しない。
+許容Abel変形の同型類は，後述の点付き古典変形の同型類と一致する。
+任意のflat Grothendieck圏変形全体を分類したという主張ではない。
+
+\begin{theorem}[動く非臨界族の普遍Noether性]
+\label{intro:gluing-relative-noether}
+$U_0$ 上の反標準環族を $\mathscr B=\bigoplus_{n\ge0}H^0\mathbf B_n$ とする。
+任意の可換Noether環 $A$ と射 $a:\operatorname{Spec}A\to U_0$ に対して，
+$B_A=\Gamma(\operatorname{Spec}A,a^*\mathscr B)$ と
+$B_A^{\mathrm{op}}\otimes_A B_A$ は左右Noetherである。
+\end{theorem}
+
+第\ref{sec:ku-gluing-relative-noether}節では，$U_0\setminus\{p_0\}$ 上の
+実際のdivisor制限から，係数線を保ったCartier変換と乗法付きの相対曲線商を作る。
+曲線上の自己同型はgraph核から認識し，閉点上の数値的一致で代用しない。
+基点近傍の既存Abel chartと合わせると，全 $U_0$ の普遍Noether性が得られる。
+ただし正次元の基底上の相対 $\chi$，section導来同値，heartの有効降下は未完成であり，
 開族としての $U_X^{\mathrm{Ab}}=U_0$ は未証明である。
 
 \subsection{変形と同値の認識}
@@ -152,11 +197,19 @@ smoothな三角貼合せはOrlov\cite[Proposition~3.8, Theorem~3.25]{OrlovGluing
 
 本稿で加えるのは，全Artin変形を扱う有限行列表示，構造対象を保つ点模型，
 相対族と実核，低次数積による臨界スキームの検出，および点付き変形と同値の認識である。
+固定点と通常Artin変形のsection復元，および動く非臨界族の普遍Noether性も，
+この点模型に対する結論として扱う。
 非臨界点でのsection復元には，twisted曲線環のbalanced dualizing complex
 \cite[Theorem~7.3]{Yekutieli1992Balanced}，
 normal元によるその持上げと $\chi$ の判定
 \cite[Theorems~5.1(1), 4.5]{YekutieliZhang1999Auslander}，
 projective cohomologyの有限性・消滅\cite[Theorem~4.2]{YZ1997}を用いる。
+係数拡大にはLowen--Van den BerghのAbel平坦性
+\cite[Propositions~3.4,3.7, Lemma~8.13]{LowenVdBDeformation}，
+Artin持上げにはDe Deken--Lowenのcompact性の持上げ
+\cite[Proposition~5.8]{DDL2011}を用いる。
+相対曲線商のNoether性には，非正則なNoether基底も許すKeelerの
+相対 $\sigma$-ampleness\cite[Theorems~7.13--7.14]{Keeler2003}を適用する。
 豊富列によるheartの認識にはBondal--Orlov
 \cite[Appendix]{BondalOrlov2001}の原理と，
 heart制限からの導来延長\cite[Proposition~A.2]{MattisWeiss2024}を用いる。

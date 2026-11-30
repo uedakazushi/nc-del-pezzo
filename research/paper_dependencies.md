@@ -1,6 +1,6 @@
 # 公表用四稿の分担と証明依存
 
-2026-11-30（JST） / v0.38
+2026-11-30（JST） / v0.39
 
 本研究は一つのリポジトリで管理し、公表用原稿を中心結果ごとに四稿へ分ける。研究の入口は [研究方針](../00_research_plan.md)、数学的内容の正本は本repoのmainである。各証明を一稿だけに置き、他稿では必要な仮定・結論・出典を明示して使う。本書は現行の分担と依存を記し、作業履歴・主張台帳の複製は置かない。
 
@@ -10,7 +10,7 @@
 | --- | --- | --- | --- |
 | I | [nc-del-pezzo.tex](../papers/nc-del-pezzo.tex) | 全O保存Abel同値による有限型モジュライとPoisson比較 | 形式変形、全方向有限族、Noether性、認識、DM開、次数5・4、モノドロミー、有限正規化。全モジュライの被覆・代数性・成分数は未決定 |
 | II | [kuznetsov-components.tex](../papers/kuznetsov-components.tex) | 通常Kuznetsov成分からの古典companionの復元 | Iの全Artin表示と有限型族を入力とする。全次元のrotationと実比較核、曲面のtilting復元、étale局所幾何化。古典stack・比較核の大域降下は別問題 |
-| III | [surface-gluing.tex](../papers/surface-gluing.tex) | 固定残余圏との貼合せを古典点幾何から記述し、Abel実現範囲を判定する | IのAbel族・同値認識、IIの曲面復元と相対Kuを入力とする。全点の三角族、低次軌道、反標準環、点付き変形と、固定複素点 `p∈U₀` での右section環からの導来復元・豊富heartを扱う。U₀上の相対Noether性・基底変更・heart降下は未完 |
+| III | [surface-gluing.tex](../papers/surface-gluing.tex) | 固定残余圏との貼合せを古典点幾何から記述し、Abel実現範囲を判定する | IのAbel族・同値認識、IIの曲面復元と相対Kuを入力。全点の三角族、低次軌道、固定点の全Noether係数拡大・全通常Artin変形のsection復元、動くU₀族の普遍左右・積Noether性。正次元基底の相対χ・section同値・heart降下は未完 |
 | IV | [poisson-shadows.tex](../papers/poisson-shadows.tex) | 古典companionとPoisson shadowの差を計算し、同時固定変形を判定する | Iの比較射・被覆、IIのcompanion、IIIの有限行列模型・Poisson尺度・軌道複体を入力とする。全曲面二次式、Fermat環、四次障害、二次零曲線。一般四次の多項式延長と残る零因子は未決定 |
 
 四稿は公表準備中の研究草稿である。分割・参照検査・組版と、数学的証明監査・包括的新規性確認・人間による確認・公表は別の状態として記録する。
@@ -36,7 +36,9 @@
 
 [kuznetsov_gluing_section_reconstruction.tex](../papers/sections/kuznetsov_gluing_section_reconstruction.tex) の `thm:ku-noncritical-section-reconstruction` は、滑らかな複素次数一del Pezzo曲面と固定複素点 `p∈U₀=X\|Z|` について、`R=B(p)^op` と右加群の規約を用い、構造対象と次数シフトを保つ `C_p≃D^b(qgr_r R)` を証明する。本文には実際のdg section関手、局所化unitを通じたtraceの同定、完全忠実性・essential surjectivityの証明がある。これらの比較と既知入力の適用範囲について限定した独立AI点検を行った。全先行補題を再証明したことや形式検証を意味しない。得られるheartは体上でNoetherかつ反標準豊富、homological dimension二であり、指定Rains heartの豊富性を仮定しない。
 
-この定理の対象は各複素点である。相対Noether性、相対section関手のperfect性と基底変更、heartの有効降下は未完であり、任意の許されるNoether基底変更を含むモジュライ条件や、最大Abel実現開族 `U_X^Ab=U₀` を結論しない。
+体上の定理を [係数拡大](../papers/sections/kuznetsov_gluing_base_change.tex) の `thm:ku-section-constant-base-change` へ入力し、任意Noether係数拡大のInd/compact同値とM(C)の全条件を得る。[Artin復元](../papers/sections/kuznetsov_gluing_artin_section.tex) の `thm:ku-artin-section-reconstruction` は、その一定族を冪零filtrationの閉基底として用い、全smooth properな通常Artin Morita変形と任意Noether係数変更後の許容Abel実現を証明する。同型類の点付き古典分類だけが `thm:ku-point-gluing-all-artin` に依存し、Artin section同値自体はその分類を先に仮定しない。
+
+[相対Noether性](../papers/sections/kuznetsov_gluing_relative_noether.tex) の `thm:ku-relative-universal-noether` は、点ごとのRains制限、相対HH、相対Abel線束、Iの `lem:integral-genus-one-bisection`・`thm:simultaneous-relative-tails`・`thm:simultaneous-strong-product-noether` を使う。actual restrictionから相対THCR商を作り、基点の既存Abel atlasと合わせる。固定点・Artinの証明と異なり、動く全U₀族の環と積代数を扱う。相対χ・一般基底のsection同値・heart降下は未完で、`U_X^Ab=U₀` は未結論である。
 
 ## 3. 分割ソースの所属
 
@@ -46,7 +48,7 @@
 
 **II（4ソース）。** `kuznetsov_surface`、`kuznetsov_rotation_deformations`、`kuznetsov_relative`、`kuznetsov_standard_relative`。
 
-**III（17ソース）。** `kuznetsov_gluing_normal_form`、`kuznetsov_gluing_poisson_scale`、`kuznetsov_intrinsic_point_gluing`、`kuznetsov_point_calibration`、`kuznetsov_gluing_abel_blowdown`、`kuznetsov_gluing_relative`、`kuznetsov_gluing_nc_chart`、`kuznetsov_gluing_boundary`、`kuznetsov_gluing_cubic`、`kuznetsov_gluing_noncritical`、`kuznetsov_gluing_presentation`、`kuznetsov_gluing_generation`、`kuznetsov_gluing_root_hearts`、`kuznetsov_gluing_section_reconstruction`、`kuznetsov_gluing_deformations`、`kuznetsov_gluing_point_equivalences`、`kuznetsov_orbit_compute`。`kuznetsov_point_calibration` は `kuznetsov_intrinsic_point_gluing` から読む。
+**III（20ソース）。** `kuznetsov_gluing_normal_form`、`kuznetsov_gluing_poisson_scale`、`kuznetsov_intrinsic_point_gluing`、`kuznetsov_point_calibration`、`kuznetsov_gluing_abel_blowdown`、`kuznetsov_gluing_relative`、`kuznetsov_gluing_nc_chart`、`kuznetsov_gluing_boundary`、`kuznetsov_gluing_cubic`、`kuznetsov_gluing_noncritical`、`kuznetsov_gluing_presentation`、`kuznetsov_gluing_generation`、`kuznetsov_gluing_root_hearts`、`kuznetsov_gluing_section_reconstruction`、`kuznetsov_gluing_base_change`、`kuznetsov_gluing_deformations`、`kuznetsov_gluing_artin_section`、`kuznetsov_gluing_relative_noether`、`kuznetsov_gluing_point_equivalences`、`kuznetsov_orbit_compute`。`kuznetsov_point_calibration` は `kuznetsov_intrinsic_point_gluing` から読む。
 
 **IV（23ソース）。** `kuznetsov_shadow_obstruction`、`kuznetsov_multicyclic`、`kuznetsov_fermat_plucker`、`kuznetsov_plucker_hilbert`、`kuznetsov_cyclic_fibres`、`kuznetsov_intrinsic_period`、`kuznetsov_hessian_rigidity`、`kuznetsov_nodal_extension`、`kuznetsov_hessian_counterexample`、`kuznetsov_degree_one_candidate_geometry`、`kuznetsov_degree_one_nodal_extension`、`kuznetsov_poisson_symmetry_obstruction`、`kuznetsov_shadow_extraction`、`kuznetsov_orbit_reduction`、`kuznetsov_shadow_polynomial_extension`、`kuznetsov_null_higher`、`kuznetsov_short_blowdown`、`kuznetsov_short_fourth`、`kuznetsov_mu4_blowdown`、`kuznetsov_mu4_fourth`、`kuznetsov_null_incidence`、`kuznetsov_null_global`、`kuznetsov_null_curve`。
 

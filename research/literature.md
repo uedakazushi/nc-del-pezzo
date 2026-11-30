@@ -1,6 +1,6 @@
 # 文献・依存関係・新規性の範囲
 
-2026-11-30（JST） / v0.38。完全な書誌は [references.bib](../references.bib)。以下は使用する一次資料の具体的な箇所、現行論文での適用とその限界を示す。外部論文のPDFは収録しない。
+2026-11-30（JST） / v0.39。完全な書誌は [references.bib](../references.bib)。以下は使用する一次資料の具体的な箇所、現行論文での適用とその限界を示す。外部論文のPDFは収録しない。
 
 ## 1. 他研究からの数学的入力
 
@@ -299,7 +299,7 @@ Keeler, *Ample filters of invertible sheaves* の [訂正を含む一次本文](
 
 `thm:ku-root-nonample-rains-heart` は、smooth dP1を与える八点の最後の二中心に対して非torsionの `q=O_E(x₇−x₈)` を取る。上記の実球面層を元のheartへ戻すと、`θM=M`、`Li*M=0`、`c₁M=e₇−e₈`、`χ(O,M)=−1` となる。対応するpは類 `−K_X−e₇+e₈` の古典的(−1)曲線上にある。非零拡張を全gⁿで引き戻す自然性から、その指定heartのample pair条件が失敗すると直接証明する。Qがnef錐の境界にあるという事実だけで非豊富性を結論していない。
 
-この例は全正次数ACM・強Noether性・七対象生成と両立し、別のheartでのC_pのAbel非実現を意味しない。一般の数値root共鳴から有効性・全Abel境界を結論せず、root非共鳴案はQ-disjointな根を排除する条件としてのみ使う。次項のsection復元定理は、この例を含む各非臨界複素点に別の豊富なheartを与える。元の球面対象が新しいheartで同じcohomological degreeに属するとは限らず、その具体的な次数も本定理では同定しない。U₀上の相対Noether性・基底変更・heart降下と全nc companionの大域降下は残る。Rainsの根層とtwistは既知の成果であり、本稿の標識付き行列式・具体的pの同定・ample条件への適用の包括的新規性は未確認である。
+この例は全正次数ACM・強Noether性・七対象生成と両立し、別のheartでのC_pのAbel非実現を意味しない。一般の数値root共鳴から有効性・全Abel境界を結論せず、root非共鳴案はQ-disjointな根を排除する条件としてのみ使う。次項のsection復元定理は、この例を含む各非臨界複素点に別の豊富なheartを与える。元の球面対象が新しいheartで同じcohomological degreeに属するとは限らず、その具体的な次数も本定理では同定しない。U₀上の普遍Noether性は別証明で得るが、正次元基底の相対section同値・heart降下と全nc companionの大域降下は残る。Rainsの根層とtwistは既知の成果であり、本稿の標識付き行列式・具体的pの同定・ample条件への適用の包括的新規性は未確認である。
 
 ### 固定複素点における右section環からの導来復元
 
@@ -317,7 +317,27 @@ Keeler, *Ample filters of invertible sheaves* の [訂正を含む一次本文](
 
 この新節には証明を記載し、上記一次入力の適用範囲、曲線商のdg作用、局所化unitとtraceの自然性、負twistの比較、essential surjectivityを別のAI担当が限定して独立点検した。Rains模型と既存の七対象生成等の全先行入力を一から再検証したものではなく、形式証明器による検証・人間による包括的監査は未了である。既知のbalanced dualizing complex・χ・Serre対応と、本稿の点貼合せ圏への具体的な適用を区別する。この適用を含む新規性・優先権は別途確認する。
 
-結論は各複素点におけるmarked導来同値と、体上でNoether・反標準豊富かつhomological dimension二のheartの存在である。各fiber環の強Noether性と相対有限表示だけでは、U₀上の代数族の相対Noether性、相対section関手のperfect性と基底変更、heartの有効降下はまだ従わない。モジュライの定義が要求する任意の許されるNoether基底変更後の条件、および最大Abel実現開族 `U_X^Ab=U₀` は未完として残す。
+この体上の定理を入力として、次の三つの相対結果を別に証明する。固定点の全Noether係数変更と全通常Artin変形では許容Abel実現まで得る。正次元の基底上では環と積代数の普遍Noether性を得るが、相対χ・section導来同値・heart降下、従って最大Abel実現開族 `U_X^Ab=U₀` は未完である。
+
+### 係数拡大・Artin復元・相対中央曲線商
+
+一次資料の以下の箇所を2026-11-30に確認した。一般理論を本研究の新規成果とは扱わず、非臨界点の実section関手・動く中央曲線商への適用と区別する。
+
+| 一次資料・確認箇所 | 入力と適用範囲 |
+|---|---|
+| Yekutieli–Zhang (1997), Lemma 4.1；[Stacks Tag 07K7, Lemma 13.32.2](https://stacks.math.columbia.edu/tag/07K7) | tails Extの切断加群からのcolimit表示と、有限cohomological dimension下のunboundedなacyclic複体計算。全twistのcompact性とRωの直和保存を確認する。体上のχ定理を任意係数環へ引用し直さない |
+| Lowen–Van den Bergh, *Deformation theory of abelian categories*, Trans. AMS 358 (2006), 5441–5483、DOI 10.1090/S0002-9947-06-03871-2、[著者版](https://cantate.be/site/def_submitted.pdf)、Propositions 3.4, 3.7, Lemma 8.13（pp.11–12,35；`LowenVdBDeformation`） | flat線型圏の加群圏とinjective/coflat判定。exactかつ本質的全射な関手はAbel圏の平坦性を移す。graded加群からtailsへの商に適用する |
+| De Deken–Lowen, *Abelian and derived deformations in the presence of Z-generating geometric helices*, J. Noncommut. Geom. 5 (2011), 477–505、[出版本文](https://ems.press/content/serial-article-files/30497)、§4.1, §5.1, Propositions 5.8–5.9（pp.493,497–500；`DDL2011`） | coherent可換環間の有限表示な冪零拡大とflat Grothendieck変形を扱う。compact性の持上げはfield限定ではない。Artin後の任意Noether係数変更T→T/Jに適用する |
+| Rains, *The (noncommutative) geometry of difference equations*, [arXiv:2504.16187v1](https://arxiv.org/pdf/2504.16187v1)、Lemma 11.18、Lemma 11.29、Theorem 11.31と式(11.69)–(11.71)、§13.3と式(13.15)（printed pp.223,231–232,258–259；`Rains2025Difference`） | divisor制限・Cartier三角とfull exceptional生成系のforward Homによるcompanion比較。§13.3の相対三角模型は本稿のrの構成を位置付けるが、反標準豊富heartの相対存在はそこから無条件に輸入しない |
+| Keeler, *Ample filters of invertible sheaves*, J. Algebra 259 (2003), 243–283、DOI 10.1016/S0021-8693(02)00557-4、[arXiv:math/0108068v5](https://arxiv.org/pdf/math/0108068)、Theorems 7.13–7.14、Theorem 1.5とErratum Theorem E2.5（`Keeler2003`） | 任意可換Noether基底上でσ-amplenessと左右Noether性を扱う。整種数一曲線の相対次数一の線束へ適用し、積にはIの二重切断環補題とFujita消滅を使う |
+
+証明の所在は [固定点の係数拡大](../papers/sections/kuznetsov_gluing_base_change.tex)、[全通常Artin復元](../papers/sections/kuznetsov_gluing_artin_section.tex)、[相対Noether性](../papers/sections/kuznetsov_gluing_relative_noether.tex)。作用付き対象のGabriel商、七軌道の実dgEnd比較、冪零filtrationの実Hom比較、cotwistのHodge線、graph核の認識、積を保つTHCR商と基点でのatlas降下を限定して独立AI点検した。既存Iの積Noether補題やRains構成全体を再証明したという意味ではない。包括的新規性・人間の通読・形式検証は未了である。
+
+### heartの開性を使う際に残る仮定
+
+Abramovich–Polishchuk, *Sheaves of t-structures and valuative criteria for stable complexes*, [arXiv:math/0309435v2](https://arxiv.org/pdf/math/0309435)、Theorem 2.6.1とProposition 3.3.2（PDF p.25）を確認した。固定Xのt構造からX×S上のconstant heartを作り、その既存heartへの対象の所属の開性を示す。
+
+Polishchuk, *Constant families of t-structures on derived categories of coherent sheaves*, [arXiv:math/0606013v2](https://arxiv.org/pdf/math/0606013)、Proposition 2.3.7（PDF p.13）は、flatなX→Sと、既にD(X)上にあるNoetherianかつS-localなt構造を仮定する。Theorem 3.3.6（PDF pp.19–20）は固定XからX×Sへのconstant familyを構成する。いずれも、変動するsmooth properな非可換圏の一ファイバーのheartを代数的開近傍へ延長する一般定理としては使えない。Toën–Vaquiéの対象・核モジュライも比較先の圏族を先に要する。全Artin実現からZariski開のAbel族へ進むには、相対sectionの証明または追加の代数化入力が必要である。
 
 ### 逆被覆の分岐とモノドロミー
 
@@ -540,7 +560,7 @@ Hilbert–Burchは [Eisenbud–Sidman, Lectures on the Geometry of Syzygies, The
 
 通常Kuの全次元復元については上記の近接するTorelli・変形研究との比較を先に行う。その他の優先する比較・調査は次の六点である。
 
-1. **相対section復元・Abel実現と既存模型の比較。** 固定複素点 `p∈U₀` の `C_p≃D^b(qgr_r B(p)^op)` と豊富heartの存在は本文で証明した。次は各fiber環の強Noether性、生成≤3・関係≤8の相対有限表示を入力に、U₀上の相対Noether性、相対section関手のperfect性・基底変更、heartの有効降下を証明し、最大Abel実現開族 `U_X^Ab=U₀` を判定する。指定Rains heartが非豊富となる実例を踏まえ、復元heartとの一律な一致は仮定しない。Rains Lemma 16.12の次数二生成は位数2のtranslationで規約・追加仮定の照合を要する。三次の境界・二次積による臨界スキーム復元・七対象生成・有限表示・根対象の標識比較・今回の点ごとのsection復元について包括的新規性も確認する。曲面の一般Hessian公式、極消滅、s=0を入力とする高次障害では、偶Poisson座標の直線上の四次差と補正方向を許す高次持上げを区別する。高次元一般係数、相対比較核のstack降下、AKOのdistinct点の例外列と弱del Pezzoの実orbit、全nの多重巡回二次差・Fermat環・nc-cubic Torelliからの不一致も既存研究と比較する。
+1. **相対section復元・Abel実現と既存模型の比較。** 固定点の全Noether係数拡大、全通常Artin Morita変形の許容Abel実現、動く環族の普遍左右・積Noether性を基礎に、正次元基底の相対χ・tails局所化・実section同値とheart降下を証明する。既存のconstant-family/open-heart定理の仮定は上記の通りであり、未構成の変動圏heartの存在を与えない。Rainsの指定heartの非豊富性は別のsection heartと両立する。包括的新規性と優先権の調査を並行する。
 2. **全方向中心構成の比較と明示化。** 同じambient上の全方向中心と有限中心商、同じ族のArtin完成を既存の形式中心持上げ・filtered楕円代数・全Abel変形理論と比較する。追加の主開条件の明示、中心元の選択の違い、既知の公式との関係を調べる。
 3. **全方向有限族と既存理論の比較。** 全topの退化曲線、強・積Noether性の零方向への降下、同じ族の相対tails・Serre・smooth proper開近傍を、既存のTHCR・filtered変形・圏の変形理論と比較する。Keelerのmultiple divisors論文の本文と正確な仮定を確認し、体上・相対基底上の適用範囲を整理する。同じ有限族の全Artin普遍性と、全O同値による有限型atlasを区別する。
 4. **滑らかな開集合の明示。** 得られた有限部分対角解消とHom複体から、具体的な係数の非消滅条件を計算する。開近傍の存在証明と、その判別式の明示は異なる状態である。

@@ -1,0 +1,340 @@
+% !TeX root = ../surface-gluing.tex
+% 2026-11-30 / v0.39
+
+\section{非臨界ファイバーの通常Artin変形におけるAbel実現}
+\label{sec:ku-gluing-artin-section}
+
+本節では，固定点のsection復元を通常の局所Artin基底へ広げる。
+対象は固定した古典曲面の内部で点だけを動かす変形に限らない。
+$p\in U_0(\C)$ とし，剰余体が $\C$ である局所Artin複素代数
+$(A,\mathfrak m)$ 上のsmooth properなmarked Morita変形
+\[
+ (\mathscr D_A,e_A)\otimes_A^{\mathbf L}\C
+                   \simeq(\mathscr C_p,e_p)
+\]
+を取る。以下の圏のtensor積はenhancedなMorita基底変更を表す。
+$\sigma_A=S_{\mathscr D_A/A}^{-1}[2]$，$e_{i,A}=\sigma_A^ie_A$ と置く。
+smooth proper性から相対Serre関手が存在し，基底変更と可換する。
+ここで復元するのはunbounded導来圏とそのcompact部分圏である。
+非正則基底上で $D^b(\coh)$ とcompact部分圏を同一視しない。
+
+\subsection{Artin section環と任意のNoether係数変更}
+
+\begin{lemma}[次数別平坦性と普遍Noether性]
+\label{lem:ku-artin-section-ring}
+非負dg orbit代数のcohomologyはcohomological degree零に集中し，
+右section積による次数付き代数
+\[
+ R_A=\bigoplus_{n\ge0}
+       \operatorname{Hom}_{\mathscr D_A}(e_A,\sigma_A^ne_A),
+ \qquad a\star b=\sigma_A^{\deg b}(a)\circ b
+\]
+を与える。各 $(R_A)_n$ は階数 $1+n(n+1)/2$ の自由 $A$-加群で，
+$R_A\otimes_A\C=R_p:=B(p)^{\mathrm{op}}$ である。
+任意の可換Noether $A$-代数 $T$ に対して
+$R_T=R_A\otimes_AT$ は左右Noetherである。
+\end{lemma}
+\begin{proof}
+相対RHomはperfectであり，特殊ファイバーの非負orbit Homは次数零に集中する。
+局所Artin環上のperfect複体でこの条件を満たすものは，
+特殊ファイバーの次元を階数とする自由加群と同型である。
+例えば有限自由複体の微分の可逆な小行列を消去して最小複体へ移れば，
+特殊ファイバーで残る次数以外の項が零となる。
+従って各非負次数について表示した主張が成立する。
+内部次数を保つdg代数の切断
+$\mathcal R_A\leftarrow\tau^{\le0}\mathcal R_A\to R_A$
+はquasi-isomorphismであり，任意の係数変更後にも同じである。
+
+$J=\mathfrak mT$，$T_0=T/J$ と置く。
+$J$ は冪零であり，
+\[
+             R_T/JR_T=R_p\otimes_{\C}T_0
+\]
+は命題\ref{prop:ku-noncritical-strong-noether}により左右Noetherである。
+$J=(a_1,\ldots,a_s)$ とすると，中央変数を持つ全射
+\[
+ (R_T/JR_T)[t_1,\ldots,t_s]\twoheadrightarrow
+            \operatorname{gr}_J R_T
+\]
+を得る。従って右辺は左右Noetherである。
+任意の右イデアルに誘導される有限 $J$-filtrationの随伴次数加群の
+有限生成元を持ち上げ，初項を消去する。
+$J$ の冪零性により有限回で停止するから，元の右イデアルも有限生成となる。
+左側にも同じ議論を適用する。
+これは補題\paperref{NCDPModuli}{I-lem:graded-jacobson-noether}の冪零の場合であり，
+一般の相対族についてファイバーのNoether性から開性を推論してはいない。
+\end{proof}
+
+以下では
+\[
+ \mathcal Q_T=\operatorname{QGr}_rR_T,\qquad
+ \mathcal O_T(i)=\pi_T R_T(i),\qquad
+ \mathcal Q_0=\operatorname{QGr}_r(R_p\otimes_{\C}T_0)
+\]
+と書く。$T_0$ は体とは限らず，非正則でもよい。
+
+\begin{lemma}[冪零基底変更におけるtailsの導来随伴]
+\label{lem:ku-artin-tails-adjunction}
+$\mathcal Q_T$ は $T$-flatな局所Noether Grothendieck圏であり，
+$\mathcal O_T(i)$ は $T$-flatである。
+任意のNoether $T$-代数 $T'$ について
+\[
+                 (\mathcal Q_T)_{T'}\simeq\mathcal Q_{T'}
+\]
+である。閉基底 $T\twoheadrightarrow T_0$ によるexact functorを
+$j_*:\mathcal Q_0\to\mathcal Q_T$ とすると，任意の
+$N\in D(\mathcal Q_0)$ に対して自然な同型
+\begin{equation}\label{eq:ku-artin-closed-adjunction}
+ \operatorname{RHom}_{\mathcal Q_T}(\mathcal O_T(i),j_*N)
+ \simeq
+ \operatorname{RHom}_{\mathcal Q_0}(\mathcal O_0(i),N)
+\end{equation}
+が存在する。これはunbounded導来圏の随伴の同型である。
+\end{lemma}
+\begin{proof}
+$R_T$ のNoether性から，そのtails商は局所Noetherである。
+加群圏は各次数の $T$-平坦性によりflatである
+\cite[arXiv v1, Proposition~3.7]{LowenVdBDeformation}。
+商圏のinjective $I$ に対して，$\omega_TI$ は加群圏のinjectiveなのでcoflatである。
+有限表示 $T$-加群に対する内部Homは有限直和間のkernelで計算されるため，
+exactな $\pi_T$ と可換し，$I$ のcoflat性が従う。
+従ってinjectiveによる判定
+\cite[arXiv v1, Proposition~3.4]{LowenVdBDeformation}から商圏もflatである。
+また $M\mapsto\pi_T(R_T(i)\otimes_TM)$ はexactなので，
+$\mathcal O_T(i)$ はflatである。
+
+基底変更の同型は，$\pi_T\dashv\omega_T$ の両関手に $T'$-作用を付けて得る。
+次数零の中央係数を加えても，ある斉次元が十分高い内部次数によって消える条件は変わらない。
+従ってこのexact localizationの核は $R_{T'}$ のtails torsionであり，
+商の普遍性から主張が従う。
+
+導来随伴を確認する。Grothendieck圏のunbounded導来圏ではhomotopy injective解消を使える。
+$\pi_T$ がexactなので，$\omega_T$ はhomotopy injective複体を同じ種類の複体へ移し，
+$\pi_TR\omega_T=\operatorname{Id}$ となる。
+従って
+\[
+ D(\mathcal Q_T)\simeq
+ D(\operatorname{Gr}_rR_T)/
+        D_{\mathrm{tors}}(\operatorname{Gr}_rR_T),
+\]
+ここで分母はtorsion cohomologyを持つ全複体からなるlocalizing部分圏である。
+$R_T$ が $T$-flatなので，graded加群の係数変更は
+\[
+ -\otimes_{R_T}^{\mathbf L}(R_p\otimes_{\C}T_0)
+                         \simeq-\otimes_T^{\mathbf L}T_0
+\]
+で計算される。この関手はtorsion cohomologyを持つ複体を保つ。
+実際，固定したtorsion複体 $V$ に対して
+$V\otimes_T^{\mathbf L}M$ がtorsionとなる $M\in D(T)$ の全体は
+$T$ を含むlocalizing部分圏なので $D(T)$ 全体である。
+従って係数変更とrestrictionの随伴は導来商へ降り，
+$\mathbf L j^*\dashv j_*$ を与える。
+$\mathbf L j^*\mathcal O_T(i)=\mathcal O_0(i)$ より
+式\eqref{eq:ku-artin-closed-adjunction}を得る。
+これらの同型はgraded加群の随伴のunitとcounitから得られる。
+$T_0$ の $T$ 上の有限Tor次元は要求していない。
+\end{proof}
+
+\begin{lemma}[豊富性とcompact生成の持上げ]
+\label{lem:ku-artin-tails-ample-compact}
+$(\mathcal O_T,(1))$ はample pairである。
+任意のcoherent対象 $N\in\mathcal Q_T$ について
+$\operatorname{Ext}^q(\mathcal O_T,N)$ は有限 $T$-加群であり，
+\[
+ \operatorname{Ext}^q(\mathcal O_T,N(n))=0
+                         \qquad(q>0,\ n\gg0)
+\]
+が成立する。$D(\mathcal Q_T)$ の各 $\mathcal O_T(i)$ はcompactであり，
+これら全体がこのunbounded導来圏を生成する。
+\end{lemma}
+\begin{proof}
+$N$ の有限filtration $J^aN$ の各層は $j_*N_a$ と書け，
+$N_a$ は $\mathcal Q_0$ のcoherent対象である。
+式\eqref{eq:ku-artin-closed-adjunction}と
+補題\ref{lem:ku-section-constant-cohomology}を各層に適用する。
+長完全列による有限回の帰納でcohomologyの有限性とSerre消滅を得る。
+有限生成graded加群の十分高いtailの有限表示から，任意に十分負のtwistの有限和による
+coherent対象への全射が得られる。epimorphismのkernelへの $H^1$ の消滅を使うと
+eventual Hom-surjectivityも従うので，ample pairとなる。
+
+compact性には，既に構成したflatなGrothendieck圏の冪零変形を使える。
+$\mathcal O_T(i)$ はflatであり，その導来還元はcompactな
+$\mathcal O_0(i)$ である。
+De Deken--Lowen\cite[\S5.1, Proposition~5.8]{DDL2011}を
+$T/J^{a+1}\twoheadrightarrow T/J^a$ のsquare-zero段階に順次適用すると，
+$\mathcal O_T(i)$ はcompactとなる。
+各段階の構造対象はflatでdegree零にあるため，
+同文献のtype-II導来還元も通常の $\mathcal O_{T/J^a}(i)$ に一致する。
+ここで $T\twoheadrightarrow T_0$ はNoether環間の全射で，
+核が冪零，$T_0$ が有限表示 $T$-加群であるため，同文献の変形の基底条件を満たす。
+同命題はunbounded圏のhomotopy injective解消を用いるため，
+有界coherent複体だけで検査する議論には依存しない。
+
+全twistの生成性も導来localizationから直接確認できる。
+$K\in D(\mathcal Q_T)$ に対し全ての $i$ で
+$\operatorname{RHom}(\mathcal O_T(i),K)=0$ なら，随伴により
+$\operatorname{RHom}(R_T(i),R\omega_TK)=0$ である。
+graded自由加群 $R_T(i)$ は $D(\operatorname{Gr}_rR_T)$ を生成するので
+$R\omega_TK=0$，従って $K=0$ となる。
+ここでは $K$ の有界性やcoherenceを仮定していない。
+\end{proof}
+
+\subsection{実際のsection関手によるunbounded復元}
+
+\begin{theorem}[全通常Artin Morita変形のsection復元]
+\label{thm:ku-artin-section-reconstruction}
+上の $(\mathscr D_A,e_A)$ に対して，$\mathcal Q_A=\operatorname{QGr}_rR_A$
+は構造対象付きの許容Abel族
+\[
+                         (\mathcal Q_A,\mathcal O_A)
+                                   \in\mathfrak M^{\mathcal O}_{2,1}(A)
+\]
+である。任意の可換Noether $A$-代数 $T$ についてenhanced同値
+\begin{equation}\label{eq:ku-artin-section-equivalences}
+ \operatorname{Ind}(\mathscr D_T)\simeq D(\mathcal Q_T),
+ \qquad
+ \mathscr D_T\simeq D(\mathcal Q_T)^c
+\end{equation}
+が存在し，$e_T$ を $\mathcal O_T$ へ，$\sigma_T$ を $(1)$ へ送る。
+この同値は任意のNoether係数変更と両立し，compact部分圏では実際のMorita核により実現される。
+\end{theorem}
+\begin{proof}
+まずsourceの有限生成元を確保する。
+$G_T=\bigoplus_{i=0}^6e_{i,T}$ はcompactである。
+その $T_0$ 上の還元は，定理\ref{thm:ku-noncritical-seven-generator}の
+$G_p$ を $T_0$ へ基底変更したcompact生成元となる。
+従って $G_T$ も $\operatorname{Ind}(\mathscr D_T)$ を生成する。
+実際，$\operatorname{RHom}(G_T,M)=0$ なら，compactな対象によるHomと基底変更の両立性から
+$M\otimes_T^{\mathbf L}T_0=0$ となる。
+この両立性は，$G_T$ の表現可能dg加群がperfectであることを使い，
+compactな $M$ 上では有限cell表示と直和因子による相対Homの基底変更として得られる。
+一般の $M$ には，比較の両辺が余極限を保つこととcompact生成性を用いて拡張する。
+各 $J^a/J^{a+1}$ は $T_0$-加群なので，tensorの結合性と有限 $J$-filtrationから
+$M=M\otimes_T^{\mathbf L}T=0$ を得る。
+この議論は全Ind対象に適用される。
+従って $G_T$ はcompact generatorであり，$\mathscr D_T$ をclassicalに生成する。
+
+非負dg orbit代数を $R_T$ へrectifyして，余極限を保つenhanced exact functor
+\[
+ \Gamma_T(M)=\bigoplus_{n\ge0}
+          \operatorname{RHom}(e_T,\sigma_T^nM),
+ \qquad
+ F_T=\pi_T\Gamma_T:
+       \operatorname{Ind}(\mathscr D_T)\longrightarrow D(\mathcal Q_T)
+\]
+を定める。余極限との両立性は $e_T$ のcompact性による。
+非負orbitの集中と相対Serre双対から
+\[
+ \operatorname{RHom}(e_T,e_{i,T})\simeq
+ \begin{cases}
+ (R_T)_i,&i\ge0,\\
+ (R_T)_{-i-1}^{\vee}[-2],&i<0,
+ \end{cases}
+\]
+となる。従って $\Gamma_T(e_{i,T})$ の次数二のcohomologyは有限個の内部次数に支えを持ち，
+次数零部分は $R_T(i)$ のtailと一致する。
+torsionを商で消すと
+\[
+                   F_T(e_{i,T})=\mathcal O_T(i),\qquad
+                   F_T\sigma_T\simeq(1)F_T
+\]
+を得る。
+
+完全忠実性は，実際のHom比較写像について証明する。
+sourceの閉基底restrictionも $j_*$ と書く。
+相対Homの随伴とgraded加群のrestrictionにより，自然な可換性
+\begin{equation}\label{eq:ku-artin-section-closed-compatibility}
+                         F_Tj_*\simeq j_*F_0
+\end{equation}
+がある。ここで $F_0$ は固定点 $p$ のsection関手を $T_0$ へ基底変更したもので，
+定理\ref{thm:ku-section-constant-base-change}により同値である。
+式\eqref{eq:ku-artin-section-closed-compatibility}は
+$\Gamma_T(j_*M)=\operatorname{Res}\Gamma_0(M)$ と
+$\pi_T\operatorname{Res}=j_*\pi_0$ から得られ，随伴のunitも保つ。
+
+$L$ を $T_0$-加群とし，$T$-加群としても考える。
+$e_{j,T}\otimes_T^{\mathbf L}L$ は
+$j_*(e_{j,0}\otimes_{T_0}^{\mathbf L}L)$ と同型である。
+sourceとtargetの閉基底随伴および
+式\eqref{eq:ku-artin-section-closed-compatibility}を用いると，比較写像
+\begin{equation}\label{eq:ku-artin-orbit-coefficient-comparison}
+ \begin{split}
+ &\operatorname{RHom}_{\mathscr D_T}
+           (e_{i,T},e_{j,T}\otimes_T^{\mathbf L}L)\\
+ &\hspace{12mm}\longrightarrow
+   \operatorname{RHom}_{\mathcal Q_T}
+           (\mathcal O_T(i),\mathcal O_T(j)\otimes_T^{\mathbf L}L)
+ \end{split}
+\end{equation}
+は閉基底上の $F_0$ の比較写像となる。
+従ってこれは同型である。
+係数 $L$ が $T_0$ 上flatである必要はなく，
+ここでは定数族のcompact対象に対するprojection formulaを使っている。
+
+式\eqref{eq:ku-artin-orbit-coefficient-comparison}の両辺は係数複体に関するexact functorである。
+$T$ の有限 $J$-filtrationの層 $J^a/J^{a+1}$ に今の比較を適用し，
+その短完全列が与える三角について帰納する。
+これにより $L=T$ の場合の全orbit Hom比較が同型となる。
+この帰納はsection関手が誘導する自然な写像に対する帰納であり，
+二つのcohomology加群の階数だけを比較しているのではない。
+
+特に $G_T$ のdg自己準同型代数上で $F_T$ はquasi-isomorphismを与える。
+前補題により $F_TG_T$ はcompactであり，sourceのcompact生成性から
+$F_T$ は全Ind圏上で完全忠実となる。
+その像は全ての $\mathcal O_T(i)$ を含むlocalizing部分圏なので，
+前補題のunbounded生成性により本質的全射でもある。
+これが式\eqref{eq:ku-artin-section-equivalences}を証明する。
+有限七軌道のdg自己準同型代数の比較に移せば，この同値は実際のMorita双加群で表される。
+そのcompact性はsmoothなsourceの対角から従う。
+graded section複体 $\Gamma_T(M)$ が $R_T$ 上perfectであるとは主張していない。
+
+任意のNoether係数変更 $T\to T'$ について，sourceのcompact Hom，
+dg orbit代数のrectification，graded tensorとtails商は上の構成と両立する。
+従って $F_T$ の導来係数変更は $F_{T'}$ となる。
+同値がcompact対象をcompact対象へ送ることも既に証明した。
+
+最後にモジュライ条件を確認する。
+局所Noether性，flatness，ample pair，任意のNoether基底変更は前補題による。
+許容豊富列は $E_i=\mathcal O_T(-i)$ と取る。
+有向orbit Homの階数とACM集中はsourceから移る。
+相対proper性，smooth性，Serre双対とcompact基底変更も
+式\eqref{eq:ku-artin-section-equivalences}によって移る。
+$\sigma_T$ はheart上でexactな次数シフトとなるので，反標準自己同値の条件も満たす。
+幾何学的ファイバーは固定点 $p$ のsection heartの体拡大であり，
+定理\ref{thm:ku-noncritical-section-reconstruction}および
+定理\ref{thm:ku-section-constant-base-change}からhomological dimension二を持つ。
+従って定義\paperref{NCDPModuli}{I-def:nc-dp-stack}の全条件が成立する。
+\end{proof}
+
+\begin{corollary}[許容Abel変形と全Morita変形の同型類]
+\label{cor:ku-noncritical-all-artin-abel}
+$p\in U_0(\C)$ とし，$\mathcal Q_p=\operatorname{QGr}_rR_p$ と置く。
+通常の局所Artin複素代数上で，$\mathscr C_p$ の全smooth proper Morita変形は
+$(\mathcal Q_p,\mathcal O_p)$ の許容Abel族として実現される。
+特殊ファイバーの枠を付け，自然同型を法とする同型類を取ると，
+$\mathfrak M^{\mathcal O}_{2,1}$ 内のAbel変形，
+構造対象付きMorita変形，および点付き古典曲面 $(X,p)$ の変形は自然に全単射となる。
+その通常Artin変形問題は形式的に滑らかで，接空間の次元は十である。
+\end{corollary}
+\begin{proof}
+補題\ref{lem:ku-point-gluing-exceptional-lift}により，任意のMorita変形に
+$e_p$ の例外的持上げ $e_A$ が存在し，その同型類は一意である。
+前定理を適用すれば許容Abel実現を得る。
+二つの許容Abel実現の間の構造対象付きMorita同値は，
+命題\ref{prop:ku-gluing-morita-heart}によりexactなAbel同値となるので，
+同型類上で忘却写像は単射でもある。
+点付き古典変形との同定および形式的滑らかさは
+定理\ref{thm:ku-point-gluing-all-artin}による。
+\end{proof}
+
+\begin{remark}[Artin実現と代数的開近傍の区別]
+\label{rem:ku-artin-section-algebraization}
+特に任意の $a:\Spec A\to U_0$ について，動く点の貼合せ族 $a^*\mathscr C_X$ は
+実際の $A$-flatなAbel族として復元される。
+前定理はさらに，古典companion自身も変形する全Morita方向を含む。
+一方，ここで使用した有限filtrationは $\mathfrak m$ の冪零性に依存する。
+従って，これら全Artin族の存在だけから，各 $p$ のZariski開近傍のAbel族や
+$U_X^{\mathrm{Ab}}=U_0$ は結論しない。
+上の系で比較したAbel側は $\mathfrak M^{\mathcal O}_{2,1}$ 内の許容変形であり，
+任意のflat Grothendieck圏変形全体との同定はこの系の主張に含めていない。
+\end{remark}

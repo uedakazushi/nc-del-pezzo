@@ -1,6 +1,6 @@
 # 再現手順と検証範囲
 
-2026-11-30（JST） / v0.38
+2026-11-30（JST） / v0.39
 
 ## 組版
 
@@ -228,11 +228,17 @@ python3 computations/verify_kuznetsov_orbit_shadow.py --r 7 --configuration lega
 
 ### 本版で実施した確認
 
-v0.38では四稿への分割、原稿間の依存と参照の点検、非臨界複素点のsection復元の執筆・限定した独立AI点検、一次文献の該当箇所の確認、静的検査とLuaLaTeX組版を実施した。既存の数学checker、大規模orbit計算、QQ関係行列消去は再実行していない。以下の既存証明・厳密計算に関する記載は、その入力と確認範囲を保持するものであり、本版で全てを再監査したという意味ではない。
+v0.39では第III稿の固定点の任意Noether係数拡大、全通常Artin Morita変形の許容Abel実現、動く非臨界族の普遍左右・積Noether性の三節を執筆し、主要論証を限定して独立AI点検した。一次文献の適用箇所、四稿の参照整合・組版を別に確認する。既存の数学checker、大規模orbit計算、QQ関係行列消去は再実行していない。以下の既存証明・厳密計算に関する記載は、その入力と確認範囲を保持するものであり、本版で全てを再監査したという意味ではない。
 
 **非臨界複素点のsection復元。** 第III稿の `kuznetsov_gluing_section_reconstruction.tex` に、右section環 `R=B(p)^op` と実際の関手 `C_p → D^b(qgr_r R)` を記載した。既存の全正次数消滅、中央曲線商、左右強Noether性、七対象生成を入力とし、両側χ・有限cohomology、非負dg orbitのrectification、Cartier三角とsectionのunitによる実traceの非消滅、Serre pairingによる完全忠実性、smoothなsourceと豊富性による本質的全射性を別担当が独立に点検した。新定理の証明は本文にあり、この点検は上流の全証明の再検証や形式証明器による検証ではない。一次入力はYekutieli (1992) Proposition 6.13・Theorem 7.3、Yekutieli–Zhang (1999) Theorems 5.1(1)・4.5、同 (1997) Theorem 4.2。詳細は [文献と依存](../research/literature.md) に置く。
 
-結論は各 `p∈U₀(C)` での構造対象付き導来同値、Noetherなample heartとhomological dimension 2である。全 `U₀` の相対Noether性、相対section関手のperfect性・任意Noether基底変更、heartの降下、最大Abel実現開族 `U_X^Ab=U₀` は未証明である。人間の通読・形式証明・包括的新規性確認は未実施である。
+**固定点の全Noether係数拡大。** `kuznetsov_gluing_base_change.tex` のtails Ext表示と有限cohomological dimension、exactな忘却随伴、有限Noether syzygyからのcohomology・Serre消滅、七軌道の実dgEnd比較を別担当が点検した。非平坦な基底変更の導来tensorとAbel基底変更を区別し、Ind/compact同値からM(C)の全条件を確認した。Stacks Tag 07K7とYZ1997 Lemma 4.1を一次確認した。
+
+**全通常Artin Morita変形。** `kuznetsov_gluing_artin_section.tex` はperfect orbitの次数別自由性、任意Noether係数変更後の有限冪零filtration、閉基底のunbounded随伴を使う。sourceの七生成、F_T j_*≃j_*F₀のunitを保つ比較、任意係数層からTへの実Hom比較の持上げを独立点検した。DDL2011 Proposition 5.8のcoherent基底・有限表示・冪零核条件とflat対象のtype-II還元、Lowen–Van den Bergh Lemma 8.13のGabriel商への適用も一次確認した。許容Abel変形の同型類と全Morita変形の同型類の一致は、既存のheart認識と点付き古典分類を組み合わせる。
+
+**動く非臨界族の普遍Noether性。** `kuznetsov_gluing_relative_noether.tex` の実restriction、Rainsのdirected生成系のforward RHom比較、cotwistの係数線H=R¹h_*O、曲線側のgraph核認識、中央線のunit-cone写像と垂直接線の同定を独立点検した。被約U*上で既存の束の射の等式を検査した後、局所分裂する商列で非被約基底も含む任意基底変更を得る。Keelerの相対THCR定理、Iの整種数一曲線の二重切断環補題、二中心元の持上げ、p₀近傍の実atlasからの降下を適用する。Iの全証明やRains構成全体を一から再検証したものではない。
+
+これらの結論は本文証明と限定したAI点検による。数値実験・形式証明器・人間の包括的通読・新規性の確定とは区別する。正次元基底の相対χ・section導来同値・heart降下と `U_X^Ab=U₀` は未証明である。
 
 ### 既存結果に対する点検の保持範囲
 
@@ -248,7 +254,7 @@ v0.38では四稿への分割、原稿間の依存と参照の点検、非臨界
 
 **根対象と指定heartの非豊富性。** `kuznetsov_gluing_root_hearts.tex` ではRains Theorem 11.31の生成元比較から `det Li* M=O_E(c₁M) q^(χ−rk)` を導き、点の移動の符号とrootのEuler条件を確認した。Rainsの同一軌道上の二点blowupによる球面層、coherent heart間の線束Morita、rank零のChern類不変性を一次本文で確認した。元の構造対象に戻したχ=−1、全gⁿ引戻しで非零な拡張類、古典(-1)曲線上の点の同定を複数担当が独立に点検した。別heartのAbel実現の不存在は主張していない。
 
-以上の構造的証明と一次資料への適用の点検を保持する。全次数集中、各ファイバーの強Noether性、相対有限表示と七対象のstrong生成には本文に証明がある。各非臨界複素点では本版のsection復元により別の豊富heartを構成した。一方、全 `X\|Z|` 上の相対Noether性・Abel降下と `U_X^Ab=X\Z` は未証明である。Rainsの指定heartの非豊富性は、新しいheartの存在と両立する。
+以上の構造的証明と一次資料への適用の点検を保持する。全次数集中、相対有限表示、七対象生成と体上のsection復元を、新しい三節の入力とする。固定点とArtin変形では全Noether係数変更を伴うAbel実現まで得た。動く非臨界族では普遍左右・積Noether性を得たが、正次元基底の相対χ・section同値・Abel降下は未完成である。Rainsの指定heartの非豊富性は、新しいsection heartの存在と両立する。
 
 **全点の変形・点開部分保存同値の点検。** `kuznetsov_gluing_deformations.tex` と `kuznetsov_gluing_point_equivalences.tex` の証明を執筆し、別担当が独立に点検した。三角対角からのHH完全三角、全点でのHH⁰/HH²、例外対象の持上げ、残余比較核の剛性、全通常Artin変形の実復元を確認した。相対点開からの古典同型、基点のcross-Homによる線束回収、全導来圏への拡張、relative Projの向き、相対HH⁰による充満忠実性も点検した。Kuznetsov Theorem 7.7/Remark 7.8、Bondal–Orlov Theorem 3.1、Stacks Tags 0C6J・01QJのrelative Projとsection復元を一次本文で確認した。形式証明器・人間の通読・包括的新規性確認は未実施である。既存の大規模orbit計算は再実行していない。
 
@@ -301,9 +307,9 @@ orbitの有限体計算を標数零の二次乗法係数の出力へ読み替え
 
 orbit checkerは `verify_kuznetsov_gluing_normal_form.py`、点配置の `verify_surface_kuznetsov.py` などの既存helpersをimportする。配置の一般位置、普遍行列式・slice階数・tail jetの関連証明書もこの実行で再検算される。shadow抽出CLIは、三つのN×(N+1)行列をキー `matrices`、z²列の0始まり番号を `z2_column` とするJSONを受け取り、z²係数1/2の核の三つの係数列を返す。一般の入力行列を自動で生成する機能とは区別する。
 
-**組版の確認状態（2026-11-30、v0.38）：** 四稿全てのLuaLaTeX・latexmk組版が終了コード0で完了した。PDFはI 231頁、II 38頁、III 87頁、IV 142頁で、各稿と同名のSyncTeXを同じbuild出力先へ生成した。`scripts/check_papers.py` は四稿・91節ソース・1,184ラベル・127ローカルMarkdownリンクを検査し、inputの所属・root・参照・引用・文献キーの欠落や重複はない。論文間参照はI→II、I・II→III、I・II・III→IVの依存に従う。分割前の82節に含まれる証明の数は保持されている。最終ログのTeXエラー、未解決参照・引用、overfull・underfull、欠落文字は零である。既存の非致命的な和文倍率・フォント・旧式記法の警告は残る。PDF・組版の中間生成物はGitで追跡しない。
+**組版の確認状態（2026-11-30、v0.39）：** 四稿全てのLuaLaTeX・latexmk組版が終了コード0で完了した。PDFはI 231頁、II 38頁、III 105頁、IV 142頁で、各稿と同名のSyncTeXを同じbuild出力先へ生成した。`scripts/check_papers.py` は四稿・94節ソース・1,228ラベル・143ローカルMarkdownリンクを検査し、inputの所属・root・参照・引用・文献キーの欠落や重複はない。論文間参照はI→II、I・II→III、I・II・III→IVの依存に従う。分割前の82節に含まれる証明の数は保持されている。最終ログのTeXエラー、未解決参照・引用、overfull・underfull、欠落文字は零である。既存の非致命的な和文倍率・フォント・旧式記法の警告は残る。和文イタリックのFont Infoに含まれるfont shapeの代替通知は、未解決参照とは区別した。PDF・組版の中間生成物はGitで追跡しない。
 
-画像による表示確認は、分割後の初回標本24頁と、最終更新後の追加16頁で行った。最終追加分はIの230頁、IIの5・37頁、IIIの1・4・5・69–74・86–87頁、IVの75・79頁であり、新しいsection復元の節の全6頁、導入定理、参考文献、更新された論文間参照を含む。計40回のページ点検には重複頁があり、全498頁の目視や数学的再監査を意味しない。PDFのテキスト抽出にも未解決参照の記号・置換文字はない。
+本版の画像による表示確認は、IIIの1・5・6・76–81・86–96・102–105頁の計24頁で行った。新しい固定点の係数拡大・全通常Artin変形・相対中心曲線商と普遍Noether性の三節を全て含み、導入定理、既存計算との区別、残る課題、参考文献も確認した。数式と日本語の欠落、はみ出し、重なり、未解決参照は見つからなかった。これは指定24頁の目視であり、四稿全516頁の目視や数学的再監査を意味しない。
 
 VS Code UI・SyncTeXクリック・形式証明器・人間の通読・外部査読・包括的新規性調査は今回実施していない。
 

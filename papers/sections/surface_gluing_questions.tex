@@ -1,13 +1,25 @@
 % !TeX root = ../surface-gluing.tex
+% 2026-11-30 / v0.39
 \section{section復元と大域的な貼合せの課題}
 
 最大Abel実現開 $U_X^{\mathrm{Ab}}$ と非臨界開 $U_0$ の等号は未証明である。
 定理\ref{thm:ku-noncritical-section-reconstruction}により，各非臨界複素点では
 右section環 $B(p)^{\mathrm{op}}$ による実際の導来同値と豊富heartを得た。
-次の課題はこの構成を族へ移すことである。まず非臨界開上の代数族の相対Noether性を示し，
-相対section関手のperfect性・任意Noether基底変更との両立，
-heartとAbel族の有効降下を確立する必要がある。
-各ファイバーの強Noether性と有限表示だけから，これらの相対条件は結論しない。
+固定点の任意Noether係数拡大と全通常Artin Morita変形については，
+定理\ref{thm:ku-section-constant-base-change}と
+定理\ref{thm:ku-artin-section-reconstruction}が許容Abel実現と実際の導来同値を与える。
+動く $U_0$ 上の環族と積代数の普遍左右Noether性も
+定理\ref{thm:ku-relative-universal-noether}で得た。
+
+残る第一の課題は，正次元のNoether基底上での相対 $\chi$ と有限cohomological dimensionである。
+相対中央曲線商のcohomologyからtails局所化を制御し，
+実際のsection関手の軌道Hom比較と七対象生成を族へ移すことが具体的な着手点となる。
+その後，任意Noether基底変更と整合するcompact圏の同値を構成し，
+既存のheart認識と比較核のcoherenceを使ってAbel族を降下する。
+Artin基底での有限な冪零filtrationや，環の普遍Noether性だけでは，
+これら全ての相対条件を結論できない。
+graded section複体自体のperfect性を要求するのではなく，
+tails内の像と相対Morita核のperfect性を確認する。
 Rainsの指定heartの非豊富性は，新たに構成した別heartの存在と両立する。
 
 異なる点開部分の交叉と，点開部分を保たない残余圏自己同値も未分類である。

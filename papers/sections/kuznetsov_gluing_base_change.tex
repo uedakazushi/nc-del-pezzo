@@ -1,0 +1,386 @@
+% !TeX root = ../surface-gluing.tex
+% 2026-11-30（JST） / v0.39
+
+\section{固定複素点の任意Noether係数拡大}
+\label{sec:ku-gluing-base-change}
+
+本節では $p\in U_0(\C)$ を固定する。
+記号を
+\[
+ R=R_p=B(p)^{\mathrm{op}},\qquad
+ \mathcal Q=\operatorname{QGr}_rR,\qquad
+ \mathcal O(i)=\pi R(i),\qquad
+ G=\bigoplus_{i=0}^{6}\sigma^ie_p
+\]
+とする。定理\ref{thm:ku-noncritical-section-reconstruction}の
+実際のenhanced同値を $F_p$ と書く。
+点 $p$ を動かす代数族ではなく，同じ点の環と圏の係数拡大を扱う。
+この区別により，体上の $\chi$ 定理を一般の係数環へ直接適用することなく，
+全ての許されたNoether係数拡大を確認できる。
+
+\subsection{体上のunbounded導来圏と有限生成元}
+
+\begin{lemma}[体上のcompact生成]
+\label{lem:ku-section-field-compact}
+$\mathcal O(i)$（$i\in\mathbb Z$）は $D(\mathcal Q)$ のcompact生成系であり，
+\[
+                    E=\bigoplus_{i=0}^{6}\mathcal O(i)
+\]
+は一つのcompact生成元である。
+従って $F_p$ は同値
+\[
+       \overline F_p:\operatorname{Ind}(\mathscr C_p)
+                         \xrightarrow{\sim}D(\mathcal Q)
+\]
+へ延長し，$\mathscr C_p$ を $D(\mathcal Q)^c$ に同定する。
+\end{lemma}
+
+\begin{proof}
+補題\ref{lem:ku-section-chi}の証明によって，$R$ は左右Noetherで，
+irrelevant torsionの導来関手と $R\omega_R$ は有限cohomological dimensionを持つ。
+ここでは $\omega_R$ は $\pi$ の右随伴である。
+また各 $R_{\ge s}$ は有限生成で，有限生成次数付き自由加群による解消を持つ。
+その各項が有限和であることと，tailsにおけるExtの表示
+\cite[Lemma~4.1]{YZ1997}から，任意の $a\ge0$ について
+\[
+ N\longmapsto\operatorname{Ext}^a_{\mathcal Q}(\mathcal O(i),N)
+\]
+はfiltered colimitおよび直和と可換する。
+実際，$N=\pi M$ に対してこのExtは
+\[
+ \operatorname*{colim}_{s}
+ \operatorname{Ext}^a_{\operatorname{Gr}_rR}(R(i)_{\ge s},M)
+\]
+で計算され，各Extの計算の固定次数には自由解消の有限個の項だけを使う。
+任意のfiltered図式には右随伴で代表を選び，そのcolimitに $\pi$ を適用すればよい。
+
+有限cohomological dimensionにより，同じ可換性はunbounded導来関手
+$R\omega_R$ にも成立する。
+具体的には，任意の対象族をinjectiveを各項とするK-injective複体で表す。
+上で示した高次関手の直和との可換性により，その項ごとの直和は
+$\omega_R$-acyclicな対象からなる。
+有限cohomological dimensionの下では，このunboundedなacyclic対象の複体に
+$\omega_R$ を項ごとに適用して $R\omega_R$ を計算できる
+\cite[Lemma~13.32.2, Tag~07K7]{StacksProject}。
+次数零の $\omega_R$ も直和と可換するので，求める導来直和の可換性を得る。
+随伴により，各 $\pi R(i)$ はcompactである。
+全ての $\mathcal O(i)$ からの全次数のHomが零となる対象は，
+$R\omega_R$ を施すと内部各次数が零となり，$\pi R\omega_R\simeq\mathrm{id}$ より零である。
+従って全twistはcompact生成系となる。
+
+定理\ref{thm:ku-noncritical-seven-generator}により，
+全ての $\sigma^ie_p$ は $G$ のthick閉包に入る。
+$F_p$ を適用すると全ての $\mathcal O(i)$ は $E$ のthick閉包に入るので，
+$E$ はcompact生成元である。
+定理\ref{thm:ku-noncritical-section-reconstruction}の完全忠実性と
+$F_p(G)=E$ から，compact部分の同値とそのInd延長を得る。
+これはcompact生成元による導来Morita同値
+\cite[\S4.3,\S8.2]{Keller1994}でも記述できる。
+\end{proof}
+
+\subsection{係数拡大後のheartとcohomology}
+
+$A$ を任意の可換Noether $\C$-代数とし，
+\[
+ R_A=R\otimes_\C A,\qquad
+ \mathcal Q_A=\operatorname{QGr}_rR_A,\qquad
+ \mathcal O_A(i)=\pi_A R_A(i)
+\]
+と置く。命題\ref{prop:ku-noncritical-strong-noether}により，
+$R_A$ は左右Noetherである。
+各内部次数は有限自由 $A$-加群であり，$R_A$ は $A$ 上平坦である。
+
+\begin{lemma}[一定族の相対cohomology]
+\label{lem:ku-section-constant-cohomology}
+次の性質が成り立つ。
+\begin{enumerate}
+\item $\mathcal Q_A$ は $A$-flatな局所Noether Grothendieck圏であり，
+      $\mathcal O_A$ は $A$-flatである。
+      任意の可換Noether $A$-代数 $A'$ に対して，作用付き対象によるAbel基底変更は
+      \[
+                 (\mathcal Q_A)_{A'}\simeq\mathcal Q_{A'}
+      \]
+      を与える。この同値は構造対象と次数シフトを保つ。
+\item ある有限な $c$ が存在して，全ての $A$，$N\in\mathcal Q_A$，
+      $i\in\mathbb Z$ に対し
+      \[
+             \operatorname{Ext}^a_{\mathcal Q_A}(\mathcal O_A(i),N)=0
+                               \qquad(a>c)
+      \]
+      となる。これらのcohomology関手はfiltered colimitと可換する。
+      $N$ がcoherentなら各Extは有限 $A$-加群であり，
+      \[
+             \operatorname{Ext}^a_{\mathcal Q_A}(\mathcal O_A,N(n))=0
+                              \qquad(a>0,\ n\gg0)
+      \]
+      となる。下限は全ての $a>0$ について共通に取れる。
+      対 $\bigl(\mathcal O_A,(1)\bigr)$ は相対的に豊富である。
+\item 全ての $\mathcal O_A(i)$ はcompactであり，
+      $E_A=\bigoplus_{i=0}^{6}\mathcal O_A(i)$ は $D(\mathcal Q_A)$ のcompact生成元である。
+\item 全ての $i,j\in\mathbb Z$ について自然なquasi-isomorphism
+      \begin{equation}\label{eq:ku-constant-orbit-hom}
+       \operatorname{RHom}_{\mathcal Q}(\mathcal O(i),\mathcal O(j))\otimes_\C A
+       \xrightarrow{\sim}
+       \operatorname{RHom}_{\mathcal Q_A}(\mathcal O_A(i),\mathcal O_A(j))
+      \end{equation}
+      がある。これらは合成と両立する。
+      より一般に，任意の $V\in D(A)$ に対して
+      \begin{equation}\label{eq:ku-constant-coefficient-hom}
+       \operatorname{RHom}_{\mathcal Q_A}
+          (\mathcal O_A(i),\mathcal O_A(j)\otimes_A^{\mathbf L}V)
+       \simeq
+       \operatorname{RHom}_{\mathcal Q}(\mathcal O(i),\mathcal O(j))\otimes_\C V
+      \end{equation}
+      となる。$V$ の $A$-perfect性は仮定しない。
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+作用付き対象にGabriel商を適用する
+補題\paperref{NCDPModuli}{I-lem:tails-arbitrary-base-change}の証明により，
+$\mathcal Q_A$ は $\mathcal Q$ 内の $A$-作用付き対象の圏に同定される。
+同じ議論を $A\to A'$ に適用すれば(1)のAbel基底変更を得る。
+局所Noether性は $R_A$ のNoether性による。
+
+平坦性については
+補題\paperref{NCDPModuli}{I-lem:tails-flat-deformation}のinjective/coflatの証明を用いる。
+この部分は基底の冪零性を使わない。
+次数付き加群圏は，各次数が $A$-flatである $\mathbb Z$-代数の加群圏なので $A$-flatである
+\cite[Propositions~3.4,3.7]{LowenVdBDeformation}。
+商圏のinjective $J$ に対して $\omega_AJ$ は次数付き加群圏のinjectiveである。
+有限表示 $A$-加群 $V$ に対する内部 $\operatorname{Hom}_A(V,-)$ は
+有限直和間の写像のkernelで計算され，exactな商関手 $\pi_A$ と可換する。
+従って $\omega_AJ$ のcoflat性は $J$ に移り，商圏も $A$-flatとなる。
+また $V\mapsto\pi_A(R_A\otimes_A V)$ がexactなので，$\mathcal O_A$ はflatである。
+
+忘却関手を $U_A:\mathcal Q_A\to\mathcal Q$ と書く。
+その左随伴
+\[
+                    L_A=A\otimes_\C-:\mathcal Q\longrightarrow\mathcal Q_A
+\]
+はexactである。これは $\C$ が体であることを使う箇所であり，
+一般の非平坦な $A\to A'$ に同じexact性を仮定していない。
+$U_A$ もexactで，直和とfiltered colimitを保ち，conservativeである。
+exactな左随伴を持つため $U_A$ はinjectiveおよびK-injectiveを保つ。
+従ってunbounded導来随伴による自然な同型
+\begin{equation}\label{eq:ku-constant-forget-adjunction}
+ \operatorname{RHom}_{\mathcal Q_A}(L_AP,N)
+       \simeq\operatorname{RHom}_{\mathcal Q}(P,U_AN)
+\end{equation}
+を得る。右辺には $N$ からの $A$-作用を入れる。
+$P=\mathcal O(i)$ とすれば，補題\ref{lem:ku-section-chi}と
+補題\ref{lem:ku-section-field-compact}から(2)の有限cohomological dimensionと
+filtered colimitとの可換性が従う。
+また同じ随伴から $\mathcal O_A(i)$ と $E_A=L_AE$ はcompactである。
+$E_A$ からの全導来Homが零なら $E$ から $U_AN$ への全導来Homが零なので，
+前補題と $U_A$ のconservativityにより $N=0$ となる。これが(3)である。
+
+$P$ がcompactである場合，$U_AL_AP=P\otimes_\C A$ と
+$\operatorname{RHom}_{\mathcal Q}(P,-)$ の直和保存性から
+\[
+ \operatorname{RHom}_{\mathcal Q_A}(L_AP,L_AP')
+       \simeq\operatorname{RHom}_{\mathcal Q}(P,P')\otimes_\C A
+\]
+を得る。これはtensorの随伴から来る写像なので，$P,P'$ に関して自然で合成を保つ。
+特に(4)が従い，補題\ref{lem:ku-section-target-orbits}の全twistの式が
+$A$ とのtensorによってそのまま得られる。
+式\eqref{eq:ku-constant-coefficient-hom}も同じ随伴とcompact性から従う。
+忘却後の対象は $\mathcal O(j)\otimes_\C V$ であり，
+$\C$ 上のtensorと $\operatorname{RHom}(\mathcal O(i),-)$ は可換する。
+
+coherent対象の有限cohomologyと消滅を，この自由対象の計算から導く。
+$N=\pi_AM$ とし，$M$ を有限生成次数付き $R_A$-加群とする。
+$R_A$ のNoether性により，$M$ は有限生成次数付き自由加群による解消を持つ。
+構造対象についてのcohomological dimensionの上界を $c$ とする。
+完全列 $0\to K\to P\to M\to0$ の $P$ を有限自由に取ると，
+$H^c(\pi_AM(n))$ は $H^c(\pi_AP(n))$ の商となる。
+後者は(4)により有限 $A$-加群である。
+同じ議論をsyzygyに適用してcohomological degreeを下げると，
+Noether環上の有限加群の部分商・拡大の有限性により，全ての $H^a$ が有限となる。
+次数零にも，$H^0(\pi_AP(n))$ と $H^1(\pi_AK(n))$ を使って同じ結論を得る。
+
+最初の有限個の自由項の正次数cohomologyは，(4)により $n\gg0$ で全て零になる。
+その共通の下限を取り，正次数のcohomologyをsyzygyへ順に次元シフトすれば，
+有限cohomological dimensionから全ての $a>0$ の消滅を得る。
+任意に高いtail $M_{\ge q}$ を代表として取り直して有限自由表示を取ると，
+$N$ は任意に十分負のtwistの有限和からの商となる。
+全射のkernelへの $H^1$ の最終的消滅がeventual Hom-surjectivityを与えるので，
+相対豊富性が従う。
+以上は体上の $\chi$ 定理を係数環 $A$ へ引用し直した議論ではなく，
+exactな忘却随伴，有限Noether syzygy，および体上の自由対象の計算による。
+\end{proof}
+
+\subsection{相対Morita同値と任意の基底変更}
+
+\begin{theorem}[固定点の普遍的な係数拡大]
+\label{thm:ku-section-constant-base-change}
+任意の可換Noether $\C$-代数 $A$ に対し，自然な $A$-線型同値
+\begin{equation}\label{eq:ku-constant-ind-equivalence}
+ \operatorname{Ind}(\mathscr C_p)\otimes_{D(\C)}D(A)
+        \xrightarrow{\sim}D(\mathcal Q_A)
+\end{equation}
+がある。そのcompact部分は
+\begin{equation}\label{eq:ku-constant-compact-equivalence}
+ \mathscr C_{p,A}:=\mathscr C_p\otimes_\C\Perf(A)
+        \xrightarrow{\sim}D(\mathcal Q_A)^c
+\end{equation}
+であり，左辺のtensorはMorita tensor積のidempotent完備化を意味する。
+これらは $e_{p,A}$ を $\mathcal O_A$，$\sigma_A$ を次数シフト $(1)$ へ移す。
+compact圏は $A$ 上smooth properで，相対Serre関手は
+\[
+                              S_A\simeq(-1)[2]
+\]
+である。compact対象間の相対RHomは $A$ 上perfectであり，
+同値・相対RHom・Serre構造は任意のNoether基底変更 $A\to A'$ と両立する。
+
+さらに式\eqref{eq:ku-constant-compact-equivalence}の関手は，実際の導来section関手
+\[
+ F_{p,A}=\pi_A\Gamma_A,\qquad
+ \Gamma_A(M)=\bigoplus_{n\ge0}
+             \operatorname{RHom}_{\mathscr C_{p,A}}(e_{p,A},\sigma_A^nM)
+\]
+に同定される。$\Gamma_A(M)$ はboundedかつ有限生成cohomologyを持つが，
+次数付き $R_A$-加群としてperfectであることは主張しない。
+\end{theorem}
+
+\begin{proof}
+$H=\operatorname{RHom}_{\mathscr C_p}(G,G)$ と置く。
+$G$ のclassical生成により $\mathscr C_p\simeq\Perf H$ であり，
+$H$ は $\C$ 上properかつsmoothである。
+固定したenhanced関手 $F_p$ は実際のdg代数のquasi-isomorphism
+\[
+                      H\longrightarrow\operatorname{RHom}_{\mathcal Q}(E,E)
+\]
+を与える。
+補題\ref{lem:ku-section-constant-cohomology}の合成を保つ比較を用いると，
+\begin{equation}\label{eq:ku-constant-endomorphism-algebra}
+ H_A:=H\otimes_\C A
+       \xrightarrow{\sim}\operatorname{RHom}_{\mathcal Q_A}(E_A,E_A)
+\end{equation}
+となる。$E_A$ はcompact生成元なので，dg Morita理論により
+\[
+                         D(H_A)\xrightarrow{\sim}D(\mathcal Q_A),
+              \qquad V\longmapsto V\otimes_{H_A}^{\mathbf L}E_A
+\]
+を得る。そのcompact部分は $\Perf H_A$ であり，
+これが式\eqref{eq:ku-constant-ind-equivalence}と
+式\eqref{eq:ku-constant-compact-equivalence}を与える。
+本質的全射性はここでは実際のcompact生成元とdg endomorphism代数から従う。
+幾何学的ファイバーごとの圏同値を，そのまま族の同値へ読み替えてはいない。
+
+$H_A$ の係数上のperfect性と，対角の
+$H_A^{\mathrm{op}}\otimes_A^{\mathbf L}H_A$ 上のperfect性は，
+$H$ のそれぞれの有限cone・直和因子による表示をtensorして得られる。
+従ってcompact圏は相対smooth properである。
+体上のSerre bimoduleとその逆も同じように係数拡大される。
+$F_p$ は $\sigma$ と $(1)$ を結ぶので，その同型をtensorした比較により
+相対Serre関手は $(-1)[2]$ となる。
+
+導来sectionによる記述を確認する。
+非負dg軌道代数は次数零に集中するので，
+命題\ref{prop:ku-section-derived-functor}と同じcohomological切断により
+$R_A$ へrectifyできる。
+$G_A$ の各直和因子のsectionは $R_A(i)$ の非負内部次数への切断であり，
+tailsでは $\mathcal O_A(i)$ に移る。
+有限生成・bounded cohomologyは有限coneと直和因子で保たれるから，
+$\Gamma_A(M)\in D^b_{\mathrm{fg}}(\operatorname{Gr}_rR_A)$ である。
+$G_A$ 上の実際のdg作用は $F_p$ の作用をtensorしたものであり，
+式\eqref{eq:ku-constant-endomorphism-algebra}と一致する。
+$\Perf H_A$ の生成元上の作用付き対象による記述から，
+$\pi_A\Gamma_A$ は上記のMorita関手に自然同型となる。
+この議論がperfectとするのはtails内の像であり，$\Gamma_A(M)$ 自身ではない。
+
+最後に，非平坦なものも含む $A\to A'$ を考える。
+graded加群での $-\otimes_A^{\mathbf L}A'$ はtorsion cohomologyを持つ複体を
+同じ種類の複体へ移す。
+実際，torsion加群に対する各 $\operatorname{Tor}^A$ はtorsionであり，
+torsion部分圏はこれらの加群で生成される局所化部分圏である。
+従ってこのtensorはtailsの導来圏にも降りる。
+構造対象のflat性により $E_A\otimes_A^{\mathbf L}A'=E_{A'}$ であり，
+式\eqref{eq:ku-constant-endomorphism-algebra}は
+\[
+                        H_A\otimes_A^{\mathbf L}A'\simeq H_{A'}
+\]
+と両立する。従って上記Morita関手の基底変更比較は，
+tensorの結合則による実際の自然同型として得られ，反復基底変更とも整合する。
+任意のcompact対のRHomの比較は，生成元上のこの同型を
+有限coneと直和因子へ拡張すればよい。
+Serre bimoduleの双対と逆もperfectなので，同じ比較が相対Serre構造を保つ。
+
+同様にsourceのperfect対象間のRHomの基底変更から
+\[
+ \Gamma_A(M)\otimes_A^{\mathbf L}A'
+       \simeq\Gamma_{A'}(M\otimes_A^{\mathbf L}A')
+\]
+を内部各次数で得る。直和はtensorと可換するので，これはsection関手自体の比較である。
+heartのAbel基底変更と，この導来tensorの基底変更は区別する。
+非平坦な $A\to A'$ に対して導来tensorがheart上exactであるとは主張しない。
+\end{proof}
+
+\begin{remark}[非正則基底上のcompact部分とcoherent部分]
+\label{rem:ku-constant-perfect-coherent}
+任意のNoether基底上で $D(\mathcal Q_A)^c=D^b(\operatorname{qgr}_rR_A)$ と
+置いてはいけない。
+例えば $A=\C[\epsilon]/(\epsilon^2)$ と次数一変数 $t$ に対して，
+$\operatorname{QGr}A[t]\simeq\operatorname{Mod}A$ であるが，
+$A/(\epsilon)$ はcoherentであってもperfectではない。
+実際，$\epsilon$ による乗法を繰り返す無限自由解消を持ち，projective dimensionは無限である。
+この例ではcompact部分は $\Perf A$ であり，
+標準 $t$-構造も $\Perf A$ 全体には制限しない。
+本節で構成する平坦なcanonical heartは式\eqref{eq:ku-constant-ind-equivalence}の
+大きい導来圏の中の $\mathcal Q_A$ である。
+smooth properなcompact圏の内部に，常に全coherent対象を含むheartがあるという主張ではない。
+\end{remark}
+
+\begin{corollary}[各複素点のモジュライ条件]
+\label{cor:ku-section-geometric-moduli-point}
+固定した各 $p\in U_0(\C)$ に対し，
+\[
+       (\operatorname{QGr}_r(B(p)^{\mathrm{op}}),\pi B(p)^{\mathrm{op}})
+                       \in\mathfrak M^{\OO}_{2,1}(\C)
+\]
+である。すなわち体上の条件に加え，定義に含まれる任意の許されたNoether係数拡大後の
+相対条件も満たす。
+この結論は $p$ を動かす $U_0$ 上のAbel開族の構成を意味しない。
+\end{corollary}
+
+\begin{proof}
+まず任意の体拡大 $K/\C$ を考える。
+前定理はcompact同値を与える。
+$N\in D^b(\operatorname{qgr}_rR_K)$ に対して
+$\operatorname{RHom}(E_K,N)$ は，
+補題\ref{lem:ku-section-constant-cohomology}により有限次元total cohomologyを持つ。
+$H_K$ のsmoothな対角の有限表示をこの加群とtensorすると，
+係数体上perfectなこの加群は $H_K$ 上もperfectとなる。
+従ってMorita同値の下で $N$ はcompactである。
+逆にcompact部分はcoherentな $E_K$ のthick閉包なので，
+\[
+          D(\mathcal Q_K)^c=D^b(\operatorname{qgr}_rR_K)
+\]
+を得る。これにより幾何学的体ファイバーのcoherent導来圏はsmooth properである。
+Serre関手は $(-1)[2]$，次数シフトはheart上exactなので，
+coherent heartのhomological dimensionは高々二である。
+式\eqref{eq:ku-constant-orbit-hom}により
+$\operatorname{Ext}^2(\mathcal O_K,\mathcal O_K(-1))=K$ だから，ちょうど二となる。
+
+一般のNoether $A$ では，前補題がflatな局所Noether heart，flatな構造対象，
+相対豊富性とAbel基底変更を与え，前定理がcompact生成，相対proper性，
+perfectなRHom，基底変更，相対Serre双対を与える。
+$E_i=\mathcal O_A(-i)$ と取れば，
+\[
+ \operatorname{RHom}(E_j,E_i)=(R_A)_{j-i}[0]\qquad(i\le j)
+\]
+であり，その階数は既存の次数一曲面の反標準Hilbert関数である。
+関連する $\mathbb Z$-代数は $R_A$ から作られ，Noetherで，
+その加群圏のtorsion商は $\mathcal Q_A$ である。
+周期は $(1)E_i=E_{i-1}$ となる。
+これらは任意のNoether $A\to A'$ の後にも同じ構成で成立するから，
+定義\paperref{NCDPModuli}{I-def:ample-model}および
+定義\paperref{NCDPModuli}{I-def:nc-dp-stack}の全条件を満たす。
+
+ここで証明したのは固定した $p$ の環 $R_p\otimes_\C A$ についてである。
+動く点 $\operatorname{Spec}A\to U_0$ による軌道環は一般にこの一定族ではない。
+その普遍Noether性は第\ref{sec:ku-gluing-relative-noether}節で別に証明する。
+正次元の基底上のsection復元，heartの降下，および
+$U_X^{\mathrm{Ab}}=U_0$ は未解決の問題として残る。
+\end{proof}

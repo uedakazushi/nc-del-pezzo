@@ -1,0 +1,484 @@
+% !TeX root = ../surface-gluing.tex
+% 2026-11-30 JST / v0.39
+
+\section{非臨界開上の中央曲線商と普遍Noether性}
+\label{sec:ku-gluing-relative-noether}
+
+$X$ を滑らかな複素次数一del Pezzo曲面とし，
+$U_0=X\setminus|Z|$，$U^*=U_0\setminus\{p_0\}$ と置く。
+本節の目的は，固定した環 $B(p)$ の係数拡大から一歩進み，
+$p$ が動く反標準環族そのもののNoether性を示すことである。
+構造対象付き三角族，その相対Serre関手，および正軌道の束を
+\[
+ \mathscr C=\mathscr C_X|_{U_0},\qquad
+ \Theta=\mathsf S_{\mathscr C/U_0}[-2],\qquad
+ \sigma=\Theta^{-1},\qquad
+ \mathscr B=\bigoplus_{n\ge0}B_n
+\]
+と書く。積は第\ref{sec:ku-gluing-noncritical}節と同じく
+$ab=\sigma^{\deg a}(b)\circ a$ とする。
+右section環は $\mathscr R=\mathscr B^{\mathrm{op}}$ である。
+相対 $\chi$，相対section導来同値，および豊富なheartの有効降下は，
+本節のNoether性とは区別する。
+
+\subsection{相対Abel線束からの実際の制限関手}
+
+$S=\operatorname{Bl}_{p_0}X$，$f:S\to\PP^1$ を反標準pencilの解消とし，
+$\pi:U^*\to\PP^1$ をその非臨界部分とする。
+曲線族
+\[
+ h:\mathcal E=S\times_{\PP^1}U^*\longrightarrow U^*,\qquad
+ i:\mathcal E\hookrightarrow X\times U^*
+\]
+には，基点の断面 $z$ と，動く点の断面 $\delta$ がある。
+両断面は相対smooth locusに入り，交わらない。
+$h$ は平坦かつ射影的で，全幾何ファイバーは整なGorenstein種数一曲線である。
+曲線が節点または尖点を持つ場合も，$\delta$ 自身はその特異点ではない。
+
+$L=\omega_X^{-1}$，$p_X:X\times U^*\to X$ と置き，
+\begin{equation}\label{eq:ku-relative-noether-abel-line}
+ \mathfrak q=\OO_{\mathcal E}(-\delta)\otimes i^*p_X^*L
+\end{equation}
+と定める。これは可逆層である。
+各ファイバー上では $\OO_{E_p}(p_0-p)$ に同型であるが，
+族としては基底から来る線束を勝手に除かない。
+式\eqref{eq:ku-boundary-universal-mutation-line}から，実際の同型
+\begin{equation}\label{eq:ku-relative-noether-gluing-line}
+                   \mathscr N|_{X\times U^*}\simeq i_*\mathfrak q
+\end{equation}
+を得る。
+これは相対Abel比較\eqref{eq:ku-relative-abel-right}とも両立する。
+
+\begin{lemma}[相対制限関手とそのファイバー]
+\label{lem:ku-relative-divisor-functor}
+基底変更と両立するenhanced関手
+\begin{equation}\label{eq:ku-relative-divisor-functor}
+ r:\mathscr C|_{U^*}\longrightarrow\Perf(\mathcal E)
+\end{equation}
+があり，$r(e)=\OO_{\mathcal E}$ である。
+残余部分圏では
+\[
+                 r(jK)=\mathbf L i^*K\otimes\mathfrak q^{-1}
+                 \qquad(K\in\mathcal K_{U^*})
+\]
+と書ける。
+各複素閉点 $p\in U^*$ で，この関手は
+補題\ref{lem:ku-noncritical-rains-heart}のRains模型の
+実際のdivisor制限 $\mathbf L i_p^*$ と同定できる。
+ここで最後の同定は，$K_0$ または制限行列式だけの同定ではない。
+\end{lemma}
+\begin{proof}
+三角貼合せの非対角加群に，随伴から来る同型
+\begin{equation}\label{eq:ku-relative-divisor-cross-map}
+ \begin{split}
+ \operatorname{RHom}_{\mathscr C/U^*}(jK,e)
+  &=\operatorname{RHom}_{X\times U^*/U^*}(K,i_*\mathfrak q)\\
+  &\simeq Rh_*R\mathcal Hom_{\mathcal E}
+       (\mathbf L i^*K\otimes\mathfrak q^{-1},\OO_{\mathcal E})
+ \end{split}
+\end{equation}
+を使う。残余部分の射は導来制限，$\End(e)=\OO_{U^*}$ は単位によって送る。
+式\eqref{eq:ku-relative-divisor-cross-map}は $K$ について自然で，
+合成と残余dg代数の作用を保つ。
+従ってこれは三角dg代数からの実際のbimoduleを定め，関手 $r$ を与える。
+対象ごとの同型を後から貼り合わせているのではない。
+
+ファイバーの同定を説明する。
+$X$ のblowdown構造を一つ固定し，それに付随するfull exceptional collectionを取る。
+Rains\cite[Theorem~11.31の証明，式~(11.69)--(11.71)，
+pp.~231--232]{Rains2025Difference}では，最後の構造対象を除く各生成元の制限を
+$q_p$ でtensorすることで，古典companionの生成元の制限を得る。
+この比較は対象の列だけでなく，前向きの全RHomにも適用できる。
+実際，同文献Lemma~11.29は，逆向きのRHomが零となる二対象に対して，
+前向きのRHomから曲線上のRHomへの\emph{制限写像そのもの}を同型とする。
+従って両側のdirected dg生成系の前向き射を，曲線上の同じ合成で同定できる。
+対角の射は単位，逆向きの射は零であり，これらも一致する。
+blowupで加わる点層には，$q_p$ のその点での一次元ファイバーを含めて比較する。
+これで残余圏の比較と曲線制限との自然同型を得る。
+
+最後の構造対象を戻した非対角射は，まさに
+式\eqref{eq:ku-relative-divisor-cross-map}のファイバーである。
+よってfullな三角dg生成系の比較は，$r_p$ をRainsのdivisor制限へ送る。
+この議論ではRainsのheartが族として降下することは仮定していない。
+族の関手は最初に構成済みであり，体上の比較はそのファイバーを検査するために使った。
+\end{proof}
+
+\subsection{cotwistと曲線上の自己同値}
+
+以下の核の議論は基底上局所的に行う。
+$\mathscr C=\Perf(A)$ とし，$A$ は係数上properかつsmoothなdg代数とする。
+$r$ は $\mathcal E$ 上perfectな $A$-加群 $P$ で表される。
+$h$ がproperかつperfectな射なので，
+\[
+              r^R(F)=Rh_*R\mathcal Hom(P,F)
+\]
+は係数上perfectであり，$A$ のsmooth対角により $A$ 上もperfectである。
+従って $r^R$ は $r$ の右随伴で，その随伴単位・余単位も基底変更と両立する。
+
+\begin{lemma}[相対cotwistと係数線]
+\label{lem:ku-relative-divisor-cotwist}
+enhancedな随伴単位を用いて
+\[
+ D=\operatorname{Cone}(\mathrm{id}_{\mathscr C}\longrightarrow r^Rr)[-1],
+ \qquad \mathcal H=R^1h_*\OO_{\mathcal E}
+\]
+と置く。$\mathcal H$ は線束であり，自然な同型
+\begin{equation}\label{eq:ku-relative-divisor-cotwist}
+                       D\simeq\Theta\otimes\mathcal H
+\end{equation}
+がある。特に，随伴三角は実際の自然変換
+\begin{equation}\label{eq:ku-relative-anticanonical-transformation}
+                \Theta\otimes\mathcal H\longrightarrow\mathrm{id}_{\mathscr C}
+\end{equation}
+を与える。
+\end{lemma}
+\begin{proof}
+$r^Rr$ と $D$ は係数上perfectな $A$-bimoduleである。
+$A^{\mathrm{op}}\otimes A$ もsmoothなので，これらはbimoduleとしてperfectである。
+従って
+\[
+                 V=\operatorname{RHom}_{A^{\mathrm{op}}\otimes A}(\Theta,D)
+\]
+は係数上perfectで，ファイバーとの基底変更を持つ。
+前補題とRainsのCartier三角
+\cite[Lemma~11.18，式~(11.34)，p.~223]{Rains2025Difference}により，
+各複素閉点で $D_p\simeq\Theta_p$ である。
+従って $V_p$ のcohomologyは $\HH^\bullet(\mathscr C_p)$ である。
+命題\ref{prop:ku-point-gluing-hochschild}から，負次数と次数一は零で，
+次数零は一次元である。
+有限自由複体の単元成分を局所的に消去すると，
+この次数零部分は線束 $H=\mathcal H^0V$ となり，基底変更と可換する。
+ここでは次数一の消滅も使っており，非被約基底での定階数を暗黙に仮定しない。
+
+評価射 $\Theta\otimes H\to D$ は各閉ファイバーで同型である。
+そのconeはperfectなので導来Nakayamaにより同型となる。
+残る係数線は，$e$ に随伴三角を適用して決まる。
+相対Serre双対と $e$ の例外性により
+\[
+ \operatorname{RHom}(e,\Theta e)=\OO_{U^*}[-2],\qquad
+ \operatorname{RHom}(e,r^Rr e)=Rh_*\OO_{\mathcal E}.
+\]
+従って得られる三角は
+\[
+ H[-2]\longrightarrow\OO_{U^*}\longrightarrow Rh_*\OO_{\mathcal E}
+       \longrightarrow H[-1]
+\]
+であり，次数一cohomologyにより $H\simeq R^1h_*\OO_{\mathcal E}$ を得る。
+これが主張する係数線とその同定である。
+全て実際の射から得た同型なので，その後の任意の基底変更にも両立する。
+\end{proof}
+
+\begin{lemma}[曲線上の相対反標準自己同値]
+\label{lem:ku-relative-curve-shift}
+$\mathcal E/U^*$ の自己同型 $\tau$ と相対次数一の可逆層 $\mathcal L$ があり，
+\begin{equation}\label{eq:ku-relative-curve-shift}
+ \sigma_{\mathcal E}(F)=\mathcal L\otimes\tau^*F,
+ \qquad r\sigma\simeq\sigma_{\mathcal E}r
+\end{equation}
+となる。これらは任意の基底変更で引き戻せる実際のデータである。
+\end{lemma}
+\begin{proof}
+余単位により $T=\operatorname{Cone}(rr^R\to\mathrm{id}_{\mathcal E})$ を作る。
+$rr^R$ のFourier--Mukai核は $\mathcal E\times_{U^*}\mathcal E$ 上perfectである。
+実際，$A$ の有限なperfect対角表示を $P$ とその双対でtensorすると，
+二因子からのperfect複体の外積による有限表示となる。
+恒等関手の核 $\OO_\Delta$ は基底上平坦であるから，
+$T$ の核はcoherentかつ基底上perfectである。
+
+各複素閉ファイバーで，前補題の $r_p$ はdivisor制限である。
+Cartier自己交差と随伴の余単位から，$T_p[-2]$ は
+曲線上の反標準idealによる完全な自己同値となる。
+従ってその核は，曲線の自己同型のgraph上の可逆層である。
+このファイバーの記述を，相対核そのものの認識に使う。
+
+$K$ を $T[-2]$ の核とする。
+基底上perfectな複体の全ファイバーが次数零の層なので，
+$K$ 自体は基底上平坦なcoherent層である。
+その支持から第一因子 $\mathcal E$ への射はproperかつquasi-finiteなのでfiniteである。
+第一射影による押出し $p_{1*}K$ は基底上平坦で，
+各基底ファイバーでは曲線上の線束である。
+平坦性のファイバー判定と有限表示性により，これは $\mathcal E$ 上の線束となる。
+$K$ のannihilatorで定めた支持を $W$ とすると，
+\[
+ \OO_{\mathcal E}\longrightarrow p_{1*}\OO_W
+       \lhook\joinrel\longrightarrow\End(p_{1*}K)=\OO_{\mathcal E}
+\]
+の合成は恒等である。従って $W\to\mathcal E$ は同型で，$W$ は射のgraphである。
+その射は各ファイバーで自己同型である。
+proper性とquasi-finite性からfiniteとなる。
+sourceとtargetはともに基底上平坦なので，平坦性のファイバー判定により
+この有限射はflatである。各ファイバーで階数一だから有限局所自由階数一であり，
+構造層の単位射はファイバーごとに同型となるため同型である。
+よって $P_0=T[-2]$ は，曲線の実際の自己同型と可逆層による完全な自己同値である。
+この議論は，cotwistが可逆であることだけからspherical性を結論したものではない。
+
+随伴の三角恒等式により $r\to rr^Rr$ は余単位で分裂する。
+対応するconeの比較は自然な同型
+\[
+                         Tr\simeq rD[2]
+\]
+を与える。式\eqref{eq:ku-relative-divisor-cotwist}を代入して
+\[
+             r\sigma\simeq(P_0^{-1}\otimes h^*\mathcal H)r
+\]
+を得る。
+$\sigma_{\mathcal E}=P_0^{-1}\otimes h^*\mathcal H$ と置き，
+そのgraph表示を $\mathcal L\otimes\tau^*$ と書く。
+可逆層 $\mathcal L=\sigma_{\mathcal E}(\OO_{\mathcal E})$ のファイバー次数は，
+命題\ref{prop:ku-noncritical-central-curve}により一である。
+核，随伴，および上の同型は構成済みの射なので，任意基底変更後も保持される。
+\end{proof}
+
+\begin{remark}[translationと滑らかな点]
+上の $\tau$ は商環の積に対応する規約であり，
+$\Theta_p$ が曲線上の点層を $k_x\mapsto k_{\tau_p x}$ と動かす向きである。
+滑らかな $x$ に対し
+\[
+             \OO_{E_p}(x-\tau_p x)=\OO_{E_p}(p_0-p)
+\]
+となる。補題\ref{lem:ku-root-restriction-determinant}の生成元上の行列式計算と
+系\ref{cor:ku-root-period-euler}のCartier自己交差の計算は，
+整Gorenstein種数一曲線上でも，点をsmooth locusに限定すれば同じである。
+例外生成元の制限とその行列式はいずれもperfect複体であり，
+点層の行列式には滑らかな点のCartier因子だけを使うためである。
+従って $p_0$ を単位とするsmooth locus上で $\tau_p$ は $p$ によるtranslationである。
+ただし本節では，この点ごとの式から相対自己同型の存在を推測したのではない。
+相対自己同型は前補題のgraph核から既に構成されている。
+\end{remark}
+
+\subsection{垂直接線，中央元，および乗法付き曲線商}
+
+\begin{proposition}[中央線と普遍的に正則な曲線商]
+\label{prop:ku-relative-central-curve-quotient}
+$U^*$ 上で，式\eqref{eq:ku-relative-anticanonical-transformation}は線束の単射
+\begin{equation}\label{eq:ku-relative-central-line}
+ \gamma:\mathcal H\lhook\joinrel\longrightarrow B_1\simeq T_X|_{U^*},
+ \qquad \operatorname{im}\gamma=T_{U^*/\PP^1}
+\end{equation}
+を与える。$\mathcal H$ を局所的に自明化した切断を $g$ と書くと，
+$g$ は $\mathscr B$ の正則中心元である。
+\[
+ \mathcal L_n=\mathcal L\otimes\tau^*\mathcal L\otimes\cdots
+                    \otimes(\tau^{n-1})^*\mathcal L
+\]
+と置けば，次数 $n\ge1$ ごとに局所分裂する完全列
+\begin{equation}\label{eq:ku-relative-central-quotient-sequence}
+ 0\longrightarrow\mathcal H\otimes B_{n-1}
+   \xrightarrow{\ \gamma\ } B_n
+   \longrightarrow h_*\mathcal L_n\longrightarrow0
+\end{equation}
+があり，制限関手は積を保つ同型
+\begin{equation}\label{eq:ku-relative-thcr-quotient}
+ \mathscr B/(\gamma\mathcal H)
+    \simeq\bigoplus_{n\ge0}h_*\mathcal L_n
+\end{equation}
+を与える。右辺の積は $a\cdot b=a\,\tau^{m*}(b)$，$\deg a=m$ である。
+中央性，正則性，完全列，および商の同型は任意の基底変更で保たれる。
+\end{proposition}
+\begin{proof}
+式\eqref{eq:ku-relative-anticanonical-transformation}へ $\sigma$ を適用し，$e$ で評価すると
+$e\otimes\mathcal H\to\sigma e$ を得る。これが $\gamma$ である。
+各閉ファイバーではRainsの反標準divisorの射の非零スカラー倍なので，
+$\gamma$ は束の単射であり，その余核は局所自由である。
+
+垂直接線との同定も，射を用いて確認できる。
+式\eqref{eq:ku-point-first-orbit-ext}による
+$B_1(p)=\Ext^1(N_p,N_p)$ の下で，$\gamma_p$ は
+\begin{equation}\label{eq:ku-relative-central-kodaira-spencer}
+ H^1(E_p,\OO_{E_p})=\Ext^1_{E_p}(q_p,q_p)
+       \longrightarrow\Ext^1_X(i_*q_p,i_*q_p)
+\end{equation}
+の像である。
+実際，$r^R\OO_{E_p}$ を三角dg加群で表示すると，
+残余成分は $N_p$，例外成分は $R\Gamma(E_p,\OO_{E_p})$ であり，
+両者の作用は式\eqref{eq:ku-relative-divisor-cross-map}の合成である。
+より具体的に，$V=R\Gamma(E_p,\OO_{E_p})$，
+$E_N=\operatorname{RHom}(N_p,N_p)$ と置くと，非対角作用は
+$q_p$ の自己Homをpushforwardする単位付き写像 $\alpha:V\to E_N$ である。
+随伴単位 $e\to r^R\OO_{E_p}$ は残余成分では恒等，例外成分では $\C\to V$ となる。
+従って単位を保つ可換正方形のconeは実際の写像
+\[
+ \operatorname{Cone}(\C\to V)[1]
+   \longrightarrow\operatorname{Cone}(\C\to E_N)[1]
+\]
+を与える。左辺は $H^1(E_p,\OO_{E_p})$，右辺は
+式\eqref{eq:ku-point-first-orbit-ext}の一次軌道複体である。
+三角dg加群の単位のconeを
+$S_{\mathscr C_p}e=\operatorname{Cone}(jN_p\to e)$ で表示すると，
+この写像は $De\to e$ の境界をSerre移送した $\gamma_p$ そのものである。
+次数一cohomology上の写像は $H^1(\alpha)$ だから，
+式\eqref{eq:ku-relative-central-kodaira-spencer}を得る。
+符号の選択は像の線に影響しない。
+相対Abel同型のsmooth locusへの制限から，この像は $T_pE_p=\ker d\pi_p$ である。
+従って二つの部分線束は全閉点で一致する。
+$U^*$ は被約であり，束の商への射が全閉点で零なら零なので，
+式\eqref{eq:ku-relative-central-line}を得る。
+
+同様に，各次数で二つの積を比較するcommutatorは束の射
+\[
+              \mathcal H\otimes B_n\longrightarrow B_{n+1}
+\]
+である。全閉ファイバーでRainsの中心性が成り立つので，
+被約な $U^*$ 上でこの射は零である。
+これで中央性を得る。
+ここで閉点上の等式を用いたのは，構成済みの\emph{束の射の等式}に限る。
+未知の族や随伴射を，閉点上の対象の同型から作ったのではない。
+
+補題\ref{lem:ku-relative-curve-shift}の自然同型を反復すると，
+$r(\sigma^ne)=\mathcal L_n$ となり，制限は乗法を保つ写像
+$B_n\to h_*\mathcal L_n$ を与える。
+随伴三角を $r$ へ移した最初の射は，余単位による分裂により零である。
+従って $\gamma$ の像は曲線上で零となり，制限は商を経由する。
+
+$n>0$ では全ファイバーで $\deg\mathcal L_n=n$ なので
+$R^1h_*\mathcal L_n=0$，$h_*\mathcal L_n$ は階数 $n$ のベクトル束である。
+これらは任意の基底変更と両立する。
+各閉ファイバーでは命題\ref{prop:ku-noncritical-central-curve}の完全列であるから，
+乗法 $\mathcal H\otimes B_{n-1}\to B_n$ の余核は局所自由で，
+その余核から $h_*\mathcal L_n$ への実際の射は同型となる。
+次数零では $h_*\OO_{\mathcal E}=\OO_{U^*}$ である。
+従って式\eqref{eq:ku-relative-central-quotient-sequence}--
+\eqref{eq:ku-relative-thcr-quotient}を得る。
+
+最後に完全列は局所自由層の間の局所分裂する列である。
+従って非被約・非Noetherな基底変更後も完全であり，
+局所切断 $g$ の正則性も保たれる。
+中央性と積の同定は，既に成立した射の等式を引き戻せばよい。
+任意の非被約基底の閉点を再検査して射の等式を推論する必要はない。
+\end{proof}
+
+\subsection{任意Noether基底変更と積代数}
+
+\begin{theorem}[非臨界開上の普遍左右Noether性]
+\label{thm:ku-relative-universal-noether}
+任意の可換Noether環 $A$ と射 $a:\Spec A\to U_0$ に対し，
+\[
+ B_A=\Gamma\bigl(\Spec A,a^*\mathscr B\bigr)
+\]
+および
+\begin{equation}\label{eq:ku-relative-product-noether}
+                         B_A^{\mathrm{op}}\otimes_A B_A
+\end{equation}
+は左右Noetherである。
+従って同じ主張は右section環 $R_A=B_A^{\mathrm{op}}$ にも成り立つ。
+基底 $A$ の被約性，正則性，または $\C$ 上の有限型性は仮定しない。
+\end{theorem}
+\begin{proof}
+\emph{$U^*$ 上の曲線商。}
+まず $a$ の像が $U^*$ に入り，$a^*\mathcal H$ が自明な場合を扱う。
+前命題の実際の商表示を $A$ へ引き戻すと，
+\[
+ D_A=B_A/(g)=\bigoplus_{n\ge0}H^0(\mathcal E_A,\mathcal L_{n,A})
+\]
+となる。$\mathcal E_A$ は射影的な平坦曲線族で，
+全幾何ファイバーは整，$\mathcal L_A$ は相対次数一で豊富である。
+自己同型 $\tau_A$ は基底を固定し，各ファイバーの次数を保つので，
+相対数値的divisor群への作用は恒等である。
+従ってKeeler\cite[Theorems~7.13--7.14，pp.~32--33]{Keeler2003}より
+$D_A$ は左右Noetherである。
+これは $A$ 上の相対曲線へ直接適用したもので，
+閉ファイバー環のNoether性からの推論ではない。
+
+\emph{曲線環の積。}
+相対次数二の $\mathcal L_2$ は大域生成される。
+実際，整Gorenstein種数一曲線上で，長さ一の点idealとtensorした次数二線束は
+次数一のtorsion-free層となり，Serre双対から $H^1$ が零である。
+評価射のファイバーごとの全射性と基底変更から，相対大域生成を得る。
+偶数Veronese
+\[
+             D_A^{(2)}=D(\mathcal E_A,\mathcal L_{2,A},\tau_A^2)
+\]
+には，整種数一曲線の二重切断環に関する
+補題\paperref{NCDPModuli}{I-lem:integral-genus-one-bisection}を適用できる。
+この補題は相対Fujita消滅
+\cite[Theorem~1.5，Erratum Theorem~E2.5]{Keeler2003}と評価idealの安定化により，
+任意Noether基底で二つのTHCRのtensor積を扱う。
+従って $(D_A^{(2)})^{\mathrm{op}}\otimes_A D_A^{(2)}$ は左右Noetherである。
+
+次数二のpencil列を用いれば，$m\ge3$ で
+\[
+              (D_A)_m(D_A)_2=(D_A)_{m+2}=(D_A)_2(D_A)_m
+\]
+となる。kernelに現れる線束の次数は $m-2>0$ なので，
+この全射性も相対 $H^1$ 消滅から任意基底で従う。
+従って $D_A$ は $D_A^{(2)}$ の左右有限生成加群である。
+よって $D_A^{\mathrm{op}}\otimes_A D_A$ も上のNoether部分環上左右有限生成であり，
+左右Noetherとなる。
+
+\emph{中央元の持上げ。}
+各次数の商列は $A$ 上分裂するので，$B_A$ と $D_A$ は $A$ 上平坦である。
+正則な中心元について
+\[
+                      \operatorname{gr}_gB_A=D_A[t]
+\]
+となる。命題\ref{prop:ku-noncritical-strong-noether}の次数ごとの持上げをそのまま使える。
+斉次idealの初期生成元を持ち上げ，内部次数 $d$ を保って誤差の $g$-進位数を上げると，
+$(g^{d+1}B_A)_d=0$ により有限回で停止する。
+一般のidealには最高内部次数による下降を使う。
+これで $B_A$ の左右Noether性を得る。
+
+積代数には二つの中心元 $g\otimes1$，$1\otimes g$ を順に戻す。
+$A$-平坦性により，中間商でも次の中心元は正則であり，
+両者による商は $D_A^{\mathrm{op}}\otimes_A D_A$ である。
+内部次数の和を用いて同じ有限な持上げを二度行えば，
+式\eqref{eq:ku-relative-product-noether}のNoether性を得る。
+
+\emph{線束の自明化と基点近傍。}
+一般の $\Spec A\to U^*$ は有限個の主開集合で覆い，そこで $a^*\mathcal H$ を自明化する。
+これらの係数環の有限積は $A$ 上忠実平坦である。
+左右idealの上昇列の停止は忠実平坦降下で検出されるので，結論は $A$ 上へ降下する。
+
+基点 $p_0$ の近傍では，定理\ref{thm:ku-gluing-common-etale-chart}の実際の\'{e}tale被覆を使う。
+その上の族は有限型開 $\mathfrak U^{\mathrm{blk}}_{2,1}$ の族であり，
+さらにその有限パラメータatlasへ忠実平坦に引き戻せる。
+次数一曲面では反標準指数が一なので，全方向族に対する
+定理\paperref{NCDPModuli}{I-thm:simultaneous-relative-tails}の
+相対Serre式と切断環の飽和性を使える。
+右 $\QGr$ の通常の次数付き中心商を $R^{\mathrm{atl}}$ と書けば，
+構造対象から作る右section環は $\mathscr R\simeq R^{\mathrm{atl}}$ であり，
+本節のforward積の規約では $\mathscr B\simeq(R^{\mathrm{atl}})^{\mathrm{op}}$ となる。
+基底線束が現れる場合は先に局所自明化する。
+この同定は全次数の積を保ち，任意のNoether基底変更と両立する。
+定理\paperref{NCDPModuli}{I-thm:simultaneous-strong-product-noether}は，
+その通常の環と積代数の普遍左右Noether性を与える。
+oppositeへの移行は左右を交換するだけであり，積の結論も因子交換によって保たれる。
+従って同じ忠実平坦降下により，$p_0$ を含む既存Abel開上でも結論を得る。
+
+$U^*$ とこの基点近傍は $U_0$ を覆う。
+任意のNoether affine基底への引戻しを有限な主開被覆で細分し，
+もう一度忠実平坦降下を行えば，全 $U_0$ に対する主張となる。
+中央線そのものを $p_0$ へ延長する必要はない。
+\end{proof}
+
+\begin{corollary}[動く族のflatなtails圏]
+\label{cor:ku-relative-flat-tails}
+任意のNoether基底 $a:\operatorname{Spec}A\to U_0$ に対して，
+$\mathcal Q_A=\operatorname{QGr}_r(B_A^{\mathrm{op}})$ は
+$A$-flatな局所Noether Grothendieck圏であり，
+$\mathcal O_A=\pi B_A^{\mathrm{op}}$ はflatである。
+任意の可換Noether $A$-代数 $A'$ に対して
+作用付き対象によるAbel基底変更は
+\[
+                       (\mathcal Q_A)_{A'}\simeq\mathcal Q_{A'}
+\]
+を与え，構造対象と次数シフトを保つ。
+\end{corollary}
+\begin{proof}
+環のNoether性は前定理，次数別の係数平坦性は
+系\ref{cor:ku-noncritical-all-degrees}による。
+従って補題\paperref{NCDPModuli}{I-lem:tails-flat-deformation}の
+injective/coflat判定とexactなGabriel商の議論を適用できる。
+作用付き対象とtorsion商の比較は
+補題\paperref{NCDPModuli}{I-lem:tails-arbitrary-base-change}による。
+いずれの議論にも基底変更の平坦性や基底idealの冪零性は不要である。
+\end{proof}
+
+\begin{remark}[本節で確立した範囲]
+本節では，相対制限関手，中央線，任意基底変更と両立するTHCR商，
+および動く非臨界族の普遍左右Noether性と積Noether性を構成した。
+Rainsの指定heartの相対的な反標準豊富性は仮定していない。
+一方，この結果だけから $U_X^{\mathrm{Ab}}=U_0$ はまだ従わない。
+flatなtails圏自体とそのAbel基底変更は上の系で得られるが，
+相対 $\chi$，元の三角族とのsection導来同値，
+任意Noether基底変更後の豊富性・compact条件と，そのheartの有効降下は別に確認する必要がある。
+\end{remark}

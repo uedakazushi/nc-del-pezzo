@@ -1,0 +1,294 @@
+% !TeX root = ../kuznetsov-components.tex
+% 2026-12-01 / v0.50
+
+\section{任意のsmooth proper曲面残余圏族における幾何的開部分}
+\label{sec:ku-geometric-locus}
+
+本節では $d=1,2$ とし，残余圏の族自体が相対smooth properである場合を扱う。
+可換零切断の近傍に制限せず，幾何学的ファイバーが古典曲面の残余圏となる
+任意の点の近傍で，実際の相対Morita核を構成する。
+用いるのは，perfect対象のモジュライと核の持上げ障害，および
+曲面の場合には幾何的KSがHochschild二次群の\emph{全体}を与えるという事実である。
+全次元の定理\ref{thm:usual-ku-etale-companion}と異なり，
+sourceの圏にrotationの持上げを仮定する必要はない。
+
+ここで相対smooth properなdg圏族とは，局所的な小さいdg圏の
+冪等完備な完全包をMorita降下した族であり，
+相対Hom複体が係数上perfect，対角bimoduleがcompactであるものをいう。
+族と核の基底変更には導来tensorを用いる。
+特に，幾何学的ファイバーだけのsmoothnessを
+相対対角のcompact性と同一視しない。
+
+\subsection{古典atlas上の普遍的Hochschild計算}
+
+\begin{lemma}[任意の幾何学的剰余体でのKS同型]
+\label{lem:ku-geometric-locus-universal-ks}
+$\mathcal D_{2,d}$ を滑らかな次数 $d$ のdel Pezzo曲面の古典モジュライスタックとし，
+$V\to\mathcal D_{2,d}$ を有限型スキームからの\'{e}tale chartとする。
+その古典族を $f:X_V\to V$，相対残余圏を
+$\mathcal K_V=\OO_{X_V}^{\perp}$ と書く。
+$V$ は $\C$ 上滑らかで，$b_d=10-2d$ 次元である。
+相対Hochschild複体 $\mathbf{HH}_V=R\!\mathcal Hom_{\mathcal K_V^{\mathrm e}}
+(\Delta_{\mathcal K_V},\Delta_{\mathcal K_V})$ はperfectであり，
+任意の導来基底変更と両立する。また
+\begin{equation}\label{eq:ku-geometric-locus-universal-hh}
+ \operatorname{Cone}(\OO_V\longrightarrow\mathbf{HH}_V)
+   \simeq\mathcal H^2(\mathbf{HH}_V)[-2],
+ \qquad
+ \mathrm{KS}_V:T_{V/\C}\xrightarrow{\sim}\mathcal H^2(\mathbf{HH}_V),
+\end{equation}
+であり，右辺のコホモロジー層は階数 $b_d$ の局所自由層である。
+従って，任意の代数閉拡大 $K/\C$ と任意の $v\in V(K)$ に対し，
+\begin{equation}\label{eq:ku-geometric-locus-field-hh}
+ \HH^j(\mathcal K_v)=
+ \begin{cases}
+ K,&j=0,\\
+ K^{b_d},&j=2,\\
+ 0,&j\ne0,2,
+ \end{cases}
+ \qquad
+ T_{V,v}\xrightarrow{\sim}\HH^2(\mathcal K_v)
+\end{equation}
+が成り立つ。
+\end{lemma}
+\begin{proof}
+古典曲面では $H^0(X,T_X)=H^2(X,T_X)=0$ であり，
+古典モジュライは滑らかなDeligne--Mumfordスタックである。
+従ってその\'{e}tale chartの接空間は $H^1(X,T_X)$ と一致する。
+相対残余圏は $\Perf(X_V/V)$ の相対例外対象 $\OO_{X_V}$ の右直交なので
+smooth properである。対角の有限cell表示とproper性から
+$\mathbf{HH}_V$ は係数上perfectとなり，同じ表示から導来基底変更が従う。
+
+$V$ の全ての閉点は剰余体 $\C$ を持つ。
+そこで定理\ref{thm:surface-ku-hochschild}を適用すると，
+単位のconeのファイバーは次数2に集中し，その次元は常に $b_d$ である。
+perfect複体の有限局所自由模型を用いるファイバー判定により，このconeは
+階数 $b_d$ の局所自由層を次数2に置いたものとなる。
+ここで閉点による検査が十分なのは，$V$ が有限型のJacobsonスキームだからである。
+
+古典KSと右直交への制限の合成は，定理\ref{thm:surface-ku-hochschild}の
+$H^1(T_X)\to\HH^2(\mathcal K_X)$ そのものである。
+従って相対KSは全閉点で同型であり，局所自由層の写像として全 $V$ 上で同型となる。
+式\eqref{eq:ku-geometric-locus-universal-hh}を $v:\Spec K\to V$ に引き戻せば，
+式\eqref{eq:ku-geometric-locus-field-hh}を得る。
+以後の任意の係数基底をJacobsonであると仮定する必要はない。
+\end{proof}
+
+\subsection{scalarを除いた混合同値核のパラメータ}
+
+\begin{proposition}[幾何的KSによる核パラメータの\'{e}tale性]
+\label{prop:ku-geometric-locus-kernel-etale}
+$S$ を任意の局所Noetherな $\C$-スキーム，$\mathcal A$ を
+$S$ 上の相対smooth properなdg圏族とする。
+補題\ref{lem:ku-geometric-locus-universal-ks}のchart $V$ に対し，
+$S\times_\C V$ 上の実際のperfect Morita同値核のstackを
+\[
+ \mathscr E_V
+  =\underline{\operatorname{Eq}}_{\mathrm{Mor}}
+    (\mathcal A\boxtimes\OO_V,\OO_S\boxtimes\mathcal K_V)
+\]
+とする。これは局所有限表示のArtin stackであり，その\'{e}tale同型類層 $E_V$ は
+$S\times V$ 上局所有限表示の代数空間である。
+射 $\mathscr E_V\to E_V$ は\'{e}tale局所的に中立な $\Gm$-gerbeであり，
+\begin{equation}\label{eq:ku-geometric-locus-etale-map}
+ E_V\longrightarrow S
+\end{equation}
+は\'{e}taleである。
+この結論は，$S$ が非被約または非quasi-compactである場合も成り立つ。
+\end{proposition}
+\begin{proof}
+\emph{局所生成元と核stack。}
+議論は $S$ と $V$ 上\'{e}tale局所的である。
+小さいdg圏の模型を持つaffineな係数基底では，有限生成元を取れる。
+実際，compactな対角を有限個の外積representableから
+有限coneと直和因子により表示する。
+任意のrepresentableをこの表示とtensorすると，proper性により
+係数がperfectとなるため，有限個の因子representableの厚い閉包に入る。
+その直和が生成元であり，その導来自己準同型代数がMorita模型を与える。
+非quasi-compactな $S$ 全体に一つの生成元を選ぶ主張ではない。
+
+この局所模型で $\mathcal A^{\mathrm{op}}\otimes^{\mathbf L}\mathcal K_V$ は
+smooth properなdg圏であり，有限型である
+\cite[Corollary~2.13]{ToenVaquie2007}。
+従ってそのperfect対象のモジュライは局所幾何的で局所有限表示である
+\cite[Theorem~3.6, Corollary~3.15]{ToenVaquie2007}。
+これらの結果は任意の可換係数環上の定理として用いており，
+係数基底が $\C$ 上有限型であることは要求していない。
+
+perfect核 $P$ がMorita同値である条件は開である。
+smooth proper性からその右随伴核 $P^R$ が存在し，
+単位・余単位
+\[
+ \Delta_{\mathcal A}\longrightarrow P^R\circ P,
+ \qquad
+ P\circ P^R\longrightarrow\Delta_{\mathcal K_V}
+\]
+のconeを両側の有限生成元上で評価すればよい。
+得られる有限個の係数上perfectな複体が零となる条件は開であり，
+導来基底変更にも両立する。
+これは \cite[Lemma~3.25]{ToenVaquie2007} の単位・余単位の判定を，
+二つの異なる圏の間で用いたものである。
+
+同値核の自己Homはtargetの相対Hochschild複体と一致する。
+式\eqref{eq:ku-geometric-locus-universal-hh}により，その負次数は零で，
+次数零の自己準同型は任意の基底変更後にも係数環だけである。
+従って同値核は普遍的にsimpleであり，
+\cite[Corollaries~3.21--3.22]{ToenVaquie2007}により，
+$\mathscr E_V$ はArtin stack，$E_V$ は局所有限表示の代数空間となり，
+$\mathscr E_V\to E_V$ は記述した $\Gm$-gerbeとなる。
+この構成は局所Morita模型の変更で保たれるため，元の基底に降下する。
+$V\to\Spec\C$ は有限表示なので，$E_V\to S$ も局所有限表示である。
+
+\emph{指定された核を保つ小拡大の持上げ。}
+まず代数閉剰余体 $K/\C$ を持つ局所Artin環の小拡大
+$B'\twoheadrightarrow B$ を取り，核を $I$，$\mathfrak m_{B'}I=0$ とする。
+$e_B\in E_V(B)$ と，その $S$-成分の $B'$ への持上げを固定する。
+局所Artin環 $B$ はstrictly henselianなので，
+この点上のgerbeは中立であり，$e_B$ は実際の同値核
+\[
+ P_B:\mathcal A_B\xrightarrow{\sim}\mathcal K_{v_B}
+\]
+で表される。$V$ の滑らかさにより $v_B$ の任意の持上げ $v'_0$ を選ぶ。
+両側の圏は既に $B'$ 上に存在し，$P_B$ のperfect bimoduleとしての持上げ障害は
+\begin{equation}\label{eq:ku-geometric-locus-obstruction}
+ o(P_B,v'_0)\in\Ext^2(P_0,P_0)\otimes_K I
+       \simeq\HH^2(\mathcal K_v)\otimes_K I
+\end{equation}
+に入る。零なら，指定された還元を持つ持上げの同型類は
+$\Ext^1(P_0,P_0)\otimes_K I$ のtorsorである。
+これはperfect対象の接複体 $R\Hom(P_0,P_0)[1]$
+\cite[Corollary~3.17]{ToenVaquie2007}による障害理論である。
+
+$v'_0$ を $a\in T_{V,v}\otimes_K I$ だけ変更すると，障害は
+\begin{equation}\label{eq:ku-geometric-locus-obstruction-variation}
+ o(P_B,v'_0+a)=o(P_B,v'_0)+\mathrm{KS}_V(a)
+\end{equation}
+と変わる。target側の変更を正とする符号を用いた。
+この式は補題\ref{lem:autoequivalence-fixed-formal-reconstruction}の
+核の障害の計算と同じである。
+具体的には，targetの構造を変えるHochschild二次cocycleが，
+持ち上げたbimoduleの微分の平方の誤差に作用する。
+Morita核 $P_0$ による $\Ext^2(P_0,P_0)\simeq\HH^2(\mathcal K_v)$ の同定では，
+このcharacteristic actionはHochschild類そのものとなる。
+characteristic morphismによる障害の同定については
+\cite[Theorem~4.8, p.~1574]{LowenCharacteristic2008}も参照されたい。
+従って単なる接空間の次元比較ではなく，指定された核の障害の差がKSで測られる。
+
+式\eqref{eq:ku-geometric-locus-field-hh}によりKSは全二次群への同型だから，
+障害を消す補正 $a$ は一意に存在する。
+補正後の核の持上げは $\HH^1(\mathcal K_v)=0$ により同型類として一意である。
+持ち上げた核が同値を与えることは，単位・余単位のperfectなconeが
+還元後に零となることと導来Nakayamaから従う。
+
+一意性はtargetのパラメータも含む。
+同じ $e_B$ を還元に持つ二つの候補を比較すると，そのtargetの持上げの差 $a$ は
+式\eqref{eq:ku-geometric-locus-obstruction-variation}により
+$\mathrm{KS}_V(a)=0$ を満たすので零である。
+その後の二つの核は，指定された還元を保って同型となる。
+局所Artin基底上の線束は自明であり，スカラー自己同型は $E_V$ で除かれている。
+従って $e_B$ の持上げは $E_V(B')$ の元として一意である。
+これは $E_V\to S$ が大域的に単射であるという主張ではない。
+
+\emph{任意の剰余体と非被約基底。}
+局所Artin環の剰余体を任意の $k/\C$ とする。
+標数零の体拡大は形式的に滑らかなので，$B'$ に $\C$-構造と両立する
+係数体 $k$ を選べる \cite[Tag 0321]{StacksProject}。
+$B'\otimes_k\overline k\twoheadrightarrow B\otimes_k\overline k$ は
+代数閉剰余体を持つ局所Artin小拡大であり，上の議論を適用できる。
+$E_V\to S$ の局所有限表示性により，得られた持上げと指定された還元との一致は
+ある有限拡大 $l/k$ 上に降下する。
+標数零なのでこの拡大は分離的であり，
+$\Spec(B'\otimes_k l)\to\Spec B'$ は有限\'{e}taleである。
+この被覆の二重交叉の各局所Artin因子を代数閉剰余体へ拡大すると，
+二つの引戻しは，固定した還元を持つ持上げの一意性により一致する。
+等式は忠実平坦な体拡大で検査できるので，元の二重交叉上でも一致する。
+従って代数空間 $E_V$ の\'{e}tale降下から $B'$ 上の持上げを得る。
+一意性も同様に降下する。
+この議論は $E_V$ の点を降下するものであり，
+gerbeの実際の核を元の局所環上で無条件に中立化したわけではない。
+
+以上により，任意の剰余体の小拡大に対して存在と一意性が成り立つ。
+局所Noether基底上の局所有限表示射に対するArtin持上げ判定
+\cite[Tags 02HX--02HY]{StacksProject}を，代数空間の\'{e}tale chartで適用すると，
+$E_V\to S$ は滑らかであり，形式的一意性から非分岐である。
+従って式\eqref{eq:ku-geometric-locus-etale-map}は\'{e}taleである。
+全ての議論は基底局所的であり，$S$ の被約性，有限型性，quasi-compact性を用いていない。
+\end{proof}
+
+\subsection{幾何学的ファイバーの条件と実際の局所幾何化}
+
+\begin{theorem}[古典曲面残余圏となる幾何的locusの開性]
+\label{thm:ku-geometric-fibre-open}
+$d=1,2$，$S$ を任意の局所Noetherな $\C$-スキーム，
+$\mathcal A$ を $S$ 上の相対smooth properなdg圏族とする。
+次の集合は $S$ の開部分集合である：
+\begin{equation}\label{eq:ku-geometric-fibre-locus}
+ S_d^{\mathrm{geom}}
+ =\left\{s\in S\ \middle|\
+   \begin{gathered}
+    X\in\mathcal D_{2,d}(K),\quad
+    \mathcal A_{\bar s}\simeq\OO_X^\perp\\
+    \text{となる幾何学的点 }\bar s:\Spec K\to S
+    \text{ と }X\text{ が存在する}
+   \end{gathered}
+  \right\}.
+\end{equation}
+ここで $\bar s$ は任意の代数閉拡大を値に持つ幾何学的点であり，
+この条件はその選択に依存しない。
+この開部分上では\'{e}tale局所的に，滑らかな次数 $d$ のdel Pezzo曲面族
+$X_T\to T$ と実際の相対perfect Morita核による同値
+\begin{equation}\label{eq:ku-geometric-fibre-local-kernel}
+ \mathcal A_T\xrightarrow{\sim}\OO_{X_T}^{\perp}
+\end{equation}
+が存在する。逆にこのような局所幾何化が存在する点は全て
+$S_d^{\mathrm{geom}}$ に属する。
+従って幾何学的ファイバーの条件と実核による\'{e}tale局所幾何化の条件は同値である。
+この開部分の形成は，局所Noetherな $\C$-スキームの間の任意の基底変更と両立する。
+\end{theorem}
+\begin{proof}
+古典スタック $\mathcal D_{2,d}$ を有限型の\'{e}tale chart $V$ で被覆し，
+命題\ref{prop:ku-geometric-locus-kernel-etale}の $E_V\to S$ の像の和を $W$ とする。
+これらの射は\'{e}taleなので $W$ は開である。
+式\eqref{eq:ku-geometric-fibre-locus}を満たす任意の幾何学的点では，
+その曲面 $X$ をあるchart $V$ に持ち上げ，指定されたMorita同値核を取ることで
+$E_V$ の幾何学的点を得る。従ってその像は $W$ に含まれる。
+
+逆に $E_V$ 上で $\Gm$-gerbe $\mathscr E_V$ を\'{e}tale局所的に中立化し，
+さらにスキーム $T$ で\'{e}tale被覆する。
+合成 $T\to E_V\to S$ は\'{e}taleであり，
+$T\to V$ から得る古典曲面族と実際の普遍核が
+式\eqref{eq:ku-geometric-fibre-local-kernel}を与える。
+よって $W$ の全ての幾何学的ファイバーは式\eqref{eq:ku-geometric-fibre-locus}を満たす。
+これにより $W=S_d^{\mathrm{geom}}$，幾何学的点の選択からの独立性，
+および実核による局所幾何化との同値を得る。
+出発点で同値核を指定した場合には，gerbeの局所切断を選ぶ際に，
+その幾何学的ファイバーで指定された核との同型も選べる。
+
+最後に，核stack，そのscalarを除いた同型類層，および古典chartは基底変更と両立する。
+従って $S'\to S$ に対する核パラメータは $E_V\times_S S'$ である。
+\'{e}tale射の開像は基底変更と両立するので，
+$S_d^{\mathrm{geom}}\times_S S'=(S')_d^{\mathrm{geom}}$ となる。
+ここでも非平坦な基底変更を除いていない。
+\end{proof}
+
+\begin{remark}[適用範囲と降下との区別]
+本節ではTo\"en--Vaqui\'eの対象モジュライ，simple対象のscalar rigidification，
+および核の既知の障害理論を入力し，曲面の全KS同型から上記の開性を導いた。
+全dg圏をパラメータ付ける代数スタックの存在や，
+全Abelモジュライの混合対角の表現可能性は使っていない。
+また $\HH^1=0$ だけから核パラメータの\'{e}tale性を結論していない。
+任意のsource変形に対する $\Ext^2$ 障害をKSで消すことが存在の根拠である。
+
+定理\ref{thm:ku-geometric-fibre-open}は局所幾何化の定理であり，
+全てのファイバーが幾何的であるという被覆定理ではない。
+局所的な曲面族の大域降下や，大域的な比較核の存在も別の問題である。
+特に次数2の全自己同値群の分類を用いておらず，
+次数2の大域的なcompanionの降下をここで主張しない。
+次数1の降下やAbel貼合せの分類への適用では，それぞれの追加定理を用いる。
+
+一般のAbelモジュライ問題において，幾何学的ファイバーのsmooth proper性，
+相対Homのperfect性，compact生成だけを仮定した族へ本定理を適用する場合には，
+相対対角のcompact性を別途確認しなければならない。
+既に選ばれた零切断近傍の開部分 $\mathfrak U^{\mathrm{geom}}_{2,d}$ と，
+任意の族に対して本節で得る全幾何的locusも区別する。
+\end{remark}

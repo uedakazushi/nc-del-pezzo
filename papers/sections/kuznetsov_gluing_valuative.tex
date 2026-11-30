@@ -1,0 +1,243 @@
+% !TeX root = ../surface-gluing.tex
+% 2026-12-01 / v0.50
+
+\section{臨界点へ向かう付値弧と三次軌道のtorsion}
+\label{sec:ku-cubic-valuative-boundary}
+
+本節では，滑らかな古典companionがDVR上に存在する場合の境界を扱う。
+点の延長は曲面のproper性から得られるが，その特殊点が反標準pencilの
+臨界点なら，点貼合せの三次軌道に二つのtorsion因子が現れる。
+さらに幾何化locusの開性を用いると，同じgeneric対象の許容Abel充填が
+存在する場合，その特殊残余圏は幾何的ではあり得ないことを示せる。
+全許容Abelモジュライのproper性や，その充填の存在は仮定しない。
+
+以下，$R$ は $\C$ 上のDVR，$K$ はその分数体，$k$ は剰余体，
+$\pi$ は一様化元とする。
+$X_R\to\Spec R$ を滑らかで固有な次数一del Pezzo曲面族とし，
+$p:\Spec R\to X_R$ を断面とする。
+正規化された点貼合せを $(\mathscr C_p,e)$ と書き，
+相対反標準自己同値と三次軌道複体を
+\[
+ \sigma=\mathbb S_{\mathscr C_p/R}^{-1}[2],\qquad
+ \mathbf B_{3,R}=\operatorname{RHom}_{\mathscr C_p}(e,\sigma^3e)
+\]
+と置く。これは $R$ 上perfectであり，任意の導来基底変更に可換する。
+この構成では，$\mathscr C_p$ が許容Abel実現を持つことを要求しない。
+
+\subsection{三次軌道の二つの付値指数}
+
+\begin{proposition}[臨界点に特殊化する弧の三次軌道]
+\label{prop:ku-cubic-dvr-smith}
+$p_K$ は非臨界，$p_k$ は幾何学的に臨界であるとする。
+このとき一意な整数 $1\le a\le b$ が存在し，非標準的な同型
+\begin{equation}\label{eq:ku-cubic-dvr-smith}
+ \mathbf B_{3,R}\simeq
+ \bigl(R^{\oplus7}\oplus R/(\pi^a)\oplus R/(\pi^b)\bigr)[0]
+\end{equation}
+がある。
+$M=H^0(\mathbf B_{3,R})$ と置くと，指数は内在的に
+\begin{equation}\label{eq:ku-cubic-dvr-fitting}
+ \operatorname{Fitt}_8^R(M)=(\pi^a),\qquad
+ \operatorname{Fitt}_7^R(M)=(\pi^{a+b})
+\end{equation}
+で回収できる。
+特に
+\[
+ \operatorname{length}_R(M_{\mathrm{tors}})=a+b\ge2,\qquad
+ H^{-1}(\mathbf B_{3,R}\otimes_R^{\mathbf L}k)\simeq k^{\oplus2},
+ \qquad
+ H^0(\mathbf B_{3,R}\otimes_R^{\mathbf L}k)\simeq k^{\oplus9}.
+\]
+他の次数の特殊ファイバーのcohomologyは零である。
+
+さらに，DVRの単射な局所拡大 $R\to R'$ の分岐指数を $e$ とすると，
+引き戻した弧の指数は $(ea,eb)$ である。
+\end{proposition}
+\begin{proof}
+定理\ref{thm:ku-cubic-exact-fibers}と幾何学的係数体への移送により，
+genericファイバーは $K^{\oplus7}[0]$，特殊ファイバーのcohomologyは
+次数 $-1,0$ でそれぞれ次元 $2,9$ である。
+ここで係数体の代数閉包への拡大はcohomologyの次元を変えない。
+任意の代数閉係数体への移送は，曲面と点の有限型普遍族上で
+同じperfect軌道複体を用い，cohomologyの階数stratumを検査することでも得られる。
+閉複素点で上の二つの階数型が一致するので，有限型基底のJacobson性により
+非臨界開と臨界閉部分の全幾何点で同じ結論となる。
+
+局所環上のperfect複体の有限自由表示から，単元成分を持つ微分を
+順に消去する。この操作で得た最小複体は剰余体上で微分が零であるから，
+その各項の階数は特殊ファイバーのcohomologyの次元に等しい。
+従って $\mathbf B_{3,R}$ は，次数 $-1,0$ の二項複体
+\begin{equation}\label{eq:ku-cubic-dvr-minimal-matrix}
+             [\,R^{\oplus2}\xrightarrow{D}R^{\oplus9}\,],
+             \qquad D\bmod\pi=0
+\end{equation}
+で表される。
+genericファイバーに負のcohomologyがないので，$D_K$ は階数二である。
+$R$ は整域，始域は自由なので $D$ 自体も単射である。
+
+DVR上のSmith標準形を適用すると，$D$ は可逆な行・列変換によって
+対角成分 $\pi^a,\pi^b$ と七つの零行を持つ行列に移る。
+最小性から $a,b>0$ であり，順序を選んで $a\le b$ とできる。
+これが式\eqref{eq:ku-cubic-dvr-smith}を与える。
+九生成・二関係の表示において，$\operatorname{Fitt}_8$ は行列成分，
+$\operatorname{Fitt}_7$ は二次小行列式が生成するidealである。
+従って式\eqref{eq:ku-cubic-dvr-fitting}が成立し，指数の一意性も従う。
+
+$R/(\pi^c)$ の導来特殊ファイバーは，$c>0$ なら次数 $-1,0$ に
+それぞれ $k$ を一つずつ持つ。
+したがって二つの負次数成分は二つのtorsion因子から生じる。
+相対複体自身の $H^{-1}$ は零であり，
+特殊ファイバーの負cohomologyは
+\[
+ \operatorname{Tor}_1^R(M,k)
+\]
+である。
+
+最後に $R'$ は $R$ 上flatであり，$\pi$ は $R'$ 上で単元倍の
+$(\pi')^e$ となる。
+式\eqref{eq:ku-cubic-dvr-smith}を引き戻せば指数は $ea,eb$ となる。
+\end{proof}
+
+\begin{corollary}[固定曲面上のFitting接触次数]
+\label{cor:ku-cubic-arc-fitting-orders}
+$X_R=X\times\Spec R$ が定数族であり，対応する弧を
+$\gamma:\Spec R\to X$，特殊点を $z\in Z$ とする。
+命題\ref{prop:ku-cubic-torsion-free}の三次層 $B_3$ について
+\begin{equation}\label{eq:ku-cubic-arc-fitting-orders}
+ a=v_\gamma(\operatorname{Fitt}_8(B_3)),\qquad
+ a+b=v_\gamma(\operatorname{Fitt}_7(B_3))
+\end{equation}
+である。ここで $v_\gamma(J)$ は
+$J\OO_{\Spec R}=(\pi^{v_\gamma(J)})$ により定める。
+また $r=v_\gamma(\mathfrak m_z)$ とすると
+\[
+                         a\ge r,\qquad a+b\ge2r.
+\]
+\end{corollary}
+\begin{proof}
+$\mathbf B_{3,R}=L\gamma^*B_3$ である。
+既存の局所自由解消を引き戻すと，genericファイバーで単射な
+$R^2\to R^9$ を得るため，この射は $R$ 上でも単射である。
+従って
+\[
+           H^0(L\gamma^*B_3)=\gamma^*B_3.
+\]
+Fitting idealの基底変更との両立
+\cite[Tags~07Z8, 07ZA]{StacksProject}と
+式\eqref{eq:ku-cubic-dvr-fitting}から，最初の二式を得る。
+
+$z$ における最小 $9\times2$ 表示の全成分は $\mathfrak m_z$ に入るので，
+その引戻しの全成分は $(\pi^r)$ に入る。
+従って最小のSmith指数も $a\ge r$ を満たす。
+$b\ge a$ より最後の不等式が従う。
+\end{proof}
+
+\begin{remark}[Fitting局所型の残る問題]
+上の指数は実際の三次軌道のFitting idealへの接触を測る。
+二次積の余核から復元する臨界ideal $I_Z$ への接触とは，
+追加の同定なしには置き換えられない。
+節点・尖点における $\operatorname{Fitt}_8(B_3)$ と
+$\operatorname{Fitt}_7(B_3)$ の完全な局所表示には，
+三次Serre coneの微分そのものを計算する必要がある。
+特に，ファイバーでの次元 $2,9$ と最小表示の大きさだけから
+$a=b$ やこれらのidealの特定の等式は従わない。
+Smith標準形とFitting idealの一般論は既知の線形代数であり，
+本節で用いる内容は，その実三次軌道への適用である。
+\end{remark}
+
+\subsection{許容Abel充填の幾何的特殊ファイバーの排除}
+
+\begin{theorem}[良い古典還元の下での臨界特殊化]
+\label{thm:ku-valuative-critical-geometric-exclusion}
+$X_R\to\Spec R$ を滑らかで固有な次数一del Pezzo曲面族とし，
+$p_K\in U(X_K/K)(K)$ を取る。
+曲面のproper性により得られる一意な延長を $p_R:\Spec R\to X_R$ とする。
+generic非臨界点模型の構造対象付き許容Abel対象を $\xi_K$ と書く。
+
+次の条件は同値である。
+\begin{enumerate}
+ \item $p_k$ は非臨界である。
+ \item $\xi_K$ は $R$ 上の局所幾何化済み許容Abel対象へ延長する。
+ \item $\xi_K$ は $R$ 上の許容Abel対象 $\xi_R$ へ延長し，
+       その幾何学的特殊ファイバーの残余圏が
+       滑らかな次数一del Pezzo曲面の残余圏とMorita同値である。
+\end{enumerate}
+第一条件が成立するとき，局所幾何化済み許容Abel対象としての延長は，
+指定されたgeneric同値を延長する構造対象付き同値を除いて一意である。
+
+従って $p_k$ が臨界なら，$\xi_K$ に許容Abel充填が存在したとしても，
+その特殊残余圏は幾何的ではない。
+この排除は有限拡大後のDVRに対しても成り立つ。
+\end{theorem}
+\begin{proof}
+第一条件の下では，$p_R$ の二つの点はいずれも相対非臨界開に入り，
+従って断面自体がこの開を経由する。
+動く非臨界族の相対section復元により点模型の許容Abel実現を得るので，
+第二条件が従う。第二条件から第三条件は明らかである。
+
+第三条件を仮定する。
+定理\ref{thm:ku-geometric-abel-open}と
+系\ref{cor:ku-fibrewise-geometric-abel}により，
+$\xi_R$ の局所幾何化locusは特殊点を含む開部分である。
+$\Spec R$ の特殊点を含む開部分は全体なので，$\xi_R$ は全 $R$ 上で
+局所幾何化済みである。
+系\ref{cor:ku-locally-geometric-abel-stack-recognition}を適用すると，
+滑らかで固有な次数一曲面族 $Y_R$ と非臨界断面 $q_R$ が存在し，
+$\xi_R$ はその点模型として表される。
+
+指定されたgeneric同値に
+定理\ref{thm:ku-moving-point-gluing-groupoid}を適用し，点付き古典同型
+\[
+             f_K:(X_K,p_K)\xrightarrow{\sim}(Y_K,q_K)
+\]
+を得る。
+滑らかな次数一del Pezzo曲面族の相対Isomは有限である
+\cite[定理9.2]{PoissonDP}。
+そのproper性により $f_K$ は $R$ 上の同型 $f_R:X_R\to Y_R$ へ延び，
+分離性により延長は一意である。
+$f_Rp_R$ と $q_R$ はgeneric点上で一致する二つの断面であるから，
+$Y_R/R$ の分離性により全体で一致する。
+$q_k$ は非臨界であり，古典同型は反標準pencilの臨界スキームを保つので，
+$p_k$ も非臨界となる。
+
+延長の一意性も同じ議論で従う。
+二つの局所幾何化済み延長の間の指定されたgeneric同値を，
+点付き古典同型に戻し，相対Isomの有限性で延長する。
+点付き貼合せ群oidの認識によって，これは一意な構造対象付き同値を与える。
+
+相対臨界スキームと点模型は基底変更に両立する。
+従って特殊点が臨界であることは有限拡大後も保たれ，同じ排除が成立する。
+\end{proof}
+
+\begin{corollary}[三次torsionと比較核の非延長]
+\label{cor:ku-valuative-critical-kernel-obstruction}
+前定理で $p_k$ が臨界であるとする。
+全 $R$ 上にはsmooth properな点貼合せ族 $(\mathscr C_{p_R},e)$ が存在するが，
+それは構造対象を保つ許容Abel実現を持たない。
+その三次軌道は命題\ref{prop:ku-cubic-dvr-smith}の二つの正のtorsion指数を持つ。
+
+また，$\xi_K$ の許容Abel充填 $\xi_R$ が存在する場合，
+そのgeneric残余圏と $\mathcal K_{X_K}$ を同定するMorita核は，
+全 $R$ 上の残余Morita同値核へ延長しない。
+\end{corollary}
+\begin{proof}
+許容Abel族では $e$ と $\sigma^3e$ は各ファイバーの同じheartに属するため，
+その負Extは零である。
+一方，命題\ref{prop:ku-cubic-dvr-smith}は特殊ファイバーに
+$H^{-1}=k^2$ を与える。
+従って点貼合せ族の構造対象を保つ許容Abel実現は存在しない。
+
+残余Morita核が全 $R$ 上へ延びれば，特殊残余圏は
+$\mathcal K_{X_k}$ と幾何学的に同値になる。
+これは前定理の排除に反する。
+\end{proof}
+
+\begin{remark}[延長の存在と核の標識]
+前定理は滑らかな古典companion $X_R$ が既に存在する場合を扱う。
+generic companionが良い還元を持つこと，および臨界特殊化に対して
+非幾何的な特殊残余圏を持つ許容充填が実際に存在することは，別の問題である。
+また，構造対象付きAbel同値の一意性と，残余Morita核単独の
+generic標識付き延長の一意性は区別する。
+後者では基底線束のgeneric自明化に $K^*/R^*\simeq\mathbb Z$ の差が残り得る。
+本節の一意性は点付き古典群oidへ認識した問題についての主張である。
+\end{remark}

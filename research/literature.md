@@ -1,6 +1,6 @@
 # 文献・依存関係・新規性の範囲
 
-2026-12-01（JST） / v0.49。完全な書誌は [references.bib](../references.bib)。以下は使用する一次資料の具体的な箇所、現行論文での適用とその限界を示す。外部論文のPDFは収録しない。
+2026-12-01（JST） / v0.50。完全な書誌は [references.bib](../references.bib)。以下は使用する一次資料の具体的な箇所、現行論文での適用とその限界を示す。外部論文のPDFは収録しない。
 
 ## 1. 他研究からの数学的入力
 
@@ -176,6 +176,18 @@ Wahlの局所同時解消を使う `rem:ku-nodal-root-lattice-obstruction` は�
 有限体F_1000003の旧seed1729・先頭7点／8点の各一例は `μ=C+h Hess(Q)`（幾何方向6Q）であり、新しいmoment配置・scale1/6の較正とは区別する。旧有限体計算も全鎖検査と独立行消去でδ₂=Hess/8、d1の[R₁]≠0を確認した計算的観察として保持する。境界checkerはPython 3とSymPy 1.14.0を使用するため、計算資産全体を標準ライブラリのみとは記載しない。
 
 **本稿の範囲と未解決点。** 曲面の二次有限決定性は少数変数の偶写像とArtin完全交叉から証明し、高次元の厳密環には上記の追加指標・Plücker計算を用いる。内在的対合、曲線の周期微分、固定点公式、反射的加群、同時解消の一般原理は上記の既知結果である。多重巡回全nのHess/8とFermat全tensor、両次数・全nのFermat厳密環、固定nc-cubic入力を使う三様体の無標識Ku不一致、両次数の一般節点DVR判定と極消滅、全曲面のHessian公式、d1の判別式因子と根格子障害、古典正規化のみからの二次jet回収は本文で証明する。残る課題は、高次のgluingからshadowへの係数変換、実際の零二次方向での高次障害、高次元の一般係数公式、stack降下と境界全体である。偶Poisson座標の直線p=hπでは四次が次の候補となるが、補正p=hπ+h²π₂+…を許せば混合二次からh³も生じ得る。既存の非可換曲面・周期・変形理論との包括的な優先権調査は未了である。
+
+### 混合核による幾何的開性と比較射の延長障害
+
+一次資料確認日：2026-12-01（JST）。II `kuznetsov_geometric_locus.tex` は任意局所Noether複素基底上の相対smooth proper dg族を扱う。Toën–Vaquié, *Moduli of objects in dg-categories*, Ann. Sci. ENS 40 (2007), 387–444, DOI [10.1016/j.ansens.2007.05.001](https://doi.org/10.1016/j.ansens.2007.05.001) の [刊行PDF](https://www.numdam.org/article/ASENS_2007_4_40_3_387_0.pdf) で、Corollary 2.13（p.408、smooth properからfinite type）、Theorem 3.6、Corollaries 3.15・3.17（p.431、局所有限表示と接複体）、Corollaries 3.21–3.22（p.436、simple対象とétale局所BG_m）、Lemma 3.25（pp.437–438、単位・余単位による可逆核の開性）を確認した。Corollary 3.24の体上の自己同値群だけを任意基底の混合核に読み替えてはいない。
+
+Lowen, *Hochschild cohomology, the characteristic morphism and derived deformations*, Compos. Math. 144 (2008), 1557–1580, DOI [10.1112/S0010437X08003655](https://doi.org/10.1112/S0010437X08003655) の刊行版 Theorem 4.8（p.1574）はcharacteristic morphismと対象持上げ障害を同定する。これはpartial dg deformationを扱うTheorem 4.18とは別の参照である。本文では既存のMorita核の微分の平方の誤差を使い、target変更によるExt²障害の差が古典KSで測られることを明示する。新しい適用は、次数1・2曲面の全KS同型とHH¹=0を合わせ、scalarを除いた混合核空間E_V→Sのétale性と全幾何的locusの開性を得る点にある。
+
+IIIの全許容Abel問題への適用では、相対smooth性を任意M族へ自動転用しない。Iのcompact持上げ、IIIの七軌道還元生成でArtin族の対角を先にcompactとし、IIの定理で実局所核を得る。任意係数体のsmall extensionと有限étale降下、Iのaffine有限表示な混合対角を合わせる。形式判定には Stacks [02HX](https://stacks.math.columbia.edu/tag/02HX)、[02HY](https://stacks.math.columbia.edu/tag/02HY)、係数体には [0321](https://stacks.math.columbia.edu/tag/0321)、monomorphismから開埋込みには [05W5](https://stacks.math.columbia.edu/tag/05W5) を用いる。全Mの代数性は入力にしない。
+
+全幾何化部分の粗空間の非quasi-affine性と、Θの正則延長の不存在には、閉点のresidual gerbe [0H27](https://stacks.math.columbia.edu/tag/0H27)、有限慣性のKeel–Mori [0DUT](https://stacks.math.columbia.edu/tag/0DUT)、有限型性・分離性 [0DUW](https://stacks.math.columbia.edu/tag/0DUW)、properかつquasi-finiteならfinite [0A4X](https://stacks.math.columbia.edu/tag/0A4X)、quasi-affine射の合成 [03WN](https://stacks.math.columbia.edu/tag/03WN) を用いる。固定companionのファイバーから粗空間への有限性を直接証明するので、粗空間と非平坦基底変更の可換性は仮定しない。affineな古典・Poisson粗空間と有限群sliceは、本ノート冒頭の固定 `PoissonDP` 入力（定理9.2、`thm:affine-coarse-moduli`）で確認した。
+
+IVのshadow非延長は、上の完備楕円曲線に既存Fermat二次式を加える。有限群の不変環への非定数形式弧の制限を、軌道積多項式による整性で直接証明する。粗商上で二次係数が非零だとは主張しない。DVR三次軌道のSmith形は既知の線形代数であり、Fitting idealの基底変更は Stacks [07ZA(3)](https://stacks.math.columbia.edu/tag/07ZA) による。本研究の寄与候補はこれらを実軌道と幾何的Abel充填の排除へ接続することである。以上の組合せの包括的新規性は未確認であり、既知一般原理自体の優先権を主張しない。
 
 ### 平方Grassmann写像と次数2の全次元Fermat固定環
 

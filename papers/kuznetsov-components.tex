@@ -1,3 +1,4 @@
+% 2026-12-01 / v0.50
 \input{shared/preamble}
 \externaldocument[I-]{../build/nc-del-pezzo}[nc-del-pezzo.pdf]
 
@@ -20,10 +21,16 @@ $-K_X=(n-1)H$，$H^n\in\{1,2\}$ の通常Kuznetsov成分の変形を研究する
 次数2では $\operatorname{Gr}(2,n+1)$ の錐の頂点完備化である。
 全可換点を含む有限型開近傍上で通常例外blockの右直交を全構造対象保存同値に降下し，
 \'{e}tale局所的な古典族と相対Morita同値核を構成する。
+さらに曲面では，任意の局所Noetherな複素基底上の相対smooth proper dg族について，
+古典曲面の残余圏となる幾何学的ファイバーのlocusが開であることを示す。
+この条件は実際のperfect核による\'{e}tale局所幾何化と同値であり，
+古典atlasとの同値核のscalarを除いたパラメータは基底上\'{e}taleとなる。
+非被約・非quasi-compact基底と任意の幾何学的剰余体を含むが，
+相対対角のcompact性を仮定し，全Abel族の任意基底での相対smooth性を自動では用いない。
 曲面の古典粗モジュライへの復元には既知のカテゴリーTorelliを入力する。
 同値類の形式復元，実際の局所同値核，古典スタックへの大域降下を区別する。
 次数一曲面の局所幾何化済み開でのcompanion降下は後続の貼合せ稿で得られており，
-他の次数・次元での大域降下は未解決である。
+他の次数・次元での大域降下と，全許容非可換モジュライの幾何化による被覆は未解決である。
 
 \end{abstract}
 \tableofcontents
@@ -33,6 +40,7 @@ $-K_X=(n-1)H$，$H^n\in\{1,2\}$ の通常Kuznetsov成分の変形を研究する
 \input{sections/kuznetsov_rotation_deformations}
 \input{sections/kuznetsov_relative}
 \input{sections/kuznetsov_standard_relative}
+\input{sections/kuznetsov_geometric_locus}
 \input{sections/kuznetsov_components_questions}
 \bibliographystyle{alpha}
 \bibliography{../references}

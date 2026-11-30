@@ -1,0 +1,152 @@
+% !TeX root = ../poisson-shadows.tex
+% 2026-12-01 / v0.50
+
+\section{全幾何Abel部分に対するshadowの延長障害}
+\label{sec:ku-shadow-global-obstruction}
+
+次数一の局所幾何化済みAbel部分全体は，
+系\paperref{NCDPGluing}{III-cor:ku-locally-geometric-abel-stack-recognition}により
+\[
+ \mathscr A^{\OO,\mathrm{geom}}\simeq\mathcal U
+\]
+と同定される。右辺は古典曲面stack $\mathcal D_{2,1}$ 上の普遍非臨界開である。
+既存の零切断近傍を $\mathcal W=\mathfrak U^{\mathrm{geom}}_{2,1}$ と書く。
+この選んだ開部分には，Poisson比較とその忘却射
+\[
+ \Theta:\mathcal W\longrightarrow\mathcal P_{2,1},\qquad
+ \operatorname{sh}:\mathcal W\longrightarrow\mathcal D_{2,1}
+\]
+がある。一方，古典companionを取る射は
+$\mathcal U\to\mathcal D_{2,1}$ として全体に定義される。
+
+系\paperref{NCDPGluing}{III-cor:ku-poisson-comparison-no-global-extension}は，
+準アフィンな粗空間と完備な反標準曲線を使い，$\Theta$ の大域延長を排除する。
+本節では二次差を加えて，Poisson構造を忘れた
+$\operatorname{sh}$ 自体も全幾何Abel部分へ延長しないことを示す。
+粗空間に移る際には，標識付き二次jetの非零性を
+粗空間上の同じ次数の非零性と同一視しない。
+
+\begin{lemma}[有限群商と被約な形式曲線]
+\label{lem:ku-finite-quotient-nonconstant-arc}
+$R$ を剰余体 $\C$ の完備局所 $\C$-代数とし，有限群 $G$ が
+局所 $\C$-代数自己同型で作用するとする。
+連続な局所 $\C$-代数準同型
+$\varphi:R\to\C[[t]]$ が非定数なら，その制限
+$\varphi|_{R^G}$ も非定数である。
+\end{lemma}
+\begin{proof}
+制限が定数であると仮定する。任意の $a\in R$ は
+\[
+                 \prod_{g\in G}(T-g(a))\in R^G[T]
+\]
+というmonic多項式を満たす。
+従って $\varphi(a)$ は $\C$ 上整である。
+$\C$ は代数的閉体であり，$\C[[t]]$ は整域なので，
+$\varphi(a)\in\C$ となる。全ての $a$ にこれを適用すると
+$\varphi$ は剰余体を経由し，仮定に反する。
+\end{proof}
+
+\begin{theorem}[次数一shadowの大域非延長]
+\label{thm:ku-shadow-no-global-geometric-extension}
+$c:\mathcal D_{2,1}\to M^{\mathrm{cl}}_{2,1}$ を古典粗モジュライ射とする。
+射
+\[
+             c\operatorname{sh}:\mathcal W\longrightarrow M^{\mathrm{cl}}_{2,1}
+\]
+は $\mathscr A^{\OO,\mathrm{geom}}$ 全体上の射へ延長しない。
+従って $\operatorname{sh}$ も
+$\mathscr A^{\OO,\mathrm{geom}}\to\mathcal D_{2,1}$ へ延長しない。
+\end{theorem}
+\begin{proof}
+命題\ref{prop:ku-fermat-full-quadratic-tensor}のFermat曲面
+\[
+ X:\quad z^2/2+y^3/3+x_0^6+x_1^6=0
+           \quad\subset\PP(1,1,2,3)
+\]
+を固定し，反標準pencilの基点を $p_0$ とする。
+例えば $E=\{x_1=0\}\cap X$ は滑らかな反標準楕円曲線である。
+実際，そのaffine coneの勾配 $(6x_0^5,y^2,z)$ は原点以外で同時には消えず，
+$\PP(1,2,3)$ の二つの特異軸点も方程式を満たさない。
+従って $E$ は滑らかで，随伴公式により種数一である。
+命題\paperref{NCDPGluing}{III-prop:ku-geometric-coarse-nonquasiaffine}と
+定理\paperref{NCDPGluing}{III-thm:ku-selected-geometric-open-strict}で用いた通り，
+\[
+ E\subset U_X=X\setminus Z_X,
+ \qquad p_0\in E\cap\mathcal W_X
+\]
+である。ここで $\mathcal W_X\subset U_X$ は固定した
+$\Spec\C\to\mathcal D_{2,1}$ による引戻しである。
+特に $E$ 全体は全幾何Abel部分への射を持ち，
+その $p_0$ における形式近傍は選んだ開 $\mathcal W$ に入る。
+
+まず，この形式近傍に沿う標識付きshadowが非定数であることを示す。
+固定 $X$ の点貼合せ族の残余圏は $\mathcal K_X$ の定数族であり，
+$p_0$ での貼合せは古典 $\Perf(X)$ を与える。
+定理\paperref{NCDPGluing}{III-thm:ku-point-gluing-all-artin}と
+注意\paperref{NCDPGluing}{III-rem:ku-point-gluing-deformations-scope}による接写像，
+および定理\paperref{NCDPKuznetsov}{II-thm:surface-ku-hochschild}の制限写像から
+\[
+ T_{p_0}X\xrightarrow{\sim}
+ \ker\bigl(\HH^2(X)\longrightarrow\HH^2(\mathcal K_X)\bigr)
+ =H^0(X,-K_X)
+\]
+を得る。従って $E$ の局所パラメータ $t$ が定める非零接方向は，
+非零のPoisson方向 $D=(D_0,D_1)$ に対応する。
+
+古典companionはこの点族上で一定であり，
+$\rho_{\rm Ku}-\operatorname{sh}$ の一次項は零であり，その二次法成分が $\delta_2$ である。
+よって標識付きshadowの $t^2$ 係数は
+\begin{equation}\label{eq:ku-fermat-elliptic-shadow-second-jet}
+ -\delta_{2,X}(D,D)
+ =-\frac{15}{2}
+       \bigl(D_0^2[x_0^4y]+D_1^2[x_1^4y]\bigr)\ne0.
+\end{equation}
+最後の式は式\eqref{eq:ku-fermat-degree-one-tensor}による。
+二つのJacobian類は線型独立なので，$D\ne0$ なら消えない。
+二次差は零切断の法方向のテンソルであるため，
+$E$ のパラメータ表示の二次以上の項は，この係数の非零性を変えない。
+
+この非定数性が古典粗空間へ移っても残ることを確認する。
+$G=\operatorname{Aut}(X)$ とし，古典変形の標識付き完備局所環を
+$R_X^{\mathrm{cl}}\simeq\C[[u_1,\ldots,u_8]]$ と書く。
+有限群sliceと完備化により
+\[
+ \widehat{\mathcal O}_{M^{\mathrm{cl}}_{2,1},[X]}
+             \simeq(R_X^{\mathrm{cl}})^G
+\]
+である。ここで用いるのは
+\cite[定理9.2，\texttt{thm:affine-coarse-moduli}の証明]{PoissonDP}
+の古典stackの有限群sliceであり，
+粗空間と固定曲面への任意の基底変更との両立ではない。
+式\eqref{eq:ku-fermat-elliptic-shadow-second-jet}は
+\[
+          R_X^{\mathrm{cl}}\longrightarrow\widehat{\OO}_{E,p_0}
+                         \simeq\C[[t]]
+\]
+が非定数であることを示す。
+補題\ref{lem:ku-finite-quotient-nonconstant-arc}により，
+不変環への制限，すなわち粗shadowの形式曲線も非定数となる。
+
+いま $c\operatorname{sh}$ の延長
+$\widetilde s:\mathscr A^{\OO,\mathrm{geom}}\to M^{\mathrm{cl}}_{2,1}$
+が存在すると仮定する。
+$M^{\mathrm{cl}}_{2,1}$ は
+\cite[定理9.2，\texttt{thm:affine-coarse-moduli}]{PoissonDP}によりaffineである。
+$E$ は連結な滑らかなproper曲線で $H^0(E,\OO_E)=\C$ なので，合成
+\[
+        E\longrightarrow\mathscr A^{\OO,\mathrm{geom}}
+                     \xrightarrow{\widetilde s}M^{\mathrm{cl}}_{2,1}
+\]
+は定数である。しかし $p_0$ での完成は先に証明した非定数な粗shadowに一致し，矛盾する。
+stackを値とする $\operatorname{sh}$ の延長があれば
+$c$ との合成が上の延長を与えるため，後半も従う。
+\end{proof}
+
+\begin{remark}[粗空間での位数と主張の範囲]
+有限群の不変式によって，非定数な形式曲線の最初の非零項の次数は上がり得る。
+本証明は粗shadowの二次係数が非零だとは主張せず，
+被約な形式曲線の非定数性が有限群商で失われないことだけを使う。
+また，古典companion射 $\mathcal U\to\mathcal D_{2,1}$ は全体に存在する。
+延長できないのは，選んだ零切断近傍の具体的なshadowと一致する射である。
+この延長障害の包括的な新規性は未確認である。
+\end{remark}

@@ -1,5 +1,5 @@
 % !TeX root = ../surface-gluing.tex
-% 2026-12-01 / v0.49
+% 2026-12-01 / v0.50
 \section{Introduction}
 \label{intro:gluing}
 
@@ -522,6 +522,60 @@ $F$ は基点idealの回転の有限直和の直和因子となる。
 単回例外mutationの完全な候補分類と一般の $n+e\leq3$ も保持する。
 一般対象のmutation表示はこの点認識の入力ではない。
 
+\subsection{幾何化Abel開部分と二種類の境界}
+
+上の相対認識により得たfull部分問題は，
+全許容Abel問題の中でも開である。
+任意基底の許容Abel族のcompact圏を，相対smoothだと無条件に仮定するのではない。
+Artin基底では七軌道生成元と冪零compact持上げを使って対角のcompact性を証明し，
+残余圏稿の混合核の\'{e}tale性を適用する。
+全係数体上のArtin比較をモジュライ稿のaffine有限表示な混合対角と合わせることで，
+全モジュライの代数性を前提にせず次の結論を得る。
+
+\begin{theorem}[幾何化Abel開部分とPoisson比較の非延長]
+\label{intro:gluing-geometric-open-boundary}
+局所Noetherな複素基底上で
+\[
+ \mathscr A^{\OO,\mathrm{geom}}\simeq\mathcal U
+              \longrightarrow\mathfrak M^{\OO}_{2,1}
+\]
+は開埋込みである。この開部分は滑らかで既約な十次元有限型DMスタックで，
+対角は有限である。任意の許容Abel族について，残余圏の幾何ファイバーが
+古典次数一曲面の残余圏となるlocusは開であり，その上で実相対核による
+局所幾何化，一意な古典companionと非臨界断面，大域比較核が存在する。
+
+一方，この全幾何化部分の粗空間はquasi-affineではない。
+既存のPoisson比較近傍 $\mathscr W=\mathfrak U^{\mathrm{geom}}_{2,1}$ は真の開部分であり，
+固定した任意の古典曲面の滑らかな反標準楕円曲線上に，
+$\mathscr W$ から欠落する非臨界Abel点が存在する。
+比較射 $\Theta:\mathscr W\to\mathcal P_{2,1}$ は，粗Poisson空間への合成も含めて
+$\mathcal U$ 全体へ正則に延長できない。
+\end{theorem}
+
+証明は定理\ref{thm:ku-geometric-abel-open}，
+系\ref{cor:ku-fibrewise-geometric-abel}，
+命題\ref{prop:ku-geometric-coarse-nonquasiaffine}，
+定理\ref{thm:ku-selected-geometric-open-strict}と
+系\ref{cor:ku-poisson-comparison-no-global-extension}に置く。
+固定companionのファイバーから粗空間への有限射と，
+完備な楕円曲線からaffine空間への射が定数になることを用いる。
+ここでの欠落点はAbel実現も局所幾何化も持ち，その失敗を表す点ではない。
+
+これに対し，臨界点へ特殊化する付値弧は幾何化の延長そのものを妨げる。
+滑らかな古典companion $X_R$ がDVR $R$ 上にあり，
+非臨界な一般点が臨界な特殊点へ移る場合，
+命題\ref{prop:ku-cubic-dvr-smith}は実三次軌道に
+\[
+ \mathbf B_{3,R}\simeq
+ \bigl(R^7\oplus R/(\pi^a)\oplus R/(\pi^b)\bigr)[0],
+                  \qquad 1\le a\le b
+\]
+という正規形を与える。指数は二つのFitting idealの付値から回収される。
+定理\ref{thm:ku-valuative-critical-geometric-exclusion}によれば，
+同じ一般対象の許容Abel充填が存在するなら，その特殊残余圏は非幾何的である。
+幾何化開部分の閉点判定と，古典Isomの有限性がこの排除を与える。
+非幾何的充填の存在そのものと，三次Fitting idealの完全な局所式は未解決である。
+
 \subsection{先行研究と他稿からの入力}
 
 曲面の古典companionと貼合せの構図はRainsの既知の結果である
@@ -617,7 +671,13 @@ heart制限からの導来延長\cite[Proposition~A.2]{MattisWeiss2024}を用い
 モジュライ稿\cite{NCDPModuli}からは，構造対象付きAbel変形の定義，
 可換零切断近傍の実有限型族，全同値層の表現可能性を使う。
 残余圏稿\cite{NCDPKuznetsov}からは，曲面の全Artin古典復元，
-相対Kuと実比較核を使う。これらの入力は既存Abel族の比較に用い，
+相対Kuと実比較核，さらに相対smooth properな曲面圏族の幾何的locusの開性を使う。
+一般の対象モジュライ・simple核のscalar rigidification・対象の障害理論は
+To\"en--Vaqui\'eの既知の入力である。
+本稿では許容Abel Artin族の対角のcompact持上げと混合対角を加えて，
+全許容Abel問題内の開性と，完備曲線による比較近傍の境界を導く。
+Smith標準形，Fitting ideal，proper曲線からaffine空間への射の一般論を
+新しい定理として扱わない。これらの入力は既存Abel族の比較に用い，
 任意のsmooth proper圏に豊富heartが存在することを仮定しない。
 有限軌道複体による二次・四次のshadow計算は別稿\cite{NCDPShadows}が扱う。
 本稿の点模型と生成定理は，その高次比較の結論を証明入力にしない。

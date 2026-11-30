@@ -1,6 +1,6 @@
 # 公表用四稿の分担と証明依存
 
-2026-12-01（JST） / v0.49
+2026-12-01（JST） / v0.50
 
 本研究は一つのリポジトリで管理し、公表用原稿を中心結果ごとに四稿へ分ける。研究の入口は [研究方針](../00_research_plan.md)、数学的内容の正本は本repoのmainである。各証明を一稿だけに置き、他稿では必要な仮定・結論・出典を明示して使う。本書は現行の分担と依存を記し、作業履歴・主張台帳の複製は置かない。
 
@@ -9,9 +9,9 @@
 | 稿 | 本文を持つ主原稿 | 中心となる問い | 入力と残る限界 |
 | --- | --- | --- | --- |
 | I | [nc-del-pezzo.tex](../papers/nc-del-pezzo.tex) | 全O保存Abel同値による有限型モジュライとPoisson比較 | 形式変形、全方向有限族、Noether性、認識、DM開、次数5・4、モノドロミー、有限正規化。全モジュライの被覆・代数性・成分数は未決定 |
-| II | [kuznetsov-components.tex](../papers/kuznetsov-components.tex) | 通常Kuznetsov成分からの古典companionの復元 | Iの全Artin表示と有限型族を入力とする。全次元のrotationと実比較核、曲面のtilting復元、étale局所幾何化。次数一の古典stackへの大域降下はIIIの後続の帰結であり、IIの証明入力ではない。比較核の大域化は別問題 |
-| III | [surface-gluing.tex](../papers/surface-gluing.tex) | 点貼合せ、Abel実現、動く曲面族の全残余同値と古典companionの降下 | IのAbel族・同値認識、IIの相対Ku・tilting代数・局所幾何化を入力。固定XでU_X^Ab=U₀、全自己同値核stack Γ×BG_mを得る。動く次数一曲面族の全核はIsom・局所定数整数・基底線束で記述し、O標識付き局所点模型は普遍点付き曲面stackへ同定する。実étale局所幾何化のある次数一残余圏の古典companionは降下する。動くXの非臨界点族にも実section復元と許容Abel降下を与え、局所点模型内の全Abel locusを普遍非臨界開へ同定する。大域比較核の整数障害は単純・非障害的な対象モジュライの回転商で消え、スカラー障害は自己Euler数−1で消える。局所幾何化済みAbel族の任意locally Noetherian基底上で実核が降下する。単純非輪状rank一層は点idealと縮約型に尽き、二次・三次負Extで点型・非臨界Abel型を認識する。Vはこの全層locusである。全simpleの点認識・全ncの被覆、一般の実障害類と相対Bertini比較は残る |
-| IV | [poisson-shadows.tex](../papers/poisson-shadows.tex) | 古典companionとPoisson shadowの差を計算し、同時固定変形を判定する | Iの比較射・被覆、IIのcompanion、IIIの有限行列模型・Poisson尺度・軌道複体を入力とする。全曲面二次式、Fermat環、四次障害、二次零曲線。一般四次の多項式延長と残る零因子は未決定 |
+| II | [kuznetsov-components.tex](../papers/kuznetsov-components.tex) | 通常Kuznetsov成分の古典復元と幾何的locus | Iの全Artin表示・有限型族、全KS比較、TVの核moduliを入力。全次元のrotation、実比較核、曲面のtilting復元、選んだ零近傍の局所幾何化に加え、d=1,2の任意相対smooth proper dg族の幾何的locus開性を証明する。次数一のcompanionと大域核の降下はIIIの後続の帰結であり、IIの証明入力ではない |
+| III | [surface-gluing.tex](../papers/surface-gluing.tex) | 全幾何化Abel開部分、点認識、全相対核と境界 | 一般二次・三次有限認識、実section復元、Aut(X)×Zと動く全核Isom×Z×BG_m、古典companion・大域比較核の降下を証明。Artin対角のcompact持上げとIの混合対角、IIの幾何的開性から、全A^(O,geom)≃Uを全Mの10次元smooth DM開とする。粗空間非quasi-affine・Wstrict・Θ非延長・DVR三次torsionと幾何的充填排除を得る。全nc被覆・成分、非幾何的充填存在、実Fitting局所式、相対Bertini比較は未決 |
+| IV | [poisson-shadows.tex](../papers/poisson-shadows.tex) | 古典companionとPoisson shadowの差、同時固定変形、正則延長障害 | Iの比較射・被覆、IIのcompanion、IIIの有限行列模型・軌道複体・幾何化開を入力。全曲面二次式、Fermat環、四次障害、二次零曲線を保持。Fermat楕円曲線と有限商の非定数弧から、shと粗shは全幾何化Abel開へ正則延長しない。一般四次の多項式延長と残る零因子は未決 |
 
 四稿は公表準備中の研究草稿である。分割・参照検査・組版と、数学的証明監査・包括的新規性確認・人間による確認・公表は別の状態として記録する。
 
@@ -94,23 +94,25 @@
 
 [二次軌道の一般認識](../papers/sections/kuznetsov_gluing_zero_pencil.tex) の依存は、一般Serre cone → u(η_s)=TΠ_s → H⁻¹B₂からη_s=0 → IIのOrlov窓で中心作用零 → 正則列のKoszul分裂 → 非完備graded cuspの導手分類 → IIIの点入力Ψ(I_p₀)=qB[−1] → 単純な直和因子の回転認識、の順である。非零Πの場合は前段の単純反標準制限を使う。次数一の主定理はamplitude節のtorsion仮定付き認識には依存せず、一般対象のheart・安定性も仮定しない。cuspの局所有限表現型はGreuel–Knörrerに既知であり、ここでは必要なgraded版を直接証明する。
 
-相対有限認識は有限型C基底へのspreadと、その基底でのJacobson性により代数閉拡大体へ移す。その後、任意locally Noetherian基底では相対単純対象moduliの整数添字の互いに素な開chartへ因子化し、gerbe中立化から基底線束を回収する。全locally geometric Abel部分の同定はこの結果と既存のmoving点貼合せgroupoid・最大Abelstackを合わせる。実相対核によるétale局所幾何化は依然仮定し、既存U^geomという選んだ開とfull部分問題を区別する。
+相対有限認識は有限型C基底へのspreadと、その基底でのJacobson性により代数閉拡大体へ移す。その後、任意locally Noetherian基底では相対単純対象moduliの整数添字の互いに素な開chartへ因子化し、gerbe中立化から基底線束を回収する。全locally geometric Abel部分の同定はこの結果と既存のmoving点貼合せgroupoid・最大Abelstackを合わせる。この有限認識の定理自体は実相対核によるétale局所幾何化を仮定する。下記の別証明が全許容族における幾何ファイバー判定と開性を与える。既存U^geomという選んだ開とfull部分問題を区別する。
 
 amplitude節の全次数の二つの新認識は、滑らかな反標準制限のEnd≤3、楕円束の小さいEndからの半安定性、曲面の隣接Ext²の消滅を用いる。零次元部分層なしの場合には純一次元層の反標準次数1と既存rank一層分類も使う。一次元torsionが反標準memberに乗る場合のH²・隣接層の相殺は、正階数cohomologyのtorsion-free性を先に得て排除する。
 
+**幾何的locusと全Abel開部分。** II [混合核の節](../papers/sections/kuznetsov_geometric_locus.tex) は、相対smooth proper性→TVによる核空間の局所有限表示性とscalar rigidification→全KS同型でExt²障害を消去→HH¹=0で一意性→任意剰余体への有限étale降下、の順に `E_V→S` をétaleとする。全Mの代数性や一般M族の相対smooth性は使わない。III [幾何化Abel開](../papers/sections/kuznetsov_gluing_geometric_boundary.tex) は、Iのcompact持上げ＋七軌道還元生成からArtin族の対角をcompactとし、IIの定理と既存full A_geom≃Uで全Artin群oidを比較する。Iのmixed diagonalからlfp monoを先に構成し、形式判定で全Mへの開埋込みを得る。IIへの逆向きの証明依存はない。
+
+**二種類の境界。** IIIの全幾何化部分の粗空間非quasi-affine性とΘ非延長は、古典Dの有限対角、Keel–Mori、Iの準アフィン粗空間とétale粗Poisson比較、滑らかな反標準楕円曲線を使う。IV [shadow非延長](../papers/sections/kuznetsov_shadow_global_obstruction.tex) は、その楕円曲線に既存Fermat二次式と有限不変環の整性を加える。従ってIIIはIVのshadow非延長を入力せず、IVだけがIIIの幾何化開を使う。III [付値境界](../papers/sections/kuznetsov_gluing_valuative.tex) は既存の三次fiber計算とperfect性からSmith形を得て、新しい開性と古典Isomの有限性からcritical弧の幾何的Abel充填を排除する。非幾何的充填の存在や実Fitting局所式は証明していない。
+
 ## 3. 分割ソースの所属
 
-次の名前はすべて `papers/sections/` 内の数学本文の `.tex` ファイルを指す。各稿にはこれらに加えて固有のIntroductionと未解決課題の節がある。nested inputは親と同じ稿に置き、二つの稿へ同じ証明を読み込まない。新しい研究結果を追加するときも、主題と証明の依存先から所属を決める。
+以下は各主稿のIntroduction・末尾の課題を除いた数学本文ソースで、すべて `papers/sections/` の `.tex` を指す。nested inputを含めて一稿にだけ所属する。新しい結果は主題と証明依存に従って統合し、本文を複製しない。
 
-**I（39ソース）。** 分割前からある `kuznetsov_` で始まらない数学本文を受け持つ。定義から `poisson_shadow_comparison` までの構成と、`shadow_top_inverse`、`degree_two_shadow_degree`、`degree_one_shadow_degree`、`shadow_monodromy`、`finite_normalization_boundary` を含む。`quantization_universality` は `quantization` からのnested inputである。
+**I（39ソース）。** `definitions`、`formal_moduli`、`recognition`、`quantization`、`quantization_universality`、`formal_groupoid`、`as_lifting`、`artin_geometry`、`relative_serre`、`generic_center`、`finite_families`、`finite_tails`、`elliptic_top`、`elliptic_relative`、`elliptic_degree_one`、`elliptic_degree_one_center`、`elliptic_degree_one_relative`、`finite_smoothness`、`simultaneous_poisson`、`relative_center_lift`、`simultaneous_degree_two_center`、`simultaneous_degree_one_center`、`degree_two_gorenstein_curve`、`degree_one_integral_curve`、`noether_descent`、`simultaneous_relative_geometry`、`simultaneous_formal_comparison`、`finite_recognition`、`finite_center_recognition`、`finite_moduli`、`noncommutative_abel_versality`、`open_full_moduli`、`separated_coarse_moduli`、`poisson_shadow_comparison`、`shadow_top_inverse`、`degree_two_shadow_degree`、`degree_one_shadow_degree`、`shadow_monodromy`、`finite_normalization_boundary`。
 
-**II（4ソース）。** `kuznetsov_surface`、`kuznetsov_rotation_deformations`、`kuznetsov_relative`、`kuznetsov_standard_relative`。
+**II（5ソース）。** `kuznetsov_surface`、`kuznetsov_rotation_deformations`、`kuznetsov_relative`、`kuznetsov_standard_relative`、`kuznetsov_geometric_locus`。
 
-**III（31ソース）。** `kuznetsov_gluing_normal_form`、`kuznetsov_gluing_poisson_scale`、`kuznetsov_intrinsic_point_gluing`、`kuznetsov_point_calibration`、`kuznetsov_gluing_abel_blowdown`、`kuznetsov_gluing_relative`、`kuznetsov_gluing_nc_chart`、`kuznetsov_gluing_boundary`、`kuznetsov_gluing_cubic`、`kuznetsov_gluing_noncritical`、`kuznetsov_gluing_presentation`、`kuznetsov_gluing_generation`、`kuznetsov_gluing_root_hearts`、`kuznetsov_gluing_section_reconstruction`、`kuznetsov_gluing_base_change`、`kuznetsov_gluing_deformations`、`kuznetsov_gluing_artin_section`、`kuznetsov_gluing_relative_noether`、`kuznetsov_gluing_relative_cohomology`、`kuznetsov_gluing_relative_section`、`kuznetsov_gluing_moving_abel_geometry`、`kuznetsov_gluing_moving_abel`、`kuznetsov_gluing_point_equivalences`、`kuznetsov_gluing_numerical_actions`、`kuznetsov_gluing_rotation_charts`、`kuznetsov_gluing_full_autoequivalences`、`kuznetsov_gluing_relative_autoequivalences`、`kuznetsov_gluing_moving_equivalences`、`kuznetsov_gluing_kernel_obstruction`、`kuznetsov_gluing_nonpoint_models`、`kuznetsov_orbit_compute`。`kuznetsov_point_calibration` は `kuznetsov_intrinsic_point_gluing` から、`kuznetsov_gluing_kernel_obstruction` は `kuznetsov_gluing_moving_equivalences` から読む。moving Abelの二ソースは一つの数学節を構成する。
+**III（36ソース）。** `kuznetsov_gluing_normal_form`、`kuznetsov_gluing_poisson_scale`、`kuznetsov_intrinsic_point_gluing`、`kuznetsov_point_calibration`、`kuznetsov_gluing_abel_blowdown`、`kuznetsov_gluing_relative`、`kuznetsov_gluing_nc_chart`、`kuznetsov_gluing_boundary`、`kuznetsov_gluing_cubic`、`kuznetsov_gluing_noncritical`、`kuznetsov_gluing_presentation`、`kuznetsov_gluing_generation`、`kuznetsov_gluing_root_hearts`、`kuznetsov_gluing_section_reconstruction`、`kuznetsov_gluing_base_change`、`kuznetsov_gluing_deformations`、`kuznetsov_gluing_artin_section`、`kuznetsov_gluing_relative_noether`、`kuznetsov_gluing_relative_cohomology`、`kuznetsov_gluing_relative_section`、`kuznetsov_gluing_moving_abel_geometry`、`kuznetsov_gluing_moving_abel`、`kuznetsov_gluing_point_equivalences`、`kuznetsov_gluing_numerical_actions`、`kuznetsov_gluing_rotation_charts`、`kuznetsov_gluing_full_autoequivalences`、`kuznetsov_gluing_relative_autoequivalences`、`kuznetsov_gluing_moving_equivalences`、`kuznetsov_gluing_kernel_obstruction`、`kuznetsov_gluing_nonpoint_models`、`kuznetsov_gluing_amplitude`、`kuznetsov_gluing_anticanonical`、`kuznetsov_gluing_zero_pencil`、`kuznetsov_gluing_geometric_boundary`、`kuznetsov_gluing_valuative`、`kuznetsov_orbit_compute`。
 
-**IV（23ソース）。** `kuznetsov_shadow_obstruction`、`kuznetsov_multicyclic`、`kuznetsov_fermat_plucker`、`kuznetsov_plucker_hilbert`、`kuznetsov_cyclic_fibres`、`kuznetsov_intrinsic_period`、`kuznetsov_hessian_rigidity`、`kuznetsov_nodal_extension`、`kuznetsov_hessian_counterexample`、`kuznetsov_degree_one_candidate_geometry`、`kuznetsov_degree_one_nodal_extension`、`kuznetsov_poisson_symmetry_obstruction`、`kuznetsov_shadow_extraction`、`kuznetsov_orbit_reduction`、`kuznetsov_shadow_polynomial_extension`、`kuznetsov_null_higher`、`kuznetsov_short_blowdown`、`kuznetsov_short_fourth`、`kuznetsov_mu4_blowdown`、`kuznetsov_mu4_fourth`、`kuznetsov_null_incidence`、`kuznetsov_null_global`、`kuznetsov_null_curve`。
-
-`kuznetsov_intrinsic_period` は同変companion・周期の補題を `kuznetsov_shadow_obstruction` から使うためIVに置く。`kuznetsov_orbit_reduction` は一般の軌道複体ではなく、shadow抽出・有理較正・多項式分類と一体であるためIVに置く。
+**IV（24ソース）。** `kuznetsov_shadow_obstruction`、`kuznetsov_shadow_global_obstruction`、`kuznetsov_multicyclic`、`kuznetsov_fermat_plucker`、`kuznetsov_plucker_hilbert`、`kuznetsov_cyclic_fibres`、`kuznetsov_intrinsic_period`、`kuznetsov_hessian_rigidity`、`kuznetsov_nodal_extension`、`kuznetsov_hessian_counterexample`、`kuznetsov_degree_one_candidate_geometry`、`kuznetsov_degree_one_nodal_extension`、`kuznetsov_poisson_symmetry_obstruction`、`kuznetsov_shadow_extraction`、`kuznetsov_orbit_reduction`、`kuznetsov_shadow_polynomial_extension`、`kuznetsov_null_higher`、`kuznetsov_short_blowdown`、`kuznetsov_short_fourth`、`kuznetsov_mu4_blowdown`、`kuznetsov_mu4_fourth`、`kuznetsov_null_incidence`、`kuznetsov_null_global`、`kuznetsov_null_curve`。
 
 ## 4. 循環と誤読を避ける箇所
 

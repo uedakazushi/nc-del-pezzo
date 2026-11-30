@@ -1,13 +1,15 @@
 % !TeX root = ../poisson-shadows.tex
-% 2026-11-30 / v0.38
+% 2026-12-01 / v0.50
 \section{Introduction}
 \label{intro:shadows}
 
-次数1・2の非可換del Pezzo多様体から，二つの古典模型が得られる。
-一つは通常Kuznetsov成分を古典化して得るcompanionであり，
+次数1・2の非可換del Pezzo多様体の構成した零切断近傍では，二つの古典模型を比較できる。
+一つは通常Kuznetsov成分を局所的に古典化して得るcompanionであり，
 他方は非可換反標準環の中心関係を完全対称化して得るshadowである。
 可換零切断とその一次近傍で両者は一致するが，この一致は高次へは延びない。
 本稿はその差を計算し，同時に両模型を固定する形式変形を調べる。
+次数一曲面では二次差からさらに大域的な障害が従い，
+shadowは局所幾何化済み許容Abel部分全体へ延長できない。
 
 \subsection{二つの古典模型と二次差}
 
@@ -47,6 +49,43 @@ shadowの完成を $\widehat{\mathrm{sh}}$ とする。
 一般ファイバーの枚数5・4と対称群モノドロミーは\cite{NCDPModuli}の入力である。
 周期の比較には相対Hodge filtration，Gauss--Manin接続と特殊ファイバーの枠を保持する。
 単独の楕円切断の $j$ 不変量を，残余圏全体の不変量として無条件に使うことはしない。
+
+\subsection{全幾何Abel部分へのshadowの延長障害}
+
+次数一曲面の局所幾何化済み許容Abel部分を
+$\mathscr A^{\OO,\mathrm{geom}}$ と書く。
+貼合せ稿\cite{NCDPGluing}の相対点認識により，これは古典曲面stack
+$\mathcal D_{2,1}$ 上の普遍非臨界開 $\mathcal U$ と同値である。
+したがって古典companion射 $\mathcal U\to\mathcal D_{2,1}$ は全体に存在する。
+既存のshadowは，この中の可換零切断を含む選んだ開
+$\mathcal W=\mathfrak U^{\mathrm{geom}}_{2,1}$ に定義されている。
+
+\begin{theorem}[shadowの大域非延長]
+\label{intro:shadows-global-obstruction}
+古典粗モジュライ射を $c:\mathcal D_{2,1}\to M^{\mathrm{cl}}_{2,1}$ とする。
+射
+\[
+           c\operatorname{sh}:\mathcal W\longrightarrow M^{\mathrm{cl}}_{2,1}
+\]
+は $\mathscr A^{\OO,\mathrm{geom}}\simeq\mathcal U$ 全体上の射へ延長しない。
+従ってstackを値とするshadowも
+$\mathcal U\to\mathcal D_{2,1}$ へ延長しない。
+\end{theorem}
+
+証明は第\ref{sec:ku-shadow-global-obstruction}節に置く。
+Fermat曲面の反標準基点を通る滑らかな反標準楕円曲線 $E$ を取り，
+固定した曲面上で貼合せ点を動かす。
+この曲線は全体が非臨界開に入り，古典companionは一定である。
+一方，Fermat点での二次差は全ての非零Poisson方向で非零なので，
+shadowは基点の形式近傍で非定数となる。
+有限自己同型群による粗商でも，被約な形式曲線の非定数性は失われない。
+古典粗空間はaffineであるから，properな $E$ 全体への延長があれば定数となり，矛盾する。
+この議論は粗shadowの二次係数そのものが非零だとは主張しない。
+有限群商の不変式によって最初の非零項の次数は上がり得る。
+
+この障害は，選んだ零切断近傍上の具体的なshadowとの一致を保った延長を排除する。
+全体で既に構成された古典companion射と，shadowの延長問題は異なる。
+全非可換del Pezzo族の局所幾何化や，全モジュライの被覆を仮定した結論ではない。
 
 \subsection{同時固定環と高次障害}
 
@@ -103,6 +142,9 @@ Rainsの古典companionと貼合せ\cite[Theorem~4.30]{RainsBirational2019}は�
 本稿の高次比較はそれらを指定した全Artin変形と中心対称化へ結び付ける。
 曲面のカテゴリーTorelliには残余圏稿で指定する一次文献を入力し，
 全次元の大域Torelliは仮定しない。
+大域非延長の証明では，貼合せ稿の実際の点族とそのKodaira--Spencer比較に加え，
+古典stackの有限群sliceと粗空間のaffine性
+\cite[定理9.2]{PoissonDP}を用いる。
 
 四次の非消滅では，有限体上の全鎖検査・核の独立検算と，
 良い還元および横方向補正による標数0への移行を区別する。

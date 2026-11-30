@@ -1,5 +1,5 @@
 % !TeX root = ../kuznetsov-components.tex
-% 2026-11-30 / v0.38
+% 2026-12-01 / v0.50
 \section{Introduction}
 \label{intro:ku}
 
@@ -28,15 +28,21 @@ $n\ge3$ では一対象の右直交と式\eqref{intro:ku-definition}を区別す
 通常Artin Morita変形の全てが古典的である。
 三次元では余分な一次元のHochschild方向が現れるため，
 rotationの持上げが存在する部分関手を取り出すことが本質的となる。
+曲面については，この形式復元を任意の相対smooth proper dg族へ局所化する。
+幾何学的ファイバーが古典残余圏となるlocusは開であり，
+その上で実際の相対同値核による\'{e}tale局所幾何化が存在する。
+この主張は可換零切断の近傍に限定されず，任意の局所Noether基底を扱う。
 
 \subsection{主結果と変形問題の範囲}
 \label{intro:ku-results}
 
-試験環は剰余体 $\C$ を持つ通常の可換局所Artin環とする。
+以下の形式変形関手では，試験環を剰余体 $\C$ を持つ通常の可換局所Artin環とする。
 $\Def_X$ は特殊ファイバーと $X$ の同型を固定した古典変形の同型類関手，
 $\Def_X^{\OO}$ は同じ枠と構造対象を持つAbel変形の同値類関手である。
 圏の変形では，smooth proper性，冪等完備性とcompact generatorの存在を要求する。
 曲率付き変形や未切断の高次群oidをこれらの集合値関手と同一視しない。
+後述の相対的な曲面定理では，任意の局所Noetherな $\C$-基底と，
+任意の代数閉拡大を値に持つ幾何学的点を許す。
 
 基本偏極による方程式を $F$，その重みを $h$ とすると，
 $d=1$ では重み $(1^n,2,3)$・$h=6$，
@@ -146,7 +152,37 @@ perfect bimoduleによる相対同値
 この主張の正確な開近傍と基底変更の範囲は
 命題\ref{prop:usual-block-full-descent}，
 定理\ref{thm:usual-ku-etale-companion}に記す。
-曲面では，古典的カテゴリーTorelliを追加の入力として，
+
+\begin{theorem}[曲面残余圏の全幾何的locus]
+\label{intro:ku-geometric-locus}
+$d=1,2$，$S$ を任意の局所Noetherな $\C$-スキーム，
+$\mathcal A$ を $S$ 上の相対smooth properなdg圏族とする。
+幾何学的ファイバー $\mathcal A_{\bar s}$ が，滑らかな次数 $d$ の
+del Pezzo曲面の $\OO^\perp$ とMorita同値となる点の集合
+$S_d^{\mathrm{geom}}$ は開である。
+この条件は，$S_d^{\mathrm{geom}}$ 上\'{e}tale局所的に古典曲面族 $X_T/T$ と
+実際のperfect同値核
+\[
+                  \mathcal A_T\simeq\OO_{X_T}^{\perp}
+\]
+が存在する条件と同値である。
+古典モジュライの有限型\'{e}tale chart $V$ に対し，
+$\mathcal A$ とその古典残余圏族を結ぶ同値核のscalarを除いた代数空間 $E_V$ は，
+$S$ 上\'{e}taleである。
+この開部分の形成は，局所Noether基底間の任意の基底変更と両立する。
+\end{theorem}
+
+証明は命題\ref{prop:ku-geometric-locus-kernel-etale}と
+定理\ref{thm:ku-geometric-fibre-open}に置く。
+幾何的KSが全 $\HH^2$ への同型となるため，sourceにはrotationを仮定しない。
+非被約・非quasi-compact基底を含み，生成元とperfect性は基底局所的に扱う。
+ここで相対smooth性は対角bimoduleのcompact性を意味する。
+幾何学的ファイバーのsmooth性と相対Homのperfect性だけから，
+全Abelモジュライの任意の族がこの仮定を満たすと推論することはしない。
+また，選ばれた零切断近傍 $\mathfrak U^{\mathrm{geom}}_{2,d}$ を
+全幾何的locusの記号として用いない。
+
+曲面で古典粗モジュライへの復元を得る際には，古典的カテゴリーTorelliを追加の入力として，
 局所companionから古典粗モジュライへの射を得る
 （系\ref{cor:surface-ku-coarse-companion}）。
 次数一曲面の局所幾何化済み開におけるcompanionの大域降下は，
@@ -187,12 +223,27 @@ Hochschild homologyの加法性とTodd補正付きcap積の互換性
 抽象的なHochschild形式空間の各点が圏を表すという仮定や，
 $\HH^3$ の全消滅には依存しない。
 
-第三段階では，To\"en--Vaqui\'eのperfect対象のモジュライ
-\cite[Corollaries~3.15, 3.17, 3.21--3.22]{ToenVaquie2007}を
+第三段階では，To\"en--Vaqui\'eのperfect対象のモジュライを
 二つの相対残余圏の双加群に適用する。
-単純な同値核のスカラーgerbeを局所的に中立化し，
-第二段階の障害消去を指定された核に適用して，実際の\'{e}tale局所族を得る。
-ここで形式変形の存在と代数的な相対同値核の存在を区別する。
+smooth proper圏の有限型性，対象モジュライの代数性と局所有限表示性，
+simple対象のscalarを除いた代数空間およびその $\Gm$-gerbeは，
+同論文の既知結果である
+\cite[Corollary~2.13, Theorem~3.6, Corollaries~3.15, 3.21--3.22]{ToenVaquie2007}。
+同値核であることの開性は単位・余単位のperfectなconeで検査する
+\cite[Lemma~3.25]{ToenVaquie2007}。
+第二段階の障害消去を指定された核に適用すると，
+scalarを除いた核パラメータからsourceの基底への射が\'{e}taleとなる。
+その後にgerbeを\'{e}tale局所的に中立化して，実際の相対同値核を得る。
+
+曲面の定理\ref{intro:ku-geometric-locus}では，この議論を全幾何的点で行う。
+有限型の古典atlas上でperfectなHochschild複体とKSを検査し，
+任意の代数閉拡大へ引き戻す。
+一般の剰余体のArtin試験環については，代数閉包上の核パラメータの持上げを
+有限分離拡大へ降ろし，固定された還元に関する一意性で降下する。
+こうして任意の局所Noether基底に対する幾何的locusの開性を得る。
+To\"en--Vaqui\'eの代数性だけや $\HH^1=0$ だけからこの開性を結論せず，
+全KSによる $\Ext^2$ 障害の消去を用いている。
+全dg圏のモジュライの代数性は仮定していない。
 
 同値核の障害を幾何パラメータの変更で消す原理には，
 Lin--Zhang\cite[Theorem~2.2, Remark~2.3]{LinZhang2026Deformations}の直接の先行結果がある。
@@ -208,6 +259,9 @@ $\HH^1$ 剛性と自己同値の持上げにより，障害をrotation固定部�
 固定部分を用いる本稿の復元は上記定理の直接適用ではない。
 framedな古典companionの一意性，全ambient Abel変形への適用と
 形式ファイバーの決定を，この既知の持上げ原理から区別する。
+曲面については，さらに相対smooth properな任意のdg族をsourceとし，
+非被約・非quasi-compactを含む一般基底上の幾何的locusを認識する形へ整理する。
+既知の核持上げ原理そのものの新規性を主張するものではない。
 
 非可換曲面の古典残余圏と貼合せについては，
 Rains\cite[Theorem~4.30]{RainsBirational2019}に先行する記述がある。
@@ -225,7 +279,7 @@ Rains\cite[Theorem~4.30]{RainsBirational2019}に先行する記述がある。
 非可換ambientの構成と全Abel変形の分類は，関連稿
 \emph{次数1・2の非可換del Pezzo多様体}
 （\texttt{nc-del-pezzo.tex}）に証明の正本を置く。
-本稿で使う入力は次の三つである。
+Abel ambientを扱う部分で使う入力は次の三つである。
 第一に，全構造対象付きAbel Artin変形の形式環
 （定理\paperref{NCDPModuli}{I-thm:abel-formal-ring}）。
 第二に，全Artin変形の重み付き中心超曲面表示とsmooth proper性
@@ -234,6 +288,11 @@ Rains\cite[Theorem~4.30]{RainsBirational2019}に先行する記述がある。
 第三に，全可換零切断を含む有限型近傍での通常次数付き表示による全同値認識
 （系\paperref{NCDPModuli}{I-cor:zero-neighborhood-full-graded-recognition}）である。
 これらは全非可換モジュライの被覆や代数性を仮定するものではない。
+定理\ref{thm:ku-geometric-fibre-open}自体は，相対smooth properなdg族と
+古典曲面のHochschild・KS計算から出発し，全Abelモジュライの対角を使わない。
+後続の貼合せ稿\cite{NCDPGluing}における全許容Abel問題への開性では，
+任意基底の族に相対smooth性を追加して仮定する代わりに，
+Artin基底上の対角の冪零持上げと，全Abel同値層の有限表示性を使う。
 
 本稿の接空間計算と，古典族から始めるMorita変形の復元は，
 Poisson比較の一般次数やshadowの高次障害を用いない。
@@ -251,3 +310,5 @@ companionとPoisson shadowの差および同時固定変形は関連稿
 第\ref{sec:kuznetsov-standard-relative}節で全同値による降下と局所幾何化を行う。
 曲面の粗モジュライへの復元とその追加Torelli入力は
 第\ref{sec:kuznetsov-relative}節で明示する。
+任意のsmooth proper曲面残余圏族に対する幾何的locusの開性は
+第\ref{sec:ku-geometric-locus}節で証明する。

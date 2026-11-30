@@ -1,5 +1,5 @@
 % !TeX root = ../surface-gluing.tex
-% 2026-12-01 / v0.49
+% 2026-12-01 / v0.50
 \section{動く古典族と大域的な貼合せの課題}
 
 定理\ref{thm:ku-moving-section-reconstruction}と
@@ -85,13 +85,21 @@ $H^{-1}\mathbf B_3=0$ が非臨界点を認識する。
 局所幾何化済みAbel族のfull部分問題は普遍非臨界開に等しい
 （系\ref{cor:ku-locally-geometric-abel-stack-recognition}）。
 
-次の構造課題は，局所幾何化条件そのものの範囲である。
-全ての許容Abel族の残余圏が，実際の相対perfect核によって
-\'{e}tale局所的に古典曲面の残余圏と同値になるかを調べる必要がある。
-既存の $\mathfrak U^{\mathrm{geom}}_{2,1}$ は可換零切断近傍に選んだ開部分であり，
-新しく分類したfullな局所幾何的部分と定義上同じ記号ではない。
-その境界で局所幾何化を延長できる条件，または延長を妨げる内在的な不変量を求める。
-点認識の証明を全ncモジュライの被覆・成分数へ読み替えない。
+定理\ref{thm:ku-geometric-abel-open}は，このfull部分を全許容Abel問題の
+滑らかで既約な十次元DM開部分として認識する。
+系\ref{cor:ku-fibrewise-geometric-abel}により，任意の許容族における所属は
+幾何学的ファイバーから検出できる。
+一方，既存のPoisson比較近傍はこの全幾何化部分の真の開であり，
+滑らかな反標準楕円曲線ごとに欠落する非臨界Abel点がある。
+Poisson比較の全体への正則な延長は
+系\ref{cor:ku-poisson-comparison-no-global-extension}によって不可能である。
+
+次に調べるべき境界は，選んだ比較近傍の不足と，真の非幾何的残余圏への特殊化である。
+良い古典還元の下では，定理\ref{thm:ku-valuative-critical-geometric-exclusion}が
+幾何的特殊残余圏を持つ充填の存在を非臨界性と同値にする。
+従って臨界弧の一般対象に許容Abel充填が存在すれば，その特殊残余圏は非幾何的である。
+その充填を実際に構成するか，不存在を示すことが次の構造課題となる。
+全ての許容Abel対象が幾何化されるか，全ncモジュライの被覆・成分数は未解決である。
 
 一般の圏族には，点数値類と自己Euler $-1$ の大域perfect対象を持ちながら
 整数障害が非零となる例\ref{ex:ku-perfect-object-nonzero-integer-obstruction}がある。
@@ -106,5 +114,9 @@ parity核そのものの相対比較には，基底線束と$\mu_2$のcoherence�
 
 三次層のFittingイデアルが与える臨界スキームの厚みも，
 二次積から回収する $Z$ のscheme構造とは別に決定すべきである。
+命題\ref{prop:ku-cubic-dvr-smith}は任意の臨界特殊化の二つの指数を
+$a=v(\operatorname{Fitt}_8B_3)$，$a+b=v(\operatorname{Fitt}_7B_3)$ と記述する。
+ただし $a=b$ や $\operatorname{Fitt}_7B_3=I_Z^2$ はこの表示の大きさからは導けない。
+節点・尖点で実三次Serre coneの微分を計算し，二つのidealを決定する必要がある。
 有限代数からのshadowの二次・四次抽出とその零因子は\cite{NCDPShadows}を参照する。
 新しい最大開の定理は，これらの厚み，四次零因子，全ncモジュライの被覆や成分数を決定しない。

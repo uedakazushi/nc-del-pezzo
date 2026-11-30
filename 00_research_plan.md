@@ -1,6 +1,6 @@
 # 研究方針：次数1・2の非可換del Pezzo n-fold
 
-**2026-12-01（JST） / v0.49。再開時に最初に読む。**
+**2026-12-01（JST） / v0.50。再開時に最初に読む。**
 
 正本は [uedakazushi/nc-del-pezzo](https://github.com/uedakazushi/nc-del-pezzo) のmain。本共同研究の入口は [research-hub-okawa](https://github.com/uedakazushi/research-hub-okawa)。続いて [研究ノート](research/research_notes.md)、[主原稿](papers/nc-del-pezzo.tex)、[再現手順](docs/reproduction.md) を読む。
 
@@ -29,11 +29,19 @@
 
 四稿を分ける理由は、問い・中心定理・必要な前提・未解決部分がそれぞれ異なるためである。共有する定義・計算資産・訂正の伝播は一repoで管理する。元の全モジュライの成分分類は未解決のまま保持するが、その解決をI・IIの公表準備の条件にはしない。各証明の正本を一稿に定め、他稿は仮定・結論・定理参照を明記する。主たる証明依存はI→II、I・II→III、I・II・III→IVである。詳細は [四稿の依存表](research/paper_dependencies.md) に置く。
 
-研究はIIIの、非臨界点族の相対section復元、全Morita核の認識、古典companionの降下を基礎とする。現在の中心結果は、幾何的残余圏を持つ一般の貼合せの有限認識である。自己Ext(1,2,0)の対象Nについて、χ(B₂)=4とH⁻¹B₂=0だけで実回転を除いて点模型を認識し、H⁻¹B₃=0を加えると非臨界Abel型となる。層表示・安定性・torsion消滅を仮定しない。零反標準pencilでは二次評価射から中心作用を零化し、Koszul分裂とgraded cuspの分類を使う。相対的には全幾何ファイバーの判定から開因子化し、実相対核でétale局所幾何化された許容Abel部分全体を普遍非臨界開へ同定した。任意locally Noetherian基底での大域比較核の既存結果も保持する。次は全nc族に対する局所幾何化の範囲と境界、既知の零切断近傍の開との関係を調べる。全モジュライの被覆・成分分類と包括的新規性は未解決である。
+研究はIIIの、非臨界点族の相対section復元、一般の有限点認識、全Morita核と古典companionを基礎とする。現在の中心結果は、full幾何的Abel部分 `A^(O,geom)≃𝓤` が全M内の開であり、有限対角を持つ滑らかで既約な10次元有限型DMスタックとなることである。𝓤は古典次数1曲面stack上の普遍非臨界開で、任意の局所NoetherなM族において幾何的残余ファイバーから所属を判定できる。𝓤に属する任意の局所Noetherスキーム上の族には古典companionと大域比較核が存在する。一方、既存の選んだ `W=𝔘^geom_(2,1)` は真部分であり、Θとshadowは全𝓤へ正則延長しない。次は真の非幾何的残余境界、臨界弧の許容Abel充填の存在、実B₃の局所行列とFitting厚みを調べる。Wの欠落と非幾何的対象の存在を区別し、全モジュライの被覆・成分分類と包括的新規性は未解決として保持する。
+
+有限点認識は層表示・安定性・torsion消滅を仮定しない。自己Ext(1,2,0)の対象Nについて、χ(B₂)=4とH⁻¹B₂=0だけで実回転を除いて点模型を認識し、H⁻¹B₃=0を加えると非臨界Abel型となる。零反標準pencilでは二次評価射から中心作用を零化し、Koszul分裂とgraded cuspの分類を使う。全幾何ファイバーからの相対認識、任意locally Noetherian基底での大域比較核も既存の入力として保持する。
 
 ### 中心目標と現在の数学的範囲
 
 **研究固有の選択基準。** 中心となる問いは、構造対象付き非可換del Pezzo圏から何が内在的に復元され、非可換方向がどこに記録されるかである。古典companion・例外blockとの貼合せ・Poisson shadowの関係を、実際の族と射の定理で説明することを優先する。新たな個別計算は、この構造を判別する、一般公式の自由度を減らす、または未確認の仮定を検証する場合に進める。既存の主張の証明点検と一次文献の比較を公表可能性の条件とし、計算例・ファイル数・原稿の頁数の増加を達成基準にしない。
+
+**幾何化の開性と適用範囲。** II [幾何的dg locus](papers/sections/kuznetsov_geometric_locus.tex) は、任意の局所Noetherな複素基底上の相対smooth proper dg族について、次数1・2曲面のKuと同値な幾何ファイバーの集合が開であり、その上に実perfect核によるétale局所比較が存在することを証明する。相対対角のcompact性は仮定であり、ファイバーごとのsmooth proper性で代用しない。III [全幾何的Abel開と境界](papers/sections/kuznetsov_gluing_geometric_boundary.tex) は、Artin基底上の七軌道の還元生成と対角の冪零持上げで全MのAbel変形をsmooth proper Morita変形へ移し、全係数体のArtin群oid比較とIの混合同値層から𝓤→Mを開埋込みとする。全Mの代数性や一般基底の任意M族の相対smoothnessを先に仮定しない。全𝓤の形式変形は点付き古典曲面の変形群oidに等しく、companion射は滑らかで相対次元2である。
+
+**二つの開部分と延長障害。** Iの構成開𝔘と、IIIのfull幾何的部分𝓤を区別する。𝓤の粗空間M_geomは非準アフィンだが、Wの粗空間はIの準アフィンM^ncの開である。固定companion Xの非臨界開は粗空間へ有限に写り、p₀を通る滑らかな反標準楕円曲線Eを全体として含む。このためE∩W_Xは非空な真の開であり、各XにWから欠落する非臨界Abel点がある。Θとその粗射の非延長はIII、shadowと粗shadowの非延長はIV [大域shadow障害](papers/sections/kuznetsov_shadow_global_obstruction.tex) に置く。後者はFermatの非零二次差と有限群不変環上の非定数弧を使い、粗商上でも二次係数自体が非零とは主張しない。
+
+**臨界弧の付値と充填条件。** [DVR指数と充填](papers/sections/kuznetsov_gluing_valuative.tex) は、良い古典還元を持つ点族で一般点が非臨界、特殊点が臨界なら、`B₃≃R⁷⊕R/(π^a)⊕R/(π^b)`、`1≤a≤b` と証明する。Fitt₈とFitt₇の付値はaとa+bで、分岐指数eによりea,ebへ移る。固定Xの弧ではa≥r、a+b≥2r（r=v(m_z)）。幾何的Abel充填の存在は特殊点の非臨界性と同値で、指定した一般ファイバーのO標識付き同値を延長する充填は一意である。臨界弧に何らかの許容Abel充填が存在すれば特殊残余圏は非幾何的だが、その存在、a=b、実Fitting局所式は未決定である。
 
 固定した次数1曲面の点gluingから、全X上のsmooth properな三角dg族と、最大の非可換del Pezzo Abel実現開 `U_X^Ab=U₀=X\|Z|` を得た。反標準pencilの臨界スキームZは長さ12で、全ての臨界点に三次の負Extが正確に2次元現れる。非臨界開の相対section復元と合わせて `p₀∈U_X^Ab=U₀⊊X` となる。対称二次積の余核は `I_Z⊗L³⊗(det H⁰(L))⁻¹` であり、その3×3小行列式からZのscheme構造を復元した。三次複体自身は全X上の階数7のtorsion-free層で、臨界点では最小自由解消 `0→R²→R⁹→B₃→0` を持つ。非臨界点ではRainsの指定heartと貼合せを比較し、全正次数のACM消滅と各ファイバーの反標準環の左右強Noether性を証明した。全非負次数の集中locusも正確にU₀であり、この族では三次の検査で全次数を判定できる。
 
@@ -59,7 +67,7 @@
 
 [大域比較核の障害](papers/sections/kuznetsov_gluing_kernel_obstruction.tex) は、与えられた局所幾何的残余圏Aと固定したcompanion同定から、a(A/X)∈H¹_et(S,Z)とb(A/X)∈H²_et(S,G_m)を構成する。`thm:ku-global-kernel-obstruction` は、指定した同定を誘導する大域perfect Morita核が存在することとa=b=0の同値を証明する。Tの実際の整数冪によるmonoidal分裂と線束の三重比較・四重coherenceを使い、対象の同型類だけで判定しない。正規locally Noetherian基底ではa=0であり、非正規二-gonの整数torsorは一般基底での障害を示す。任意のcohomology類の許容Abel実現は未主張である。
 
-**大域対象による障害の制約。** `thm:ku-global-object-gerbe-bound` のg(N)b=0を、`thm:ku-global-object-euler-gerbe-bound` で `δ(N)b=0`、δ(N)=gcd(r,d,χ(N,N))へ強めた。基点で正規化したdeterminant DをX上へ降下し、χ(N_i⊗D)とχ(N_i,N_i)のRiemann–Rochを比較する。δは比較核に依存せず、a=0後に適用でき、体上のindexもδを割る。自己Euler数−1ならweight一の線を明示できる。`lem:ku-admissible-gluing-self-ext` により実際の許容Abel族のN=j^!eはこの自己Euler数を持つ。さらに `prop:ku-unobstructed-object-integer-obstruction` は、負自己Extが消える単純・Ext²=0の大域対象からa=0を導く。滑らかな対象モジュライの回転商を作り、ファイバーのT⁶=[2]と振幅の有限性で対角のqc・分離性を証明してBrochardの整数torsor消滅を適用する。従って、既に実核で局所幾何化された許容Abel族の大域比較核は全locally Noetherian基底上で存在する（`cor:ku-admissible-global-kernel`）。一般対象について共通非零数値型のflat層shift表示もaを消す。一方、二-gon上には点数値類・自己Euler−1の大域perfect対象を持つa≠0の一般圏族があり、nodeで単純性と負Ext消滅を失う（`ex:ku-perfect-object-nonzero-integer-obstruction`）。全Abel族の局所幾何化は未証明であり、一般Aについてbをtorsionに制限しない。
+**大域対象による障害の制約。** `thm:ku-global-object-gerbe-bound` のg(N)b=0を、`thm:ku-global-object-euler-gerbe-bound` で `δ(N)b=0`、δ(N)=gcd(r,d,χ(N,N))へ強めた。基点で正規化したdeterminant DをX上へ降下し、χ(N_i⊗D)とχ(N_i,N_i)のRiemann–Rochを比較する。δは比較核に依存せず、a=0後に適用でき、体上のindexもδを割る。自己Euler数−1ならweight一の線を明示できる。`lem:ku-admissible-gluing-self-ext` により実際の許容Abel族のN=j^!eはこの自己Euler数を持つ。さらに `prop:ku-unobstructed-object-integer-obstruction` は、負自己Extが消える単純・Ext²=0の大域対象からa=0を導く。滑らかな対象モジュライの回転商を作り、ファイバーのT⁶=[2]と振幅の有限性で対角のqc・分離性を証明してBrochardの整数torsor消滅を適用する。従って、既に実核で局所幾何化された許容Abel族の大域比較核は全locally Noetherian基底上で存在する（`cor:ku-admissible-global-kernel`）。一般対象について共通非零数値型のflat層shift表示もaを消す。一方、二-gon上には点数値類・自己Euler−1の大域perfect対象を持つa≠0の一般圏族があり、nodeで単純性と負Ext消滅を失う（`ex:ku-perfect-object-nonzero-integer-obstruction`）。全Mがこの幾何的開で覆われるかは未証明であり、一般Aについてbをtorsionに制限しない。
 
 **許容Abel条件は、貼合せ対象の数値類を点の六回転類へ限定する。** `thm:ku-abel-numerical-point-orbit` は層表示を仮定しない。Euler格子で[N]=(α,r,d)∈E₈⊥Z²とすると、一次軌道から自己Euler数−1、二次Serre coneから `χ(B₂)=4−||α||²` を得る。Abel条件のχ(B₂)=4によりα=0となり、`r²+rd+d²=1` が従う。六つの整数解は点数値類のT軌道であり、gcd(r,d)=1も得る。この数値判定にH⁻¹B₂=0を加えると、下記の一般点認識によって対象自体を点idealの偶数shiftへ移せる。
 
@@ -69,7 +77,7 @@
 
 **階数一層の完全分類と有限軌道認識。** [層分類と縮約模型](papers/sections/kuznetsov_gluing_nonpoint_models.tex) の `thm:ku-simple-acyclic-rankone-classification` は、End F=C、RΓF=0、rank F=1、c₁(F)=0のcoherent層をI_pまたはF_Eに分類する。torsion商の点状欠損の消滅、単純性、RR、非分裂性がL·D=1、D²=−1を強制する。分類自体は任意次数のsmooth complex del Pezzoに成立する。次数一では `cor:ku-rankone-second-orbit-recognition` によりH⁻²B₂=0で点型、さらにH⁻¹B₃=0で非臨界Abel型を認識する。`cor:ku-rankone-relative-finite-orbit-test` はVをこの正規化層条件の全開部分と同定し、導来幾何ファイバーの検査を非被約基底上の開因子化・普遍族と基底線束へ移す。二次条件を持つ一般simple複体の層正規化は、下記の中心作用による認識で得る。
 
-当面の達成基準は、(i) 数値点型の認識を入力に、実際のAbel公理・反標準豊富性と反標準制限から適切な回転後のcohomological amplitudeを零へ集中させること、(ii) 単回例外mutationに含まれない候補とcohomology層の零次元torsionを制御すること、(iii) Elagin–Shinderの正確な定理本文を確認し、I・IIの公表準備に一次資料の適用範囲を反映すること、(iv) 三次Fitting厚みと四次商障害の有限零因子を調べることである。階数一層での所属認識と、局所幾何化済みAbel族の全locally Noetherian基底上の大域比較核は本文で解決した。moving parity核比較、一般の局所幾何化・全被覆・成分分類は未解決である。
+当面の達成基準は、(i) 良い古典還元を持つ具体的な臨界弧で許容Abel充填の存在または非存在を証明すること、(ii) 実B₃の最小9×2行列を節点・尖点で求め、Fitt₈・Fitt₇と二つのDVR指数を決定すること、(iii) Elagin–Shinderの正確な定理本文を確認し、I・IIの公表準備に一次資料の適用範囲を反映すること、(iv) 四次商障害の有限零因子を調べることである。一般点認識、full幾何的Abel部分の開性とファイバー判定、既存Wとの真の包含、全locally Noetherian基底での大域比較核は本文で解決した。非幾何的残余圏を持つ実Abel対象の存在・全Mの被覆・成分分類、moving parity核比較は未解決である。
 
 一般のn≥2に対して、次数1・2の非可換del Pezzo多様体を構造対象Oだけを標識したAbel圏として扱い、全O保存同値によるモジュライと既約成分を研究する。偏極・豊富列・AS包絡は存在条件と選択データを区別する。
 
@@ -117,10 +125,19 @@ Uの全幾何学的点で全Abel Artin変形を同じ族が実現する。Abel H
 
 ## C. 主要到達点と確実性
 
+開性・全Abel部分の分類・非延長・DVR条件は原稿に証明を置き、主要論点を独立したAI担当が点検した。一次資料の適用範囲も文献ノートに記す。これらの構造証明と既存の有限計算の証明書を区別し、人間による全証明確認・形式証明器による検証・包括的新規性確認は未完とする。組版と再現の実施状態は [再現手順](docs/reproduction.md) を正本とする。
+
 **通常Kuの全次元復元。** `thm:rotation-hochschild-general`、`thm:geometric-ks-rotation-fixed`、`thm:usual-ku-formal-companion`、`cor:usual-ku-formal-fibres`、`thm:usual-ku-etale-companion`。全n≥2、d=1,2、通常Artin基底・smooth proper圏・特殊ファイバー標識の下で本文に証明を置き、独立AI点検を行った。三様体の通常Hochschild制限は `thm:threefold-poisson-restriction-zero`。実双加群の構成とその同型類の一意性を扱い、スカラー2自己同型を消した群oid同値とは扱わない。計算の確認範囲は `verify_rotation_deformations.py` と再現手順を参照する。
 
 | 主張 | 状態・仮定 | 証明の所在 |
 |---|---|---|
+| d1・d2曲面の幾何的dg locusは開で、実核によるétale局所比較を持つ | 任意局所Noether複素基底、相対smooth proper dg族。相対対角compact性を仮定。有限型普遍KS・核障害・HH¹剛性と任意剰余体への降下を使用 | II `thm:ku-geometric-fibre-open`、`prop:ku-geometric-locus-kernel-etale` |
+| full A^(O,geom)≃𝓤は全M内の開、滑らかで既約な10次元有限型DM、有限対角 | Artin上の七軌道還元生成・冪零対角持上げ、全係数体Artin群oid比較、Iの混合affine対角。全Mの代数性や任意族の相対smoothnessは未仮定 | III `lem:ku-admissible-artin-morita`、`thm:ku-geometric-abel-all-artin`、`thm:ku-geometric-abel-open` |
+| 任意の許容Abel族で幾何的残余ファイバーから所属を判定 | 幾何的ファイバーの集合は開で、その上で実相対核と点付き古典族を回収。局所基底の閉ファイバーが幾何的なら全体。その任意の局所Noetherスキーム上の族には大域companion・比較核が存在 | III `cor:ku-fibrewise-geometric-abel`、`cor:ku-geometric-abel-formal` |
+| full粗空間は非準アフィン、選んだWは真の開 | 固定companionのファイバーから粗空間への有限射とproper楕円曲線。粗空間の任意基底変更互換を仮定しない。各XにWから欠落する非臨界Abel点 | III `prop:ku-geometric-coarse-nonquasiaffine`、`thm:ku-selected-geometric-open-strict` |
+| Θ・shadowとそれぞれの粗射は全𝓤へ正則延長しない | Θは楕円曲線と準有限性、shadowはFermat二次差と有限群商における非定数弧を使用。全𝓤上のcompanionとは区別 | III `cor:ku-poisson-comparison-no-global-extension`、IV `thm:ku-shadow-no-global-geometric-extension` |
+| 臨界特殊化のB₃は二つの正のDVR指数a≤bを持つ | 良い古典還元、一般点は非臨界。B₃=R⁷⊕R/(π^a)⊕R/(π^b)、Fitt₈/₇付値はa/a+b。固定Xの弧でa≥r、a+b≥2r。分岐で指数をe倍。実局所式・a=bは未決 | III `prop:ku-cubic-dvr-smith`、`cor:ku-cubic-arc-fitting-orders` |
+| 臨界弧の許容Abel充填は、存在すれば特殊残余圏が非幾何的 | 良い古典還元を仮定。幾何的充填は特殊点の非臨界性と同値で、指定generic O同値を保って一意。有限DVR拡大後も排除。充填の存在は未証明 | III `thm:ku-valuative-critical-geometric-exclusion`、`cor:ku-valuative-critical-kernel-obstruction` |
 | 全nの多重巡回族でδ₂=活性Hessian/8≠0 | 有限群同変companion、反復巡回SOD、相対filtered HPとmarked楕円周期から証明。全係数の公式とは区別 | `prop:ku-multicyclic-elliptic-sector`、`thm:ku-multicyclic-quadratic-discrepancy` |
 | 全nのFermat二次式と稠密開の全非零可積分方向の非消滅 | 有限対角群の指標と射影Poisson錐の固有性。d2はPlücker関係を課した二次式 | `thm:ku-fermat-general-quadratic`、`cor:ku-general-all-directions-quadratic` |
 | Fermatの厳密な同時固定環は両次数全nで決定 | d1は各D_i²、d2はPlücker式と各p_ij²で割る。グラフ消滅、有限群指標、Nakayamaで全高次を含め証明。全Hilbert関数は次項の別証明 | `thm:ku-fermat-one-exact-intersection`、`thm:ku-fermat-two-exact-all-dimensions` |
@@ -158,7 +175,7 @@ Uの全幾何学的点で全Abel Artin変形を同じ族が実現する。Abel H
 | 滑らかな古典companionでも指定Rains heartは反標準非豊富となり得る | 最後の二爆発点が同じq軌道となる実球面層を構成。制限行列式から元のO標識でχ=−1を確定し、ample pairの全射条件を直接否定。右section復元による別の豊富なheartと両立 | `lem:ku-root-restriction-determinant`、`thm:ku-root-nonample-rains-heart` |
 | 固定複素点p∈U₀(C)で構造対象付きC_p≃Dᵇ(qgr_r(B(p)^op)) | 全正次数ACM・中央THCR商・強Noether性・七対象生成を入力。実Ext²比較とsmooth対角による本質的全射を点検。Noetherな豊富heart・homological dimension 2 | `thm:ku-noncritical-section-reconstruction` |
 | 固定点の任意Noether係数拡大とM(C)の全条件 | exactな忘却随伴、有限cdとNoether syzygy、七軌道dgEndの比較。Ind/compact同値と任意非平坦基底変更。非正則基底ではDb cohとPerfを区別 | `thm:ku-section-constant-base-change`、`cor:ku-section-geometric-moduli-point` |
-| 全通常Artin Morita変形の許容Abel実現 | 特殊ファイバーが非臨界点。任意Noether係数変更後も有限冪零filtrationで実Hom比較を持上げ、section同値・flat heartを構成。許容Abel同型類は点付き古典変形と一致 | `thm:ku-artin-section-reconstruction`、`cor:ku-noncritical-all-artin-abel` |
+| 全通常Artin Morita変形の許容Abel実現 | 特殊ファイバーが非臨界点。有限冪零filtrationで実Hom比較を持上げ、section同値・flat heartを構成。逆方向は七軌道の還元生成と冪零対角持上げで保証。許容Abel同型類は点付き古典変形と一致し、全群oid・任意係数体は上記の開性入力で扱う | `thm:ku-artin-section-reconstruction`、`cor:ku-noncritical-all-artin-abel`、`lem:ku-admissible-artin-morita` |
 | 動く非臨界族の普遍左右・積Noether性 | 実相対restriction、Hodge線付きcotwist、graph核からの自己同型、乗法付きTHCR商、基点近傍の忠実平坦降下。任意Noether基底を許す | `prop:ku-relative-central-curve-quotient`、`thm:ku-relative-universal-noether` |
 | 動く非臨界族の両側相対χ、cd Γ≤3・cd ω≤2 | 任意Noether A→U₀。中央商のpro-Tor比較とg局所化、内部次数ごとの有限な安定化。coherent有限cohomology・Serre消滅・相対豊富性・全twistのcompact生成。本文証明と独立AI点検 | `thm:ku-relative-local-cohomology`、`cor:ku-relative-tails-cohomology` |
 | 固定Xの任意Noether A→U₀で実πΓ復元とperfect Morita核 | 全幾何点と全剰余体による七生成、Cartier列で先に得る標的Homのperfect性、Hodge線を保つ実trace、Serre pairingのsplit injection。非平坦な導来基底変更にも両立。非正則基底のcompactとDb cohは区別 | `prop:ku-relative-seven-generator`、`thm:ku-relative-section-reconstruction` |
@@ -177,17 +194,17 @@ Uの全幾何学的点で全Abel Artin変形を同じ族が実現する。Abel H
 | 与えられた残余圏の大域比較核の存在判定 | companion同定後のmonoidal自己同値Z×BG_mから、a∈H¹_et(S,Z)とb∈H²_et(S,G_m)を構成。大域核存在はa=b=0と同値。正規基底でa=0、非正規二-gonでH¹Z≠0。任意類のAbel実現は未主張 | `thm:ku-global-kernel-obstruction`、`cor:ku-normal-kernel-obstruction` |
 | 数値類と自己Extが点idealと同じ非点対象、単純対象モジュライの非分離性 | (−1)曲線の縮約πからF_E=Lπ*I_qを構成。普遍族・DVRで異なる特殊化を証明。全自己同値像の追加chartとは主張しない | `prop:ku-nonpoint-contraction-model`、`cor:ku-point-moduli-nonseparated` |
 | 縮約非点対象の二次負Extと非実現 | H⁻²B₂=C、最小内部次数2。全O標識許容Abel実現と未標識smooth classical del Pezzo曲面を排除。点chartと全縮約chartの和VのAbel locus=ν(U₀)。本文証明・独立AI点検 | `prop:ku-nonpoint-quadratic-obstruction`、`cor:ku-nonpoint-no-classical-model`、`cor:ku-contraction-open-abel-locus` |
-| 大域perfect対象の数値・自己Euler数によるgerbe制約とAbel族への適用 | a=0ならgcd(r,d,ε)b=0、体上indexも割り切る。許容Abel族のε=−1は一次Serre coneから従う。負Ext消滅・単純・Ext²=0の対象モジュライの回転商からa=0、従って局所幾何化済みAbel族は任意locally Noetherian基底で大域核を持つ。層shift表示もaを消す。本文証明・独立AI点検、全局所幾何化は未証明 | `thm:ku-global-object-euler-gerbe-bound`、`prop:ku-unobstructed-object-integer-obstruction`、`cor:ku-admissible-global-kernel` |
+| 大域perfect対象の数値・自己Euler数によるgerbe制約とAbel族への適用 | a=0ならgcd(r,d,ε)b=0、体上indexも割り切る。許容Abel族のε=−1は一次Serre coneから従う。負Ext消滅・単純・Ext²=0の対象モジュライの回転商からa=0、従って局所幾何化済みAbel族は任意locally Noetherian基底で大域核を持つ。層shift表示もaを消す。本文証明・独立AI点検、全Mの被覆は未証明 | `thm:ku-global-object-euler-gerbe-bound`、`prop:ku-unobstructed-object-integer-obstruction`、`cor:ku-admissible-global-kernel` |
 | 許容Abel対象の数値類は点の六回転類 | 局所幾何化を仮定し、層表示は不要。一次軌道でχ(N,N)=−1、二次coneでχ(B₂)=4−||α||²、Hilbert条件でα=0、r²+rd+d²=1を得る。gcd(r,d)=1も帰結。二次のH⁻¹消滅による対象認識は下記の別定理 | `thm:ku-abel-numerical-point-orbit` |
 | 単純非輪状rank一層の完全分類と点型の有限軌道認識 | End F=C、RΓF=0、rank1、c₁=0ならI_pまたはF_E。次数一ではH⁻²B₂=0で点型、さらにH⁻¹B₃=0で非臨界Abel型。逆回転層locus=Vと非被約相対因子化。本文証明・独立AI点検、新規性未確認 | `thm:ku-simple-acyclic-rankone-classification`、`cor:ku-rankone-second-orbit-recognition`、`cor:ku-rankone-relative-finite-orbit-test` |
 | 層の振幅制限と数値点型の単回例外mutation | 全cohomology層が零次元torsionを持たない場合にn+e≤3。χ(A,I_p)=0の単回mutationが単純ならI_pまたはF_E。一般の単回mutation表示は仮定しない。本文証明・独立AI点検、新規性未確認 | `prop:ku-amplitude-three-cohomology-bound`、`thm:ku-point-single-exceptional-mutation` |
 | 単純な反標準制限と非零pencil部分の点認識 | [F]=[I_p]、RΓF=0、滑らかな反標準制限が単純ならI_q[2k]。自己Ext(1,2,0)ではΠ非零⇔q≠p₀の点ideal even shift。零部分は次行の別証明で扱う | `thm:ku-simple-anticanonical-restriction`、`cor:ku-anticanonical-nonzero-point-recognition` |
 | 一般複体の二次・三次有限認識 | 自己Ext(1,2,0)、χ(B₂)=4、H⁻¹B₂=0なら回転を除いて点模型。さらにH⁻¹B₃=0⇔非臨界Abel型。二次評価射・中心作用・Koszul・graded cuspによる本文証明と独立AI点検、新規性未確認 | `thm:ku-quadratic-point-recognition`、`cor:ku-geometric-gluing-finite-recognition` |
-| 全locally geometric Abel部分と相対認識 | 任意locally Noetherian基底のperfect族を全導来幾何ファイバーで判定。整数chart・断面・基底線束を回収。実étale局所幾何化を持つfull Abel部分は普遍非臨界開。全Mの局所幾何化・被覆は未証明 | `thm:ku-general-relative-finite-recognition`、`cor:ku-locally-geometric-abel-stack-recognition` |
+| 全locally geometric Abel部分と相対認識 | 任意locally Noetherian基底のperfect族を全導来幾何ファイバーで判定。整数chart・断面・基底線束を回収。実étale局所幾何化を持つfull Abel部分は普遍非臨界開。全M内の開性・幾何ファイバーによる検出は上記の別証明。全Mの被覆は未証明 | `thm:ku-general-relative-finite-recognition`、`cor:ku-locally-geometric-abel-stack-recognition` |
 | 全次数のcohomology層からの認識 | 数値点型・自己Ext(1,2,0)で全cohoがtorsion-freeならI_q[2k]。非輪状性を加え零次元部分層なしならI_q[2k]またはF_E[2k]。本文証明・独立AI点検、新規性未確認 | `thm:ku-torsionfree-cohomology-point-recognition`、`prop:ku-no-zero-dimensional-torsion-recognition` |
 | d1点入力のMFとSerre coneによる有限化 | 8×8 MFとShamash次数をQQで検算し、MF(2)=N_pを同定。六対象の全Hom cohomology次元113を得た。実dg合成・Poisson尺度比較は未完成 | `prop:ku-point-mf-window`、`cor:ku-point-six-object-orbit` |
 | 特異反標準曲線上でもN_p=i_*(I_(p/E)(p₀)) | 全反標準曲線の整性・Gorenstein性とcoherent Serre双対を使用。Abel対応はAltman–Kleimanの既知結果。相対Picardの大域縮約は含まない | `prop:ku-point-gluing-integral-fibres` |
-| 全nの構造対象の相対右直交はsmooth properで全O同値に降下 | 相対exceptional性、有限窓・基底変更で証明。n≥3の通常の長い例外blockとは区別 | `thm:relative-structure-orthogonal` |
+| 構成済み有限型nc開上で、全nの構造対象の相対右直交はsmooth properで全O同値に降下 | 相対exceptional性、有限窓・基底変更で証明。任意のM族に相対対角のcompact性を結論するものではない。n≥3の通常の長い例外blockとは区別 | `thm:relative-structure-orthogonal` |
 | 曲面のHH²制限はPoisson方向を全て消し、終域は8・6次元 | Kuznetsov Theorem 8.5の既知結果の適用。射影核で制限写像を点検、点配置代数でも独立に計算 | `thm:surface-ku-hochschild`、`rem:surface-ku-relative-bar` |
 | 曲面の残余圏の全通常Artin Morita変形は古典曲面で一意に復元 | 特殊ファイバー付き同値類関手。tilting因子の持上げ、corner階数、点配置の復元で証明。スカラー2自己同型を残す | `thm:surface-ku-formal` |
 | 既存shadowとの形式的な差はPoisson変数の偶数次数だけを持つ | 被覆対合と同変形式座標で証明。二次差の候補空間は24・36次元。巡回族の値は下記で計算 | `prop:surface-ku-parity` |
@@ -304,11 +321,13 @@ Uの全幾何学的点で全Abel Artin変形を同じ族が実現する。Abel H
 
 ## D. 未解決の核心と次の一手
 
-**価値を最大化するための優先軸：局所幾何化の範囲と境界。** 幾何的残余圏を持つAbel対象の一般点認識は、二次のH⁻¹消滅と反標準中心作用によって得た。cohomologyの振幅を個別に分類する方針は、全次数で有効な補助定理を残し、主線ではKoszul・cuspによる認識へ置き換える。元の点型認識と局所幾何化済み族の大域核は解決した一方、全nc族の残余圏が局所幾何化を持つかは残る。I・IIの局所幾何化構成の延長条件、既知開の境界、局所幾何化を妨げる内在的不変量を優先する。IVの四次零集合と先行研究比較を並行する。
+**価値を最大化するための優先軸：真の非幾何的残余境界と臨界弧のAbel充填。** 一般点認識、full幾何的Abel部分の分類と全M内の開性、任意許容族での幾何ファイバー判定を得た。さらにW⊊𝓤とΘ・shadowの非延長が分かったため、選んだ比較開の境界と、残余圏そのものが非幾何的となる境界を分けて研究する。cohomologyの振幅を個別に分類する旧主線はKoszul・cuspによる認識で解決し、全次数の層認識を補助定理として保持する。次に解くべきことは、非幾何的残余圏を持つ実Abel対象の存在と特殊化の仕組みである。IVの四次零集合と先行研究比較を並行する。
 
-**最初の構造的課題：分類したfull部分と既知の開近傍の関係。** `cor:ku-locally-geometric-abel-stack-recognition` は、実相対核によってétale局所幾何化される全許容Abel族のfull部分問題A^(O,geom)を普遍非臨界開Uと同定する。既存のU^geom_(2,1)はII `cor:surface-ku-geometric-open` で可換零切断近傍に選んだ開であり、定義上full部分全体ではない。まず同定の下でこの既知開の像を調べ、境界DVRに沿う古典companionと比較核の延長条件を分けて検討する。幾何ファイバーだけの古典性を実相対核の存在の代用にしない。全Mの被覆・成分数は未証明である。
+**最初の具体的課題：良い古典還元を持つ臨界弧。** `kuznetsov_gluing_valuative.tex` のDVR定理から再開する。固定Xの節点または尖点zへ向かう具体的な弧p_Rを選び、一般ファイバーの点Abel圏に対して別の許容充填を構成するか、全Mの公理から不存在を証明する。点貼合せのsmooth proper dg充填自体は存在するが、特殊点の三次負ExtによりそのO標識付きAbel実現は不可能である。別充填が存在すれば特殊残余圏は非幾何的となり、一般ファイバーの残余比較核は全DVRへMorita同値として延長しない。これは必要条件であり、非幾何的充填の存在証明ではない。既存Wからの欠落点はすでに𝓤内に存在するので、それだけで非幾何的境界を得たとは扱わない。
 
-**大域核の到達点と次の境界。** `cor:ku-admissible-global-kernel` は、局所幾何化済み許容Abel族に対し基底のnormal性を要求せず大域核を与える。整数障害は `prop:ku-unobstructed-object-integer-obstruction`、スカラー障害は自己Euler−1の正規化determinantで消える。この結論は層認識や数値原始性に依存しない。一般のsmooth proper圏族では `ex:ku-perfect-object-nonzero-integer-obstruction` の実例がa≠0を示すため、perfect性や数値条件だけへの一般化はできない。残る構造課題は全nc族の実étale局所幾何化とその境界、moving parity核・基底線束・μ₂のcoherenceである。
+**同時に解く局所課題：実B₃のFitting厚み。** `kuznetsov_gluing_cubic.tex` の実Serre cone・Yoneda積から臨界点の最小9×2行列を求める。二次積が復元する臨界スキームZと、三次層のFitt₈・Fitt₇を比較し、節点・尖点への各弧で二つのSmith指数a,bを計算する。現状はFitt₈・Fitt₇の付値a,a+b、a≥r、a+b≥2rと分岐変換までである。a=b、Fitt₈=I_Z、Fitt₇=I_Z²は未証明とし、fiber次元や一般のSmith標準形だけから実局所式を推測しない。
+
+**大域核の到達点と次の境界。** `cor:ku-admissible-global-kernel` は、局所幾何化済み許容Abel族に対し基底のnormal性を要求せず大域核を与える。整数障害は `prop:ku-unobstructed-object-integer-obstruction`、スカラー障害は自己Euler−1の正規化determinantで消える。この結論は層認識や数値原始性に依存しない。`cor:ku-fibrewise-geometric-abel` により、任意の許容族で全幾何ファイバーが幾何的ならこの結果を適用できる。一般のsmooth proper圏族では `ex:ku-perfect-object-nonzero-integer-obstruction` の実例がa≠0を示すため、perfect性や数値条件だけへの一般化はできない。残る構造課題は非幾何的残余境界での比較核の延長障害、moving parity核・基底線束・μ₂のcoherenceである。
 
 **先行研究との優先比較。** Bertiniの実公式 `S_K³≃β*[5]` はElagin–Schneider–Shinder, Lemma 3.17に既知であり、Kuznetsov–Perryの残余Serre公式とLin–Rampazzo–Zhang, Proposition 4.1を適用範囲込みで参照する。Elaginの2026-11-12の講演告知にはShinderとの共同研究によるsmall-degree del Pezzo部分圏の自己同値群計算がある。正確な次数、群、定理文と証明を確認することを優先し、全自己同値群・相対全核・点付きstackの包括的新規性は確定しない。Lin–Zhang arXiv:2611.05915v1のTheorem 2.2・Remark 2.3・Proposition 2.4の本文を確認した。幾何KSが全HH²へ全射する既知の核持上げ原理を明示し、IIのrotation固定部分・非可換source・framed一意性の主張を区別する。一次資料と未確認範囲は [文献ノート](research/literature.md) を正本とする。
 
@@ -316,7 +335,7 @@ Uの全幾何学的点で全Abel Artin変形を同じ族が実現する。Abel H
 
 `kuznetsov_gluing_root_hearts.tex` の実例は、Q nefからその指定heartの反標準豊富性を導く方針を阻む。`det(Li*M)=O_E(c₁M)⊗q^(χ−rk)` から、非torsionのq=O_E(e₇−e₈)で根層のχは−1となり、σ周期性と七対象生成は矛盾しない。新しいsection heartに移した際のcohomological次数を追う必要があり、元のheartにおけるχ=-1から豊富なheartの不存在は導かれない。数値的root共鳴から一般の有効性やAbel非実現を推論せず、線束twistによる構造対象の変更を追う。固定ファイバーの強Noether性・U₀上の有限表示・相対Noether性は別の状態である。三次層のFitt₇はZの真の厚みを与えるため、二次積が復元するZそのものとも区別する。
 
-**全体への拡張で残る範囲。** 動く次数一曲面族の全相対核、O標識付き局所点模型の普遍点付きstack、その許容Abel部分である普遍非臨界開、局所幾何的companionの降下、与えられた残余圏の大域核の二障害を得た。未解決なのは、全nc族での局所幾何化とその境界、実際に現れる障害類、moving parity核比較、全モジュライの被覆・成分数である。全核分類の合成coherenceはTの整数冪とcanonical束の自然性から得ており、T³とBertiniの相対比較を仮定しない。
+**全体への拡張で残る範囲。** 動く次数一曲面族の全相対核、full幾何的Abel開の分類と開性・ファイバー判定、全体でのcompanionと任意の局所Noetherスキーム上の族の大域核、選んだWの真の包含を得た。未解決なのは、𝓤が全Mを覆うか、非幾何的残余圏を持つ許容対象や臨界弧の充填が存在するか、全モジュライの代数性・成分数である。一般の局所幾何的dg族に現れる障害対の範囲とmoving parity核比較も残る。全核分類の合成coherenceはTの整数冪とcanonical束の自然性から得ており、T³とBertiniの相対比較を仮定しない。
 
 全滑らかな次数1の二次零incidenceが一つの幾何的成分であり、その稠密開で標識付き同時固定環の長さが5であることまで決定した。局所分枝の大域的なつながり、種数9の明示的正規化、種数40の三重被覆、二次階数低下の不存在まで解決した。実粗曲線は唯一の節点を持つ閉アフィン曲線で、正規化は種数9曲線から13点を除く開集合と決定した。四次障害に関する課題は、安定化群の同変格子を保って四次商障害を評価し、粗曲線上の有限有効Cartier零因子と、その点での高次固定環を決定することである。対称性を保つ族は一軌道なので、その族だけを増やしても新しいモジュライは得られない。全nのFermat厳密環、曲面の全係数二次式、d1三様体のnc-cubic Torelliによる非同値は既存の入力として保持する。高次元一般係数、大域降下は別の未解決課題である。
 
@@ -336,13 +355,17 @@ Uの全幾何学的点で全Abel Artin変形を同じ族が実現する。Abel H
 
 1. **具体的な開像と境界全体。** 有限正規化Zと最大有限locus N\ν(B)、次数1の全零切断上の欠落四枚、次数2の各零点上の欠落分岐点は得た。次は正規化上で中心分母・smooth proper開・Casimir Jacobianの消滅条件を比較し、選んだ構成近傍M^ncの像とB全体を同定する。次数1の明示的monic五次式と正則I,J,αを具体的な着手点とする。境界自身の形式完備化を四つの形式近傍と同一視せず、係数判別式だけで全境界を決めない。
 2. **次数2の零切断上の局所模型。** 接線因子Hに沿う符号分岐は証明済みだが、高余次元の零切断上の分岐指数、全ファイバーの長さ、欠落点の個数、正規化の平坦性は未決定である。最高活性逆写像の1+3型を出発点に、全lower係数の復元行列と全座標商を含む整閉包・付値を計算する。最高活性部分の模型を全モジュライの局所模型とするには追加の証明が必要である。
-3. **全域被覆と残る成分。** Uの全M内での開性は証明した。Uの外にあるM対象を、反標準環と許容豊富列から調べる。全可換locusがUに入ることと、可換locusに接しない成分の不存在は別である。中心超曲面表示の存在条件、他のHilbert一定な族、特殊化の可能性を具体的に調べ、全Mの代数性・被覆・成分数を段階的に判定する。
-4. **特殊自己同型と粗空間の特異層。** M^ncの正規CM性・quasi-affine性、粗shadowの厳密な平坦点集合、可換点の局所模型T/Aut(X)は得た。次は特殊可換模型のAut(X)作用とR_X^Aut(X)を計算する。粗空間のGorenstein性・terminal性、非被約になり得る粗ファイバー、shadowの幾何学的ファイバーの既約性は、それぞれ追加の問題である。
+3. **全域被覆と残る成分。** Iの構成開𝔘と次数1曲面のfull幾何的部分𝓤はともに全M内の開である。W⊊𝓤は証明したが、𝓤の外のM対象の存在は未証明である。反標準環・許容豊富列・臨界特殊化を使い、その存在と全域被覆を調べる。全可換locusが構成開に入ることと、可換locusに接しない成分の不存在は別である。中心超曲面表示の存在条件、他のHilbert一定な族、全Mの代数性・成分数を段階的に判定する。
+4. **特殊自己同型と粗空間の特異層。** IのM^ncの正規CM性・quasi-affine性、粗shadowの厳密な平坦点集合、可換点の局所模型T/Aut(X)は得た。IIIのfull粗空間M_geomは非quasi-affineであり、同じ空間とは扱わない。次は特殊可換模型のAut(X)作用とR_X^Aut(X)を計算する。粗空間のGorenstein性・terminal性、非被約になり得る粗ファイバー、定義された範囲でのshadowの幾何学的ファイバーの既約性は、それぞれ追加の問題である。
 5. **境界と明示条件。** 零切断を含む開近傍ではH=Eである。その外側の中心増大層で追加同値があるか、smooth proper性や全点Artin比較がどこまで延長するかを調べる。中心行列・分母・Noether開・CY線束・smoothness・Casimir Jacobian・Hochschild階数の非消滅条件を具体化する。全次数の中心条件を一つの有限開条件へ置き換えない。
 6. **公表範囲と先行研究。** 点gluingの実Abel開・全点のMorita変形・動く全核と点付きstackの認識・companion降下・臨界点の負Ext障害を、全方向有限型nc族とPoisson比較との関係が分かる構造定理として整理する。一般の変形比較・Hochschild完全列・三角貼合せ・THCR・Fujita消滅・Noether降下・同型関手・トーラス商・Keel–Mori・slice・Zariski主定理は既知の原理である。Rainsのcompanion・貼合せ、Bondal–Orlovの体上の認識、種数一pencilの判別式と、本稿の相対・全Artin・低次軌道の結論を一次資料で比較し、包括的新規性は確認が完了するまで未確認とする。平坦点集合・Plücker解消・terminal性は固定commitのPoisson側の結果を移送している。多項式Veroneseの持上げにはAMU2025の先行結果を明示し、相対非可換復元との差を説明する。Keelerのmultiple divisors論文の本文と一般基底への仮定は引き続き確認が必要。
 
 ## E. 依存・再開・検証
 
+- 幾何的dg locusの開性：II `kuznetsov_geometric_locus.tex`。d=1,2の相対smooth proper族を対象とし、有限型古典atlas上の全KS同型を全係数体へ移す。TVの混合perfect核空間、Ext²障害・HH¹剛性、scalar rigidificationのétale性、有限分離拡大への降下を使う。Jacobson性は有限型普遍基底でだけ用いる。一般M族の相対対角compact性をこの定理の帰結に含めない。
+- 全幾何的Abel部分の開性・全Artin群oid・ファイバー判定：III `kuznetsov_gluing_geometric_boundary.tex`。`lem:ku-admissible-artin-morita` はIのHom基底変更と七軌道還元生成から特殊ファイバーをMorita同定し、`lem:dg-compact-nilpotent-lift` を対角へ適用する。全係数体Artin比較とIのaffine有限表示な混合同値層から `thm:ku-geometric-abel-open` を得る。`cor:ku-fibrewise-geometric-abel` が任意M族での実相対核の存在を保証する。先に全Mを代数スタックとは仮定しない。
+- 全粗空間と延長障害：同節の `prop:ku-geometric-coarse-nonquasiaffine`、`thm:ku-selected-geometric-open-strict`、`cor:ku-poisson-comparison-no-global-extension`。PoissonDPの有限対角とaffine粗空間、Stacks Tags 0H27・0DUT・0DUW・0A4Xを用い、固定Xのファイバーから粗空間への有限射とproper楕円曲線で証明する。粗空間の任意基底変更互換を仮定しない。IV `kuznetsov_shadow_global_obstruction.tex` はFermat二次差・全Abel接比較・有限群不変環上の非定数弧によりshと粗shの非延長を与える。粗商で非定数弧の先頭次数が増える可能性を保持する。
+- DVR指数と幾何的充填の排除：III `kuznetsov_gluing_valuative.tex`。既存B₃のperfect性・(2,9)特殊fiberからSmith標準形を取り、Fitt₈/₇をそれぞれ1/2次minorで計算する。Stacks Tags 07Z8・07ZAの添字と基底変更を確認した。良い古典還元、全幾何的Abel開の分類・ファイバー判定、古典Isomの有限性から指定generic O同値の一意な延長と臨界排除を得る。任意充填の存在・実B₃の局所式は未解決であり、相対H⁻¹=0と特殊fiberのTor₁を区別する。
 - 通常Kuの全次元復元：BFK Theorem 5.39の一般sector公式とそのKoszul証明、Orlov Theorem 2.5とCăldăraru–Tuのdg比較、Tu (1986)のweighted residue・socle完全対、Calaque–Rossi–Van den Bergh Theorem 1.4のcap互換を使用。固定部分・幾何KS・実比較核の証明は `kuznetsov_rotation_deformations.tex`、full block降下・étale代数化は `kuznetsov_standard_relative.tex`。n=3以外でもHH³が消えるとは仮定しない。
 - 曲面の全係数二次公式：AKO Theorem 2.5の任意の相異なる点での強例外列と、Dolgachevの確認したオンライン稿Lemma 8.3.1・式(8.13)の反標準消滅を使う。三点共線配置による一般判別式の支配、有限perfectな軌道格子、有限型spreadによる比較、Jacobian像の飽和性は `kuznetsov_shadow_polynomial_extension.tex` に証明を置く。
 - 次数1の係数較正：`kuznetsov_orbit_reduction.tex` の単元消去と有理較正。`verify_kuznetsov_orbit_shadow.py` が実積から関係を再生成し、`verify_kuznetsov_shadow_certificate.py` が保存証明書を独立な有理行消去で検査する。QQの全鎖word再展開を省いた範囲と有限体全鎖検査との区別は `docs/reproduction.md` に記す。
@@ -352,7 +375,7 @@ Uの全幾何学的点で全Abel Artin変形を同じ族が実現する。Abel H
 - 残余Euler格子と点数値類：`kuznetsov_gluing_numerical_actions.tex`。IIのfull exceptional列とPicard markingから整数K₀を同定し、Riemann–Rochと交代radicalで全Euler等長群W(E₈)×C₆を求める。DolgachevのCorollary 8.1.17、Lemma 8.2.6、Corollary 8.2.16が既知入力。変換行列のdet、E₈ Gram、2×2のT・Serre行列と六軌道を厳密整数で補助照合したが、一般証明・独立AI点検・形式証明器を区別する。
 - rotation chartと全自己同値：`kuznetsov_gluing_rotation_charts.tex` と `kuznetsov_gluing_full_autoequivalences.tex`。Bertini公式はESS Lemma 3.17、KP Corollary 5.3、LRZ Proposition 4.1の既知入力。全群分類にはKO Propositions 2.9–2.10とIIの `prop:surface-ku-tilting` を追加し、8本の曲線・2本の直線束の像と代数作用を認識する。固定Xの複素関手の自然同型類を扱う。全相対groupoidは `kuznetsov_gluing_relative_autoequivalences.tex` でTVの代数性・HH¹剛性と実標準核から認識する。全nc降下は含めない。非点対象と非分離性は `kuznetsov_gluing_nonpoint_models.tex` に証明する。
 - 動く曲面の全核・点付きstack：`kuznetsov_gluing_moving_equivalences.tex`。`lem:ku-cross-surface-normal-form` の二曲面間KO・tilting認識、`lem:ku-proper-point-opens` のproper開の一致locus、TVの混合核モジュライ、`prop:ku-moving-equivalence-rigidification` の有限型普遍基底上の局所有限型核空間の全C閉点被覆を順に読む。一般Sは有限型表示と任意基底変更で扱い、S自身のJacobson性やIsomの平坦性を仮定しない。全核の線束・2射・pentagonは `thm:ku-moving-full-equivalences`、O標識による消去と普遍点付きstackは `thm:ku-moving-point-gluing-groupoid` と `cor:ku-moving-pointed-gluing-stack`。非qc基底でperfectは局所的な意味である。
-- 局所幾何化済み次数一companionの降下：同節の `thm:ku-degree-one-companion-descent`。IIの `thm:surface-ku-etale-companion` が与える実際の局所核の重なりから古典Isomを取り出し、Stacks Tag 0D40の偏極proper族の降下を使う。U^geom_{2,1}→D_{2,1}と零切断上の恒等性を証明した。比較核の存在は `thm:ku-global-kernel-obstruction` のa=b=0で判定し、大域対象による消滅条件は `thm:ku-global-object-gerbe-bound` に置く。自己Euler数による強化は `thm:ku-global-object-euler-gerbe-bound`、対象モジュライによる整数消滅は `prop:ku-unobstructed-object-integer-obstruction`、全locally Noetherian基底の実Abel族の核存在は `cor:ku-admissible-global-kernel` に置く。二次・三次有限認識と局所幾何化済みfull Abel部分の分類は新しいzero-pencil節に置き、次は局所幾何化の境界へ進む。原稿証明・主要論点の独立AI点検・一次確認を、新たな計算・形式証明・包括的新規性確認と区別する。
+- 局所幾何化済み次数一companionの降下：同節の `thm:ku-degree-one-companion-descent`。IIの `thm:surface-ku-etale-companion` が与える実際の局所核の重なりから古典Isomを取り出し、Stacks Tag 0D40の偏極proper族の降下を使う。U^geom_{2,1}→D_{2,1}と零切断上の恒等性を証明した。比較核の存在は `thm:ku-global-kernel-obstruction` のa=b=0で判定し、大域対象による消滅条件は `thm:ku-global-object-gerbe-bound` に置く。自己Euler数による強化は `thm:ku-global-object-euler-gerbe-bound`、対象モジュライによる整数消滅は `prop:ku-unobstructed-object-integer-obstruction`、全locally Noetherian基底の実Abel族の核存在は `cor:ku-admissible-global-kernel` に置く。二次・三次有限認識とfull幾何的Abel部分の分類は `kuznetsov_gluing_zero_pencil.tex`、全M内の開性・ファイバー判定・既存Wとの関係は `kuznetsov_gluing_geometric_boundary.tex` に置く。次は非幾何的残余境界と臨界弧の許容充填へ進む。原稿証明・主要論点の独立AI点検・一次確認を、新たな計算・形式証明・包括的新規性確認と区別する。
 - 動く古典曲面の相対点族：`kuznetsov_gluing_relative.tex`。任意スキーム基底のToën–Vaquié対象モジュライ、Altman–Kleiman相対Abel同型を使う。det V≅z*L、正規化N^can、evaluation・随伴・Cartier三角による右射影、全古典Isomへの自然性を保持する。
 - 点gluingと実Abel族：`kuznetsov_gluing_abel_blowdown.tex` の開埋込み・相対Abel縮約から、`kuznetsov_gluing_nc_chart.tex` の全X上の三角族・共通étale chart・基点近傍の実Abel降下へ進む。一般gluingはOrlov Proposition 3.8・Theorem 3.25、heart制限からのcoherentな導来延長はMattis–Weiß Proposition A.2が既知入力である。反標準生成系からのaisle認識は本文で直接証明する。非臨界開全体への復元は下記の相対section定理による。点模型の商と動く点付きstackは上記で認識した。局所幾何化済み次数一companionの降下と大域比較核の存在判定を、未解決の全nc局所幾何化・実障害類の範囲と区別する。非正則基底上で全coherent対象をcompactとしない。
 - Abel実現の臨界境界と全次数判定：`kuznetsov_gluing_boundary.tex` は二次積のscheme構造、`kuznetsov_gluing_cubic.tex` は三次の実Serre cone・Yoneda積と全cohomology、`kuznetsov_gluing_noncritical.tex` はRains heartとの比較・全正次数ACM・各ファイバー環の左右強Noether性を扱う。Fittingの一般原理はStacks Tags 07Z8・07ZA、nef消滅と中央曲線商はRains (2025)の指定箇所、THCRの任意Noether係数での定理はKeeler (2003), Theorems 7.13–7.14を用いる。本文の証明と独立AI点検、一次本文の確認を行った。形式証明器・包括的新規性は未確認。三次の導来fiberと相対cohomology層、全次数集中と反標準豊富性を区別する。

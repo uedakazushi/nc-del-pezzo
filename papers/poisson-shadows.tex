@@ -1,3 +1,4 @@
+% 2026-12-01 / v0.50
 \input{shared/preamble}
 \externaldocument[I-]{../build/nc-del-pezzo}[nc-del-pezzo.pdf]
 \externaldocument[II-]{../build/kuznetsov-components}[kuznetsov-components.pdf]
@@ -10,10 +11,13 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-非可換del Pezzo多様体には，残余圏が復元する古典companionと，
-対称化中心から得られるPoisson shadowという二つの古典模型がある。
+非可換del Pezzo多様体の零切断近傍で，残余圏が復元する古典companionと，
+対称化中心から得られるPoisson shadowを比較する。
 両者は可換点と一次変形で一致するが，一般には異なる。
 全次元の多重巡回族で二次差を計算し，曲面では全係数・全方向のHessian公式を証明する。
+次数一曲面では，局所幾何化済み許容Abel部分全体へのshadowの延長は，
+古典粗空間を値としても存在しない。
+その証明にはFermat点の二次差と，普遍非臨界開に含まれる完備な反標準曲線を用いる。
 一般Poissonファイバーの五枚・四枚の残余圏は曲面の場合に相互に非同値となる。
 両模型を同時に固定する標識付き形式変形について，
 Fermat模型の厳密な局所環と次数2の全多重次数Hilbert関数を決定する。
@@ -28,6 +32,7 @@ Fermat模型の厳密な局所環と次数2の全多重次数Hilbert関数を決
 \input{sections/poisson_shadows_introduction}
 \researchstatement
 \input{sections/kuznetsov_shadow_obstruction}
+\input{sections/kuznetsov_shadow_global_obstruction}
 \input{sections/kuznetsov_multicyclic}
 \input{sections/kuznetsov_fermat_plucker}
 \input{sections/kuznetsov_plucker_hilbert}

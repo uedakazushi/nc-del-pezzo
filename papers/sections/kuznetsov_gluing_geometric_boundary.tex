@@ -1,0 +1,395 @@
+% !TeX root = ../surface-gluing.tex
+% 2026-12-01 / v0.50
+
+\section{幾何化されたAbel開部分とPoisson比較の境界}
+\label{sec:ku-geometric-abel-boundary}
+
+本節では系\ref{cor:ku-locally-geometric-abel-stack-recognition}のfull部分問題
+$\mathscr A^{\OO,\mathrm{geom}}\simeq\mathcal U$ を，全許容Abel問題の開部分として認識する。
+さらに，この全体とI・IIで選んだ零切断近傍との差を，
+固定companion内の完備な楕円曲線によって検出する。
+後者は，選んだ近傍の外に許容Abel点が存在することと，
+Poisson比較射の正則な大域延長が不可能であることを与える。
+全Abel対象の局所幾何化や，全モジュライの代数性は仮定しない。
+以下 $U_X=X\setminus|Z_X|$ は固定した曲面の非臨界開を表す。
+
+\subsection{許容Abel Artin族から実Morita変形への移行}
+
+\begin{lemma}[Artin Abel族の相対smooth性]
+\label{lem:ku-admissible-artin-morita}
+$k/\C$ を代数的閉体拡大とし，$(A,\mathfrak m)$ を剰余体 $k$ の
+局所Artin $k$-代数とする。
+$X/k$ を滑らかな次数一del Pezzo曲面，$p\in U_X(k)$ とし，
+$(\mathcal Q_A,\mathcal O_A)\in\mathfrak M^{\mathcal O}_{2,1}(A)$ の
+特殊ファイバーを $(\mathcal Q_p,\mathcal O_p)$ と同定する。
+このとき
+\[
+ \mathscr C_A:=D(\mathcal Q_A)^c
+\]
+は $A$ 上smooth properであり，自然な基底変更関手は
+\[
+ \mathscr C_A\otimes_A^{\mathbf L}k
+       \simeq_{\mathrm{Mor}}\mathscr C_p
+\]
+という，構造対象と両立するMorita同値を与える。
+従って任意の許容Abel Artin変形は，実際に構造対象付きの
+smooth proper Morita変形を定める。
+\end{lemma}
+
+\begin{proof}
+compact対象の本質的に小さいdg模型を用い，基底変更の際には
+Hom複体が $A$-K-flatな模型を取る。
+定義\paperref{NCDPModuli}{I-def:nc-dp-stack}(2),(3)により，
+任意の $E,F\in\mathscr C_A$ について
+\[
+ \operatorname{RHom}_{\mathscr C_A}(E,F)\otimes_A^{\mathbf L}k
+ \simeq
+ \operatorname{RHom}_{\mathscr C_p}(E_k,F_k)
+\]
+である。従って自然なdg関手
+\[
+ f:\mathscr C_A\otimes_A^{\mathbf L}k\longrightarrow\mathscr C_p
+\]
+は準完全忠実であり，そのperfect包絡への延長も完全忠実である。
+
+$\sigma_A=S_{\mathscr C_A/A}^{-1}[2]$ と置く。
+ここでは相対smooth性からSerre関手を導いているのではなく，
+モジュライの定義に含まれる相対Serre関手を使う。
+その基底変更との両立により，$\sigma_A^i\mathcal O_A$ はcompactであり，
+その特殊ファイバーは $\sigma_p^i\mathcal O_p$ である。
+命題\ref{prop:ku-moving-seven-generator}の体上の主張により
+\[
+       G_p=\bigoplus_{i=0}^{6}\sigma_p^i\mathcal O_p
+\]
+は $\mathscr C_p$ をclassicalに生成する。
+従って $f$ のperfect包絡の像は $\mathscr C_p$ 全体であり，
+表示したMorita同値を得る。
+この段階では $\bigoplus_{i=0}^{6}\sigma_A^i\mathcal O_A$ が
+$\mathscr C_A$ を生成することを前提にしていない。
+
+次に
+\[
+ \mathcal B_A=\mathscr C_A^{\mathrm{op}}
+                  \otimes_A^{\mathbf L}\mathscr C_A,
+ \qquad M=\Delta_{\mathscr C_A}
+\]
+と置く。導来基底変更のtensor積との両立により
+\begin{align*}
+ \mathcal B_A\otimes_A^{\mathbf L}k
+ &\simeq
+ (\mathscr C_A\otimes_A^{\mathbf L}k)^{\mathrm{op}}
+       \otimes_k^{\mathbf L}(\mathscr C_A\otimes_A^{\mathbf L}k),\\
+ M\otimes_A^{\mathbf L}k
+ &\simeq\Delta_{\mathscr C_A\otimes_A^{\mathbf L}k}.
+\end{align*}
+特殊ファイバー $\mathscr C_p$ はsmoothなので，
+前段のMorita同値とsmooth性のMorita不変性により，
+右辺の対角は還元後の包絡dg圏上compactである。
+補題\paperref{NCDPModuli}{I-lem:dg-compact-nilpotent-lift}を
+$\mathcal B_A$ と $M$ に適用すると，$\Delta_{\mathscr C_A}$ 自体がcompactとなる。
+これが $\mathscr C_A$ の相対smooth性である。
+相対proper性は，同じモジュライ定義(2)の全compact対象間の
+RHomの $A$-perfect性そのものである。
+\end{proof}
+
+\begin{remark}[使用する基底変更の範囲]
+この証明は，モジュライ定義に既に含まれるcompact対象間の
+相対RHomの導来基底変更だけを使う。
+unboundedなAbel導来圏全体の係数変更同値を仮定せず，
+一般の係数基底でファイバーのsmooth性から相対対角のperfect性を推論してもいない。
+対角の持上げでは局所Artin環の冪零性が不可欠である。
+\end{remark}
+
+\begin{theorem}[全幾何学的係数体上のframed Abel変形]
+\label{thm:ku-geometric-abel-all-artin}
+$k/\C$ を代数閉拡大，$X/k$ を滑らかな次数一曲面，
+$p\in U_X(k)$ とする。
+剰余体 $k$ の局所Artin $k$-代数上で，
+点付き古典曲面 $(X,p)$ のframed変形群oidと，
+その点模型の $\mathfrak M^{\OO}_{2,1}$ 内での
+framed許容Abel変形群oidは同値である。
+ここで特殊ファイバーの枠を指定し，射には全構造対象保存Abel同値を取る。
+\end{theorem}
+\begin{proof}
+任意の許容Abel変形 $\xi_A$ に前補題を適用すると，
+そのcompact圏は構造対象付きのsmooth proper Morita変形となる。
+構造対象は有向ACM条件により相対例外的である。
+相対proper性から左右随伴を持つため，その右直交圏 $\mathcal K_A$ は
+smooth properであり，特殊ファイバーは $\mathcal K_X$ である。
+
+IIの定理\paperref{NCDPKuznetsov}{II-thm:ku-geometric-fibre-open}を
+$\mathcal K_A$ に適用する。
+唯一の幾何点が幾何的なので，$\Spec A$ 全体に実核による
+\'{e}tale局所幾何化が存在する。
+同定された特殊ファイバーの核を用いれば，IIの
+命題\paperref{NCDPKuznetsov}{II-prop:ku-geometric-locus-kernel-etale}により，
+その核のrigidified点を持ち上げられる。
+$A$ はstrictly henselianであり，核の$\Gm$-gerbeも\'{e}tale局所的に中立なので，
+実際の比較核を取れる。従って $\xi_A$ は
+$\mathscr A^{\OO,\mathrm{geom}}(A)$ に属する。
+
+系\ref{cor:ku-locally-geometric-abel-stack-recognition}により，
+これは点付き古典族 $(X_A,p_A)$ の許容Abel模型である。
+その同値は全Abel同値と構造対象の比較を保持する。
+従って特殊ファイバーの枠を取る操作とも両立し，群oidの同値を得る。
+逆向きの構成は定理\ref{thm:ku-moving-section-reconstruction}の
+実section復元である。
+構造対象を保つ自然自己同型は
+補題\paperref{NCDPModuli}{I-lem:marking-removes-two-aut}により自明なので，
+ここで残す射や二射を同型類の計算だけから推測していない。
+\end{proof}
+
+\subsection{全許容問題における開性とファイバーによる認識}
+
+\begin{theorem}[全幾何化Abel部分の開性]
+\label{thm:ku-geometric-abel-open}
+包含
+\[
+ j:\mathscr A^{\OO,\mathrm{geom}}
+       \simeq\mathcal U\longrightarrow\mathfrak M^{\OO}_{2,1}
+\]
+は，局所Noetherな複素基底のsite上で，開埋込みである。
+この開部分は滑らかで既約な十次元有限型Deligne--Mumfordスタックであり，
+対角は有限である。
+そのcompanion射
+\[
+ \rho_{\mathrm{Ku}}:\mathscr A^{\OO,\mathrm{geom}}
+                       \longrightarrow\mathcal D_{2,1}
+\]
+は滑らかで相対次元二である。
+\end{theorem}
+\begin{proof}
+まず包含の表現可能性を示す。
+任意の $T\to\mathfrak M^{\OO}_{2,1}$ に対し
+$P=T\times_{\mathfrak M^{\OO}_{2,1}}\mathcal U$ と置く。
+包含はfullなので，$P\to T$ はmonomorphismである。
+有限型スキームからの滑らかなatlas $V\to\mathcal U$ を選ぶと，
+\[
+ F=T\times_{\mathfrak M^{\OO}_{2,1}}V
+       \longrightarrow T\times_\C V
+\]
+は，命題\paperref{NCDPModuli}{I-prop:full-moduli-affine-diagonal}により
+affine有限表示である。
+従って $F$ は局所Noetherなスキームであり，
+$F\to P$ は表現可能な滑らかな全射である。
+$P\to T$ のmonomorphism性から
+$F\times_PF=F\times_TF$ もスキームとなる。
+滑らかな群oidの商と自己同型の自明性
+\cite[Tags 04TK, 04SZ]{StacksProject}により，
+$P$ は代数空間で，$P\to T$ は局所有限表示である。
+これは命題\paperref{NCDPModuli}{I-prop:constructed-substack-representable-lfp}の
+証明を，有限型のfull部分問題 $\mathcal U$ に適用したものであり，
+$\mathfrak M^{\OO}_{2,1}$ 自身の代数性を用いない。
+
+代数閉剰余体の局所Artin環の小拡大について，
+定理\ref{thm:ku-geometric-abel-all-artin}は $P\to T$ の持上げの存在を与える。
+持上げの還元と既定の対象との比較はfullnessにより $\mathcal U$ 内の射であり，
+monomorphism性により持上げは一意である。
+任意の剰余体 $K/\C$ でも同じ結論となる。
+実際，標数零の体拡大の形式的滑らかさ
+\cite[Tag 0321]{StacksProject}により，試験Artin環に
+$\C$ と両立する係数体を取る。
+代数閉包上で得た持上げは，局所有限表示性により有限分離拡大へ降下し，
+その二つの引戻しはmonomorphism性により一致する。
+有限\'{e}tale降下によって元の試験環上の持上げを得る。
+無限次数の代数閉包をfppf被覆に用いてはいない。
+
+局所Noether基底上の小拡大判定\cite[Tag 02HY]{StacksProject}より
+$P\to T$ は滑らかである。
+monomorphismでもあるので\'{e}tale，従って開埋込みである
+\cite[Tag 05W5]{StacksProject}。
+
+残る幾何学的性質は $\mathcal U$ の古典的記述から従う。
+$\mathcal D_{2,1}$ は滑らかで既約な八次元有限型DMスタックで，
+対角は有限である\cite[Theorem 9.2]{PoissonDP}。
+既約性は，一般位置の八点の平面配置のblow-upが全ての複素次数一曲面を与えることからも従う。
+普遍曲面は相対次元二の滑らかな族で，その非臨界開が $\mathcal U$ である。
+この開は各幾何ファイバーで非空かつ既約なので，全体も既約である。
+点付き曲面の同型層は曲面の有限同型層内の閉条件で与えられ，対角は有限となる。
+\end{proof}
+
+\begin{corollary}[幾何ファイバーによる局所幾何化の検出]
+\label{cor:ku-fibrewise-geometric-abel}
+$S$ を任意の局所Noetherな複素スキーム，
+$\xi\in\mathfrak M^{\OO}_{2,1}(S)$ とする。
+構造対象の残余圏の幾何ファイバーが，ある滑らかな次数一曲面の
+$\OO^\perp$ とMorita同値となる点の集合 $S_{\mathrm{geom}}$ は開である。
+$\xi|_{S_{\mathrm{geom}}}$ は実際の相対核で\'{e}tale局所幾何化され，
+一意な点付き古典曲面族の非臨界点模型として表される。
+
+特に $S$ が局所スキームで閉点の残余圏が幾何的なら，
+$S_{\mathrm{geom}}=S$ である。
+全幾何ファイバーが幾何的な場合も同じ結論となる。
+このとき大域古典companionと大域perfect比較核が存在する。
+\end{corollary}
+\begin{proof}
+任意の代数閉係数体上で，系\ref{cor:ku-geometric-gluing-finite-recognition}と
+補題\ref{lem:ku-finite-recognition-geometric-fields}により，
+幾何的残余圏を持つ許容Abel対象は非臨界点模型である。
+従って表示した集合は，前定理の開埋込みを $S$ へ引き戻した開部分の台である。
+その開部分上の族自体が $\mathscr A^{\OO,\mathrm{geom}}$ に属するため，
+幾何ファイバーの同値だけから実相対核を仮定したのではない。
+点付き古典族は系\ref{cor:ku-locally-geometric-abel-stack-recognition}による。
+局所スキームの閉点を含む開集合は全体である。
+大域比較核の存在は系\ref{cor:ku-admissible-global-kernel}による。
+\end{proof}
+
+\begin{corollary}[幾何化Abel開部分の形式局所構造]
+\label{cor:ku-geometric-abel-formal}
+任意の幾何学的点 $(X,p)$ における全許容Abel変形の接空間には
+\[
+ 0\longrightarrow T_pX\longrightarrow T\Def_{\xi}
+       \longrightarrow H^1(X,T_X)\longrightarrow0
+\]
+という自然な完全列がある。
+framed変形関手は形式的に滑らかで，
+非標準的に十変数の形式冪級数環で表される。
+未標識の形式近傍には有限群 $\operatorname{Aut}(X,p)$ の作用が残る。
+この主張は全モジュライの他の点での滑らかさを含まない。
+\end{corollary}
+\begin{proof}
+前定理と点付き古典族の記述を用いる。
+$H^0(X,T_X)=H^2(X,T_X)=0$ であり，
+$\mathcal U\to\mathcal D_{2,1}$ は相対次元二の滑らかな射なので，
+接空間列とframed形式環を得る。
+fullな同値群oidの認識により，残る有限自己同型群は正確に
+$\operatorname{Aut}(X,p)$ である。
+\end{proof}
+
+\subsection{完備な反標準曲線が検出する選択近傍の境界}
+
+\begin{lemma}[固定companionのファイバーから粗空間への有限射]
+\label{lem:ku-fixed-companion-coarse-finite}
+$\mathscr V\subset\mathcal U$ を開部分スタック，
+$M_{\mathscr V}$ をその粗空間とする。
+固定した滑らかな複素次数一曲面 $X$ に対して
+\[
+ V_X=\Spec\C\times_{\mathcal D_{2,1}}\mathscr V
+                   \ \subset\ U_X
+\]
+はスキームであり，自然な射 $V_X\to M_{\mathscr V}$ は有限である。
+特に $M_{\mathscr V}$ がquasi-affineなら $V_X$ もquasi-affineである。
+\end{lemma}
+\begin{proof}
+閉点 $[X]$ の残余gerbeは $B\operatorname{Aut}(X)$ で，
+その $\mathcal D_{2,1}$ への射は閉埋込みである
+\cite[Tag 0H27]{StacksProject}。
+$\operatorname{Aut}(X)$ は有限なので
+$\Spec\C\to B\operatorname{Aut}(X)$ は有限\'{e}taleである。
+従って $\Spec\C\to\mathcal D_{2,1}$ は有限であり，
+その基底変更 $V_X\to\mathscr V$ も有限となる。
+
+有限慣性の粗射 $\mathscr V\to M_{\mathscr V}$ はproperである
+\cite[Tags 0DUT, 0DUW]{StacksProject}。
+ここでは有限型DMスタックとその有限型粗空間を扱うため，
+同定理のseparated，quasi-compact，universal homeomorphismに加えて
+有限型性も満たす。
+合成 $V_X\to M_{\mathscr V}$ の幾何学的ファイバーは
+有限群 $\operatorname{Aut}(X)$ の点軌道の部分集合なので有限である。
+従って代数空間のproperかつquasi-finiteな射は有限であるという判定
+\cite[Tag 0A4X]{StacksProject}が適用できる。
+最後はfinite射とquasi-affine射の合成の性質
+\cite[Tag 03WN]{StacksProject}による。
+粗空間の形成と $\Spec\C\to\mathcal D_{2,1}$ に沿う基底変更が
+可換であるとは仮定していない。
+\end{proof}
+
+\begin{proposition}[幾何化Abel部分の粗空間はquasi-affineでない]
+\label{prop:ku-geometric-coarse-nonquasiaffine}
+$\mathscr A^{\OO,\mathrm{geom}}\simeq\mathcal U$ の粗空間
+$M^{\mathrm{geom}}_{2,1}$ は，分離的で整な有限型代数空間であり，
+quasi-affineではない。
+任意の滑らかな複素次数一曲面 $X$ と滑らかな反標準member
+$E\in|-K_X|$ に対し，$E\subset U_X$ であり，
+$E\to M^{\mathrm{geom}}_{2,1}$ は有限で非定数である。
+\end{proposition}
+\begin{proof}
+粗空間の存在・有限型性・分離性は有限対角とKeel--Mori定理から従う。
+整性は $\mathcal U$ の滑らかさと既約性から従う。
+滑らかな反標準member $E$ は種数一のproper曲線である。
+基点 $p_0$ は非臨界であり，$E\setminus\{p_0\}$ 上でpencilの
+ファイバーが滑らかであることから，$E$ は臨界スキームの台を避ける。
+従って $E\subset U_X$ である。
+前補題により $U_X\to M^{\mathrm{geom}}_{2,1}$ は有限なので，
+その閉部分 $E$ からの射も有限となる。
+正次元のproper曲線からの有限射は定数ではない。
+
+もし粗空間がquasi-affineなら，$U_X$ もquasi-affineとなる。
+しかしquasi-affineスキーム内のproperな正次元閉曲線は存在しない。
+実際，affineスキームへの開埋込みと $E$ の包含を合成すると，
+$H^0(E,\OO_E)=\C$ により定数射となり，包含であることに反する。
+\end{proof}
+
+\begin{theorem}[選んだ零切断近傍は全幾何化部分の真の開である]
+\label{thm:ku-selected-geometric-open-strict}
+Iの定理\paperref{NCDPModuli}{I-thm:coarse-shadow-etale-flat-locus}までの
+零切断保持縮小を行い，IIの系
+\paperref{NCDPKuznetsov}{II-cor:surface-ku-geometric-open}で選んだ開を
+\[
+ \mathscr W=\mathfrak U^{\mathrm{geom}}_{2,1}
+                         \subset\mathcal U
+\]
+とする。
+任意の滑らかな複素次数一曲面 $X$ と滑らかな
+$E\in|-K_X|$ について
+\[
+ \varnothing\ne E\cap W_X\subsetneq E,\qquad
+ W_X=\Spec\C\times_{\mathcal D_{2,1}}\mathscr W .
+\]
+補集合 $E\setminus W_X$ は非空有限集合であり，
+その各点は許容Abel実現を持つ非臨界点である。
+特に $\mathscr W$ は $\mathscr A^{\OO,\mathrm{geom}}$ 全体ではない。
+\end{theorem}
+\begin{proof}
+Iの定理により，$\mathfrak U_{2,1}$ の粗空間
+$M^{\mathrm{nc}}_{2,1}$ はquasi-affineである。
+開部分 $\mathscr W$ の粗空間はその対応する開部分である。
+この制限には粗射の普遍位相同型と開基底変更のみを使う。
+前補題から $W_X$ はquasi-affineとなる。
+
+$\mathscr W$ は全可換零切断を含み，点模型における可換点は基点 $p_0$ なので，
+$p_0\in E\cap W_X$ である。
+もし $E\subset W_X$ なら，quasi-affineスキームがproper楕円曲線を含むことになり矛盾する。
+従って $E\cap W_X$ は非空の真の開であり，補集合は非空有限集合となる。
+前命題により $E$ 全体が $U_X$ に含まれるので，その補集合の点も非臨界である。
+\end{proof}
+
+\begin{corollary}[Poisson比較射の正則な大域延長の不存在]
+\label{cor:ku-poisson-comparison-no-global-extension}
+上の $\mathscr W$ 上のPoisson比較射
+\[
+ \Theta:\mathscr W\longrightarrow\mathcal P_{2,1}
+\]
+を制限として持つ射
+$\mathcal U\to\mathcal P_{2,1}$ は存在しない。
+さらに，粗Poisson空間 $N_{2,1}$ への合成
+$\mathscr W\to N_{2,1}$ も $\mathcal U$ 全体へ正則に延長できない。
+\end{corollary}
+\begin{proof}
+そのような粗空間への延長があれば，前定理のproper楕円曲線から
+\[
+                         E\longrightarrow N_{2,1}
+\]
+という射を得る。
+$N_{2,1}$ はaffine\cite[Theorem 9.2]{PoissonDP}なので，この射は定数である。
+一方，$E\cap W_X$ 上の既存の射は
+\[
+ E\cap W_X\longrightarrow W_X\longrightarrow M_{\mathscr W}
+       \lhook\joinrel\longrightarrow M^{\mathrm{nc}}_{2,1}
+       \xrightarrow{\ \overline\Theta\ }N_{2,1}
+\]
+と分解する。
+順に閉埋込み，有限射，開埋込み，\'{e}tale射であり，合成はquasi-finiteである。
+非空な開曲線上の定数射はquasi-finiteではないので矛盾する。
+stackへの延長は粗空間への延長を与えるため，同様に存在しない。
+\end{proof}
+
+\begin{remark}[境界の意味とshadow忘却射]
+前定理の欠落点は幾何化やAbel実現が失われる点ではなく，
+選んだPoisson比較近傍の境界である。
+その不足は，近傍を一度選び直すことだけで全幾何化部分を覆う形には解消できない。
+また，前系はPoisson構造を含む比較射についての主張である。
+古典曲面だけへのshadow忘却射の大域非延長には，
+Ku固定族上でshadowが非定数であるという追加入力が必要となる。
+その入力と結論は後続のshadow稿に置く。
+\end{remark}

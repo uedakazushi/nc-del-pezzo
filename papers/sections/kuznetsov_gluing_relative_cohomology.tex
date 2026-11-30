@@ -1,0 +1,434 @@
+% !TeX root = ../surface-gluing.tex
+% 2026-11-30（JST） / v0.40
+
+\section{動く非臨界族の相対\texorpdfstring{$\chi$}{chi}と有限コホモロジー}
+\label{sec:ku-gluing-relative-cohomology}
+
+本節では任意の可換Noether環 $A$ と射
+$a:\Spec A\to U_0$ を取り，
+\[
+ R=R_A=B_A^{\mathrm{op}},\qquad
+ \mathcal Q_A=\operatorname{QGr}_rR,
+ \qquad \mathcal O_A(i)=\pi_RR(i)
+\]
+と置く。定理\ref{thm:ku-relative-universal-noether}により $R$ は左右Noetherであり，
+各 $R_n$ は有限射影 $A$-加群である。
+目標は，この動く環族について，相対 $\chi$，有限cohomological dimension，
+coherent対象の有限コホモロジーとSerre消滅を証明することである。
+体上のnormal元によるdualizing complexの持上げを一般係数環へ引用するのではなく，
+中央曲線商と内部次数ごとの有限な持上げを用いる。
+
+非負次数付き環 $C$ のirrelevant torsion関手を
+\[
+ \Gamma_C(M)=\{m\in M\mid mC_{\ge s}=0\text{ for some }s\}
+\]
+と書き，その導来関手では全ての内部次数を含むHomを用いる。
+内部シフトの規約は $M(t)_j=M_{j+t}$ とする。
+以下の「右有界」は内部次数についての条件であり，
+cohomologicalな有界性とは区別する。
+
+\subsection{torsionの形式的性質と相対曲線の入力}
+
+\begin{lemma}[Noetherな次数付きtorsion商]
+\label{lem:ku-relative-torsion-formal}
+$C_0=A$，各 $C_n$ が有限 $A$-加群である右Noetherな非負次数付き $A$-代数 $C$ を考える。
+\begin{enumerate}
+\item graded torsion加群のinjective hullもtorsionである。
+      $\pi_C\dashv\omega_C$ をtails商とその右随伴とすると，
+      下に有界な導来圏で自然な三角
+      \begin{equation}\label{eq:ku-relative-torsion-triangle}
+       R\Gamma_C(M)\longrightarrow M\longrightarrow R\omega_C\pi_CM
+       \longrightarrow
+      \end{equation}
+      がある。この主張に $\chi$ は不要である。
+\item 全ての $q\ge0$ に対して $R^q\Gamma_C$ はfiltered colimitと可換する。
+      可換な平坦係数変更 $A\to A'$ に対しては
+      \begin{equation}\label{eq:ku-relative-torsion-flat-base-change}
+       R^q\Gamma_C(M)\otimes_AA'
+       \simeq R^q\Gamma_{C\otimes_AA'}(M\otimes_AA')
+      \end{equation}
+      である。ただし右辺の環もNoetherである範囲で用いる。
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+torsion加群 $T$ のgraded injective hullを $E$ とする。
+斉次元 $x\in E$ に対し，$xC\cap T$ はNoether加群 $xC$ の有限生成部分加群であり，
+torsionなので内部次数上有界である。
+$xC$ が上に有界でなければ，十分高い非零tail $(xC)_{\ge s}$ は $T$ と交わらない。
+これは $T\subset E$ のessentialityに反する。
+従って各 $xC$ は上に有界であり，$E$ はtorsionである。
+
+この安定性から，injective $I$ の $\Gamma_CI$ はinjectiveな直和因子であり，
+$I/\Gamma_CI$ はtorsionfreeなlocal injectiveである。
+従って $\pi_C$ はinjectiveをinjectiveへ送り，
+\[
+          0\longrightarrow\Gamma_CI\longrightarrow I
+                    \longrightarrow\omega_C\pi_CI\longrightarrow0
+\]
+は完全である。injective解消に適用すれば
+式\eqref{eq:ku-relative-torsion-triangle}を得る。
+
+$Q_s=C/C_{\ge s}$ とすると
+\begin{equation}\label{eq:ku-relative-local-cohom-ext}
+ R^q\Gamma_C(M)
+   =\operatorname*{colim}_{s}
+          \underline{\operatorname{Ext}}^q_C(Q_s,M).
+\end{equation}
+$C$ が右Noetherなので，各 $Q_s$ は各項有限生成のgraded自由解消を持つ。
+固定したExt次数の計算にはその有限個の項だけを使う。
+これとfiltered colimitの完全性から(2)の第一の主張が従う。
+平坦係数変更はこの自由解消とそのHomのcohomologyを保ち，
+$Q_s\otimes_AA'=(C\otimes_AA')/(C\otimes_AA')_{\ge s}$ となるので，
+式\eqref{eq:ku-relative-torsion-flat-base-change}も従う。
+\end{proof}
+
+まず $a$ の像が $U^*=U_0\setminus\{p_0\}$ に入り，
+$a^*\mathcal H$ が自明な場合を扱う。
+命題\ref{prop:ku-relative-central-curve-quotient}により，
+中心正則元 $g\in R_1$ と実際の商
+\[
+                D=R/(g)
+\]
+がある。これは前節の相対曲線 $h:E=\mathcal E_A\to\Spec A$ と
+$s=\sigma_{\mathcal E,A}$ の\emph{右section環}
+\begin{equation}\label{eq:ku-relative-curve-right-section}
+ D=\bigoplus_{n\ge0}\operatorname{Hom}_E(\OO_E,s^n\OO_E),
+       \qquad u\star v=s^{\deg v}(u)\circ v
+\end{equation}
+である。前節のforward THCRのoppositeを取っている。
+
+\begin{lemma}[任意Noether基底上の曲線商のコホモロジー]
+\label{lem:ku-relative-curve-cohomology}
+構造対象とシフトを保つ同値
+\begin{equation}\label{eq:ku-relative-curve-serre}
+ (\operatorname{QGr}_rD,\pi_DD,(1))
+           \simeq(\operatorname{QCoh}E,\OO_E,s)
+\end{equation}
+がある。そのsection右随伴は，全内部次数を含む
+$P\mapsto\bigoplus_{j\in\mathbb Z}H^0(E,s^jP)$ であり，
+導来sectionとlocalizationのunitもこの同値と両立する。
+
+任意のgraded $D$-加群 $L$ について
+\[
+                       R^q\Gamma_D(L)=0\qquad(q>2)
+\]
+である。$L$ が有限生成なら，各 $(R^q\Gamma_D(L))_j$ は有限 $A$-加群であり，
+ある整数 $c_L$ に対して
+\begin{equation}\label{eq:ku-relative-curve-local-bound}
+             (R^q\Gamma_D(L))_j=0
+                     \qquad(j>c_L,\ q\ge0)
+\end{equation}
+となる。左右を交換しても同じ結論が成立する。
+\end{lemma}
+\begin{proof}
+$E$ は $A$ 上平坦かつprojectiveで，各幾何ファイバーは整なGorenstein種数一曲線であり，
+$s(P)=\mathcal L\otimes\tau^*P$，$\deg\mathcal L=1$ である。
+$\tau$ は相対数値的divisor群に恒等的に作用する。
+従ってKeeler\cite[Theorems~7.13--7.14]{Keeler2003}により
+$\mathcal L$ は左右の意味で $\tau$-ampleである。
+同論文Lemma~7.6とProposition~7.2（Artin--Zhangの復元定理の一般係数版）を
+$\coh E$ に適用する。
+ここでは $\End(\OO_E)=A$ であり，$E/A$ のproper性によって
+各coherent層から得られる $H^0$ は有限 $A$-加群である
+\cite[Proposition~30.19.1, Tag~02O5]{StacksProject}。
+これで $\operatorname{qgr}_rD\simeq\coh E$ を得る。
+両側は局所NoetherなのでInd完備化により
+式\eqref{eq:ku-relative-curve-serre}が従う。
+Keelerの第7節では通常のTHCRをこのsection環のoppositeと定義しており，
+式\eqref{eq:ku-relative-curve-right-section}はその右加群の規約と一致する。
+
+section右随伴の式は，$\pi_DD(-j)\leftrightarrow s^{-j}\OO_E$ と随伴から決まる。
+従ってcohomologyについても自然に
+\begin{equation}\label{eq:ku-relative-curve-derived-sections}
+           (R\omega_DP)_j\simeq R\Gamma(E,s^jP)
+\end{equation}
+であり，unitはこの随伴のunitである。
+
+曲線上のcohomological dimensionは，基底の次元によらず高々一である
+\cite[Lemma~32.19.2, Tag~0E7D]{StacksProject}。
+実際，次数二線束 $\mathcal L_2=s^2\OO_E$ は相対大域生成され，
+$h_*\mathcal L_2$ は階数二のベクトル束である。
+その評価射は有限射 $E\to\PP_A(h_*\mathcal L_2)$ を与える。
+proper性と，各曲線ファイバー上で正次数の線束による射が有限であることを使った。
+基底上でベクトル束を自明化すれば，この射影直線束の標準二つのaffine開とその交わりはaffineである。
+従って任意のquasi-coherent層のcohomologyは次数一以下で計算される。
+有限射の押出しは完全なので，同じ結論が $E$ にも成り立つ。
+$R^qh_*$ の消滅は基底上局所的に判定でき，$\Spec A$ はaffineなので
+これは $E$ 上の大域cohomologyの消滅も与える。
+式\eqref{eq:ku-relative-torsion-triangle}と
+\eqref{eq:ku-relative-curve-derived-sections}により $\operatorname{cd}\Gamma_D\le2$ を得る。
+
+$L$ が有限生成なら $P=\pi_DL$ はcoherentであり，proper性から
+$H^q(E,s^jP)$ は各 $j,q$ で有限 $A$-加群である。
+また $s$ の豊富性により，$j\gg0$ では正次数cohomologyは全て零になる。
+有限graded自由表示を曲線上へ移し，その二つのkernelにこの消滅を適用すると，
+自然な射
+\[
+                         L_j\longrightarrow H^0(E,s^jP)
+\]
+も $j\gg0$ で同型になる。
+自由加群の各シフトに対するこの射は，section環の定義により高次数で同型であるためである。
+局所化三角の長完全列から，$R^0\Gamma_D$ と $R^1\Gamma_D$ についても
+次数ごとの有限性と右有界性が従う。
+$R^2\Gamma_D(L)$ は $H^1(E,s^jP)$ で計算され，次数三以上は既に零である。
+有限個の下限を合わせれば式\eqref{eq:ku-relative-curve-local-bound}を得る。
+opposite環も逆向きのtwisted ampleデータによるsection環なので，左側にも同じ証明を適用できる。
+\end{proof}
+
+\subsection{中央元を戻す局所コホモロジー}
+
+\begin{lemma}[中央商に関するtorsion導来関手の比較]
+\label{lem:ku-relative-central-torsion-comparison}
+任意のgraded $D=R/(g)$-加群 $L$ について，自然な同型
+\begin{equation}\label{eq:ku-relative-central-torsion-comparison}
+              R\Gamma_R(\operatorname{Res}_D^R L)
+                 \simeq\operatorname{Res}_D^R R\Gamma_D(L)
+\end{equation}
+がある。この比較の証明に $R$ の $\chi$ や有限cohomological dimensionを仮定しない。
+\end{lemma}
+\begin{proof}
+$Q_n=R/R_{\ge n}$ と置く。$D$ の二項の自由解消
+$R(-1)\xrightarrow{g}R$ から
+\[
+ H^0(Q_n\otimes_R^{\mathbf L}D)=D/D_{\ge n},\qquad
+ H^{-1}(Q_n\otimes_R^{\mathbf L}D)
+       =\operatorname{Tor}_1^R(Q_n,D)
+\]
+を得て，他のcohomologyは零である。
+$g$ の正則性により，このTorは内部次数 $n$ にだけ支持を持ち，
+その成分は $R_{n-1}$ である。
+従って $Q_{n+1}\to Q_n$ が誘導するTorの写像は零である。
+
+derived tensor--Hom随伴により
+\[
+ R\underline{\operatorname{Hom}}_R(Q_n,L)
+    \simeq R\underline{\operatorname{Hom}}_D
+                 (Q_n\otimes_R^{\mathbf L}D,L).
+\]
+右辺の二段のtruncation三角により，
+$R\underline{\operatorname{Hom}}_D(D/D_{\ge n},L)$ から右辺への比較射がある。
+その誤差は上のTor項から来る。
+内部次数を保つTorの遷移が零なので，$n$ のfiltered colimitを取ると誤差は消える。
+式\eqref{eq:ku-relative-local-cohom-ext}により求める同型を得る。
+同じ議論はchange-of-rings spectral sequenceの二行にcolimitを取っても書ける。
+この比較は商写像と標準truncationから得られ，対象のcohomologyの大きさだけを比較したものではない。
+\end{proof}
+
+\begin{theorem}[動く族の普遍的な相対局所コホモロジー]
+\label{thm:ku-relative-local-cohomology}
+任意の可換Noether環 $A$ と射 $a:\Spec A\to U_0$ に対し，次が成り立つ。
+\begin{enumerate}
+\item 任意のgraded右 $R_A$-加群 $M$ について
+      \begin{equation}\label{eq:ku-relative-local-cd}
+                       R^q\Gamma_{R_A}(M)=0\qquad(q>3).
+      \end{equation}
+\item $M$ が有限生成なら，各 $(R^q\Gamma_{R_A}(M))_j$ は有限 $A$-加群であり，
+      ある整数 $c_M$ が存在して
+      \begin{equation}\label{eq:ku-relative-local-finite-bound}
+          (R^q\Gamma_{R_A}(M))_j=0\qquad(j>c_M,\ q\ge0)
+      \end{equation}
+      となる。
+\item $R_A$ は左右の相対 $\chi$ 条件を満たす。
+      より明示的には，全ての $i\ge0$，$s\ge1$ と有限生成graded右加群 $M$ に対し，
+      \begin{equation}\label{eq:ku-relative-chi-finite}
+       \underline{\operatorname{Ext}}^i_{R_A}
+                       (R_A/(R_A)_{\ge s},M)
+      \end{equation}
+      は，全内部次数の直和として有限 $A$-加群である。
+      特に $s=1$ は係数加群 $A$ に対する通常の $\chi$ 条件である。
+\end{enumerate}
+左加群にも(1)，(2)が成り立つ。
+ここでは $A$ の正則性，被約性，有限次元性，または $\C$ 上有限型であることを仮定しない。
+\end{theorem}
+\begin{proof}
+まず $a:\Spec A\to U^*$ で係数線が自明な場合を扱う。
+\emph{$g$-power torsion加群。}
+$g$ のある冪で消える加群は，$g$ の冪による有限filtrationを持ち，
+各層は $D$-加群である。
+前二補題から，これらの $R$ に関する局所コホモロジーは次数二以下にある。
+一般の $g$-power torsion加群は，そのような有限生成部分加群のfiltered colimitである。
+補題\ref{lem:ku-relative-torsion-formal}(2)により，同じ次元上界が成立する。
+有限生成の場合は，各層も有限生成 $D$-加群なので，
+次数ごとの有限性と全cohomological次数に共通の右有界性も従う。
+
+\emph{$g$-torsionfree加群と局所化。}
+$g$ が可逆な加群 $W$ に対して $R\Gamma_R(W)=0$ である。
+実際，$Q_n=R/R_{\ge n}$ は $g^n$ で消えるので，
+$\underline{\operatorname{Ext}}^q_R(Q_n,W)$ 上の $g^n$ は零である。
+中心性により同じ作用を第二変数から計算すると可逆であるから，このExtは零となる。
+
+任意の $g$-torsionfree加群 $M$ を局所化し，
+$T=M[g^{-1}]/M$ と置く。
+$T$ は $g$-power torsionであり，完全列
+\[
+                  0\longrightarrow M\longrightarrow M[g^{-1}]
+                           \longrightarrow T\longrightarrow0
+\]
+から
+\begin{equation}\label{eq:ku-relative-g-localization}
+                      R\Gamma_R(M)\simeq R\Gamma_R(T)[-1]
+\end{equation}
+を得る。従って $\operatorname{cd}\Gamma_R\le3$ である。
+一般の $M$ についてはその $g$-power torsion部分を先に除けばよく，
+ここまでの次元上界に有限生成性は必要ない。
+
+\emph{正の内部シフトによる有限段階での安定化。}
+次に $M$ は有限生成かつ $g$-torsionfreeとし，$L=M/gM$ と置く。
+$L$ は有限生成 $D$-加群である。
+$T$ の部分加群
+\[
+ T_n=g^{-n}M/M\simeq(M/g^nM)(n),\qquad T_0=0
+\]
+は $T=\operatorname*{colim}_nT_n$ を満たし，実際の完全列
+\begin{equation}\label{eq:ku-relative-g-filtration}
+       0\longrightarrow T_n\longrightarrow T_{n+1}
+                      \longrightarrow L(n+1)\longrightarrow0
+\end{equation}
+を持つ。$c=c_L$ を式\eqref{eq:ku-relative-curve-local-bound}の上界とする。
+式\eqref{eq:ku-relative-central-torsion-comparison}と内部シフトの規約から，
+\[
+       (R^q\Gamma_R(L(n+1)))_j=0\qquad(j+n+1>c,\ q\ge0)
+\]
+である。
+従って固定した内部次数 $j$ では，$n+1>c-j$ となった後の遷移
+\[
+             (R^q\Gamma_R(T_n))_j\longrightarrow
+                      (R^q\Gamma_R(T_{n+1}))_j
+\]
+は全ての $q$ で同型になる。
+各有限段階は有限個の $L(k)$ の拡大なので，その局所コホモロジーの各次数は有限 $A$-加群である。
+ここで $A$ のNoether性は部分加群と拡大の有限性を保つために使う。
+filtered colimitと可換するため，極限 $T$ の各内部次数もこの有限段階の値に等しく，有限である。
+さらに $j>c-1$ なら全ての層の局所コホモロジーが零なので，極限も零である。
+式\eqref{eq:ku-relative-g-localization}により $M$ の有限性と右有界性を得る。
+
+有限生成な一般の $M$ の $g$-power torsion部分はNoether性により有限生成であり，
+$g$ の一つの冪で消える。最初の段落と今の結果をその商へ適用すれば(2)が従う。
+この証明では，無限の $g$-進完成の有限生成性を仮定していない。
+無限局所化の各内部次数への寄与が有限段階で停止することを使った。
+
+\emph{全 $U_0$ と任意Noether基底。}
+係数線の自明化は有限なaffine主開被覆上で行う。
+基点 $p_0$ の既存Abel開では，前節と同じ有限パラメータatlasへ引き戻す。
+そこで $R$ は通常の中心商環であり，
+定理\paperref{NCDPModuli}{I-thm:simultaneous-relative-tails}と，
+その証明に用いた定理\paperref{NCDPModuli}{I-thm:finite-relative-local-cohomology}の
+$d=n+1=3$ の上界が(1)，(2)を与える。
+より具体的に，自由環の局所コホモロジーは次数三の $R^\vee(1)$ であり，
+次数ごとに有限かつ右有界である。
+有限生成 $M$ の最初の有限個の自由syzygyに長完全列を適用し，
+cohomological dimension三を用いて下向きに帰納すれば，(2)が得られる。
+これらは全方向族への任意Noether係数変更後の定理である。
+
+$U^*$ とこの基点近傍は $U_0$ を覆う。
+任意のNoether affine基底への引戻しを有限個のaffine被覆で細分し，
+必要なatlasも有限個取れば，その係数環の積は $A$ 上忠実平坦となる。
+式\eqref{eq:ku-relative-torsion-flat-base-change}により，
+コホモロジーの消滅と次数ごとの有限性はこの被覆で検査できる。
+有限個の右有界性の上界の最大値を取れば，(2)も降下する。
+従って(1)，(2)は，正則な普遍基底でだけでなく，指定された任意の $A$ 上で成立する。
+
+\emph{相対 $\chi$。}
+$C_s=R/R_{\ge s}$ と置く。$\pi_RC_s=0$ なので，
+局所化三角と導来随伴から
+\[
+ R\underline{\operatorname{Hom}}_R(C_s,M)
+   \simeq R\underline{\operatorname{Hom}}_R(C_s,R\Gamma_R(M))
+\]
+を得る。右辺のhyper-Ext spectral sequenceは
+\[
+ E_2^{p,q}=\underline{\operatorname{Ext}}^p_R(C_s,R^q\Gamma_R(M))
+       \ \Longrightarrow\ 
+       \underline{\operatorname{Ext}}^{p+q}_R(C_s,M)
+\]
+であり，$0\le q\le3$ だけが現れる。
+$C_s$ の各項有限生成の自由解消と(2)により，
+固定した全次数 $i=p+q$ に現れる項は内部次数上有界で，各内部次数は有限 $A$-加群である。
+一方，有限生成 $M$ は内部次数下有界なので，
+同じ自由解消から計算した $\underline{\operatorname{Ext}}^i_R(C_s,M)$ は内部次数下有界でもある。
+従って有限個の内部次数しか現れず，式\eqref{eq:ku-relative-chi-finite}は有限 $A$-加群となる。
+全ての議論をoppositeへ適用すれば，左側の主張も従う。
+\end{proof}
+
+\subsection{tailsの有限コホモロジー，豊富性，およびcompact生成}
+
+\begin{corollary}[任意Noether基底上のtailsコホモロジー]
+\label{cor:ku-relative-tails-cohomology}
+任意の $a:\Spec A\to U_0$ について，次が成り立つ。
+\begin{enumerate}
+\item $R^q\omega_R=0$（$q>2$）である。
+      任意の $N\in\mathcal Q_A$，$i\in\mathbb Z$ に対して
+      \[
+         \operatorname{Ext}^q_{\mathcal Q_A}(\mathcal O_A(i),N)=0
+                            \qquad(q>2).
+      \]
+      これらのExt関手はfiltered colimitと可換する。
+\item $N$ がcoherentなら全ての $q,i$ に対して上のExtは有限 $A$-加群であり，
+      \begin{equation}\label{eq:ku-relative-serre-vanishing}
+       \operatorname{Ext}^q_{\mathcal Q_A}(\mathcal O_A,N(n))=0
+                       \qquad(q>0,\ n\gg0)
+      \end{equation}
+      である。有限生成graded加群 $M$ の自然なsection写像は
+      \begin{equation}\label{eq:ku-relative-eventual-saturation}
+       M_n\xrightarrow{\ \sim\ }
+           \operatorname{Hom}_{\mathcal Q_A}(\mathcal O_A,\pi_RM(n))
+                         \qquad(n\gg0)
+      \end{equation}
+      となる。正次数の消滅の下限は全 $q>0$ について共通に取れる。
+\item $(\mathcal O_A,(1))$ はcoherent heartのample pairである。
+      unbounded導来圏 $D(\mathcal Q_A)$ では，全ての
+      $\mathcal O_A(i)$（$i\in\mathbb Z$）はcompactであり，これらがcompact生成系をなす。
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+局所化三角から，graded加群 $M$ について
+\[
+ \begin{split}
+ 0&\longrightarrow\Gamma_RM\longrightarrow M
+     \longrightarrow\omega_R\pi_RM\longrightarrow R^1\Gamma_RM\longrightarrow0,\\
+ R^q\omega_R\pi_RM&\simeq R^{q+1}\Gamma_RM\qquad(q\ge1)
+ \end{split}
+\]
+を得る。全てのtails対象は $\pi_RM$ と書けるので，前定理により(1)の次元上界が従う。
+coherent対象には有限生成 $M$ を取れ，その各内部次数も有限 $A$-加群である。
+従って同じ列と前定理の有限性・右有界性から(2)を得る。
+
+filtered図式 $N_\lambda$ には $M_\lambda=\omega_RN_\lambda$ を代表として選ぶ。
+$\pi_R$ はcolimitを保つので，$\operatorname*{colim}M_\lambda$ は
+$\operatorname*{colim}N_\lambda$ の代表となる。
+上の列と $R^q\Gamma_R$ のfiltered colimitとの可換性により，
+$R^q\omega_R$ もfiltered colimitと可換する。
+内部次数 $-i$ を取れば，(1)のExtに関する主張となる。
+
+任意に高いtail $M_{\ge b}$ を代表として選び直し，その有限自由表示を取れば，
+$\pi_RM$ は任意に十分負のtwistの有限和からの商になる。
+epimorphismのkernelに式\eqref{eq:ku-relative-serre-vanishing}を適用すると，
+十分正のtwist後のHomの全射性も従う。これがample pairの二条件である。
+
+最後にunbounded導来圏へ移る。
+ここでは既に $\operatorname{cd}\omega_R\le2$ を証明済みである。
+有限cohomological dimensionのもとでは，項ごとに $\omega_R$-acyclicな複体で
+$R\omega_R$ を計算できる
+\cite[Lemma~13.32.2, Tag~07K7]{StacksProject}。
+直和はexactで，各 $R^q\omega_R$ は直和と可換するため，
+各対象を項ごとにinjectiveなK-injective複体で代表すると，
+それらの項ごとの直和は $\omega_R$-acyclicな複体である。
+従って $R\omega_R$ 自身が導来圏の直和と可換する。
+随伴により $\mathcal O_A(i)=\pi_RR(i)$ はcompactとなる。
+
+全twistからの全導来Homが零である $K\in D(\mathcal Q_A)$ を取ると，
+随伴により $R\omega_RK$ の各内部次数はacyclicである。
+よって $R\omega_RK=0$ であり，$\pi_RR\omega_R\simeq\mathrm{id}$ から $K=0$ となる。
+これでunboundedな意味での生成性も得る。
+\end{proof}
+
+\begin{remark}[基底変更とこの節の結論の範囲]
+本節の全ての性質は，任意のNoether係数変更後の環に対して成立する。
+一方，一般のcoherent対象のcohomologyが非平坦な係数変更と通常のtensorで可換する，
+という主張はしていない。
+証明中に一般の加群について用いたbase-change同型は，
+式\eqref{eq:ku-relative-torsion-flat-base-change}の平坦な被覆に対するものだけである。
+構造対象の全軌道に対するperfect性と任意の導来基底変更，
+元の三角族との実際のsection同値，およびheartの降下にはさらに射の比較が必要である。
+それらは第\ref{sec:ku-gluing-relative-section}節で扱う。
+\end{remark}

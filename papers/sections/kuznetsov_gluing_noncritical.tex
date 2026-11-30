@@ -1,5 +1,5 @@
 % !TeX root = ../surface-gluing.tex
-% 2026-11-30 / v0.36
+% 2026-11-30 / v0.40
 
 \section{非臨界点における全反標準軌道と強Noether性}
 \label{sec:ku-gluing-noncritical}
@@ -13,7 +13,11 @@ $U_0=X\setminus |Z|$ と置く。
 全ての正次数の $\mathbf B_m(p)$ が次数零に集中することを示す。
 さらに各点の反標準環が左右強Noetherであることを証明する。
 ここで用いるheartはblowdown構造を選んで得られるものであり，
-反標準豊富性や $U_0$ 全体でのAbel族の降下は別の問題として残る。
+反標準豊富とは限らない。
+別の豊富なheartの復元は定理\ref{thm:ku-noncritical-section-reconstruction}で，
+固定した $X$ の $U_0$ 全体における相対復元と降下は
+定理\ref{thm:ku-relative-section-reconstruction}および
+系\ref{cor:ku-relative-admissible-abel}で扱う。
 
 \subsection{貼合せに一致するRainsのheart}
 
@@ -354,22 +358,28 @@ $\sigma^6M$ の非零cohomologyの次数範囲は $M$ のそれと一致する�
 従って $M=0$ である。射のconeへ適用すれば共同conservativityも従う。
 \end{proof}
 
-\begin{remark}[全次数集中とAbel実現の間に残る条件]
+\begin{remark}[指定heartと相対section復元の区別]
 \label{rem:ku-noncritical-scope}
 以上で証明したのは，各非臨界点での反標準自己同値に関して完全なheartの存在，
 全正次数の消滅，およびその点の環の任意の可換Noether係数拡大に対するNoether性である。
 前者のheartは選んだblowdown構造から得られる。
 全次数集中や環のNoether性だけでは，
 $\{\sigma^{-m}\OO\}_{m\ge0}$ がそのheartの豊富列であること，
-section関手が $\operatorname{qgr}B(p)$ とのAbel同値を与えること，
-またはこれらのheartが $U_0$ 上で相対的に降下することはまだ従わない。
+section関手が $\operatorname{qgr}_r B(p)^{\mathrm{op}}$ とのAbel同値を与えること，
+またはこれらの指定heartが $U_0$ 上で相対的に降下することは従わない。
 命題\ref{prop:ku-noncritical-finite-spanning}もbounded圏上で対象を検出する主張であり，
 これだけからInd圏上の生成や反標準豊富性を結論していない。
-従って本節から最大Abel実現開 $U_X^{\mathrm{Ab}}=U_0$ を結論しない。
+Ind圏の七対象生成は定理\ref{thm:ku-noncritical-seven-generator}で別に証明し，
+定理\ref{thm:ku-noncritical-section-reconstruction}では右section環から別の豊富なheartを復元する。
+さらに相対コホモロジーと実section関手の比較を加えた
+定理\ref{thm:ku-relative-section-reconstruction}および
+定理\ref{thm:ku-maximal-abel-noncritical}により，固定した $X$ について
+任意Noether基底上のAbel族と $U_X^{\mathrm{Ab}}=U_0$ を得る。
 
 同様に，命題\ref{prop:ku-noncritical-strong-noether}の係数環 $A$ は
 固定した一つの $B(p)$ の係数拡大である。
-これは $U_0$ 上の次数付き代数族全体の相対Noether性とは区別する。
+これは $U_0$ 上の次数付き代数族全体の相対Noether性とは区別し，
+後者は定理\ref{thm:ku-relative-universal-noether}で証明する。
 また $Q$ のnef性はformal $(-2)$-curveの存在と両立するため，
 rootの制限と $q_p$ の冪との等式だけから，
 そのrootの有効性やAbel実現の失敗を導くことはできない。

@@ -1,5 +1,5 @@
 % !TeX root = ../surface-gluing.tex
-% 2026-11-30 / v0.34
+% 2026-11-30 / v0.40
 
 \section{固定残余圏の代数的貼合せ族と非可換曲面の局所模型}
 \label{sec:ku-gluing-nc-chart}
@@ -462,9 +462,13 @@ smooth properな $\mathscr C_X$ は $X$ 全体に存在するが，
 第\ref{sec:ku-gluing-boundary}節では，反標準pencilの長さ十二の臨界スキーム $Z$ に対して
 $U_X^{\mathrm{Ab}}\subset X\setminus Z\subsetneq X$ を証明する。
 したがって指定した $e$ を構造対象とするAbel族を全曲面上には実現できない。
-$X\setminus Z$ に残る追加の境界は未決定である。
-また固定圏 $\mathcal K$ の全自己同値による商を取った分類や，
-曲面自体が動く場合の古典companionの大域的降下も，本節の結論には含めない。
+逆の包含は，固定した $X$ の動く点族に対する
+定理\ref{thm:ku-relative-section-reconstruction}とheartの降下から得られ，
+定理\ref{thm:ku-maximal-abel-noncritical}で
+$U_X^{\mathrm{Ab}}=U_0=X\setminus|Z|$ と決定する。
+固定圏 $\mathcal K$ の全自己同値による商を取った分類，異なるpoint chartの全同一視，
+全nc companionの大域的降下，および一般基底上で曲面 $X$ 自身も動く族への拡張は，
+これらの結論には含めない。
 形式模型から直接heartを代数化するのではなく，
 実際の共通\'{e}tale chart，反標準豊富列によるheart認識，
 導来延長のcoherentな一意性という三つの入力によって開近傍のAbel族を得ている。

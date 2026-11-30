@@ -1,0 +1,598 @@
+% !TeX root = ../surface-gluing.tex
+% 2026-11-30 / v0.40
+
+\section{非臨界族の相対section復元とAbel実現の最大開部分}
+\label{sec:ku-gluing-relative-section}
+
+$U_0=X\setminus|Z|$，$U^*=U_0\setminus\{p_0\}$ とし，
+構造対象付きの三角族を $(\mathscr C,e)$ と書く。
+$\sigma=\mathsf S_{\mathscr C/U_0}^{-1}[2]$ および
+$\mathscr R=\mathscr B^{\mathrm{op}}$ は
+第\ref{sec:ku-gluing-relative-noether}節のものとする。
+任意の可換Noether環 $A$ と射 $a:\Spec A\to U_0$ に対し，
+\[
+ \begin{gathered}
+ \mathscr C_A=a^*\mathscr C,\qquad e_{i,A}=\sigma_A^ie_A,\qquad
+ R_A=\Gamma(\Spec A,a^*\mathscr R),\\
+ \mathcal Q_A=\operatorname{QGr}_rR_A,\qquad
+ \mathcal O_A(i)=\pi_A R_A(i)
+ \end{gathered}
+\]
+と置く。本節では実際のsection関手による同値
+\[
+ \operatorname{Ind}(\mathscr C_A)\simeq D(\mathcal Q_A)
+\]
+を，任意のNoether基底変更と両立する形で構成する。
+入力は，相対中央曲線商と普遍Noether性，
+第\ref{sec:ku-gluing-relative-cohomology}節の相対cohomology，
+および体上の七軌道生成である。
+標的の軌道Homのperfect性と実際のtrace写像を先に調べるので，
+単なるファイバーごとの次元一致から導来同値を推論してはいない。
+
+\subsection{全幾何点による検出と相対的な七生成}
+
+\begin{lemma}[Noether基底の全剰余体による検出]
+\label{lem:ku-relative-residue-detection}
+$A$ を可換Noether環，$V\in D(A)$ を任意のunbounded複体とする。
+全ての素ideal $\mathfrak p$ について
+$V\otimes_A^{\mathbf L}\kappa(\mathfrak p)=0$ ならば $V=0$ である。
+\end{lemma}
+\begin{proof}
+全ての $\kappa(\mathfrak p)$ が生成する $D(A)$ のlocalizing部分圏を
+$\mathcal L$ とする。まず $A/\mathfrak p\in\mathcal L$ を，
+閉集合 $V(\mathfrak p)$ に関するNoetherian inductionで示す。
+$D=A/\mathfrak p$，$K=\operatorname{Frac}D=\kappa(\mathfrak p)$ と置く。
+任意の $0\ne f\in D$ について $D/fD$ は有限 $A$-加群であり，
+そのsupportは $V(\mathfrak p)$ の真の閉部分集合である。
+有限prime filtrationと帰納法の仮定から $D/fD\in\mathcal L$ となる。
+従って
+\[
+ K/D=\operatorname*{colim}_{0\ne f\in D}(f^{-1}D)/D,\qquad
+             (f^{-1}D)/D\simeq D/fD
+\]
+も $\mathcal L$ に入る。filtered colimitは加群圏でexactなので，
+この表示は導来colimitでもある。
+$K\in\mathcal L$ と三角 $D\to K\to K/D$ から $D\in\mathcal L$ を得る。
+有限prime filtrationを $A$ 自身へ適用して $A\in\mathcal L$ となるから，
+$\mathcal L=D(A)$ である。
+
+$V\otimes_A^{\mathbf L}(-)$ が零となる対象の全体もlocalizing部分圏であり，
+仮定により全剰余体を含む。従って $A$ を含み，
+$V=V\otimes_A^{\mathbf L}A=0$ となる。
+ここでは $V$ のcohomologyの有限生成性や有界性を用いていない。
+\end{proof}
+
+\begin{proposition}[任意Noether基底上の七軌道生成]
+\label{prop:ku-relative-seven-generator}
+任意の代数閉拡大体 $K/\C$ と $p\in U_0(K)$ について，
+$\bigoplus_{i=0}^6\sigma_p^ie_p$ は
+$\operatorname{Ind}(\mathscr C_p)$ のcompact生成元である。
+さらに任意の $a:\Spec A\to U_0$ に対して
+\[
+                         G_A=\bigoplus_{i=0}^6e_{i,A}
+\]
+は $\operatorname{Ind}(\mathscr C_A)$ のcompact生成元であり，
+$\mathscr C_A=\operatorname{thick}(G_A)$ である。
+\end{proposition}
+\begin{proof}
+まず体について説明する。
+補題\ref{lem:ku-noncritical-rains-heart}と
+定理\ref{thm:ku-noncritical-seven-generator}の証明は，
+$X_K$ と $p$ に対してそのまま適用できる。
+この適用を，複素閉点の稠密性によって代用してはいけない。
+実際，$X$ のblowdown構造は $K$ へ基底変更でき，
+$p\ne p_0$ では整な反標準曲線の二つの滑らかな点から
+可逆層 $\OO_E(p_0-p)$ が得られる。
+Rainsのquasi-ruled模型とblowupによるheart，そのNoether性，
+Cartier三角とline bundleの性質は代数閉体上の結果である
+\cite[\S11，Theorem~11.31，\S13，Theorem~13.7，
+\S14冒頭，\S17.1]{Rains2025Difference}。
+従って同じ三角貼合せの比較が
+$\operatorname{Ind}(\mathscr C_p)\simeq D(\operatorname{Qcoh}Y_p)$ を与える。
+$p=p_0$ には $X_K$ の通常のheartを使う。
+
+生成の証明で必要な残りの入力も全て $K$ 上で成り立つ。
+残余Serre関手の関係 $S_{\mathcal K}^6=[10]$ は行列因子化の周期性であり，
+基底変更で保たれる。
+反標準曲線上の次数一twisted ample列，$Q^2=1$ とnef性，
+および階数一torsion-free層のChern類の有効性も同じである。
+七軌道に直交する任意のInd対象 $M$ に対して，
+既存の証明はまず $\sigma^6M\simeq M[2]$ と全軌道への直交を与える。
+Cartier三角と曲線上のcompact生成から $g_M$ が可逆となり，
+補題\ref{lem:ku-gluing-localized-cohomology}の二列のcohomology計算によって
+全 $H^jM$ が残余圏に入る。
+各 $H^jM$ に $S_{\mathcal K}^6=[10]$ と $S=\sigma^{-1}[2]$ を適用すると，
+heart対象の二周期性が要求されるため $H^jM=0$ となる。
+この議論の線形双対は $K$ 上で取ればよく，
+解析的性質や $\C$ の閉点だけに固有の性質は使わない。
+
+次に一般の $A$ を扱う。
+命題\ref{prop:ku-gluing-global-dg-family}の三角dg代数の模型を
+$\Lambda_A$ と書く。各 $e_{i,A}$ はperfectな $\Lambda_A$-加群なのでcompactである。
+任意の $M\in\operatorname{Ind}(\mathscr C_A)$ と任意の係数変更 $A\to A'$ について，
+自然な同型
+\begin{equation}\label{eq:ku-relative-source-hom-base-change}
+ \operatorname{RHom}_{\mathscr C_A}(G_A,M)
+               \otimes_A^{\mathbf L}A'
+ \simeq
+ \operatorname{RHom}_{\mathscr C_{A'}}(G_{A'},M\otimes_A^{\mathbf L}A')
+\end{equation}
+がある。これはperfectな第一変数の有限cell表示と直和因子についての計算であり，
+第二変数 $M$ のproper性を仮定しない。
+
+左辺の最初のRHomが零であるとする。
+全ての $\mathfrak p\in\Spec A$ について剰余体の代数閉包
+$K=\overline{\kappa(\mathfrak p)}$ を取ると，
+体について示した生成性から $M\otimes_A^{\mathbf L}K=0$ となる。
+$K/\kappa(\mathfrak p)$ の忠実平坦性により，
+$M\otimes_A^{\mathbf L}\kappa(\mathfrak p)=0$ でもある。
+$M$ の underlying $A$-複体へ前補題を適用すれば $M=0$ を得る。
+従って $G_A$ はcompact生成元であり，
+compact部分はそのthick閉包である。
+全素idealを検査したので，閉複素点には現れないgenericなsupportも除外されている。
+\end{proof}
+
+\subsection{相対Cartier列による全軌道のcohomology}
+
+まず $a$ が $U^*$ を経由する場合を扱う。
+曲線族と自己同値を $h:\mathcal E_A\to\Spec A$，$\sigma_{\mathcal E}$ とし，
+\[
+ \mathcal H_A=R^1h_*\OO_{\mathcal E_A},\qquad
+ \mathcal L_n=\sigma_{\mathcal E}^{\,n}\OO_{\mathcal E_A}
+                 \quad(n\in\mathbb Z)
+\]
+と置く。$\mathcal H_A$ は可逆 $A$-加群で，
+$\mathcal L_n$ の相対次数は $n$ である。
+右section積の規約で，中央線による商を
+$D_A=R_A/(\gamma\mathcal H_A)$ と書く。
+補題\ref{lem:ku-relative-curve-cohomology}のSerre対応
+$\operatorname{QGr}_rD_A\simeq\operatorname{QCoh}(\mathcal E_A)$ は，
+$(1)$ を $\sigma_{\mathcal E}$ に対応させるものを使う。
+これはforward積の $\mathscr B$ の商を反対環へ移した規約である。
+商からのexact functorを $j_*$ とすると，
+\begin{equation}\label{eq:ku-relative-target-cartier}
+ 0\longrightarrow\mathcal O_A(n-1)\otimes_A\mathcal H_A
+ \longrightarrow\mathcal O_A(n)
+ \longrightarrow j_*\mathcal L_n\longrightarrow0
+\end{equation}
+となる。
+$j_*\mathcal L_n=\pi_A D_A(n)$ であり，商列の各内部次数は $A$ 上分裂する。
+従って $D_A(n)$ は $A$-flatで，この列の三つのtails対象も係数上flatである。
+
+\begin{lemma}[全twistのperfect性と基底変更]
+\label{lem:ku-relative-orbit-cohomology}
+$a:\Spec A\to U^*$ に対して，次が成り立つ。
+非負の $n$ では自然なsection写像は同型
+\[
+ R_{A,n}[0]\xrightarrow{\sim}
+ \operatorname{RHom}_{\mathcal Q_A}(\mathcal O_A,\mathcal O_A(n))
+\]
+である。$n<0$ では右辺は $V_{n,A}[-2]$ と書け，
+$V_{n,A}$ は階数 $1+n(n+1)/2$ の有限射影 $A$-加群である。
+特にCartier列の境界は同型
+\begin{equation}\label{eq:ku-relative-target-trace}
+ \mathcal H_A\xrightarrow{\sim}
+        V_{-1,A}\otimes_A\mathcal H_A
+\end{equation}
+を与え，$V_{-1,A}\simeq A$ となる。
+全ての軌道Homのこれらの同型は，
+任意の可換Noether $A$-代数への導来基底変更と両立する。
+\end{lemma}
+\begin{proof}
+中央線を局所自明化すれば，$D_A=R_A/(g)$ は
+$R_A(-1)\to R_A$ という二項の平坦解消を持つ。
+従って $-\otimes_{R_A}^{\mathbf L}D_A$ はtorsion cohomologyを持つ複体を保ち，
+導来Gabriel商に随伴 $\mathbf Lj^*\dashv j_*$ を誘導する。
+$\mathbf Lj^*\mathcal O_A=\OO_{\mathcal E_A}$ なので，
+\begin{equation}\label{eq:ku-relative-curve-derived-adjunction}
+ \operatorname{RHom}_{\mathcal Q_A}(\mathcal O_A,j_*P)
+                                  \simeq Rh_*P
+\end{equation}
+である。自明化を変えてもこの随伴と式
+\eqref{eq:ku-relative-target-cartier}は同じ中央線から来るため貼り合う。
+
+$Rh_*\mathcal L_n$ はperfectで任意の基底変更と両立する。
+ここではproperな平坦曲線と係数上flatな可逆層に対する
+perfect pushforwardの結果を用いる
+\cite[Lemma~36.30.7, Tag~0A1J]{StacksProject}。
+整なGorenstein種数一曲線上のcohomology計算から，
+$n>0$ では $h_*\mathcal L_n$ が階数 $n$ の局所自由加群で高次項は零，
+$n<0$ では $R^1h_*\mathcal L_n$ が階数 $-n$ の局所自由加群で他の項は零である。
+$n=0$ では $h_*\OO_{\mathcal E_A}=A$ と
+$R^1h_*\OO_{\mathcal E_A}=\mathcal H_A$ となる。
+実際，基点の断面 $z$ による制限は
+$A\to Rh_*\OO_{\mathcal E_A}$ の左逆を与える。
+その補因子は全幾何ファイバーで次数一に集中するperfect複体なので，
+可逆加群の $[-1]$ と書ける。
+これらの表示も全ての基底変更と両立する。
+
+系\ref{cor:ku-relative-tails-cohomology}の飽和性とSerre消滅により，
+$n\gg0$ では本補題の非負次数の主張が成立する。
+式\eqref{eq:ku-relative-target-cartier}と
+\eqref{eq:ku-relative-curve-derived-adjunction}を使って下向きに帰納する。
+$n>0$ のとき，$R_{A,n}\to h_*\mathcal L_n$ は
+命題\ref{prop:ku-relative-central-curve-quotient}の商写像であり全射である。
+そのkernelは $\mathcal H_A\otimes_A R_{A,n-1}$ である。
+従って $n$ での主張から $n-1$ での自然なsection同型と高次消滅を得る。
+
+$n=0$ の単位 $A\to h_*\OO_{\mathcal E_A}$ は同型なので，
+次の段階では式\eqref{eq:ku-relative-target-trace}だけが残る。
+さらに $n<0$ について，
+\begin{equation}\label{eq:ku-relative-negative-orbit-sequence}
+ 0\longrightarrow R^1h_*\mathcal L_n
+ \longrightarrow V_{n-1,A}\otimes_A\mathcal H_A
+ \longrightarrow V_{n,A}\longrightarrow0
+\end{equation}
+を得る。他のcohomological degreeは零である。
+右端が有限射影なら，この列は $A$-加群として分裂する。
+従って中央も有限射影となり，帰納法により全ての $V_{n,A}$ が有限射影である。
+階数を加えれば表示した公式となる。
+この分裂の選択を同型や積の定義に用いる必要はない。
+
+任意の $A\to A'$ に対して，graded係数変更はtorsion導来部分圏を保つので，
+自然なderived pullbackと軌道Homの基底変更写像がある。
+式\eqref{eq:ku-relative-target-cartier}は全ての項が係数上flatな列であり，
+その引戻しは $A'$ 上の同じCartier列となる。
+十分高い正次数のsection写像と曲線のproper base changeから出発し，
+上の導来三角を下向きに比較すれば，全twistの基底変更写像が同型となる。
+これにより，perfect性も基底変更も導来同値の構成より前に得られた。
+\end{proof}
+
+\subsection{実際のsection関手と相対trace}
+
+任意の $a:\Spec A\to U_0$ に対して，非負dg orbit代数
+\[
+ \mathcal R_A=\bigoplus_{n\ge0}
+        \operatorname{RHom}_{\mathscr C_A}(e_A,\sigma_A^ne_A)
+\]
+を右section積で作る。
+定理\ref{thm:ku-noncritical-positive-orbits}により，
+$\mathcal R_A\leftarrow\tau^{\le0}\mathcal R_A\to R_A$ は
+内部次数を保つdg代数のquasi-isomorphismのzigzagである。
+このzigzagで加群をrectifyし，
+\begin{equation}\label{eq:ku-relative-section-functor}
+ \Gamma_A(M)=\bigoplus_{n\ge0}
+          \operatorname{RHom}_{\mathscr C_A}(e_A,\sigma_A^nM),
+ \qquad F_A(M)=\pi_A\Gamma_A(M)
+\end{equation}
+と定める。$e_A$ がcompactなので，
+これは全余極限を保つenhanced exact functor
+$\operatorname{Ind}(\mathscr C_A)\to D(\mathcal Q_A)$ である。
+相対Serre双対は
+\begin{equation}\label{eq:ku-relative-source-orbits}
+ \operatorname{RHom}_{\mathscr C_A}(e_A,e_{n,A})
+ \simeq
+ \begin{cases}
+ R_{A,n}[0],&n\ge0,\\
+ R_{A,-n-1}^{\vee}[-2],&n<0
+ \end{cases}
+\end{equation}
+を与える。
+従って $\Gamma_A(e_{i,A})$ と $R_A(i)$ の差は，
+cohomologyが有限個の内部次数に支持される部分だけである。
+この部分はtorsion商で消えるから，自然な同型
+\[
+             F_A(e_{i,A})=\mathcal O_A(i),\qquad
+                         F_A\sigma_A\simeq(1)F_A
+\]
+を得る。
+
+\begin{proposition}[Cartier単位による実際のtrace比較]
+\label{prop:ku-relative-section-trace}
+$a$ が $U^*$ を経由するとき，$F_A$ が誘導する写像
+\begin{equation}\label{eq:ku-relative-section-trace}
+ \operatorname{Ext}^2_{\mathscr C_A}(e_A,e_{-1,A})
+ \longrightarrow
+ \operatorname{Ext}^2_{\mathcal Q_A}(\mathcal O_A,\mathcal O_A(-1))
+\end{equation}
+は同型である。この主張と同型は中央線の自明化に依存しない。
+\end{proposition}
+\begin{proof}
+$\omega_A$ を $\pi_A$ の右随伴とする。
+導来localizationのunitは自然変換
+\begin{equation}\label{eq:ku-relative-section-unit}
+ \eta_M:\Gamma_A(M)\longrightarrow
+                     \bigl(R\omega_AF_A(M)\bigr)_{\ge0}
+\end{equation}
+を与える。$\ge0$ は内部次数の切断である。
+右辺の内部次数 $n$ は
+$\operatorname{RHom}_{\mathcal Q_A}(\mathcal O_A,F_A(M)(n))$ である。
+前補題の自然なsection同型により，$\eta_{e_A}$ は同型である。
+
+次に既存の相対制限 $r:\mathscr C_A\to\Perf(\mathcal E_A)$ とその右随伴を使う。
+$r\sigma_A\simeq\sigma_{\mathcal E}r$，
+$r(e_A)=\OO_{\mathcal E_A}$ より，$P\in\Perf(\mathcal E_A)$ に対して
+\[
+ \Gamma_A(r^RP)\simeq
+ \operatorname{Res}_{D_A/R_A}
+       \bigoplus_{n\ge0}Rh_*(\sigma_{\mathcal E}^{\,n}P)
+\]
+となる。この同型はgraded加群の作用を保つ。
+実際，制限 $r$ が与えるdg orbit代数の写像に
+$\tau^{\le0}$ を施すと，$H^0$ への写像によって可換図式
+\[
+ \begin{matrix}
+ \tau^{\le0}\mathcal R_A&\longrightarrow&
+ \tau^{\le0}\displaystyle\bigoplus_{n\ge0}Rh_*\mathcal L_n\\
+ \big\downarrow&&\big\downarrow\\
+ R_A&\longrightarrow&D_A
+ \end{matrix}
+\]
+を得る。縦の写像はquasi-isomorphismであり，下辺は既存の商写像である。
+曲線のdg orbitには内部次数零に $R^1h_*\OO_{\mathcal E_A}$ があるが，
+ここでは非正cohomological切断を使っている。
+曲線のderived section加群をこの図式でrestrictしてからrectifyすれば，
+表示した加群同型が得られる。
+曲線側の通常の $D_A$-作用は，injective複体へのsectionを取り，
+heartの射 $D_{A,n}$ を合成することでも計算できる。
+これは同じRHomの合成なので，上のrectificationとの比較はunitまで保つ。
+中央元が零作用となることだけから加群作用を推測してはいない。
+
+曲線のSerre対応のderived unitにより $F_A(r^RP)=j_*P$ となる。
+また前補題の導来随伴をgraded複体 $V$ に適用すると，
+\[
+ \begin{split}
+ \operatorname{RHom}(V,R\omega_Aj_*P)
+ &\simeq\operatorname{RHom}(\pi_AV,j_*P)\\
+ &\simeq\operatorname{RHom}
+       \bigl(\pi_{D_A}(V\otimes_{R_A}^{\mathbf L}D_A),P\bigr)\\
+ &\simeq\operatorname{RHom}
+       (V,\operatorname{Res}_{D_A/R_A}R\omega_{D_A}P).
+ \end{split}
+\]
+従って $R\omega_Aj_*P\simeq\operatorname{Res}R\omega_{D_A}P$ であり，
+この同型はlocalizationのunitとも両立する。
+それゆえ $\eta_{r^RP}$ は曲線上の同じderived sectionのunitであり，同型である。
+
+補題\ref{lem:ku-relative-divisor-cotwist}の実際の随伴三角は
+\[
+ e_{-1,A}\otimes_A\mathcal H_A
+       \longrightarrow e_A\longrightarrow r^R\OO_{\mathcal E_A}
+       \longrightarrow
+\]
+である。自然変換 $\eta$ をこの三角へ適用すると，
+既に同型である二項から $\eta_{e_{-1,A}\otimes\mathcal H_A}$ も同型となる。
+$\mathcal H_A$ は可逆なので $\eta_{e_{-1,A}}$ も同型である。
+内部次数零の $H^2$ を取れば，求めるtrace比較となる。
+これは $\Gamma_A(e_A)=R_A$ と $\pi_A\dashv R\omega_A$ の随伴により，
+$F_A$ が射に作用して得る写像そのものである。
+
+具体的には曲線の境界は
+$\mathcal H_A\to\mathcal H_A\otimes_A V_{-1,A}$ である。
+従って相対traceではこの同じ係数線を両辺で消去する。
+局所自明化を変更すると両辺の境界が同じ単元で変わるため，
+式\eqref{eq:ku-relative-section-trace}はその選択に依存しない。
+\end{proof}
+
+\subsection{相対導来同値と任意のNoether基底変更}
+
+\begin{theorem}[動く非臨界族のsection復元]
+\label{thm:ku-relative-section-reconstruction}
+任意の可換Noether環 $A$ と射 $a:\Spec A\to U_0$ に対し，
+式\eqref{eq:ku-relative-section-functor}はenhanced同値
+\begin{equation}\label{eq:ku-relative-section-equivalence}
+ F_A:\operatorname{Ind}(\mathscr C_A)\xrightarrow{\sim}D(\mathcal Q_A),
+ \qquad
+ \mathscr C_A\xrightarrow{\sim}D(\mathcal Q_A)^c
+\end{equation}
+を与える。
+この同値は $e_A$ を $\mathcal O_A$ に，$\sigma_A$ を $(1)$ に送り，
+任意の可換Noether $A$-代数 $A'$ への導来基底変更と両立する。
+compact部分の同値は実際のperfect Morita bimoduleによる。
+\end{theorem}
+\begin{proof}
+まず $a$ が $U^*$ を経由するとする。
+$n\ge0$ の軌道Hom上で $F_A$ が誘導する写像は自然なsection写像なので，
+補題\ref{lem:ku-relative-orbit-cohomology}により同型である。
+$n<0$ に対して，sourceの相対Serre双対はperfect pairing
+\[
+ \operatorname{Ext}^2_{\mathscr C_A}(e_A,e_{n,A})
+ \otimes_A\operatorname{Hom}_{\mathscr C_A}(e_{n,A},e_{-1,A})
+ \longrightarrow
+ \operatorname{Ext}^2_{\mathscr C_A}(e_A,e_{-1,A})\simeq A
+\]
+を与える。
+第二因子は正または零のtwist差を持つので，既に同型に移る。
+traceも前命題により同型に移る。
+従って標的での合成とtraceを使うと，第一因子の比較写像に左逆が得られる。
+これは単に各ファイバーで単射であるという主張ではなく，
+有限射影 $A$-加群のsplit injectionである。
+sourceとtargetの階数は
+式\eqref{eq:ku-relative-source-orbits}と
+補題\ref{lem:ku-relative-orbit-cohomology}により一致する。
+よってその射影cokernelの階数は全素idealで零であり，cokernelは零となる。
+他のcohomological degreeは双方零なので，全軌道Homの比較が同型である。
+
+基点近傍では定理\ref{thm:ku-gluing-common-etale-chart}の実際の被覆を使う。
+その上の既存Abel族の反標準自己同値は相対Serre関手で同定され，
+右section環は，次数一曲面の通常のatlas環そのものである
+（定理\ref{thm:ku-relative-universal-noether}の基点近傍の証明）。
+定理\paperref{NCDPModuli}{I-thm:simultaneous-relative-tails}により，
+その標準section関手は $R\omega$ である。
+従って既存の構造対象付き同値の下で $F_A$ は
+$\pi(R\omega(-))_{\ge0}\simeq\mathrm{Id}$ と同定される。
+負の内部次数の差はtorsionなので，この同型はunbounded圏でも成り立つ。
+これにより基点近傍でも同じ実際の軌道Hom比較を得る。
+
+これらの局所計算を一般の $a$ へ降ろす。
+任意のflatな係数変更 $A\to A'$ について，
+軌道対象間の標的RHomはflat base changeと可換する。
+実際，tails Extは有限生成な $R_A(i)_{\ge s}$ からのgraded Extの
+filtered colimitで計算される。
+その有限生成自由解消をflatに引き戻せば，
+各cohomological degreeの計算とflat tensor積は可換する。
+有限cohomological dimensionにより同じ主張が導来RHomにも従う。
+これは導来同値を前提としない計算である。
+$\Gamma_A$ の各成分のbase changeとexactな $\pi_A$ の係数変更により，
+このflat比較は $F_A$ が誘導する実際のHom写像とも両立する。
+$U^*$ と上の基点近傍の引戻しを有限なaffine被覆で細分すると，
+忠実平坦なNoether被覆を得る。
+sourceにも式\eqref{eq:ku-relative-source-hom-base-change}があるので，
+軌道Homの比較写像はこの被覆で同型となり，$A$ 上でも同型である。
+特に標的の全軌道Homはperfectである。
+
+命題\ref{prop:ku-relative-seven-generator}より $G_A$ はsourceのcompact生成元である。
+系\ref{cor:ku-relative-tails-cohomology}より，全ての
+$\mathcal O_A(i)$ はunboundedな $D(\mathcal Q_A)$ のcompact生成系である。
+全軌道Homの比較と
+$F_A(G_A)=E_A:=\bigoplus_{i=0}^6\mathcal O_A(i)$ により，
+$F_A$ はcompact部分で完全忠実である。
+各 $e_{i,A}$ は $\operatorname{thick}(G_A)$ に入るので，
+各 $\mathcal O_A(i)$ は $\operatorname{thick}(E_A)$ に入る。
+従って $E_A$ も標的のcompact生成元であり，
+全余極限を保つ $F_A$ は式\eqref{eq:ku-relative-section-equivalence}の同値となる。
+ここではbounded coherent部分だけで標的を検査していない。
+
+核については，有限窓の実際のdg代数写像
+\[
+ H_A:=\operatorname{RHom}_{\mathscr C_A}(G_A,G_A)
+ \longrightarrow
+       \operatorname{RHom}_{\mathcal Q_A}(E_A,E_A)
+\]
+がquasi-isomorphismである。
+両端をこの写像で同定したMorita模型では，同値の核は対角 $H_A$ である。
+$\mathscr C_A$ のsmooth性からこの対角はperfectであり，
+従って実際のperfect bimoduleを得る。
+graded加群 $\Gamma_A(M)$ 自体が $R_A$ 上perfectであるとは主張していない。
+
+最後に $A\to A'$ を任意のNoether係数変更とする。
+perfectな第一変数に対する式\eqref{eq:ku-relative-source-hom-base-change}を各内部次数へ適用すると，
+作用と積を保つ同型
+\[
+ \Gamma_A(M)\otimes_A^{\mathbf L}A'
+       \simeq\Gamma_{A'}(M\otimes_A^{\mathbf L}A')
+\]
+を得る。dg orbitのrectificationもこの同型と両立する。
+graded係数変更がtorsion導来部分圏を保つことは，次の一般的な議論による。
+torsion cohomologyを持つ複体 $V$ を固定すると，
+$V\otimes_A^{\mathbf L}W$ が同じ性質を持つ $W\in D(A)$ の全体は，
+$A$ を含むlocalizing部分圏である。
+従ってこれは $D(A)$ 全体であり，特に $W=A'$ を取れる。
+よって係数変更は導来Gabriel商へ降り，
+\begin{equation}\label{eq:ku-relative-section-base-change}
+ \mathbf L a'^*F_A(M)\simeq
+             F_{A'}(M\otimes_A^{\mathbf L}A')
+\end{equation}
+となる。全ての比較はgraded tensor積と随伴のunitから来るので，
+反復基底変更のcoherenceも保つ。
+compact生成元 $E_A$ は $E_{A'}$ に移るため，compact部分は保存される。
+有限窓の模型では $H_{A'}\simeq H_A\otimes_A^{\mathbf L}A'$ なので，
+圏自体のMorita基底変更も
+\[
+                  D(\mathcal Q_A)\otimes_{D(A)}D(A')
+                              \simeq D(\mathcal Q_{A'})
+\]
+である。
+相対proper性，perfectなRHomと相対Serre双対の基底変更は，
+この同値によってsmooth properなsourceから移る。
+標的の軌道Homに対する任意の非flat base changeも，
+同じ実際のHom比較とsourceの基底変更から従う。
+\end{proof}
+
+\subsection{許容Abel族と最大開部分}
+
+\begin{corollary}[非臨界族の全相対条件]
+\label{cor:ku-relative-admissible-abel}
+任意の可換Noether環 $A$ と $a:\Spec A\to U_0$ に対して，
+\[
+       (\mathcal Q_A,\mathcal O_A)\in\mathfrak M^{\OO}_{2,1}(A)
+\]
+である。これは一般の動く点族についての主張であり，
+任意の許されたNoether基底変更後の条件を全て含む。
+そのcompact部分の相対Serre関手は $(-1)[2]$ である。
+\end{corollary}
+\begin{proof}
+系\ref{cor:ku-relative-flat-tails}がflatな局所Noether Grothendieck圏，
+flatな構造対象とAbel基底変更を与える。
+系\ref{cor:ku-relative-tails-cohomology}は
+coherent cohomologyの有限性，Serre消滅と相対ample pair
+$(\mathcal O_A,(1))$ を与える。
+前定理はcompact生成，smooth properなcompact圏，
+perfectな相対RHomとその基底変更を与える。
+$F_A\sigma_A=(1)F_A$ だから，相対Serre関手は $(-1)[2]$ である。
+
+局所NoetherなGrothendieck圏では，bounded coherent導来圏は
+全Grothendieck圏の導来圏へ標準的に完全忠実に入る。
+extensionの各段階で，有限生成な像を覆うNoether部分対象を取れるためである。
+この包含を用い，幾何学的ファイバー $K$ 上の
+$N\in D^b(\operatorname{qgr}_rR_K)$ に対して，
+$\operatorname{RHom}(E_K,N)$ は有限次元total cohomologyを持つ。
+有限窓のdg代数 $H_K$ はsmoothなので，
+そのperfectな対角とtensorすると，この $H_K$-加群はperfectとなる。
+従って $N$ はcompactである。
+逆にcompact部分はcoherentな $E_K$ のthick閉包であるから，
+\[
+                  D(\mathcal Q_K)^c=D^b(\operatorname{qgr}_rR_K)
+\]
+である。Serre関手 $(-1)[2]$ の $(-1)$ はheart上exactなので，
+このcoherent heartのhomological dimensionは高々二である。
+trace $\operatorname{Ext}^2(\mathcal O_K,\mathcal O_K(-1))=K$ により，
+その値はちょうど二となる。
+
+許容豊富列は $E_i=\mathcal O_A(-i)$ と取れる。
+その関連する $\mathbb Z$-代数は $R_A$ から作られるNoether代数であり，
+$i\le j$ に対して
+\[
+ \operatorname{RHom}(E_j,E_i)=R_{A,j-i}[0],\qquad
+          \operatorname{rank}R_{A,j-i}
+                    =1+\frac{(j-i)(j-i+1)}2
+\]
+である。周期は $(1)E_i=E_{i-1}$ となる。
+これらは任意のNoether基底変更後にも同じ構成で成立するので，
+定義\paperref{NCDPModuli}{I-def:ample-model}と
+定義\paperref{NCDPModuli}{I-def:nc-dp-stack}の全条件を満たす。
+一般の非正則基底で $D^b(\coh)$ とcompact部分圏を同一視する必要はない。
+\end{proof}
+
+\begin{theorem}[Abel実現の最大開部分]
+\label{thm:ku-maximal-abel-noncritical}
+構造対象付き三角族 $(\mathscr C_X,e)$ のAbel実現を持つ最大開部分は
+\begin{equation}\label{eq:ku-maximal-abel-noncritical}
+                         U_X^{\mathrm{Ab}}=X\setminus|Z|=U_0
+\end{equation}
+である。その上に，実際のflatな構造対象付きAbel族
+$(\mathcal Q_{U_0},\mathcal O_{U_0})$ と，
+基底変更と両立するperfect Morita同値
+\[
+ \mathscr C_X|_{U_0}\xrightarrow{\sim}
+                    \Perf(\mathcal Q_{U_0}/U_0)
+\]
+が存在する。相対Ind圏へ移送されたheartは三角族と $e$ から内在的に決まり，
+基点 $p_0$ では $\operatorname{Qcoh}(X)$ となる。
+\end{theorem}
+\begin{proof}
+$U_0$ のaffine開上で構成したtails圏は，
+同じ次数付き代数束 $\mathscr R$ の制限から来る。
+重なり上の基底変更比較は構造対象，次数シフト，section関手とそのunitを保ち，
+三重の重なりでも合成に関する標準のcoherenceを持つ。
+前系により各局所族は既に $\mathfrak M^{\OO}_{2,1}$ の対象である。
+従って同問題の有効降下を適用して
+$(\mathcal Q_{U_0},\mathcal O_{U_0})$ を得る。
+具体的には有限表示graded加群とtailsの射を十分高い共通切断で代表し，
+その忠実平坦降下の後にcoherent部分のInd圏を取ればよい
+（定理\paperref{NCDPModuli}{I-thm:finite-anticanonical-isom}の降下の証明）。
+有限窓のperfect bimoduleも式\eqref{eq:ku-relative-section-base-change}と
+そのcoherenceにより降下し，実際のMorita同値を与える。
+
+相対Ind圏 $\operatorname{Ind}(\mathscr C_X|_{U_0})$ に移送された標準aisleは，
+基底上局所的に
+\[
+ \left\langle\sigma^{-m}e\mid m\ge0\right\rangle_
+          {\oplus,\,\mathrm{ext},\,[1],\,\mathrm{hocolim}}
+\]
+である。これは補題\ref{lem:ku-gluing-ample-aisle}を
+相対ample pairへ適用して得られる。
+従ってこのInd圏のheartは三角族と構造対象のみから定まる。
+非正則基底上のcompact部分圏へ標準 $t$-構造が制限する，という主張ではない。
+既存の基点近傍のAbel族とは，
+命題\ref{prop:ku-gluing-morita-heart}によって重なり上で一致し，
+$p_0$ では古典heartを回収する。
+
+以上で $U_0\subset U_X^{\mathrm{Ab}}$ を得た。
+逆の包含は，臨界点における三次の負Extによる排除
+（定理\ref{thm:ku-boundary-critical-exclusion}）である。
+従って式\eqref{eq:ku-maximal-abel-noncritical}が成り立つ。
+この結論は指定した構造対象を保つAbel実現の境界を決定するものであり，
+残余圏の全自己同値による点族の商や，
+古典companionの大域的降下を同時に主張してはいない。
+\end{proof}

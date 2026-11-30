@@ -316,24 +316,306 @@ $h^{-1}\mathbf B_3(p)=2$ である。
 特に臨界点では局所自由ではなく，表示したTorの同定も従う。
 \end{proof}
 
-\begin{remark}[三次の非局所自由スキームと判定の範囲]
-三次層の非局所自由スキームは，二次積から復元した臨界スキームよりも厚い。
-実際，臨界点 $p$ の極大idealを $\mathfrak m_p$ とすると，
-式\eqref{eq:ku-cubic-minimal-resolution}の $9\times2$ 行列の全成分は
-$\mathfrak m_p$ に入る。その二次小行列式から
-\[
- \operatorname{Fitt}_7(B_3)_p\subseteq\mathfrak m_p^2
-                              \subsetneq I_{Z,p}
-\]
-となる。第二の包含が真であるのは，$I_{Z,p}$ が節点で極大ideal，
-尖点で長さ二のidealであり，どちらも非零の一次項を持つためである。
-$Z$ の外では $\operatorname{Fitt}_7(B_3)=\OO_X$ なので，
-このFitting idealが定める非局所自由スキームは $Z$ の真の厚み付けとなる。
-その正確なidealと長さは，ここでは決定していない。
+\subsection{三次層の第一Fitting ideal}
 
-$X\setminus Z$ で三次軌道が次数零に集中することは，
-Abel実現の必要条件の一つを満たすことを意味する。
-次節では指定した構造対象を保つRains heartとの比較を構成し，
-全正次数の消滅と各ファイバー環の強Noether性を証明する。
-それらを合わせても，反標準豊富性と相対族の降下は別に示す必要がある。
+二次積の退化idealだけでなく，三次層の最小表示の全成分が生成する
+idealも臨界スキームを回収する。第二小行列式のidealについては，
+以下では包含を証明するにとどめる。
+
+\begin{lemma}[二変数の一つの二次関係の重なり]
+\label{lem:ku-cubic-primitive-quadratic-overlap}
+$A$ を剰余体の標数が零である局所環，$W=A^{\oplus2}$ とする。
+$J\in\wedge^2W$ を生成元とし，$R_2\subset W\otimes W$ が
+$J$ と，$\operatorname{Sym}^2W$ への像がprimitiveな一元 $q$ で生成される
+階数二の直和因子であるとする。
+このとき写像
+\[
+ W\otimes R_2\longrightarrow ((W\otimes W)/R_2)\otimes W
+\]
+の像は $W\otimes AJ$ の像に等しい。
+後者の写像は階数二の直和因子への同型である。
+\end{lemma}
+\begin{proof}
+剰余体で座標を選び直して持ち上げれば，$q$ の一つの平方係数を単元にできる。
+$J$ の倍数を加え，$q$ を単元で割ることにより，基底 $u,v$ において
+\[
+ J=u\otimes v-v\otimes u,\qquad
+ q=v\otimes v+c\,u\otimes v+d\,u\otimes u
+\]
+と書ける。$\overline{u^2},\overline{uv}$ は $(W\otimes W)/R_2$ の基底である。
+この商における二つの像を $j_u,j_v$ と書けば
+\[
+ j_u=\overline{u^2}\otimes v-\overline{uv}\otimes u,
+ \qquad
+ j_v=\overline{uv}\otimes v+c\overline{uv}\otimes u
+                                  +d\overline{u^2}\otimes u.
+\]
+それぞれ $\overline{u^2}\otimes v$，$\overline{uv}\otimes v$ の係数が一なので，
+この二元は階数二の直和因子を張る。一方，$u\otimes q$ と $v\otimes q$ の像は
+それぞれ $j_v+cj_u$ と $-dj_u$ である。従って主張が従う。
+\end{proof}
+
+\begin{lemma}[臨界点の境界写像の非scalar性]
+\label{lem:ku-cubic-boundary-nonscalar}
+$p\in Z$ とする。
+補題\ref{lem:ku-cubic-boundary-injective}の写像を
+\[
+ \delta_p:H^0A_p^{(2)}\longrightarrow W\otimes H^1A_p
+\]
+と書く。$H^1A_p$ の適切な基底と $H^0A_p^{(2)}\simeq W$ の同定の下で，
+この写像は $v\mapsto(v,M_pv)$ と表せる。
+ここで $M_p\in\operatorname{End}(W)$ はscalarではない。
+節点では二つの異なる固有値を持つように，尖点では非零の冪零Jordan行列となるように
+第二の基底を選べる。
+\end{lemma}
+\begin{proof}
+臨界点では二回転に現れる $q$ は $p$ に等しい。
+式\eqref{eq:ku-cubic-reverse-composition}により，境界写像の成分は
+\[
+ V_s:\operatorname{Ext}^1(N,I_p)\longrightarrow
+       \operatorname{Ext}^1(I_p,I_p),\qquad \xi\longmapsto\xi\circ s,
+ \quad s\in\operatorname{Hom}(I_p,N)
+\]
+である。$s_0=a_t$，$t(p)\ne0$ を選ぶと，
+補題\ref{lem:ku-cubic-boundary-injective}の証明により $V_{s_0}$ は同型である。
+
+特異反標準曲線の正規化を $\nu:\mathbb P^1\to E$ とする。
+式\eqref{eq:ku-boundary-normalization-sections}により
+$\operatorname{Hom}(I_p,N)=H^0(\mathbb P^1,\OO(1))$ である。
+第二の基底 $s_1$ を取り，導手の近傍で $s_1=\varphi s_0$ と書く。
+Serre双対によるこれらの写像を導手の近傍へ局所化すると，
+$V_{s_1}^{\vee}$ は $V_{s_0}^{\vee}$ の後に $N\otimes\omega_X$ への
+$\varphi$ の乗法を施す写像になる。
+$\varphi$ を $N\otimes\omega_X$ の大域的なendomorphismとは扱わない。
+次に，この局所化が対象のExt空間を失わないことを確認する。
+
+列 $0\to\omega_X\to I_p\to N\otimes\omega_X\to0$ と
+$\operatorname{RHom}(I_p,\omega_X)=0$ により，このExt空間は
+$\operatorname{Ext}^1(I_p,I_p)$ と同定される。
+さらに点idealの局所解消と局所大域Ext列により，局所化写像
+\[
+ \operatorname{Ext}^1_X(I_p,N\otimes\omega_X)
+ \longrightarrow
+ \operatorname{Ext}^1_{\OO_{X,p}}(I_p,N\otimes\omega_X)
+       =(N\otimes\omega_X)_p/\mathfrak m_p(N\otimes\omega_X)_p
+\]
+は同型である。
+実際，局所大域Ext列はこの写像の全射性を与え，両辺の次元は二である。
+全射性では $\mathcal Hom(I_p,N\otimes\omega_X)$ が曲線上に台を持ち，
+その $H^2$ が零であることを用いた。
+
+節点でこの二次元加群は正規化の二枝の剰余体の和であり，
+$\varphi$ は二枝での値によって対角的に作用する。
+尖点では，正規化のパラメータ $s$ によって $\C[s]/(s^2)$ と書け，
+$\varphi$ は一階jetで作用する。
+$H^0(\mathbb P^1,\OO(1))$ から導手上の長さ二の値への写像は同型なので，
+第二の基底を選んで，節点では異なる二値，尖点では非零の一次jetを得る。
+$V_{s_0}$ による同定と双対を取る操作は非scalar性とJordan型を保つ。
+これが主張である。
+\end{proof}
+
+\begin{theorem}[三次層の全成分ideal]
+\label{thm:ku-cubic-first-fitting-critical}
+点貼合せ族の相対三次層について，全 $X$ 上で
+\begin{equation}\label{eq:ku-cubic-first-fitting-critical}
+ \operatorname{Fitt}_8(B_3)=I_Z,\qquad
+ \operatorname{Fitt}_7(B_3)\subseteq I_Z^2
+\end{equation}
+である。
+従って三次の最小 $9\times2$ 表示の全成分は，節点では極大ideal，
+尖点では長さ二の臨界idealを生成する。
+\end{theorem}
+\begin{proof}
+$Z$ の外では $B_3$ は局所自由階数七なので，両辺のidealは単位idealである。
+$p\in Z$ とし，$R=\OO_{X,p}$ またはその忠実平坦な完成を取る。
+係数線と $W$ を自明化する。
+式\eqref{eq:ku-boundary-diagonal-jacobian-matrix}により，関係複体は
+\[
+ A=[\,R e_0\oplus R e_1\xrightarrow{d_A}R^2\,],
+ \qquad d_A(e_0)=0,\quad d_A(e_1)=\binom{a}{b},
+ \qquad (a,b)=I_{Z,p}
+\]
+と表せる。次数は零と一である。
+$e_0$ は $\mathcal H^0 A$ の生成元であり，関係写像 $u:A\to W\otimes W$ は
+$u(e_0)=J\in\wedge^2W$ となるように規格化できる。
+$u^0$ は臨界ファイバーで単射なので，$R$ 上で階数二の直和因子への同型である。
+
+相対 $A^{(2)}$ はperfectであり，臨界ファイバーのcohomologyは
+補題\ref{lem:ku-cubic-second-rotation}により次数零，一で次元二，一である。
+自由複体の単位微分を消去した局所最小表示を取ると
+\[
+                 [\,R^2\xrightarrow{d_2}R\,]
+\]
+と表せる。ここでは $d_2$ の具体式を必要としない。
+第三軌道の補助三角と軌道三角は相対的にも成立し，
+\[
+ E'\longrightarrow A^{(2)}\xrightarrow{\delta}W\otimes A[1],
+ \qquad E'\xrightarrow{\eta}B_2\otimes W\longrightarrow\mathbf B_3
+\]
+を与える。自由複体を選ぶと $E'$ は
+\[
+ [\,(W\otimes A^0)\oplus R^2
+      \longrightarrow (W\otimes A^1)\oplus R\,]
+\]
+と書ける。$R^2$ から $W\otimes A^1$ への成分は $\delta^0$ であり，
+$W\otimes A^0$ からの成分は $1_W\otimes d_A$ である。
+符号は基底変更で吸収する。
+
+前補題により，$\delta^0$ は剰余体上で一つの可逆な二次小行列式を持つ。
+$A^1$ の基底を選び，その成分を可逆に規格化すれば
+\[
+                  \delta^0(v)=(v,Mv),\qquad M\bmod\mathfrak m_p
+                    \text{ はscalarでない}
+\]
+と書ける。
+この二つの単位成分を消去すると，$E'$ の次数零の項は $W\otimes A^0$ となる。
+残る次数一の項のうち $(W\otimes A^1)/\operatorname{im}\delta^0\simeq W$ への
+微分は $W\otimes e_1$ 上で
+\begin{equation}\label{eq:ku-cubic-visible-gradient-block}
+                         b\,1_W-aM
+\end{equation}
+となる。$W\otimes e_0$ 上では全ての微分が零である。
+この消去で $\eta|_{W\otimes A^0}$ に加わる項は，元の
+$\eta|_{(A^{(2)})^0}$ と $1_W\otimes d_A$ の合成である。
+従ってその全成分は $(a,b)$ に入る。
+
+$e_0$ は閉じた関係なので，式\eqref{eq:ku-boundary-overlap-product-map}の
+実評価射の計算により，$\eta$ の $W\otimes e_0$ への制限は
+$W\otimes J$ からの重なり写像である。
+$W\otimes e_0$ の制限は臨界ファイバーで階数二であり，
+補題\ref{lem:ku-cubic-primitive-quadratic-overlap}の二つの $J$ の列に等しい。
+従って，$\mathbf B_3=\operatorname{Cone}(\eta)$ の表示からこの二つの
+単位成分も消去できる。
+この列の $E'^1$ への成分は零だったので，消去後の最小表示
+$[R^2\to R^9]$ にも式\eqref{eq:ku-cubic-visible-gradient-block}の二行が残る。
+
+$1_W$ と $M$ は剰余体上で線形独立である。
+従って行列 $b1_W-aM$ の全成分から，$R$ 線形結合により $a,b$ を回収できる。
+これは係数行列の一つの $2\times2$ minorが単元であることによる。
+ゆえに
+\[
+                      (a,b)\subseteq\operatorname{Fitt}_8(B_3)_p.
+\]
+
+逆の包含は，この実coneを $\overline R=R/(a,b)$ 上へ引き戻して調べる。
+この上で $d_A=0$ であり，$B_2$ の二次coneは
+\[
+ B_2\otimes\overline R
+     \simeq ((W\otimes W)/u(A^0))\oplus A^1
+\]
+となる。二次積は第一因子への商写像である。
+ここで相対Serre coneと全ての評価射は導来基底変更に可換する。
+$\overline R$ 上では $A^0$ の全ての元が閉じており，$\delta^0$ は分裂単射だから，
+$H^0E'=W\otimes A^0$ である。
+従って式\eqref{eq:ku-boundary-overlap-product-map}の証明における
+\[
+ b[2]\circ S(u_N[2]\circ a\circ\lambda)
+      =\mu_{11}\bigl(b,u(a)(\lambda)\bigr)
+\]
+という実evaluationの恒等式を，全ての $a\in A^0$ に適用できる。
+これは $\overline R$ 線形な射の合成の等式であり，基底の被約性は使わない。
+よってこの上の $H^0E'\to B_2\otimes W$ は二次積の重なり写像そのものである。
+自由複体の代表の間にchain homotopyを挟んでも，その次数零の差は
+$h(1\otimes d_A)=0$ である。
+
+関係部分 $u(A^0)$ は $J$ とprimitiveな二次関係で生成されるので，
+補題\ref{lem:ku-cubic-primitive-quadratic-overlap}が非被約な $\overline R$ にも適用できる。
+重なり写像の像は，既に消去した $W\otimes e_0$ の像だけで張られる。
+また $\delta^0$ の消去による補正項と $E'$ の残る微分は全て $d_A$ を含むため，
+$\overline R$ 上で零である。
+従って最小 $R^2\to R^9$ の全成分は $(a,b)$ に入る。
+これで $\operatorname{Fitt}_8(B_3)_p=(a,b)=I_{Z,p}$ を得た。
+二次小行列式は全成分のidealの二乗に入るので，
+$\operatorname{Fitt}_7(B_3)_p\subseteq I_{Z,p}^2$ も従う。
+完成を用いた場合には忠実平坦性で元の局所環へ降下する。
+\end{proof}
+
+
+\begin{corollary}[動く曲面族の相対Fitting ideal]
+\label{cor:ku-cubic-relative-first-fitting}
+$S$ を任意の局所Noetherな複素スキーム，$X\to S$ を滑らかで固有な
+次数一del Pezzo曲面族とし，相対臨界idealを $I_{Z(X/S)}$ と書く。
+普遍点貼合せの $X$ 上の相対三次複体を $\mathbf B_{3,X/S}$，
+その次数零cohomologyを $M_{3,X/S}$ とすると，
+\[
+ \operatorname{Fitt}_8(M_{3,X/S})=I_{Z(X/S)},\qquad
+ \operatorname{Fitt}_7(M_{3,X/S})\subseteq I_{Z(X/S)}^2
+\]
+である。これらは任意の局所Noether基底変更と両立する。
+特に任意の断面 $p:S\to X$ に対する点貼合せの三次複体について
+\[
+ \operatorname{Fitt}_8\bigl(H^0(Lp^*\mathbf B_{3,X/S})\bigr)
+                  =p^{-1}I_{Z(X/S)}\cdot\OO_S
+\]
+となる。一般の基底では $\mathbf B_{3,X/S}$ やその断面への引戻しの
+負cohomologyが零であるとは主張しない。
+\end{corollary}
+\begin{proof}
+まず有限型で滑らかな古典モジュライのスキームatlas $V$ とその普遍曲面 $X_V$ を用いる。
+点貼合せ，Serre評価，二つのconeは
+第\ref{sec:ku-gluing-relative}節と第\ref{sec:ku-gluing-moving-abel}節の
+実際の相対構成を用い，単なるファイバーの同型類としては扱わない。
+基点断面を除いたパラメータ空間を $U$ とすると，
+$X_V\times_VU$ 上には相対普遍mutation列
+\[
+ 0\longrightarrow p_2^*K\longrightarrow I_\Delta\otimes p_1^*L
+                    \longrightarrow\mathscr N\longrightarrow0
+\]
+がある。ここで $K=\ker(f_*L\to L|_U)$ は線束である。
+$I_\Delta$ はパラメータ上flatで，第一射は各ファイバーでも単射なので，
+$\mathscr N$ もflatである。mutationにより $Rp_{2*}\mathscr N=0$ となる。
+相対対角は正則な余次元二の埋込みで，法束の行列式は $L$ である。
+従って対角のKoszul双対性による
+$\mathbf A\simeq L\Delta^*\mathscr N\otimes L[-1]$ が成立する。
+
+相対\'{e}tale座標を $u,v$，対角の差を $q_1,q_2$ とすると，
+普遍pencil memberは基底パラメータを固定して
+\[
+ g=f(u+q_1,v+q_2)-f(u,v)=q_1a+q_2b
+\]
+と書ける。したがって
+式\eqref{eq:ku-boundary-universal-relation-matrix}と同じ実解消を得て，
+$\mathbf A$ の行列は全局所環上で $(0,(f_u,f_v))$ となる。
+これは基底の変形方向の微分を含まない相対Jacobianであり，
+$(f_u,f_v)$ は相対臨界idealである。
+
+$X_V$ の各閉複素臨界点の局所環で，前定理の単元消去を繰り返す。
+$A^{(2)}$ の最小化，境界写像の非scalar性，および臨界idealで割った環上の
+重なり恒等式は，この局所環が二次元であることを使わない。
+従って $\mathbf B_3=[R^2\to R^9]$ の全成分idealは相対臨界idealとなり，
+二次小行列式はその二乗に入る。
+基点を含む非臨界開では三次複体は階数七の束である。
+有限型基底のJacobson性により，閉複素点の近傍で得た同定は $X_V$ 全体を覆う。
+
+任意の $X/S$ はこのatlasから\'{e}tale局所的に引き戻される。
+二項局所自由複体 $[E^{-1}\to E^0]$ の $H^0$ はその余核なので，
+その形成は任意の通常基底変更と両立する。
+従ってFitting idealの基底変更互換により表示した等式と包含を引き戻せる。
+それらは内在的なidealの等式なので降下する。
+同じ議論を断面 $p$ に適用すれば最後の式も得る。
+\end{proof}
+
+\begin{corollary}[三次の非局所自由スキームの厚み]
+\label{cor:ku-cubic-critical-fitting-length}
+三次層の非局所自由スキーム $V(\operatorname{Fitt}_7B_3)$ は
+$V(I_Z^2)$ を含む。その局所長は節点で少なくとも三，尖点で少なくとも六であり，
+全体の長さは少なくとも三十六である。
+\end{corollary}
+\begin{proof}
+前定理のidealの包含を用いる。
+節点では $I_Z=(x,y)$ であり，その二乗のcolengthは三である。
+尖点では $I_Z=(x^2,y)$ だから $I_Z^2=(x^4,x^2y,y^2)$ であり，
+商の基底は $1,x,x^2,x^3,y,xy$，従ってcolengthは六である。
+補題\ref{lem:ku-boundary-critical-length}の
+$n_{\mathrm{node}}+2n_{\mathrm{cusp}}=12$ から総長の下界を得る。
+\end{proof}
+
+\begin{remark}[第二Fitting idealの未決定部分]
+上の証明は，実Serre coneの中に残る行列
+$b1_W-aM$ と，臨界スキームへの導来制限を用いる。
+最小表示のBetti数だけからidealを推測してはいない。
+一方，$\operatorname{Fitt}_7(B_3)=I_Z^2$，
+非局所自由スキームの総長が三十六に等しいこと，および全DVR弧で
+$a_\gamma=b_\gamma$ となることは，この議論からは従わない。
+これらには残りの行，特に $(A^{(2)})^0\to B_2\otimes W$ の実鎖写像が必要である。
 \end{remark}

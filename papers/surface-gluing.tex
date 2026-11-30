@@ -1,3 +1,4 @@
+% 2026-12-01 / v0.51
 \input{shared/preamble}
 \externaldocument[I-]{../build/nc-del-pezzo}[nc-del-pezzo.pdf]
 \externaldocument[II-]{../build/kuznetsov-components}[kuznetsov-components.pdf]
@@ -18,7 +19,10 @@ $\mathcal K=\OO_X^\perp$ を持つ，構造対象付きの非可換曲面を研�
 実section関手によるNoetherな反標準豊富heartがある。
 この復元は動く曲面族と任意の局所Noether基底へ拡張され，
 perfect比較核，非平坦な導来基底変更，heartの有効降下を保つ。
-二次積は長さ12の臨界スキームを復元し，三次の負Extが臨界点のAbel実現を排除する。
+二次積は長さ12の臨界スキーム $Z$ を復元し，三次の負Extが臨界点のAbel実現を排除する。
+相対三次層では $\operatorname{Fitt}_8(B_3)=I_Z$，
+$\operatorname{Fitt}_7(B_3)\subseteq I_Z^2$ となり，非局所自由スキームの長さは少なくとも36である。
+このFittingの等式・包含は，曲面も動く族と任意の局所Noether基底変更へ拡張される。
 
 一般の貼合せ対象に対しては，自己Extが $(1,2,0)$ であるとき，
 $\chi(\mathbf B_2)=4$ と $H^{-1}\mathbf B_2=0$ だけで，
@@ -34,9 +38,14 @@ $\chi(\mathbf B_2)=4$ と $H^{-1}\mathbf B_2=0$ だけで，
 古典次数一曲面stack上の普遍非臨界開と同値である。
 このfull部分は全許容Abel問題の滑らかで既約な十次元DM開部分であり，
 任意の局所Noether基底で幾何学的ファイバーの残余圏から所属を判定できる。
-その粗空間は完備な反標準楕円曲線の有限像を含み，準アフィンではない。
-従って既存のPoisson比較近傍は真の開部分であり，比較射は全体へ正則に延長しない。
+companionは任意の局所Noether基底変更に両立する相対アフィン化であり，
+全体上のaffine値正則不変量は可換零切断上の値だけで決まる。
+全幾何的粗空間のアフィン化は古典粗空間である一方，前者自身は準アフィンではない。
+既存のPoisson比較近傍は真の開部分であり，比較射は全体へ正則に延長しない。
+粗比較の最大正則定義域は極因子の補集合となり，各固定曲面でその極の台は
+全ての滑らかな反標準楕円曲線に交わる。
 良い古典還元を持つDVR族では，臨界特殊化の三次軌道を二つのtorsion指数で記述する。
+第一指数は点断面と相対臨界idealとの接触次数に等しい。
 同じ一般Abel対象の充填が存在する場合，その特殊残余圏は非幾何的でなければならない。
 
 また，全残余自己同値を $\operatorname{Aut}(X)\times\mathbb Z$ と認識し，
@@ -52,6 +61,7 @@ $\chi(\mathbf B_2)=4$ と $H^{-1}\mathbf B_2=0$ だけで，
 
 全ての非可換族の残余圏が局所幾何化されること，全モジュライの被覆・成分数，
 相対Bertini核の大域的なcoherenceは未解決である。
+第二Fitting idealの等号，残るDVR指数，非幾何的Abel充填の存在と極因子の具体式も残る。
 既知入力と本稿の帰結を区別し，全自己同値群と有限点認識の包括的新規性は未確認とする。
 \end{abstract}
 \tableofcontents

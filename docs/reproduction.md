@@ -1,6 +1,6 @@
 # 再現手順と検証範囲
 
-2026-12-01（JST） / v0.50
+2026-12-01（JST） / v0.51
 
 ## 組版
 
@@ -252,13 +252,15 @@ python3 computations/verify_kuznetsov_orbit_shadow.py --r 7 --configuration lega
 
 ### 本版で実施した確認
 
-II `kuznetsov_geometric_locus.tex` に相対smooth proper dg族の混合核のscalar rigidificationのétale性と、d=1,2の幾何的locus開性を記載した。III `kuznetsov_gluing_geometric_boundary.tex` は許容Abel Artin族の対角compact持上げ、任意係数体の全Artin群oid比較、全Mへの開埋込み、幾何ファイバー判定、粗空間の非quasi-affine性とΘ非延長を記す。`kuznetsov_gluing_valuative.tex` は臨界弧の三次Smith形・Fitting付値・幾何的Abel充填排除を記す。IV `kuznetsov_shadow_global_obstruction.tex` はFermat楕円曲線と有限群商の非定数形式弧から、shと粗shの大域非延長を証明する。
+III `kuznetsov_gluing_cubic.tex` に実Serre coneによるFitt₈=I_Z・Fitt₇⊆I_Z²と、任意局所Noether基底への相対化を統合した。固定曲面の三次非局所自由スキームの長さ≥36、`kuznetsov_gluing_valuative.tex` の動くDVR族の第一Smith指数、固定曲面上の二指数一致の十分条件が従う。III `kuznetsov_gluing_geometric_boundary.tex` には相対Hartogs、companionの普遍的相対アフィン化、粗アフィン化と極による粗比較射の最大正則域を統合した。IV `kuznetsov_shadow_global_obstruction.tex` はこれを粗shadowに適用し、Fermatを含む稠密開の全曲面で、極の台が全滑らか反標準memberと交わることを記す。
 
-**独立の証明点検。** 執筆担当以外のAIとrootが、新四節の本文と依存する主要な入力を点検した。IIでは一般基底のcompact生成、TVの相対simple核、障害のKS変化、任意剰余体と有限étale降下を確認。IIIでは任意M族の相対smooth性を自動仮定しないこと、Artin diagonal lift、mixed diagonalからの表現可能性と形式判定、固定companionから粗空間へのfinite性、完備曲線の矛盾を確認。DVRではFitting添字・Smith指数・Torと相対cohomologyの区別、有限Isomによる特殊化排除を確認。IVではFermat曲線の滑らかさ、実接同型、二次係数の符号と規約、曲線の二次補正の相殺、有限群商の非定数性を確認した。これは限定したAIによる数学的点検であり、全上流の再監査・人間の査読・形式証明ではない。
+**独立の証明点検。** 三次Fittingの原稿は執筆担当以外の二担当者とrootが点検した。reverse Yoneda合成のSerre双対、局所Extへの同型、正規化の導手上の非scalar作用、実perfect A²の最小化、二回の単元消去、非被約R/I_Z上の実evaluation恒等式を確認した。相対版は有限型普遍曲面上の相対対角Jacobian、局所環の次元に依存しない消去、H⁰=余核の非平坦基底変更を確認した。第一指数と第二指数・相対H⁻¹と特殊fiberのTorは区別する。相対Hartogsは深さ公式、粗アフィン化は粗空間の普遍性、極は正規性の高さ一判定を用い、複数担当とrootが独立点検した。IVの稠密開全曲面への適用は全方向二次差、実接比較、有限群不変式による非定数弧を確認した。これは限定したAI点検であり、上流全証明の再監査、人間の査読、形式証明ではない。
 
-**一次資料。** Toën–Vaquié Corollary 2.13、Theorem 3.6、Corollaries 3.15・3.17・3.21–3.22、Lemma 3.25、Lowen 2008 Theorem 4.8 p.1574、Stacksの小Artin判定・Keel–Mori・proper quasi-finite・Fitting base changeを直接確認した。使用箇所とリンクは文献ノートに整理した。包括的新規性とElagin–Shinderの関連全群定理本文は未確認である。
+**一次資料。** Stacks 0337・0E9I・0E0L・0AVB・0A39・0952の本文を直接確認した。Hartogs、深さ加法、相対Spec、正規性、Fitting base change自体は既知の原理であり、本研究への適用と区別する。Elagin–Shinderの最近の講演情報を再検索したが、次数1・2の全群定理の正確な一次本文はなお未確認である。包括的新規性は確定していない。
 
-今回の数学的結果は記載した一般証明による。新しい数値計算、大規模orbit計算、既存QQ行列消去、数学checker一式は再実行していない。四稿のLuaLaTeX・latexmk組版と機械的な参照検査を実行した。変更頁の画像確認は下記に範囲を分けて記録する。
+**今回の有限計算。** 研究ノートの二つの抽象9×2局所模型について、非零3×2部分の二次小行列式とGröbner基底・標準単項式をSymPyで厳密に照合した。節点型のidealは(xy,x³,y³)・colength 5、尖点型は(y⁴,x²y²,x³)・colength 10である。これはFitt₈と可視blockだけでは第二idealを決められないことを示す補助例であり、実B₃の未計算成分の計算ではない。実orbit、大規模QQ消去、既存数学checker一式は再実行していない。主結果は本文の一般証明による。
+
+**原稿検査。** 四稿・112節ソース・1,637ラベル・244ローカルMarkdownリンクの所属、root、参照、引用と文献キーを検査し成功した。`git diff --check` も成功した。現行ソースのLuaLaTeX組版と表示点検は、下記の組版欄に実行状態を分けて記す。
 
 ### 既存結果に対する点検の保持範囲
 
@@ -363,9 +365,7 @@ orbitの有限体計算を標数零の二次乗法係数の出力へ読み替え
 
 orbit checkerは `verify_kuznetsov_gluing_normal_form.py`、点配置の `verify_surface_kuznetsov.py` などの既存helpersをimportする。配置の一般位置、普遍行列式・slice階数・tail jetの関連証明書もこの実行で再検算される。shadow抽出CLIは、三つのN×(N+1)行列をキー `matrices`、z²列の0始まり番号を `z2_column` とするJSONを受け取り、z²係数1/2の核の三つの係数列を返す。一般の入力行列を自動で生成する機能とは区別する。
 
-**組版の確認状態（2026-12-01、v0.50）：** 四稿全てのLuaLaTeX・latexmk組版が終了コード0で完了した。PDFはI 231頁、II 44頁、III 225頁、IV 144頁、合計644頁であり、各稿と同名のSyncTeXを同じbuild出力先へ生成した。`scripts/check_papers.py` は四稿・112節ソース・1,616ラベルを検査し、inputの所属・root・参照・引用・文献キーの欠落や重複はない。ローカルMarkdownリンク241件も検査した。証明依存はI→II、I・II→III、I・II・III→IVを保つ。最終四ログのoverfull、未解決参照・引用、ラベル重複、欠落文字は零であり、`git diff --check` も成功した。非致命的な和文倍率・フォント・旧式記法の通知とLuaTeX-jaのarray追加patch失敗通知は残る。PDFと組版中間物はGitで追跡しない。
-
-最終PDFのI 229–231頁（3頁）、II 1–5・37–44頁（13頁）、III 1–2・13–15・99・208–222・224–225頁（23頁）、IV 1–6・17–19・141・144頁（11頁）、計50頁を、rootと独立担当が個別に実画像で確認した。IIの混合核・幾何的開性、IIIのArtin対角持上げ・全M内の開性・粗空間とΘ非延長・DVR三次torsionと充填排除、IVのshadow非延長、概要・Introduction・課題・文献を含む。確認範囲で数式・日本語の欠落、重なり、はみ出し、未解決参照、見出し単独の孤立は見つからなかった。新しい主要ラベルの定理番号と頁もauxに照合した。これは指定50頁の視覚確認であり、全644頁の目視や全証明の再監査を意味しない。
+**組版の確認状態（2026-12-01、v0.51）：** 現行四稿のLuaLaTeX・latexmk組版を実行中。完了・ログ検査・最終PDFの表示確認は、この保存時点では未確認である。PDFと組版中間物はGitで追跡しない。
 
 VS Code UI・SyncTeXクリック・形式証明器・人間の通読・外部査読・包括的新規性調査は今回実施していない。
 

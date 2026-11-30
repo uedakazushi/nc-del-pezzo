@@ -1,6 +1,6 @@
 # 文献・依存関係・新規性の範囲
 
-2026-12-01（JST） / v0.50。完全な書誌は [references.bib](../references.bib)。以下は使用する一次資料の具体的な箇所、現行論文での適用とその限界を示す。外部論文のPDFは収録しない。
+2026-12-01（JST） / v0.51。完全な書誌は [references.bib](../references.bib)。以下は使用する一次資料の具体的な箇所、現行論文での適用とその限界を示す。外部論文のPDFは収録しない。
 
 ## 1. 他研究からの数学的入力
 
@@ -189,6 +189,12 @@ IIIの全許容Abel問題への適用では、相対smooth性を任意M族へ自
 
 IVのshadow非延長は、上の完備楕円曲線に既存Fermat二次式を加える。有限群の不変環への非定数形式弧の制限を、軌道積多項式による整性で直接証明する。粗商上で二次係数が非零だとは主張しない。DVR三次軌道のSmith形は既知の線形代数であり、Fitting idealの基底変更は Stacks [07ZA(3)](https://stacks.math.columbia.edu/tag/07ZA) による。本研究の寄与候補はこれらを実軌道と幾何的Abel充填の排除へ接続することである。以上の組合せの包括的新規性は未確認であり、既知一般原理自体の優先権を主張しない。
 
+### 相対Hartogs・アフィン化・極の最大定義域
+
+全幾何的Abel部分の関数の正本はIII [幾何化Abel開](../papers/sections/kuznetsov_gluing_geometric_boundary.tex) の `lem:ku-relative-hartogs-functions` 以降。平坦局所Noether準同型の深さ加法は Stacks [0337](https://stacks.math.columbia.edu/tag/0337)、補集合上の深さ≥2からF→j_*F|_Uの同型は [0E9I](https://stacks.math.columbia.edu/tag/0E9I)。除いた点は滑らかな相対二次元ファイバーの閉点なので深さは少なくとも二となり、非被約・非正規基底でも適用できる。proper・flat・有限表示で幾何学的被約連結ファイバーならf_*O=Oが任意基底変更に両立するという [0E0L](https://stacks.math.columbia.edu/tag/0E0L) と合わせ、companionの普遍的相対アフィン化を得る。粗空間には非平坦基底変更の互換を仮定せず、普遍性から大域関数環と古典粗アフィン化を認識する。
+
+正規Noether環の高さ一局所環による交叉表示は [0AVB](https://stacks.math.columbia.edu/tag/0AVB)。有限生成affine座標の極の台の合併を除くと、粗比較射の最大正則域を得る。生成系に独立なのは被約な極の台であり、重複度の和や固定曲面への非平坦制限の可換性は主張しない。局所cohomologyの完全列 [0A39](https://stacks.math.columbia.edu/tag/0A39) とČech表示 [0952](https://stacks.math.columbia.edu/tag/0952) により固定ファイバーのH¹(O)は無限次元で、次数零の普遍性はcohomological affinenessではない。上記六箇所は一次本文を直接確認した。Hartogs、相対Spec、正規性の原理は既知であり、本研究では幾何的Abel分類と比較射に適用している。組合せの包括的新規性は未確認。
+
 ### 平方Grassmann写像と次数2の全次元Fermat固定環
 
 Devriendt–Friedman–Reinke–Sturmfels, *The two lives of the Grassmannian*, Acta Universitatis Sapientiae, Mathematica **17**, article 8 (2025), DOI [10.1007/s44426-025-00007-x](https://link.springer.com/article/10.1007/s44426-025-00007-x), [arXiv:2401.03684](https://arxiv.org/abs/2401.03684)。2026-11-29に刊行版の一次本文を確認した。**刊行版** Definition 3.2 は座標ごとの平方写像の像である squared Grassmannian を定義し、Proposition 3.3 はその次数と、証明中で射影平方写像の一般次数 `2^(N−1)` を与える。Theorem 3.5 は rank 2 の場合の素イデアルを、対称零対角行列 `(q_ij)` の4×4小行列式で記述する。arXiv v2では命題3.2・定理3.4であり、番号を混同しない。
@@ -360,7 +366,7 @@ S. A. Kuleshov and D. O. Orlov, *Exceptional sheaves on del Pezzo surfaces*, **R
 
 整数側について、`prop:ku-unobstructed-object-integer-obstruction` は大域perfect対象Nが全幾何ファイバーでsimple、universally gluable、Ext²=0ならa=0を証明する。古典次数一曲面stack上のscalar-rigidified対象moduli MはLieblichの変形理論でsmoothとなる。回転商Q=[M/Z]の対角は、有限な古典Isom空間とT⁶=[2]から得る有限型test chart上の振幅評価により、quasi-compactかつseparatedとなる。Brochardの定理によりM→Qの普遍Z-torsorは自明で、その引戻しがaを消す。Sのnormal性、振幅の局所定数性、相対T⁶同型の大域選択、数値原始性を仮定しない。
 
-実際の許容Abel族では、`lem:ku-admissible-gluing-self-ext` の第一orbit coneから自己Ext(1,2,0)が得られる。よって局所幾何化が既にある場合、`cor:ku-admissible-global-kernel` は全locally Noetherian複素基底でa=b=0と大域比較核を与える。さらに `thm:ku-abel-numerical-point-orbit` は第二orbitからE₈成分を消し、六つの点数値回転類とg(N)=1を証明する。この数値認識は整数消滅と自己Eulerによるgerbe消滅には不要である。未解決なのは、Abel対象の適切な回転後のcoherent層表示と点型認識、および全Abel族の局所幾何化である。
+実際の許容Abel族では、`lem:ku-admissible-gluing-self-ext` の第一orbit coneから自己Ext(1,2,0)が得られる。よって局所幾何化が既にある場合、`cor:ku-admissible-global-kernel` は全locally Noetherian複素基底でa=b=0と大域比較核を与える。さらに `thm:ku-abel-numerical-point-orbit` は第二orbitからE₈成分を消し、六つの点数値回転類とg(N)=1を証明する。この数値認識は整数消滅と自己Eulerによるgerbe消滅には不要である。二次・三次の有限点認識によって、局所幾何化済みAbel対象の点型認識は解決した。残るのは全Abel族の局所幾何化と非幾何的残余境界の存在である。
 
 `prop:ku-sheaf-normalized-kernel-obstruction` は別の十分条件として残る。局所像が同じ非零(r,d)のflat coherent層の局所定数shift F_i[s_i]なら、m_ij=6n_ijとT⁶=[2]からm_ij=3(s_j−s_i)を得る。この条件はsimple性やExt²消滅を要求せず、縮約対象F_Eの相対平坦族にも適用できる。
 
@@ -372,9 +378,11 @@ S. A. Kuleshov and D. O. Orlov, *Exceptional sheaves on del Pezzo surfaces*, **R
 
 [kuznetsov_gluing_boundary.tex](../papers/sections/kuznetsov_gluing_boundary.tex) の `thm:ku-boundary-quadratic-critical-scheme` は、二次積の余核の第一Fitting idealを臨界ideal `I_Z` と同定する本稿の直接証明である。普遍mutationの係数線を保持し、余核を `I_Z⊗L³⊗(det V)⁻¹` と計算することで、節点の長さ一と尖点の長さ二をschemeとして回復する。臨界スキームの長さ12はWeierstrass判別式の次数と局所臨界idealから得る。二次軌道束のChern類 `c₁(B₂)=6L, c₂(B₂)=67` もこの完全列から従う。
 
-[kuznetsov_gluing_cubic.tex](../papers/sections/kuznetsov_gluing_cubic.tex) の `thm:ku-cubic-exact-fibers` は、三次軌道の全cohomologyを決定する。非臨界点では `B₃(p)=C⁷[0]`、臨界点では `h⁻¹=2, h⁰=9`、他の次数は零である。二回転の点層表示とSerre coevaluationから補助三角の境界写像を逆順のYoneda合成へ同定し、その単射性を証明する。これにより二次関係の重なりは負Ext全体と同型になる。相対複体自身は階数七のtorsion-free層であり、臨界ファイバーの負Extはその非平坦性によるTorである。`Fitt₇(B₃)⊆m_p²⊊I_Z` という三次の非局所自由スキームの真の厚みも保持する。この直接証明はRainsのheartや残余Serre関手の周期性を仮定しない。
+[kuznetsov_gluing_cubic.tex](../papers/sections/kuznetsov_gluing_cubic.tex) の `thm:ku-cubic-exact-fibers` は、三次軌道の全cohomologyを決定する。非臨界点では `B₃(p)=C⁷[0]`、臨界点では `h⁻¹=2, h⁰=9`、他の次数は零である。二回転の点層表示とSerre coevaluationから補助三角の境界写像を逆順のYoneda合成へ同定し、その単射性を証明する。これにより二次関係の重なりは負Ext全体と同型になる。相対複体自身は階数七のtorsion-free層であり、臨界ファイバーの負Extはその非平坦性によるTorである。`thm:ku-cubic-first-fitting-critical` は実coneの単元消去により `Fitt₈(B₃)=I_Z`、`Fitt₇(B₃)⊆I_Z²` を証明し、非局所自由スキームの長さは節点で≥3・尖点で≥6、全体で≥36となる。この直接証明はRainsのheartや残余Serre関手の周期性を仮定しない。
 
 全臨界点をAbel問題から排除する `thm:ku-boundary-critical-exclusion` と、(−1)曲線からの最初の貼合せHomが全点で一定である `prop:ku-boundary-exceptional-curve` も本稿で証明している。後者はそのHomの跳びによる境界検出の限界を示す。これらをRainsの既存の境界定理からの引用とは扱わない。複数のAI担当が本文を独立に点検したが、形式証明器による検証・包括的新規性の確認は未了である。
+
+三次Fittingの新しい同定では、境界のreverse Yoneda合成をSerre双対で局所Extへ送り、正規化の導手上の長さ二の値／jetの非scalar作用を使う。補助perfect複体A²の最小化と二つの単元消去で可視ブロックbI−aMを残し、非被約R/I_Z上の実evaluation恒等式によって残りの成分もI_Zに入ることを示す。Betti数から局所行列を推測する論証ではない。相対版 `cor:ku-cubic-relative-first-fitting` では普遍曲面の相対対角Koszul解消を再計算し、H⁰の余核表示と [07ZA(3)](https://stacks.math.columbia.edu/tag/07ZA) のFitting基底変更を使う。従って動くsmooth companionのDVR第一指数も相対臨界idealへの接触次数に一致する。第二idealの完全式・総長の等号・全弧での二指数一致は未決である。Smith標準形・Fittingの一般原理自体を本研究の新規結果とは扱わない。
 
 ### 非臨界点の全次数消滅・強Noether性と七対象生成
 

@@ -393,3 +393,236 @@ stackへの延長は粗空間への延長を与えるため，同様に存在し
 Ku固定族上でshadowが非定数であるという追加入力が必要となる。
 その入力と結論は後続のshadow稿に置く。
 \end{remark}
+
+\subsection{全幾何的Abel部分の関数と相対アフィン化}
+\label{sec:ku-geometric-affinization}
+
+本節では $\rho=\rho_{\mathrm{Ku}}:\mathcal U\to\mathcal D_{2,1}$ の
+正則関数を決定する。
+非可換な貼合せ点を動かす二方向は，全体上の正則関数には現れない。
+その理由は，曲面から臨界有限集合を除いても関数が増えないというHartogs現象である。
+基底が非被約の場合にも，基底の正規性でなく相対次元二の深さを用いる。
+
+\begin{lemma}[非臨界開上の関数の普遍的な延長]
+\label{lem:ku-relative-hartogs-functions}
+$S$ を局所Noetherな複素スキーム，$f:X\to S$ を
+滑らかで固有な次数一del Pezzo曲面族とする。
+式\eqref{eq:ku-moving-noncritical-open}の非臨界開を
+$j:U_S\hookrightarrow X$，その構造射を $\rho_S=fj$ と書く。
+自然な射
+\begin{equation}\label{eq:ku-relative-hartogs-functions}
+ \OO_X\xrightarrow{\sim}j_*\OO_{U_S},\qquad
+ \OO_S\xrightarrow{\sim}(\rho_S)_*\OO_{U_S}
+\end{equation}
+は同型である。
+これらの同型は任意の局所Noetherな基底変更 $S'\to S$ と両立する。
+特に，$S'$ の被約性，正規性および $S'\to S$ の平坦性は必要ない。
+\end{lemma}
+\begin{proof}
+$S$ 上局所的に考える。
+非臨界開の補集合は閉であり，各幾何ファイバーでは
+補題\ref{lem:ku-boundary-critical-length}の有限臨界集合である。
+$x\in X\setminus U_S$ と $s=f(x)$ に対し，
+$x$ は滑らかな二次元ファイバー $X_s$ の閉点である。
+従って $\OO_{X_s,x}$ は深さ二の正則局所環である。
+$f$ は平坦なので，平坦局所準同型に対する深さ公式
+\cite[Tag 0337]{StacksProject}から
+\[
+ \operatorname{depth}\OO_{X,x}
+   =\operatorname{depth}\OO_{S,s}
+       +\operatorname{depth}\OO_{X_s,x}\ge2
+\]
+を得る。
+Hartogsの深さ判定\cite[Tag 0E9I]{StacksProject}を
+coherent層 $\OO_X$ に適用すると第一の同型が従う。
+
+$f$ はproper，flat，有限表示であり，その幾何ファイバーは
+被約かつ連結である。
+従って $f_*\OO_X=\OO_S$ で，この等式は任意基底変更に両立する
+\cite[Tag 0E0L]{StacksProject}。
+第一の同型と合成して第二の同型を得る。
+非臨界開は相対微分のrank条件により任意基底変更で引き戻される。
+基底変更後にも同じ深さ論証を適用でき，いずれの同型も単位射そのものであるため，
+基底変更写像との両立も従う。
+ここでは臨界閉スキームの平坦性や，そのFitting重複度の計算は用いていない。
+\end{proof}
+
+\begin{theorem}[companionの相対アフィン化性]
+\label{thm:ku-geometric-relative-affinization}
+任意の局所Noetherスキーム $S\to\mathcal D_{2,1}$ に対して，
+$U_S=\mathcal U\times_{\mathcal D_{2,1}}S$ とする。
+任意のaffine $S$-スキーム $Y\to S$ について，引戻しは全単射
+\[
+ \operatorname{Hom}_S(S,Y)
+      \xrightarrow{\sim}\operatorname{Hom}_S(U_S,Y)
+\]
+を与える。同じ全単射はquasi-affineな $Y\to S$ にも成り立つ。
+従って $S$ は $U_S\to S$ の相対アフィン化であり，
+この主張は任意の局所Noether基底変更と両立する。
+
+普遍基点断面を $z:\mathcal D_{2,1}\to\mathcal U$ とすると，
+任意のaffine複素スキーム $A$ と射 $F:\mathcal U\to A$ について
+\begin{equation}\label{eq:ku-affine-map-zero-determination}
+                   F=(Fz)\rho
+\end{equation}
+が成り立つ。
+すなわち，全幾何的Abel部分上のaffine値正則不変量は，
+可換零切断上の値だけから一意に決まる。
+\end{theorem}
+\begin{proof}
+$Y=\underline{\Spec}_S\mathcal B$ と表示すれば，前補題と
+相対Specの随伴から
+\[
+ \operatorname{Hom}_S(U_S,Y)
+   =\operatorname{Hom}_{\OO_S\text{-alg}}
+          (\mathcal B,(\rho_S)_*\OO_{U_S})
+   =\operatorname{Hom}_{\OO_S\text{-alg}}(\mathcal B,\OO_S)
+\]
+となる。
+基底変更についても前補題を用いる。
+quasi-affineな $Y$ はaffine $S$-スキームへ開埋込みを持つ。
+そのaffine包絡への合成の因子は，基点断面への制限に等しいため，
+すでに $Y$ を経由する。
+特に $A\times S\to S$ に適用すれば，$U_S\to A$ は
+$S\to A$ を一意に経由する。
+$\mathcal D_{2,1}$ のスキームatlas上のこの分解は，
+重なり上で一意性により一致して降下する。
+これで $F$ は $\rho$ を経由する。
+$\rho z=\mathrm{id}$ なので，その唯一の因子は $Fz$ である。
+\end{proof}
+
+\begin{corollary}[全幾何的粗空間のアフィン化]
+\label{cor:ku-geometric-coarse-affinization}
+$M^{\mathrm{geom}}_{2,1}$ および $M^{\mathrm{cl}}_{2,1}$ を
+それぞれ $\mathcal U$ および $\mathcal D_{2,1}$ の粗空間とする。
+companionが誘導する射
+\[
+ \overline\rho:M^{\mathrm{geom}}_{2,1}
+                       \longrightarrow M^{\mathrm{cl}}_{2,1}
+\]
+はaffine複素スキームへの射について普遍的であり，
+\begin{equation}\label{eq:ku-geometric-coarse-function-ring}
+ \Gamma(M^{\mathrm{geom}}_{2,1},\OO)
+   \simeq\Gamma(\mathcal U,\OO)
+   \simeq\Gamma(\mathcal D_{2,1},\OO)
+   \simeq\Gamma(M^{\mathrm{cl}}_{2,1},\OO).
+\end{equation}
+特に，affineな古典粗空間 $M^{\mathrm{cl}}_{2,1}$ は
+全幾何的粗空間 $M^{\mathrm{geom}}_{2,1}$ のアフィン化である。
+$\overline\rho$ は全射で断面を持つが，properでもaffineでもない。
+\end{corollary}
+\begin{proof}
+粗空間の普遍性と前定理を順に用いると，任意のaffine複素スキーム $A$ について
+\[
+ \operatorname{Hom}(M^{\mathrm{geom}}_{2,1},A)
+ \simeq\operatorname{Hom}(\mathcal U,A)
+ \simeq\operatorname{Hom}(\mathcal D_{2,1},A)
+ \simeq\operatorname{Hom}(M^{\mathrm{cl}}_{2,1},A)
+\]
+を得る。$A=\A^1$ と積・和を取れば関数環の同型も従う。
+古典粗空間のaffine性は\cite[定理9.2]{PoissonDP}による。
+基点断面 $z$ が粗空間上の断面を誘導するため，$\overline\rho$ は全射である。
+
+$\overline\rho$ がproperなら，補題\ref{lem:ku-fixed-companion-coarse-finite}の
+有限射 $U_X\to M^{\mathrm{geom}}_{2,1}$ との合成もproperとなる。
+この合成は閉点 $[X]\in M^{\mathrm{cl}}_{2,1}$ を経由するので，
+$U_X$ はproperとなる。
+しかし $X$ はproperかつ整で，臨界集合は空でないため，
+$U_X=X\setminus|Z_X|$ はproperではない。
+実際，もしproperなら分離的な $X$ への開埋込みの像は閉となり，矛盾する。
+affine性については，$M^{\mathrm{cl}}_{2,1}$ がaffineなので，
+$\overline\rho$ がaffineなら $M^{\mathrm{geom}}_{2,1}$ もaffineとなり，
+命題\ref{prop:ku-geometric-coarse-nonquasiaffine}に反する。
+この証明は粗空間の形成と非平坦基底変更との可換性を仮定していない。
+\end{proof}
+
+\begin{proposition}[affine値比較射の延長判定と極因子]
+\label{prop:ku-affine-extension-polar-boundary}
+$\mathscr W\subset\mathcal U$ を可換零切断を含む開部分，
+$A$ をaffineな有限型複素スキーム，$g:\mathscr W\to A$ を射とする。
+この射が $\mathcal U$ 全体へ延長するための必要十分条件は
+\begin{equation}\label{eq:ku-affine-extension-criterion}
+             g=(g|_{z(\mathcal D_{2,1})})\rho|_{\mathscr W}
+\end{equation}
+であり，延長が存在すれば一意である。
+延長が存在しない場合，$A$ の座標環の任意の有限生成系の少なくとも一つは，
+引き戻すと $\mathcal U$ 上の有理関数であって非零の極因子を持つ。
+その極因子の台は $\mathcal U\setminus\mathscr W$ に含まれる。
+
+生成元の引戻しの極の台を全て合わせた被約因子を $D_g$ とする。
+その台は有限生成系の選択に依存せず，粗射 $g$ が正則に延長する最大の開部分は
+\begin{equation}\label{eq:ku-affine-maximal-regular-domain}
+                  \mathcal U\setminus|D_g|
+\end{equation}
+である。これはaffine値射としての最大定義域であり，
+Poissonスタックへの持上げや比較射の\'{e}tale性の最大領域を主張するものではない。
+
+特に，系\ref{cor:ku-poisson-comparison-no-global-extension}の
+粗Poisson比較 $g:\mathscr W\to N_{2,1}$ について，
+各固定曲面 $X$ に対して $U_X\setminus W_X$ は非空の因子を含む。
+この因子は，ある粗Poisson正則関数を $W_X$ へ引き戻した有理関数の極から得られる。
+固定 $X$ 上で全生成元の極の台を合わせた被約因子を $D_{g,X}$ とすると，
+その台は全ての滑らかな反標準member $E$ と交わる。
+ここで $D_{g,X}$ は制限された有理関数から定義し，
+全体上の極因子の形成が任意基底変更に可換だとは仮定しない。
+\end{proposition}
+\begin{proof}
+必要性と一意性は式\eqref{eq:ku-affine-map-zero-determination}であり，
+十分性は右辺が既に全体上に定義されることによる。
+
+$\mathcal U$ は滑らかで整なので正規であり，$\mathscr W$ は稠密である。
+座標環の生成元 $a_1,\ldots,a_r$ を選ぶ。
+どの $g^*a_i$ にも極因子がなければ，正規Noether環が
+高さ一の局所環の共通部分であるという性質
+\cite[Tag 0AVB]{StacksProject}により，すべて $\mathcal U$ 上正則に延長する。
+ここでは\'{e}tale atlas上で判定し，延長の一意性により降下する。
+生成元間の関係も稠密開上で成立するため全体で成立し，$g$ の延長を得てしまう。
+従って少なくとも一つの極因子が非零である。
+$g^*a_i$ は $\mathscr W$ 上正則なので，極の台はその補集合にある。
+
+同じ正規性の判定を各点の局所環で用いると，
+有理関数 $g^*a_i$ の正則な点は，その極因子の台の補集合に正確に一致する。
+有限個の生成元を同時に正則にする最大開部分は
+式\eqref{eq:ku-affine-maximal-regular-domain}となり，そこでは生成元の関係も成立する。
+逆に，$g$ の任意の正則延長上では全生成元が正則である。
+従ってこの開部分は最大であり，その補集合は生成系によらない。
+
+最後に固定 $X$ を取る。既存の粗Poisson比較の制限は
+$W_X\to M_{\mathscr W}\hookrightarrow M^{\mathrm{nc}}_{2,1}\to N_{2,1}$
+と分解し，順にfinite，open immersion，\'{e}taleなのでquasi-finiteである。
+$W_X$ は二次元の非空開であるから，この射は定数でない。
+従ってある $a\in\Gamma(N_{2,1},\OO)$ の引戻しは
+$\C(X)$ の非定数元となる。
+properで正規な $X$ 上の非定数有理関数は非零の極因子を持つ。
+その台は $X\setminus W_X$ に含まれ，有限集合 $Z_X$ だけには含まれない。
+従って $U_X$ への制限は，$U_X\setminus W_X$ 内の非空の因子である。
+
+さらに滑らかな反標準member $E$ に制限する。
+$E\cap W_X$ は非空であり，その $N_{2,1}$ への射もquasi-finiteなので非定数である。
+従って少なくとも一つの座標生成元は $E$ 上の非定数有理関数を与え，
+proper曲線 $E$ 上で極を持つ。
+もし $E$ が $D_{g,X}$ と交わらなければ，
+最大定義域の判定により全生成元は $E$ の近傍で正則となり，矛盾する。
+よって $E\cap |D_{g,X}|\ne\varnothing$ である。
+\end{proof}
+
+\begin{remark}[二種類の境界と主張の範囲]
+上の極因子は非臨界開の中にあり，その点は幾何的Abel模型を持つ。
+これは臨界点での三次軌道の負cohomologyや，未知の非幾何的残余境界とは異なる。
+因子の存在は示したが，その具体的な支持・重複度・最小の比較近傍は未決定である。
+また，相対アフィン化性は次数零の正則関数についての主張であり，
+$\rho$ のproper性や高次直像の消滅を意味しない。
+実際，固定した複素曲面では $H^1(X,\OO_X)=H^2(X,\OO_X)=0$ なので，
+局所cohomologyの完全列\cite[Tag 0A39]{StacksProject}は
+\[
+ H^1(U_X,\OO_{U_X})\simeq H^2_{|Z_X|}(X,\OO_X)
+\]
+を与える。右辺は各臨界点の局所cohomologyの直和であり，無限次元である。
+実際，臨界点の正則パラメータ $u,v$ を用いる\v{C}ech表示
+\cite[Tag 0952]{StacksProject}では，完成後に
+$u^{-i}v^{-j}$，$i,j\ge1$，の類が線型独立となる。
+従って固定companionの $U_X\to\Spec\C$ はcohomologically affineではない。
+次数零の普遍性をgood moduli spaceの完全性条件と取り違えない。
+Hartogsの原理自体は既知であり，本節はそれを全幾何的Abel部分の
+認識定理へ適用した帰結である。
+\end{remark}

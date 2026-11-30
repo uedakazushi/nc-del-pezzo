@@ -1,5 +1,5 @@
 % !TeX root = ../poisson-shadows.tex
-% 2026-12-01 / v0.50
+% 2026-12-01 / v0.51
 \section{Introduction}
 \label{intro:shadows}
 
@@ -10,6 +10,8 @@
 本稿はその差を計算し，同時に両模型を固定する形式変形を調べる。
 次数一曲面では二次差からさらに大域的な障害が従い，
 shadowは局所幾何化済み許容Abel部分全体へ延長できない。
+粗shadowの最大正則定義域を極因子の補集合として認識し，
+一般曲面でその極の台が全ての滑らかな反標準memberに交わることも示す。
 
 \subsection{二つの古典模型と二次差}
 
@@ -60,7 +62,7 @@ $\mathcal D_{2,1}$ 上の普遍非臨界開 $\mathcal U$ と同値である。
 既存のshadowは，この中の可換零切断を含む選んだ開
 $\mathcal W=\mathfrak U^{\mathrm{geom}}_{2,1}$ に定義されている。
 
-\begin{theorem}[shadowの大域非延長]
+\begin{theorem}[shadowの大域非延長と極境界]
 \label{intro:shadows-global-obstruction}
 古典粗モジュライ射を $c:\mathcal D_{2,1}\to M^{\mathrm{cl}}_{2,1}$ とする。
 射
@@ -70,9 +72,15 @@ $\mathcal W=\mathfrak U^{\mathrm{geom}}_{2,1}$ に定義されている。
 は $\mathscr A^{\OO,\mathrm{geom}}\simeq\mathcal U$ 全体上の射へ延長しない。
 従ってstackを値とするshadowも
 $\mathcal U\to\mathcal D_{2,1}$ へ延長しない。
+粗shadowの最大正則定義域は $\mathcal U\setminus|D_{\mathrm{sh}}|$ と書け，
+$D_{\mathrm{sh}}$ は生成系によらない非零の被約極因子である。
+Fermat点を含む稠密開の各古典曲面 $X$ では，
+$\mathcal W_X$ 上の粗shadowも $U_X$ 全体へ延長せず，
+固定曲面上で定めた極の台は全ての滑らかな反標準memberと交わる。
 \end{theorem}
 
-証明は第\ref{sec:ku-shadow-global-obstruction}節に置く。
+非延長の証明は定理\ref{thm:ku-shadow-no-global-geometric-extension}，
+最大定義域と一般曲面での交叉は系\ref{cor:ku-shadow-polar-boundary}に置く。
 Fermat曲面の反標準基点を通る滑らかな反標準楕円曲線 $E$ を取り，
 固定した曲面上で貼合せ点を動かす。
 この曲線は全体が非臨界開に入り，古典companionは一定である。
@@ -82,6 +90,15 @@ shadowは基点の形式近傍で非定数となる。
 古典粗空間はaffineであるから，properな $E$ 全体への延長があれば定数となり，矛盾する。
 この議論は粗shadowの二次係数そのものが非零だとは主張しない。
 有限群商の不変式によって最初の非零項の次数は上がり得る。
+
+この現象の大域的な理由は，貼合せ稿の
+定理\paperref{NCDPGluing}{III-thm:ku-geometric-relative-affinization}にある。
+companionは相対アフィン化であり，$\mathcal U$ 上のaffine値射は
+可換零切断への制限から一意に決まる。
+従って粗shadowの延長があれば粗companionに等しい。
+正規性による有理関数の高さ一での判定は，その延長の失敗を極因子として表す。
+全方向の二次差が非零となる稠密開では，上の曲線の議論が全ての滑らかな反標準memberに適用できる。
+因子の具体的な支持・極の位数や，粗射の最大定義域上でのstack値shadowの持上げは未決定である。
 
 この障害は，選んだ零切断近傍上の具体的なshadowとの一致を保った延長を排除する。
 全体で既に構成された古典companion射と，shadowの延長問題は異なる。
@@ -145,6 +162,8 @@ Rainsの古典companionと貼合せ\cite[Theorem~4.30]{RainsBirational2019}は�
 大域非延長の証明では，貼合せ稿の実際の点族とそのKodaira--Spencer比較に加え，
 古典stackの有限群sliceと粗空間のaffine性
 \cite[定理9.2]{PoissonDP}を用いる。
+極境界の認識では，貼合せ稿で証明した相対Hartogsと
+正規環の高さ一局所環による判定を入力とする。
 
 四次の非消滅では，有限体上の全鎖検査・核の独立検算と，
 良い還元および横方向補正による標数0への移行を区別する。

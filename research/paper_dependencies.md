@@ -1,6 +1,6 @@
 # 公表用四稿の分担と証明依存
 
-2026-12-01（JST） / v0.50
+2026-12-01（JST） / v0.51
 
 本研究は一つのリポジトリで管理し、公表用原稿を中心結果ごとに四稿へ分ける。研究の入口は [研究方針](../00_research_plan.md)、数学的内容の正本は本repoのmainである。各証明を一稿だけに置き、他稿では必要な仮定・結論・出典を明示して使う。本書は現行の分担と依存を記し、作業履歴・主張台帳の複製は置かない。
 
@@ -10,8 +10,8 @@
 | --- | --- | --- | --- |
 | I | [nc-del-pezzo.tex](../papers/nc-del-pezzo.tex) | 全O保存Abel同値による有限型モジュライとPoisson比較 | 形式変形、全方向有限族、Noether性、認識、DM開、次数5・4、モノドロミー、有限正規化。全モジュライの被覆・代数性・成分数は未決定 |
 | II | [kuznetsov-components.tex](../papers/kuznetsov-components.tex) | 通常Kuznetsov成分の古典復元と幾何的locus | Iの全Artin表示・有限型族、全KS比較、TVの核moduliを入力。全次元のrotation、実比較核、曲面のtilting復元、選んだ零近傍の局所幾何化に加え、d=1,2の任意相対smooth proper dg族の幾何的locus開性を証明する。次数一のcompanionと大域核の降下はIIIの後続の帰結であり、IIの証明入力ではない |
-| III | [surface-gluing.tex](../papers/surface-gluing.tex) | 全幾何化Abel開部分、点認識、全相対核と境界 | 一般二次・三次有限認識、実section復元、Aut(X)×Zと動く全核Isom×Z×BG_m、古典companion・大域比較核の降下を証明。Artin対角のcompact持上げとIの混合対角、IIの幾何的開性から、全A^(O,geom)≃Uを全Mの10次元smooth DM開とする。粗空間非quasi-affine・Wstrict・Θ非延長・DVR三次torsionと幾何的充填排除を得る。全nc被覆・成分、非幾何的充填存在、実Fitting局所式、相対Bertini比較は未決 |
-| IV | [poisson-shadows.tex](../papers/poisson-shadows.tex) | 古典companionとPoisson shadowの差、同時固定変形、正則延長障害 | Iの比較射・被覆、IIのcompanion、IIIの有限行列模型・軌道複体・幾何化開を入力。全曲面二次式、Fermat環、四次障害、二次零曲線を保持。Fermat楕円曲線と有限商の非定数弧から、shと粗shは全幾何化Abel開へ正則延長しない。一般四次の多項式延長と残る零因子は未決 |
+| III | [surface-gluing.tex](../papers/surface-gluing.tex) | 全幾何化Abel開部分、点認識、全相対核と境界 | 一般二次・三次有限認識、実section復元、Aut(X)×Zと動く全核Isom×Z×BG_m、古典companion・大域比較核の降下を証明。Artin対角のcompact持上げとIの混合対角、IIの幾何的開性から、全A^(O,geom)≃Uを全Mの10次元smooth DM開とする。粗空間非quasi-affine・Wstrict・Θ非延長に加え、普遍的相対アフィン化と粗アフィン化、極による粗射の最大正則域を得る。実三次coneからFitt₈=I_Z・Fitt₇⊆I_Z²、長さ≥36と動くDVRの第一指数を決定。全nc被覆・成分、非幾何的充填存在、Fitt₇の完全式・第二指数、相対Bertini比較は未決 |
+| IV | [poisson-shadows.tex](../papers/poisson-shadows.tex) | 古典companionとPoisson shadowの差、同時固定変形、正則延長障害 | Iの比較射・被覆、IIのcompanion、IIIの有限行列模型・軌道複体・幾何化開を入力。全曲面二次式、Fermat環、四次障害、二次零曲線を保持。Fermat楕円曲線と有限商の非定数弧から、shと粗shは全幾何化Abel開へ正則延長しない。IIIの最大正則域と全非零二次差から、粗shadowの極因子と稠密開の全固定曲面・全滑らか反標準曲線との交叉を得る。極の具体式・stack値持上げ、一般四次の多項式延長と残る零因子は未決 |
 
 四稿は公表準備中の研究草稿である。分割・参照検査・組版と、数学的証明監査・包括的新規性確認・人間による確認・公表は別の状態として記録する。
 
@@ -100,7 +100,11 @@ amplitude節の全次数の二つの新認識は、滑らかな反標準制限�
 
 **幾何的locusと全Abel開部分。** II [混合核の節](../papers/sections/kuznetsov_geometric_locus.tex) は、相対smooth proper性→TVによる核空間の局所有限表示性とscalar rigidification→全KS同型でExt²障害を消去→HH¹=0で一意性→任意剰余体への有限étale降下、の順に `E_V→S` をétaleとする。全Mの代数性や一般M族の相対smooth性は使わない。III [幾何化Abel開](../papers/sections/kuznetsov_gluing_geometric_boundary.tex) は、Iのcompact持上げ＋七軌道還元生成からArtin族の対角をcompactとし、IIの定理と既存full A_geom≃Uで全Artin群oidを比較する。Iのmixed diagonalからlfp monoを先に構成し、形式判定で全Mへの開埋込みを得る。IIへの逆向きの証明依存はない。
 
-**二種類の境界。** IIIの全幾何化部分の粗空間非quasi-affine性とΘ非延長は、古典Dの有限対角、Keel–Mori、Iの準アフィン粗空間とétale粗Poisson比較、滑らかな反標準楕円曲線を使う。IV [shadow非延長](../papers/sections/kuznetsov_shadow_global_obstruction.tex) は、その楕円曲線に既存Fermat二次式と有限不変環の整性を加える。従ってIIIはIVのshadow非延長を入力せず、IVだけがIIIの幾何化開を使う。III [付値境界](../papers/sections/kuznetsov_gluing_valuative.tex) は既存の三次fiber計算とperfect性からSmith形を得て、新しい開性と古典Isomの有限性からcritical弧の幾何的Abel充填を排除する。非幾何的充填の存在や実Fitting局所式は証明していない。
+**二種類の境界。** IIIの全幾何化部分の粗空間非quasi-affine性とΘ非延長は、古典Dの有限対角、Keel–Mori、Iの準アフィン粗空間とétale粗Poisson比較、滑らかな反標準楕円曲線を使う。IV [shadow非延長](../papers/sections/kuznetsov_shadow_global_obstruction.tex) は、その楕円曲線に既存Fermat二次式と有限不変環の整性を加える。従ってIIIはIVのshadow非延長を入力せず、IVだけがIIIの幾何化開を使う。III [付値境界](../papers/sections/kuznetsov_gluing_valuative.tex) は既存の三次fiber計算とperfect性からSmith形を得て、新しい開性と古典Isomの有限性からcritical弧の幾何的Abel充填を排除する。非幾何的充填の存在と第二Fitting idealの完全式は未決である。
+
+**正則関数と極の依存。** IIIの `lem:ku-relative-hartogs-functions` は滑らかな相対二次元族・有限臨界集合とStacks 0337/0E9I/0E0Lを用い、任意局所Noether基底でj_*O=O、rho_*O=Oを証明する。`thm:ku-geometric-relative-affinization` と `cor:ku-geometric-coarse-affinization` は相対Specと粗空間の普遍性、PoissonDPのaffine古典粗空間から従う。`prop:ku-affine-extension-polar-boundary` は正規性の高さ一判定で粗射の最大正則域を極の台の補集合とする。粗Θの全X・全Eへの帰結はIの準有限性を使う。IV `cor:ku-shadow-polar-boundary` は同じIIIの判定に、IV内の全方向二次非消滅と有限群不変環の非定数弧を加える。粗射の正則延長域をstack値射の持上げ・étale域と同一視しない。
+
+**三次Fittingの依存。** III `thm:ku-cubic-first-fitting-critical` は、相対二次Jacobian複体、実補助Serre cone、Serre双対による境界写像の非scalar性、二回の単元消去、非被約R/I_Z上の実evaluation恒等式を用いる。可視ブロックbI−aMがFitt₈⊇I_Zを、R/I_Z上の二変数二次関係の重なりが逆包含を与える。`cor:ku-cubic-relative-first-fitting` は有限型普遍曲面上で実相対対角解消を再計算し、二項複体のH⁰=余核とFitting基底変更から任意局所Noether基底へ降下する。DVRの第一指数は付値節の `cor:ku-cubic-arc-fitting-orders`、固定曲面上の二指数一致の十分条件は `cor:ku-cubic-balanced-smith-criterion`。これらは未知の残余核延長や充填の存在を使わない。
 
 ## 3. 分割ソースの所属
 

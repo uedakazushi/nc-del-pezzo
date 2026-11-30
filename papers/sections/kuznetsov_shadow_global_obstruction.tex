@@ -142,11 +142,52 @@ stackを値とする $\operatorname{sh}$ の延長があれば
 $c$ との合成が上の延長を与えるため，後半も従う。
 \end{proof}
 
+\begin{corollary}[粗shadowの最大正則定義域と極因子]
+\label{cor:ku-shadow-polar-boundary}
+粗shadow $c\operatorname{sh}$ が $\mathcal U$ 内で正則に延長する最大開部分は
+\[
+                       \mathcal U\setminus|D_{\mathrm{sh}}|
+\]
+と書ける。ここで $D_{\mathrm{sh}}$ は非零の被約因子であり，
+その台は $\mathcal U\setminus\mathcal W$ に含まれる。
+この因子は古典粗座標環の有限生成系を引き戻した有理関数の
+極の台の合併であり，生成系の選択に依存しない。
+
+さらに，系\ref{cor:ku-generic-all-directions-quadratic}の
+Fermat点を含む稠密開 $\mathcal S_1^\circ$ に属する任意の複素曲面 $X$ について，
+制限 $c\operatorname{sh}|_{\mathcal W_X}$ は $U_X$ 全体へ延長しない。
+その固定曲面上の極因子の台は，全ての滑らかな反標準memberと交わる。
+\end{corollary}
+\begin{proof}
+定理\paperref{NCDPGluing}{III-thm:ku-geometric-relative-affinization}により，
+全 $\mathcal U$ 上のaffine値射は零切断上の制限だけで決まる。
+従って粗shadowの延長があれば，それは粗companion $c\rho_{\rm Ku}$ に等しい。
+前定理はこの延長を排除する。
+命題\paperref{NCDPGluing}{III-prop:ku-affine-extension-polar-boundary}の
+正規性による最大定義域の判定を適用して，非零の $D_{\mathrm{sh}}$ を得る。
+
+後半では $X\in\mathcal S_1^\circ$ と滑らかな $E\in|-K_X|$ を固定する。
+$p_0\in E\cap\mathcal W_X$ における非零接ベクトルは，前定理と同じ接比較によって
+$0\ne\pi\in H^0(X,-K_X)$ を与える。
+点族のcompanionは一定なので，標識付きshadowの二次項は
+$-\delta_{2,X}(\pi,\pi)\ne0$ である。
+補題\ref{lem:ku-finite-quotient-nonconstant-arc}により，
+粗shadowの $\widehat E_{p_0}$ 上の制限も非定数である。
+従って $E\cap\mathcal W_X$ の粗shadowは非定数であり，
+proper曲線 $E$ 全体からaffineな古典粗空間への射へは延びない。
+固定 $X$ 上の極の台が $E$ と交わらなければ，最大定義域の判定により
+この射が $E$ 全体へ延びてしまうため，所望の交叉を得る。
+固定曲面上の極は制限された有理関数で定義し，
+全体上の極因子の非平坦基底変更との互換は主張しない。
+\end{proof}
+
 \begin{remark}[粗空間での位数と主張の範囲]
 有限群の不変式によって，非定数な形式曲線の最初の非零項の次数は上がり得る。
 本証明は粗shadowの二次係数が非零だとは主張せず，
 被約な形式曲線の非定数性が有限群商で失われないことだけを使う。
 また，古典companion射 $\mathcal U\to\mathcal D_{2,1}$ は全体に存在する。
 延長できないのは，選んだ零切断近傍の具体的なshadowと一致する射である。
+極因子の点はなお幾何的Abel対象を表す。
+その支持と位数の具体式，および粗射の最大定義域上でのstack値shadowの持上げは未決定である。
 この延長障害の包括的な新規性は未確認である。
 \end{remark}

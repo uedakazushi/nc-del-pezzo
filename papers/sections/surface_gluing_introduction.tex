@@ -1,5 +1,5 @@
 % !TeX root = ../surface-gluing.tex
-% 2026-12-01 / v0.50
+% 2026-12-01 / v0.51
 \section{Introduction}
 \label{intro:gluing}
 
@@ -61,6 +61,12 @@ $V=H^0(X,L)$ とすると完全列
 を持つ。$Z$ の長さは12であり，節点・尖点の局所長は1・2である。
 三次複体の幾何ファイバーは，$U_0$ 上では次数0の七次元だけであるが，
 臨界点では $H^{-1}$ が二次元，$H^0$ が九次元となる。
+相対三次層 $B_3=\mathcal H^0\mathbf B_3$ は階数七のtorsion-free層であり，
+\[
+ \operatorname{Fitt}_8(B_3)=I_Z,\qquad
+ \operatorname{Fitt}_7(B_3)\subseteq I_Z^2.
+\]
+従ってその非局所自由スキームは $V(I_Z^2)$ を含み，長さは少なくとも36である。
 従って最大Abel実現開 $U_X^{\mathrm{Ab}}$ は
 \[
                  p_0\in U_X^{\mathrm{Ab}}\subset U_0\subsetneq X
@@ -70,8 +76,16 @@ $V=H^0(X,L)$ とすると完全列
 
 二次積と三次の全導来計算は，第\ref{sec:ku-gluing-boundary}節と
 第\ref{sec:ku-gluing-cubic}節で証明する。
-相対 $\mathbf B_3$ 自身は階数7のtorsion-free層である。
 上の負次数は導来ファイバーのTorであり，相対複体の負のcohomology層ではない。
+第一Fitting idealの等式は定理\ref{thm:ku-cubic-first-fitting-critical}，
+長さの下界は系\ref{cor:ku-cubic-critical-fitting-length}による。
+証明では実Serre coneを消去して $bI-aM$ という二行を残し，
+境界写像の非scalar性と非被約な臨界スキーム上の重なり写像を用いる。
+最小表示のBetti数だけからFitting idealを推測していない。
+系\ref{cor:ku-cubic-relative-first-fitting}は，同じFittingの等式・包含を
+曲面も動く族と任意の局所Noether基底変更へ拡張する。
+この相対版では三次複体の次数零cohomologyを扱い，
+一般基底やその断面への引戻しで負cohomologyが消えるとは仮定しない。
 
 \begin{theorem}[非臨界点の軌道環と生成]
 \label{intro:gluing-section-ring}
@@ -561,6 +575,36 @@ $\mathcal U$ 全体へ正則に延長できない。
 完備な楕円曲線からaffine空間への射が定数になることを用いる。
 ここでの欠落点はAbel実現も局所幾何化も持ち，その失敗を表す点ではない。
 
+\begin{theorem}[companionのアフィン化と比較射の極境界]
+\label{intro:gluing-affinization}
+$\rho=\rho_{\mathrm{Ku}}:\mathcal U\to\mathcal D_{2,1}$ とし，
+$z:\mathcal D_{2,1}\to\mathcal U$ を可換零切断とする。
+任意の局所Noether基底 $S\to\mathcal D_{2,1}$ に対して
+\[
+                 (\rho_S)_*\OO_{U_S}=\OO_S
+\]
+であり，任意の局所Noether基底変更に両立する。
+任意のaffine値射 $F:\mathcal U\to A$ は $F=(Fz)\rho$ を満たす。
+従って全幾何的粗空間のアフィン化は古典粗空間であり，
+\[
+ \Gamma(M^{\mathrm{geom}}_{2,1},\OO)
+      \simeq\Gamma(M^{\mathrm{cl}}_{2,1},\OO)
+\]
+となる。
+粗Poisson比較が正則に延長する最大開は，非零の被約極因子の補集合である。
+各固定曲面上でも，制限された粗比較の極の台は
+全ての滑らかな反標準memberと交わる。
+\end{theorem}
+
+証明は補題\ref{lem:ku-relative-hartogs-functions}，
+定理\ref{thm:ku-geometric-relative-affinization}，
+系\ref{cor:ku-geometric-coarse-affinization}と
+命題\ref{prop:ku-affine-extension-polar-boundary}に置く。
+相対的な深さ二のHartogs判定を使うため，基底の被約性・正規性は不要である。
+極の台はaffine座標環の生成系によらないが，その具体式は未決定である。
+ここでの最大定義域は粗射についてのものであり，stackへの持上げや
+比較射の\'{e}tale性の最大領域を同時に決める主張ではない。
+
 これに対し，臨界点へ特殊化する付値弧は幾何化の延長そのものを妨げる。
 滑らかな古典companion $X_R$ がDVR $R$ 上にあり，
 非臨界な一般点が臨界な特殊点へ移る場合，
@@ -571,10 +615,19 @@ $\mathcal U$ 全体へ正則に延長できない。
                   \qquad 1\le a\le b
 \]
 という正規形を与える。指数は二つのFitting idealの付値から回収される。
+点断面による相対臨界idealの引戻しを $J_R$ とすると，
+$a=v_R(J_R)$，$a+b\ge2v_R(J_R)$ である。
+特に固定曲面上の弧 $\gamma$ では $a=v_\gamma(I_Z)$ となり，
+節点では $a=v_\gamma(\mathfrak m)$，尖点の $I_Z=(x^2,y)$ では
+$a=\min\{2v_\gamma(x),v_\gamma(y)\}$ となる
+（系\ref{cor:ku-cubic-arc-fitting-orders}）。
+固定曲面上で可視な二行の先頭行列式が非零なら $a=b$ である
+（系\ref{cor:ku-cubic-balanced-smith-criterion}）。
 定理\ref{thm:ku-valuative-critical-geometric-exclusion}によれば，
 同じ一般対象の許容Abel充填が存在するなら，その特殊残余圏は非幾何的である。
 幾何化開部分の閉点判定と，古典Isomの有限性がこの排除を与える。
-非幾何的充填の存在そのものと，三次Fitting idealの完全な局所式は未解決である。
+非幾何的充填の存在そのもの，第二Fitting idealの正確な局所式と
+上の非消去条件で決まらない第二指数は未解決である。
 
 \subsection{先行研究と他稿からの入力}
 
@@ -676,7 +729,10 @@ heart制限からの導来延長\cite[Proposition~A.2]{MattisWeiss2024}を用い
 To\"en--Vaqui\'eの既知の入力である。
 本稿では許容Abel Artin族の対角のcompact持上げと混合対角を加えて，
 全許容Abel問題内の開性と，完備曲線による比較近傍の境界を導く。
-Smith標準形，Fitting ideal，proper曲線からaffine空間への射の一般論を
+相対アフィン化には平坦局所準同型の深さ公式とHartogs判定，
+幾何学的に連結なproper族の関数の基底変更
+\cite[Tags 0337, 0E9I, 0E0L]{StacksProject}を用いる。
+Smith標準形，Fitting ideal，Hartogs延長，proper曲線からaffine空間への射の一般論を
 新しい定理として扱わない。これらの入力は既存Abel族の比較に用い，
 任意のsmooth proper圏に豊富heartが存在することを仮定しない。
 有限軌道複体による二次・四次のshadow計算は別稿\cite{NCDPShadows}が扱う。

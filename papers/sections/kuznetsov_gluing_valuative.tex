@@ -98,51 +98,77 @@ $(\pi')^e$ となる。
 式\eqref{eq:ku-cubic-dvr-smith}を引き戻せば指数は $ea,eb$ となる。
 \end{proof}
 
-\begin{corollary}[固定曲面上のFitting接触次数]
+\begin{corollary}[相対臨界idealへの接触次数]
 \label{cor:ku-cubic-arc-fitting-orders}
-$X_R=X\times\Spec R$ が定数族であり，対応する弧を
-$\gamma:\Spec R\to X$，特殊点を $z\in Z$ とする。
-命題\ref{prop:ku-cubic-torsion-free}の三次層 $B_3$ について
+命題\ref{prop:ku-cubic-dvr-smith}の滑らかな族 $X_R/R$ と断面 $p$ に対し，
+$J_R=p^{-1}I_{Z(X_R/R)}\cdot R$ と置く。
+$M=H^0(\mathbf B_{3,R})$ について
 \begin{equation}\label{eq:ku-cubic-arc-fitting-orders}
- a=v_\gamma(\operatorname{Fitt}_8(B_3)),\qquad
- a+b=v_\gamma(\operatorname{Fitt}_7(B_3))
+ a=v_R(\operatorname{Fitt}_8M)=v_R(J_R),\qquad
+ a+b=v_R(\operatorname{Fitt}_7M)\ge2v_R(J_R)
 \end{equation}
-である。ここで $v_\gamma(J)$ は
-$J\OO_{\Spec R}=(\pi^{v_\gamma(J)})$ により定める。
-また $r=v_\gamma(\mathfrak m_z)$ とすると
+である。ここでidealの付値は $J_R=(\pi^{v_R(J_R)})$ により定める。
+
+特に $X_R=X\times\Spec R$ が定数族で，対応する弧が
+$\gamma:\Spec R\to X$，特殊点が $z\in Z_X$ なら，
+$a=v_\gamma(I_{Z_X})$ である。
+この定数族で節点に着地すると $a=v_\gamma(\mathfrak m_z)$，
+尖点に着地すると完備局所座標 $I_Z=(x^2,y)$ において
 \[
-                         a\ge r,\qquad a+b\ge2r.
+                    a=\min\{2v_\gamma(x),v_\gamma(y)\}
 \]
+となる。完成上の式は弧を完備化して評価し，元のDVRの付値と同じ値を取る。
+動く曲面族では，特殊曲面のidealで代用せず相対ideal $I_{Z(X_R/R)}$ を用いる。
 \end{corollary}
 \begin{proof}
-$\mathbf B_{3,R}=L\gamma^*B_3$ である。
-既存の局所自由解消を引き戻すと，genericファイバーで単射な
-$R^2\to R^9$ を得るため，この射は $R$ 上でも単射である。
-従って
-\[
-           H^0(L\gamma^*B_3)=\gamma^*B_3.
-\]
-Fitting idealの基底変更との両立
-\cite[Tags~07Z8, 07ZA]{StacksProject}と
-式\eqref{eq:ku-cubic-dvr-fitting}から，最初の二式を得る。
-
-$z$ における最小 $9\times2$ 表示の全成分は $\mathfrak m_z$ に入るので，
-その引戻しの全成分は $(\pi^r)$ に入る。
-従って最小のSmith指数も $a\ge r$ を満たす。
-$b\ge a$ より最後の不等式が従う。
+系\ref{cor:ku-cubic-relative-first-fitting}を $X_R/R$ と断面 $p$ に適用する。
+そのFitting等式・包含と式\eqref{eq:ku-cubic-dvr-fitting}から，
+接触次数の等式と下界が従う。
+節点・尖点の局所式は補題\ref{lem:ku-boundary-critical-length}による。
 \end{proof}
 
-\begin{remark}[Fitting局所型の残る問題]
-上の指数は実際の三次軌道のFitting idealへの接触を測る。
-二次積の余核から復元する臨界ideal $I_Z$ への接触とは，
-追加の同定なしには置き換えられない。
-節点・尖点における $\operatorname{Fitt}_8(B_3)$ と
-$\operatorname{Fitt}_7(B_3)$ の完全な局所表示には，
-三次Serre coneの微分そのものを計算する必要がある。
-特に，ファイバーでの次元 $2,9$ と最小表示の大きさだけから
-$a=b$ やこれらのidealの特定の等式は従わない。
-Smith標準形とFitting idealの一般論は既知の線形代数であり，
-本節で用いる内容は，その実三次軌道への適用である。
+\begin{corollary}[二指数が一致する非消去条件]
+\label{cor:ku-cubic-balanced-smith-criterion}
+定理\ref{thm:ku-cubic-first-fitting-critical}の証明で選んだ
+$I_{Z,p}=(a,b)$ と行列 $M$ を使う。
+DVR弧 $\gamma$ に対して $r=v_\gamma(I_Z)$ とし，一様化元 $\pi$ によって
+\[
+ \alpha=(\pi^{-r}\gamma^*a)\bmod\pi,
+ \qquad \beta=(\pi^{-r}\gamma^*b)\bmod\pi
+\]
+と置く。$(\alpha,\beta)\ne(0,0)$ である。
+もし
+\begin{equation}\label{eq:ku-cubic-balanced-smith-criterion}
+                   \det(\beta 1_W-\alpha M_p)\ne0
+\end{equation}
+ならば，二つのSmith指数はともに $r$ に等しい。
+節点ではこの判定が除く射影方向は二つ，尖点では一つである。
+ここで方向とは，選んだ二生成元の先頭係数 $[\alpha:\beta]$ の方向であり，
+特に尖点では曲面の通常の接方向と同一視しない。
+判定から除かれた方向で二指数が一致しない，という逆は主張しない。
+\end{corollary}
+\begin{proof}
+式\eqref{eq:ku-cubic-visible-gradient-block}は最小表示の二行として残るので
+\[
+           \det(b1_W-aM)\in\operatorname{Fitt}_7(B_3)_p.
+\]
+条件\eqref{eq:ku-cubic-balanced-smith-criterion}の下では，この要素の弧に沿う付値は
+正確に $2r$ である。
+一方，$\operatorname{Fitt}_7(B_3)\subseteq I_Z^2$ からそのidealの付値は
+少なくとも $2r$ であり，従って $a_\gamma+b_\gamma=2r$ である。
+$a_\gamma=r$ と合わせれば $a_\gamma=b_\gamma=r$ となる。
+最後の方向数は，補題\ref{lem:ku-cubic-boundary-nonscalar}の二つのJordan型から従う。
+\end{proof}
+
+\begin{remark}[第二指数の残る問題]
+第一指数は二次積から復元する臨界ideal $I_Z$ への接触に等しい。
+この等式は最小表示の大きさからではなく，実Serre coneの単元消去と
+非被約な臨界スキーム上の評価射の比較から得た。
+一方，第二指数を全ての弧で決めるには
+$\operatorname{Fitt}_7(B_3)$ の完全な局所表示が必要である。
+$\operatorname{Fitt}_7(B_3)=I_Z^2$，または全ての弧で $a=b$ となることは未証明である。
+前系の判定が除く射影方向は，臨界idealの二生成元の初期係数方向であり，
+尖点における通常の曲面接方向との同定を主張しない。
 \end{remark}
 
 \subsection{許容Abel充填の幾何的特殊ファイバーの排除}

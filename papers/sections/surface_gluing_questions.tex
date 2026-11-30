@@ -1,5 +1,5 @@
 % !TeX root = ../surface-gluing.tex
-% 2026-12-01 / v0.50
+% 2026-12-01 / v0.51
 \section{動く古典族と大域的な貼合せの課題}
 
 定理\ref{thm:ku-moving-section-reconstruction}と
@@ -93,6 +93,13 @@ $H^{-1}\mathbf B_3=0$ が非臨界点を認識する。
 滑らかな反標準楕円曲線ごとに欠落する非臨界Abel点がある。
 Poisson比較の全体への正則な延長は
 系\ref{cor:ku-poisson-comparison-no-global-extension}によって不可能である。
+定理\ref{thm:ku-geometric-relative-affinization}により，companionは
+任意の局所Noether基底変更に両立する相対アフィン化であり，
+全体のaffine値正則不変量は零切断上の値だけで決まる。
+粗Poisson比較の最大正則定義域は極因子の補集合となる
+（命題\ref{prop:ku-affine-extension-polar-boundary}）。
+各固定曲面でその極の台は全ての滑らかな反標準memberに交わるが，
+具体的な支持・極の位数と，その上でのstack値比較の持上げは未決定である。
 
 次に調べるべき境界は，選んだ比較近傍の不足と，真の非幾何的残余圏への特殊化である。
 良い古典還元の下では，定理\ref{thm:ku-valuative-critical-geometric-exclusion}が
@@ -112,11 +119,21 @@ parity核そのものの相対比較には，基底線束と$\mu_2$のcoherence�
 局所点模型のstackや幾何的開上のcompanion射は，この全体を被覆するという主張を含まない。
 全自己同値群に関する先行研究の正確な定理・仮定との比較も公表前に必要である。
 
-三次層のFittingイデアルが与える臨界スキームの厚みも，
-二次積から回収する $Z$ のscheme構造とは別に決定すべきである。
+三次層の第一Fitting idealは
+定理\ref{thm:ku-cubic-first-fitting-critical}により
+$\operatorname{Fitt}_8(B_3)=I_Z$ と決まった。
+系\ref{cor:ku-cubic-relative-first-fitting}により，この等式は
+曲面も動く族と任意の局所Noether基底変更・断面への引戻しに両立する。
+第二のidealは $\operatorname{Fitt}_7(B_3)\subseteq I_Z^2$ であり，
+固定複素曲面上の非局所自由スキームの長さは少なくとも36である。
 命題\ref{prop:ku-cubic-dvr-smith}は任意の臨界特殊化の二つの指数を
 $a=v(\operatorname{Fitt}_8B_3)$，$a+b=v(\operatorname{Fitt}_7B_3)$ と記述する。
-ただし $a=b$ や $\operatorname{Fitt}_7B_3=I_Z^2$ はこの表示の大きさからは導けない。
-節点・尖点で実三次Serre coneの微分を計算し，二つのidealを決定する必要がある。
+曲面も動くDVR族では，第一指数は点断面と相対臨界idealとの接触次数に等しい。
+固定曲面上の弧では $a=v_\gamma(I_Z)$ であり，さらに
+可視な二行 $bI-aM$ の先頭行列式による非消去条件の下で二指数は一致する。
+残る課題は，この条件で決まらない第二指数と
+$\operatorname{Fitt}_7B_3=I_Z^2$ の成否である。
+そのためには実Serre coneの残る鎖写像成分を計算する必要があり，
+既知の最小表示の大きさや第一Fitting idealだけでは決まらない。
 有限代数からのshadowの二次・四次抽出とその零因子は\cite{NCDPShadows}を参照する。
-新しい最大開の定理は，これらの厚み，四次零因子，全ncモジュライの被覆や成分数を決定しない。
+最大開と相対アフィン化の定理は，残る厚み，四次零因子，全ncモジュライの被覆や成分数を決定しない。

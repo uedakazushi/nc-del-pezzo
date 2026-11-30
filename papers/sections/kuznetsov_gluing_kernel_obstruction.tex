@@ -1,5 +1,5 @@
 % !TeX root = ../surface-gluing.tex
-% 2026-11-30 / v0.45
+% 2026-11-30 / v0.46
 
 \subsection{比較Morita核の大域化障害}
 \label{subsec:ku-gluing-kernel-obstruction}
@@ -210,4 +210,225 @@ derived Azumaya代数とcompact perfect生成元には同じ制限はない
 本論文の整数因子は $T_X$ の冪を表す。
 これをderived Azumaya理論に現れるcohomological shiftの整数因子と
 そのまま同一視してはいけない。
+\end{remark}
+
+\subsection{大域貼合せ対象による障害の制約}
+\label{subsec:ku-gluing-object-obstruction}
+
+一般の圏の形式に残る二障害に対し，大域対象が存在すると追加の制約を得る。
+以下でも $\mathcal A$ とそのcompanion $X/S$ は既に与えられているものとし，
+\[
+                              N\in\mathcal A(S)
+\]
+を基底上局所的にperfectな大域対象とする。
+構造対象付きのsmooth properな三角族
+$\mathscr C=\langle\mathcal A,e\rangle$ では，包含 $j$ の右随伴によって
+$N=j^!e$ がこの条件を満たす。
+これは局所模型ごとに任意の数値類を指定する条件より強く，
+対象自身とその降下同型を保持している。
+
+局所比較核 $P_i:\mathcal A_{U_i}\simeq\mathcal K_{X_{U_i}}$ による像を
+$N_i=P_i(N)$ とし，幾何ファイバー上の数値を
+\[
+ r_i=\operatorname{rk}N_i,\qquad
+ d_i=c_1(N_i)\cdot L,\qquad L=\omega_{X/S}^{-1}
+\]
+と書く。これらは $U_i$ 上局所定数であり，$N_i\in\mathcal K_X$ により
+$\chi(N_i)=0$ である。
+遷移 $T_X^{m_{ij}}\otimes H_{ij}$ は $(r_i,d_i)$ に
+$M^{m_{ij}}$，$M(r,d)=(-d,r+d)$ と作用する。
+従って
+\begin{equation}\label{eq:ku-gluing-object-numerical-content}
+                   g(N)=\gcd(|r_i|,|d_i|)
+\end{equation}
+は比較核に依存しない局所定数の非負整数となる。
+$(r_i,d_i)=(0,0)$ のときは $g(N)=0$ とする。
+行列 $M$ は整数可逆であり，古典同型は $L$ と階数を保ち，
+基底線束はファイバーの数値類を変えないからである。
+従って $g(N)$ は整数障害を消す前から内在的に定まる。
+
+\begin{lemma}[twisted perfect対象のdeterminantの重み]
+\label{lem:ku-twisted-perfect-determinant}
+$\mathfrak G\to S$ を $\Gm$-banded gerbe，その類を
+$b\in H^2_{\text{ét}}(S,\Gm)$ とする。
+$\mathfrak G$ 上のweight-one perfect複体 $V$ の仮想階数が局所定数 $q$ なら，
+$\det V$ はweight $q$ の可逆層であり，$q b=0$ となる。
+特に仮想階数一のそのような複体があれば $b=0$ である。
+複数の複体の仮想階数が $q_1,\ldots,q_t$ なら，
+成分ごとに $\gcd(q_1,\ldots,q_t)b=0$ となる。
+\end{lemma}
+\begin{proof}
+perfect複体とその同型に対するdeterminant functorを用いる
+\cite[Theorem~A.3]{LieblichPeriodIndex2007}。
+局所自由複体で計算すると，スカラー $\lambda$ の作用は
+\[
+           \lambda^{\sum_a(-1)^a\operatorname{rk}V^a}=\lambda^q
+\]
+である。これはquasi-isomorphismと可換し，perfect複体の局所表示から降下する。
+従って $\det V$ はweight $q$ の可逆層となる。
+weight $q$ の可逆層が存在することと $q b=0$ は同値である
+\cite[Lemma~3.1.1.8]{LieblichPeriodIndex2007}。
+最後の主張はdeterminant線の整数tensor冪とB\'ezout等式から従う。
+全ての比較はdeterminantの実際の関手性を使うため，
+三重交叉上の同型と任意の基底変更に両立する。
+\end{proof}
+
+\begin{theorem}[数値的に原始的な大域対象とスカラー障害]
+\label{thm:ku-global-object-gerbe-bound}
+$a(\mathcal A/X)=0$ とする。
+整数障害の自明化を選んだ局所比較核について，$N_i$ の階数と反標準次数を
+成分ごとに定数 $(r,d)$ と書く。
+このとき
+\begin{equation}\label{eq:ku-global-object-gerbe-bound}
+                         g(N)b(\mathcal A/X)=0.
+\end{equation}
+特に $g(N)=1$ なら $b=0$ であり，
+固定したcompanionの同一視を誘導する大域perfect Morita核
+$\mathcal A\simeq\mathcal K_X$ が存在する。
+この核は局所比較核から実際のdeterminant線を用いて降下でき，
+その構成は基底変更と合成のcoherenceを保つ。
+
+$g(N)>0$ の場合，任意の体に値を持つ点 $t:\Spec K\to S$ では
+Brauer類 $b_t$ の指数は $g(N)|_t$ を割る。
+この指数に関する主張は体上のものである。
+\end{theorem}
+\begin{proof}
+定理\ref{thm:ku-global-kernel-obstruction}によって，
+整数遷移を消した局所核を選び，$m_{ij}=0$ とする。
+大域対象 $N$ の実際の降下同型から
+\begin{equation}\label{eq:ku-gluing-object-twisted-transition}
+                    N_j\simeq N_i\otimes H_{ij}
+\end{equation}
+を得る。この同型は式\eqref{eq:ku-global-kernel-cocycle}の
+$\mu_{ijk}$ と両立する。
+従って整数成分を固定した比較核gerbe上で，$P\mapsto P(N)$ は
+$X$ 上のweight-one perfect対象を与える。
+式\eqref{eq:ku-gluing-object-twisted-transition}から $(r,d)$ は大域的に局所定数となる。
+
+各整数 $k$ に対し
+\[
+ V_{k,i}=Rf_*(N_i\otimes L^k),\qquad D_{k,i}=\det V_{k,i}
+\]
+を取る。$f$ はsmooth proper，$N_i$ はperfectなので，
+$V_{k,i}$ はperfectで，普通の基底の任意の射に沿う導来係数変更と両立する。
+projection formulaと式\eqref{eq:ku-gluing-object-twisted-transition}は
+\begin{equation}\label{eq:ku-gluing-object-determinant-transition}
+ V_{k,j}\simeq V_{k,i}\otimes H_{ij},\qquad
+ D_{k,j}\simeq D_{k,i}\otimes H_{ij}^{\otimes q(k)}
+\end{equation}
+を，三重の比較まで含めて与える。
+仮想階数は各幾何ファイバーのRiemann--Rochから
+\begin{equation}\label{eq:ku-gluing-object-euler-polynomial}
+ q(k)=\chi(N_i\otimes L^k)
+      =kd+\frac{r k(k+1)}2
+\end{equation}
+となる。ここでは $L^2=1$ と $\chi(N_i)=0$ を使った。
+従って $D_{k,i}$ は比較核gerbe上のweight $q(k)$ の線を定める。
+前補題から $q(k)b=0$ である。
+特に $q(1)=r+d$，$q(2)=3r+2d$ なので，
+\[
+                   \gcd(q(1),q(2))=\gcd(r,d)=g(N)
+\]
+となり，式\eqref{eq:ku-global-object-gerbe-bound}を得る。
+
+$g(N)=1$ の場合の核の降下を明示する。
+$u q(1)+v q(2)=1$ となる整数を成分ごとに選び，
+$D_i=D_{1,i}^{\otimes u}\otimes D_{2,i}^{\otimes v}$ と置く。
+式\eqref{eq:ku-gluing-object-determinant-transition}は
+$D_j\simeq D_i\otimes H_{ij}$ を与える。
+局所核を $P_i'=P_i\otimes D_i^{-1}$ に替えると，その遷移線は
+\[
+                     D_j^{-1}\otimes H_{ij}\otimes D_i\simeq\OO_{U_{ij}}
+\]
+となる。
+この自明化はdeterminantの関手性と $\mu_{ijk}$ に両立するため，
+単なる線束の同型類の消滅ではなく，核の実際のcocycleを恒等にする。
+perfect核，逆核，unitとcounitを降下すれば大域Morita核を得る。
+proper pushforward，determinantとtensorの比較は基底変更と可換するので，
+この降下もそのcoherenceを保つ。
+非準コンパクトな基底では全構成を局所的に行えばよく，
+一つの大域有限振幅を仮定する必要はない。
+
+体 $K$ 上では $V_{k}$ のcohomologyは有限次元のweight-one twisted vector spaceである。
+各次元はBrauer類の指数の倍数なので，その交代和 $q(k)$ も指数の倍数である
+\cite[Proposition~3.1.2.1(ii)]{LieblichPeriodIndex2007}。
+$k=1,2$ を合わせると指数が $g(N)|_t$ を割る。
+\end{proof}
+
+\begin{corollary}[正規基底での原始的貼合せ対象]
+\label{cor:ku-normal-primitive-gluing-kernel}
+$S$ がnormalでlocally Noetherianであり，大域perfect対象 $N\in\mathcal A(S)$ が
+$g(N)=1$ を満たすなら，$\mathcal A\simeq\mathcal K_X$ の大域perfect Morita核が存在する。
+特に構造対象付き三角族の $N=j^!e$ がこの数値条件を満たせば適用できる。
+$N$ が幾何学的な点対象であることは必要ない。
+\end{corollary}
+\begin{proof}
+系\ref{cor:ku-normal-kernel-obstruction}から $a=0$ であり，前定理から $b=0$ である。
+任意の局所比較核で計算した $g(N)$ は
+式\eqref{eq:ku-gluing-object-numerical-content}により同じなので，
+整数障害を消すための比較核の変更によって原始性は失われない。
+\end{proof}
+
+\begin{proposition}[shiftされた層による整数障害の消滅]
+\label{prop:ku-sheaf-normalized-kernel-obstruction}
+$S$ の正規性は仮定しない。
+局所比較核 $P_i$ を，次の条件を満たすように選べるとする。
+\begin{enumerate}
+\item $N_i=P_i(N)$ の数値対 $(r_i,d_i)$ は，全 $i$ で同じ非零の対 $(r,d)$ である。
+\item $N_i\simeq F_i[s_i]$ と書け，$F_i$ は $U_i$ 上flatなcoherent層で，
+      全ての幾何ファイバーが非零である。
+      $s_i$ は $U_i$ 上局所定数の整数である。
+\end{enumerate}
+このとき $a(\mathcal A/X)=0$ である。
+さらに $g(N)=1$ なら $b=0$ でもあり，大域perfect比較核が存在する。
+\end{proposition}
+\begin{proof}
+重なり上の遷移を $T_X^{m_{ij}}\otimes H_{ij}$ と書く。
+数値対の一致から $M^{m_{ij}}(r,d)=(r,d)$ である。
+$M$ の固有値は原始六乗根なので，非零整数ベクトルの安定化群は $6\mathbb Z$ であり，
+$m_{ij}=6n_{ij}$ と書ける。
+
+任意の幾何ファイバーで $T_X^6=[2]$ を使う。
+この体上の同型は命題\ref{prop:ku-moving-seven-generator}の証明で確認した
+任意代数閉体上のgraded窓と行列因子化から得られる。
+式\eqref{eq:ku-global-kernel-transition}を $N$ に適用すると，そのファイバー上で
+\[
+                 F_j[s_j]\simeq F_i[s_i+2n_{ij}]\otimes H_{ij}
+\]
+となる。flat性により導来ファイバーは表示した通常の層であり，
+両層とも非零なので $s_j-s_i=2n_{ij}$ である。
+これは局所定数な整数の等式だから，重なり全体で成り立つ。
+従って
+\begin{equation}\label{eq:ku-sheaf-integer-coboundary}
+                            m_{ij}=3(s_j-s_i)
+\end{equation}
+は実際の整数coboundaryである。
+$P_i$ を $T_X^{-3s_i}P_i$ に替えれば全整数遷移が零となる。
+この証明では，相対核としての $T_X^6\simeq[2]$ の大域的な選択を必要としない。
+最後の主張は定理\ref{thm:ku-global-object-gerbe-bound}による。
+\end{proof}
+
+\begin{remark}[点数値型と非点対象への適用]
+\label{rem:ku-gluing-object-obstruction-scope}
+点貼合せ数値型 $(r,d)=(0,1)$ では
+$\chi(N_i\otimes L)=1$ なので，整数障害を消した後には
+$\det Rf_*(N_i\otimes L)$ 一本でスカラーgerbeを中立化できる。
+数値型がその $T$-軌道に入る場合も $g(N)=1$ である。
+これは単純対象の点開部分への所属認識を使わない。
+
+整数障害を消した後，rank一の対象には別の直接的な線も使える。
+次数一曲面のcanonicalな基点断面 $z:S\to X$ に沿う導来制限
+$\mathbf Lz^*N_i$ は仮想階数一のperfect複体なので，
+$\det\mathbf Lz^*N_i$ はweight一の線となる。
+$N_i$ が基点で局所自由である必要はない。
+特に命題\ref{prop:ku-nonpoint-contraction-model}の
+$F_E=L\pi^*I_q$ は $(r,d)=(1,0)$ のcoherent層で，点idealではない。
+このような層またはその相対平坦族に局所像を取れる場合にも，
+前命題とdeterminantによる核の降下を適用できる。
+
+本小節の拘束には大域perfect対象 $N$ と明示した数値・層条件を用いた。
+一般の $\mathcal A$ 全体についての
+注意\ref{rem:ku-kernel-obstruction-scope}の非torsionの留保を変更するものではない。
+また，許容Abel族の $N=j^!e$ が常に $g(N)=1$ を満たすことや，
+常に前命題の層表示を持つことは，ここでは証明していない。
 \end{remark}

@@ -2,7 +2,7 @@
 
 **大川新之介・植田一石の共同研究。** 研究プロジェクトの共同性を示すもので、論文の著者確定とは区別する。共有用の入口は [research-hub-okawa](https://github.com/uedakazushi/research-hub-okawa)。
 
-**2026-11-30（JST） / v0.45 — 現行研究一式**
+**2026-11-30（JST） / v0.46 — 現行研究一式**
 
 最初に [研究方針](00_research_plan.md) を読む。対象は一般の `n ≥ 2`、次数 `d=1,2`。構造対象 **Oだけを標識**し、射には全てのO保存完全Abel同値を採用する。GitHub mainが正本である。
 
@@ -16,7 +16,7 @@
 | --- | --- | --- |
 | I：モジュライ | [nc-del-pezzo.tex](papers/nc-del-pezzo.tex) | 全O保存Abel変形、有限型DM開、Poisson比較の次数5・4とモノドロミー、正規化境界 |
 | II：残余圏 | [kuznetsov-components.tex](papers/kuznetsov-components.tex) | 通常Kuznetsov成分の全Artin古典復元と、実核を持つétale局所幾何化 |
-| III：貼合せ | [surface-gluing.tex](papers/surface-gluing.tex) | 次数1の点模型、動く非臨界族のAbel実現、全Morita核と点付きstack、古典companionの降下と大域比較核の二障害 |
+| III：貼合せ | [surface-gluing.tex](papers/surface-gluing.tex) | 次数1の点模型、動く非臨界族のAbel実現、全Morita核と点付きstack、古典companionの降下、縮約非点対象の二次排除、大域対象による比較核の障害消滅 |
 | IV：高次比較 | [poisson-shadows.tex](papers/poisson-shadows.tex) | companionとshadowの二次差、同時固定環、四次障害、二次零粗曲線 |
 
 主要な証明依存は **I → II、I・II → III、I・II・III → IV**。後続の応用案内は証明入力と区別する。必要な定理・仮定とソースの所属は [四稿の依存表](research/paper_dependencies.md) を参照する。I・IIの公表準備は、IIIの点模型認識・実際の障害類の分析やIVの四次零因子の問題と並行して進める。
@@ -182,7 +182,11 @@ rank 2の二次零incidence上では、四次商障害を有限型の標識付�
 
 **大域比較核の存在は、二つの障害の消滅で判定できる。** 古典companion X/Sを同定した、既に存在する局所幾何的な残余圏Aに対し、`a(A/X)∈H¹_et(S,Z)` と `b(A/X)∈H²_et(S,G_m)` を構成した。大域perfect Morita核 `A≃K_X` の存在はa=b=0と必要十分である。aは整数回転のtorsor、bは三重交叉の結合則を含む線束gerbeである。正規な局所Noether基底ではa=0となるが、非正規二-gonには非自明な整数torsorがある。大域核が存在するとき、その選択全体は一つの核を基準に `H⁰(S,Z)×Pic(S)`、自然自己同型は `Γ(S,O_S^×)` で記述できる。[比較核の障害](papers/sections/kuznetsov_gluing_kernel_obstruction.tex)。任意の抽象的障害対を許容Abel族が実現するという主張や、H²のtorsion性は含まない。
 
+**大域貼合せ対象からgerbe障害を制御できる。** 大域perfect対象Nの局所比較像の階数r・反標準次数dに対し、g(N)=gcd(r,d)は内在的であり、整数障害a=0ならg(N)b=0となる。正規基底かつg=1なら大域perfect比較核が存在する。証明はRiemann–Rochとdeterminant線の実cocycleによる。非正規基底でも、共通の非零数値対を持つflat coherent層の局所定数shiftとして局所像を取れるときはa=0である（`thm:ku-global-object-gerbe-bound`、`prop:ku-sheaf-normalized-kernel-obstruction`）。任意Abel族のN=j^!eに原始性や層表示があるとは主張しない。
+
 **点idealと同じ数値類・自己Extを持つ非点対象も存在する。** (−1)曲線Eの縮約π:X→Yと縮約点qから、`F_E=Lπ*I_q` を得る。非零torsion O_E(−1)を持つため点idealではないが、単純性とExt次元(1,2,0)は一致する。XとYの普遍点族から部分的に重なる開chartと異なるDVR特殊化を構成し、単純対象モジュライの非分離性を示す。[縮約模型と非分離性](papers/sections/kuznetsov_gluing_nonpoint_models.tex)。この現象は、自己同値による点chartの軌道分類と両立する。
+
+**この縮約非点対象は、二次の反標準軌道で許容Abel実現から排除できる。** N_E=T F_Eの貼合せでは `H⁻² RHom(e,σ²e)=C` となり、負Extの最小内部次数は二である。同じheartにeとσ²eを入れられず、全O標識許容Abel実現は不可能である。KOの例外対象分類により、標識を忘れてもsmooth classical del Pezzo曲面の導来圏とは同値でない。点chartと全縮約chartの和Vでは、局所Abel locusは正確にν(U₀)となる。一般simpleモジュライ全体や別標識のnc実現は未分類である。証明は同節の `prop:ku-nonpoint-quadratic-obstruction` と二つの非実現系、`cor:ku-contraction-open-abel-locus` に置く。
 
 **Kuを固定する全ての標識付き通常Artin変形には、3×3行列による形式正規形を与えた。** 固定blow-down点p_iと三次形式Pについて `μ_P(v)=C(v)+Hess(P)(v)`、`Ψ(P)=P+det Hess(P)/6` とすると、Ku固定ファイバーは `Ψ(P)(p_i)=0` の原点での完成であり、Ψによってp_iを通る三次形式の形式空間と同型になる。Auroux–Katzarkov–Orlovの既知の有限代数模型を非被約Artin基底へ移し、テンソルsliceとAbel Hochschild比較から全称性を証明した。反標準heartを任意の有限代数に仮定していない。この代数の四項Koszul解消から、全次数の反標準乗法を計算する有限複体を構成した。一次部分は `B₁≅T_P Z_p=(dΨ_P)⁻¹L_p` であり、生成元の二次補正を明示する。通常のPoisson方向Qに対応する行列入力は `μ=C+(h/6)Hess(Q) mod h³` である。次数2への全順序積の閉性を有理数上で検算し、次数2複体の階数・一次交換子は明記した有限体上で確認した。
 
@@ -271,7 +275,7 @@ Veronese環の有限表示は右Noether性とaugmentationの有限syzygyから�
 
 ## 残る核心と確実性
 
-貼合せ稿IIIでは、曲面も動く非臨界点族の実section復元と、許容Abelな局所点模型のstackが普遍非臨界開に等しいことを証明した。全Morita核は `Isom×underline Z×B G_m`、局所幾何的残余圏の古典companionは大域降下し、比較核の存在はH¹の整数torsorとH²の線束gerbeの二障害で判定できる。次は、実際の非可換族の貼合せ対象が点開に属する条件と、許容Abel族で現れる障害類を調べる。相対HH¹消滅だけでflatnessを仮定せず、全Artin実現だけでheartの代数化を推論しない。動くparity核・基底線束・μ₂のcoherence、全nc族の局所幾何化と全モジュライの被覆・成分数は未解決である。Elagin–Shinderの小次数del Pezzo部分圏の全自己同値定理の本文は未確認で、新規性・優先権の確認も優先する。
+貼合せ稿IIIでは、曲面も動く非臨界点族の実section復元、全Morita核の認識、古典companionの大域降下と比較核の二障害を証明した。同じ数値・自己Extを持つ縮約非点対象は二次負Extで排除でき、点chartと全縮約chartの和のAbel locusは元の非臨界点開である。また、大域perfect対象の数値対が原始的なら、整数障害を消した後のgerbeは消える。次は、制御した開Vの外の対象認識と、実Abel族で原始性・層shift表示が成立する条件を調べる。moving parity核・基底線束・μ₂のcoherence、全nc族の局所幾何化・被覆・成分数は未解決である。Elagin–Shinderの全自己同値定理の本文は未確認で、新規性・優先権の確認も優先する。
 
 最高活性部分の逆係数写像は、h=1の二係数族で次数1が5、次数2が4であり、両次数で全lowerを各top分枝に三角的に一意復元できる。規格化中心そのもののtorsor Tを用い、全方向族W→TのCasimir Jacobianからétale性を得る。全同値群oidの商は像の座標群飽和の商となり、元の中心パラメータの余分な多価性は消える。次数2はbinary quarticのV₄安定化群とnormalizer商S₃、次数1は源のy²-free ambientと終域のdepressed Weierstrass形を比較し、同じ全座標群のCartesian商図式から全モジュライの次数4・5を得た。次数1ではα=A₄(D)が内在的な原始元となり、既存の五次式が全関数体拡大を与える。証明は主原稿の最高活性計算、両次数の一般次数、一般モノドロミーの三節群に置く。
 

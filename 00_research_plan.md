@@ -1,6 +1,6 @@
 # 研究方針：次数1・2の非可換del Pezzo n-fold
 
-**2026-11-30（JST） / v0.45。再開時に最初に読む。**
+**2026-11-30（JST） / v0.46。再開時に最初に読む。**
 
 正本は [uedakazushi/nc-del-pezzo](https://github.com/uedakazushi/nc-del-pezzo) のmain。本共同研究の入口は [research-hub-okawa](https://github.com/uedakazushi/research-hub-okawa)。続いて [研究ノート](research/research_notes.md)、[主原稿](papers/nc-del-pezzo.tex)、[再現手順](docs/reproduction.md) を読む。
 
@@ -29,7 +29,7 @@
 
 四稿を分ける理由は、問い・中心定理・必要な前提・未解決部分がそれぞれ異なるためである。共有する定義・計算資産・訂正の伝播は一repoで管理する。元の全モジュライの成分分類は未解決のまま保持するが、その解決をI・IIの公表準備の条件にはしない。各証明の正本を一稿に定め、他稿は仮定・結論・定理参照を明記する。主たる証明依存はI→II、I・II→III、I・II・III→IVである。詳細は [四稿の依存表](research/paper_dependencies.md) に置く。
 
-研究はIIIの、曲面も動く非臨界点族の相対section復元、全Morita核の認識、古典companionの降下と比較核の障害判定を基礎とする。任意局所Noether基底上の許容Abelな局所点模型のstackは、古典次数一モジュライ上の普遍非臨界開に等しい。次の主軸は、実際の非可換族の貼合せ対象がこの点開に入ることを認識する条件と、許容Abel族で実際に現れる大域障害の範囲である。これは既存の点模型の実現から全nc族の所属認識へ進むための方針であり、全モジュライの被覆・成分分類は未解決のまま保つ。並行してI・IIの中心定理の点検と先行研究比較、IVの有限四次零因子の解析を進める。四稿・単一repoを保ち、本文の証明、独立AI点検、計算、組版、新規性確認を分ける。
+研究はIIIの、曲面も動く非臨界点族の相対section復元、全Morita核の認識、古典companionの降下と比較核の障害判定を基礎とする。許容Abelな局所点模型のstackは古典普遍曲面の非臨界開である。縮約非点対象は二次の負Extで排除でき、点chartと全縮約chartの和でもAbel locusは同じ非臨界点開に限られる。また、大域perfect貼合せ対象の数値対が原始的なら、整数障害を消した後のgerbe障害は消える。次は、この制御した開の外での対象認識と、実際のAbel族に数値原始性・層表示が成立する条件を調べる。既存模型から全nc族の所属認識へ進む方針であり、全被覆・成分分類は未解決とする。I・IIの公表準備と先行研究比較、IVの四次零因子を並行し、四稿・単一repoを保つ。本文証明、独立AI点検、計算、組版、新規性確認を分ける。
 
 ### 中心目標と現在の数学的範囲
 
@@ -59,7 +59,11 @@
 
 [大域比較核の障害](papers/sections/kuznetsov_gluing_kernel_obstruction.tex) は、与えられた局所幾何的残余圏Aと固定したcompanion同定から、a(A/X)∈H¹_et(S,Z)とb(A/X)∈H²_et(S,G_m)を構成する。`thm:ku-global-kernel-obstruction` は、指定した同定を誘導する大域perfect Morita核が存在することとa=b=0の同値を証明する。Tの実際の整数冪によるmonoidal分裂と線束の三重比較・四重coherenceを使い、対象の同型類だけで判定しない。正規locally Noetherian基底ではa=0であり、非正規二-gonの整数torsorは一般基底での障害を示す。任意のcohomology類の許容Abel実現は未主張である。
 
-当面の達成基準は、(i) 古典的残余圏を持つ許容非可換曲面の貼合せ対象について、点開への所属を有限軌道・積・豊富性から判別する具体的な条件を得ること、(ii) 比較核の二障害が実際の許容Abel族で取る範囲と、構造対象からの消滅条件を調べること、(iii) Elagin–Shinderの講演に対応する正確な定理・仮定・証明を確認し、全自己同値分類と相対結果の既知性・寄与を確定すること、(iv) 三次Fitting厚みの局所型と四次商障害の有限零因子を調べることである。動く非臨界点模型のsection復元と、与えられた局所幾何的残余圏に対する大域核の存在判定は本文に証明を置いた。moving parity核比較、全nc族の局所幾何化・点模型認識、全モジュライの被覆・成分数は未解決である。点idealと同じ数値類・自己Extを持つ非点対象は、数値だけの認識が失敗する有用な障害として保持する。
+**大域対象による障害の制約。** 同じ節の `thm:ku-global-object-gerbe-bound` は、大域perfect対象Nの局所像の階数r・反標準次数dから内在的な `g(N)=gcd(r,d)` を定め、a=0ならg(N)b=0を証明する。Riemann–Rochの `χ(N_i⊗L^k)=kd+r k(k+1)/2` とdeterminant線の実cocycleを使う。g=1なら大域比較核が得られ、正規基底ではaも自動的に消える。体上ではindex(b)がgを割る。非正規基底でも、同じ非零数値対を持つflat coherent層の局所定数shiftとして局所像を選べるとき、幾何ファイバーのT⁶=[2]からa=0となる。任意Abel族のN=j^!eに原始性やこの層表示があるとは未証明であり、一般のAについてbをtorsionに制限しない。
+
+**縮約非点対象を排除する有限障害。** [縮約模型](papers/sections/kuznetsov_gluing_nonpoint_models.tex) の `prop:ku-nonpoint-quadratic-obstruction` は、F_E=Lπ*I_q、N_E=T F_Eに対し `H⁻² RHom(e,σ²e)=C` を計算する。負Extの最小内部次数は二で、構造対象保存の全許容Abel実現を排除する。KOの例外対象分類から、標識を忘れてもsmooth classical del Pezzo曲面の導来圏と同値でない。点chartと全縮約chartの和Vの局所Abel locusは正確にν(U₀)であり、任意locally Noetherian係数へ適用できる。一般simpleモジュライ全体の認識ではない。
+
+当面の達成基準は、(i) 縮約chartを含む開Vの外で、有限軌道と積・豊富性が点開への所属を強制する条件を得ること、(ii) 実際の許容Abel族の大域貼合せ対象に原始性または層のshift表示が成立する条件と、残る非自明障害の範囲を調べること、(iii) Elagin–Shinderの告知に対応する正確な定理・仮定・証明を確認し、全自己同値分類と相対結果の既知性・寄与を確定すること、(iv) 三次Fitting厚みの局所型と四次商障害の有限零因子を調べることである。動く点模型のsection復元、縮約非点対象の二次排除、比較核の二障害判定と大域対象による消滅条件には本文証明を置いた。moving parity核比較、一般の点模型認識、全nc族の局所幾何化・被覆・成分数は未解決である。
 
 一般のn≥2に対して、次数1・2の非可換del Pezzo多様体を構造対象Oだけを標識したAbel圏として扱い、全O保存同値によるモジュライと既約成分を研究する。偏極・豊富列・AS包絡は存在条件と選択データを区別する。
 
@@ -95,7 +99,7 @@ Uの全幾何学的点で全Abel Artin変形を同じ族が実現する。Abel H
 
 全次元の通常残余圏について、全Abel Artin変形から古典del Pezzo変形への自然な形式retractionを得た。通常Kuは `⟨O,…,O(n−2)⟩^perp` である。rotation固定HH²は幾何KSの像と一致し、HH²の余分な1次元はn=3だけに現れる。既に存在する同値双加群のHH¹剛性を使って持上げ障害を固定部分に入れ、幾何パラメータで消す。Ku固定形式ファイバーはd1でAhat^n、d2でPlücker錐Gr(2,n+1)の頂点完備化となる。n≠3ではcompact generator付きsmooth properな通常Artin圏変形は全て古典的である。
 
-通常次数付き表示の全O同値認識によりfull DM零近傍で例外blockと射影を降下し、全nでétale局所的な古典族と相対Morita同値を得る。古典基底への局所射は平坦で相対次元n・2n−1、d1およびd2曲面では滑らかである。古典stackへの大域降下は、次数一曲面の局所幾何化済み開では上記の定理で解決した。次数一曲面の大域比較核は上記の二障害で判定する。他の次数・次元の同じ降下と、実際の族で障害が消滅する条件は残る。三様体ではPoisson制限そのものが零であり、κ_Yは零。d1のR³≃τ[1]とnc-cubic v95の三重積ideal (λ)から、偶符号族の非零λ方向・分岐弧はnc del Pezzoからの通常Kuで実現しない。新規性は未確定であり、三様体のinfinitesimal categorical Torelli等の既知結果と区別する。
+通常次数付き表示の全O同値認識によりfull DM零近傍で例外blockと射影を降下し、全nでétale局所的な古典族と相対Morita同値を得る。古典基底への局所射は平坦で相対次元n・2n−1、d1およびd2曲面では滑らかである。古典stackへの大域降下は、次数一曲面の局所幾何化済み開では上記の定理で解決した。次数一曲面の大域比較核は上記の二障害で判定する。原始的な大域対象による次数一の消滅条件は上記で得た。他の次数・次元の同じ降下と、条件外の実障害類は残る。三様体ではPoisson制限そのものが零であり、κ_Yは零。d1のR³≃τ[1]とnc-cubic v95の三重積ideal (λ)から、偶符号族の非零λ方向・分岐弧はnc del Pezzoからの通常Kuで実現しない。新規性は未確定であり、三様体のinfinitesimal categorical Torelli等の既知結果と区別する。
 
 多重巡回族では、G=μ_m^(n−1)同変残余圏の奇数filtered flat周期をH¹(E)⊗I_m^(⊗(n−1))と計算し、両次数・全nでδ₂=活性Hessian/8≠0を得た。Fermatの全二次式はd1で(15/2)ΣD_i²[x_i⁴y]、d2で18Σp_ij²[x_i²x_j²]であり、全非零可積分方向の非消滅は各nで稠密開へ広がる。Fermatの同時固定環はd1の全nで各D_i²を零とする長さ2^nの環、d2の全nで `C[[p_ij]]/(I_(2,n+1),p_ij²)` と厳密に決定した。d2はグラフ単項式の消滅と有限群指標から全高次を制御する。n=2,3,4,5の長さは8,35,161,716、n≥3の冪零指数はn+1、n=2は4である。一般nの全多重次数のHilbert関数と長さは、最高ウェイトのグラフ表示から二項係数の有限和で決定した。N=n+1≥6では最高次数の次元はN(N²−4N+5)/2で、三角形からの低次数socleにより非levelとなる。N=3,…,7の全関係QQ消去と一般式が一致し、N=7の長さは3151。完全socle分類と包括的新規性は未確認である。d1三様体の明示族ではδ₂=−65[x⁶]/4となり、有限自己同型群による二次類の比較とnc-cubic v95の古典三重積Torelliにより、一般複素ファイバーでshadowの通常Kuとの無標識非同値も得た。
 
@@ -166,6 +170,8 @@ Uの全幾何学的点で全Abel Artin変形を同じ族が実現する。Abel H
 | 次数一の局所幾何化済み残余圏の古典companionは大域降下 | 実際の相対perfect核によるétale局所幾何化を仮定。全核の古典成分とcoherenceから古典cocycleを有効化し、U^geom_{2,1}→D_{2,1}を構成。零切断上で恒等、既存粗射を持ち上げる。比較核の二障害の消滅判定は次項の別証明 | `thm:ku-degree-one-companion-descent`、`rem:ku-companion-kernel-obstruction` |
 | 与えられた残余圏の大域比較核の存在判定 | companion同定後のmonoidal自己同値Z×BG_mから、a∈H¹_et(S,Z)とb∈H²_et(S,G_m)を構成。大域核存在はa=b=0と同値。正規基底でa=0、非正規二-gonでH¹Z≠0。任意類のAbel実現は未主張 | `thm:ku-global-kernel-obstruction`、`cor:ku-normal-kernel-obstruction` |
 | 数値類と自己Extが点idealと同じ非点対象、単純対象モジュライの非分離性 | (−1)曲線の縮約πからF_E=Lπ*I_qを構成。普遍族・DVRで異なる特殊化を証明。全自己同値像の追加chartとは主張しない | `prop:ku-nonpoint-contraction-model`、`cor:ku-point-moduli-nonseparated` |
+| 縮約非点対象の二次負Extと非実現 | H⁻²B₂=C、最小内部次数2。全O標識許容Abel実現と未標識smooth classical del Pezzo曲面を排除。点chartと全縮約chartの和VのAbel locus=ν(U₀)。本文証明・独立AI点検 | `prop:ku-nonpoint-quadratic-obstruction`、`cor:ku-nonpoint-no-classical-model`、`cor:ku-contraction-open-abel-locus` |
+| 大域perfect対象の数値対によるgerbe制約 | a=0ならgcd(r,d)b=0、体上index(b)はgcdを割る。正規基底かつ原始的なら大域核。共通非零数値対のflat層shift表示なら非正規基底でもa=0。一般Abel族への条件成立は未証明 | `thm:ku-global-object-gerbe-bound`、`cor:ku-normal-primitive-gluing-kernel`、`prop:ku-sheaf-normalized-kernel-obstruction` |
 | d1点入力のMFとSerre coneによる有限化 | 8×8 MFとShamash次数をQQで検算し、MF(2)=N_pを同定。六対象の全Hom cohomology次元113を得た。実dg合成・Poisson尺度比較は未完成 | `prop:ku-point-mf-window`、`cor:ku-point-six-object-orbit` |
 | 特異反標準曲線上でもN_p=i_*(I_(p/E)(p₀)) | 全反標準曲線の整性・Gorenstein性とcoherent Serre双対を使用。Abel対応はAltman–Kleimanの既知結果。相対Picardの大域縮約は含まない | `prop:ku-point-gluing-integral-fibres` |
 | 全nの構造対象の相対右直交はsmooth properで全O同値に降下 | 相対exceptional性、有限窓・基底変更で証明。n≥3の通常の長い例外blockとは区別 | `thm:relative-structure-orthogonal` |
@@ -285,11 +291,11 @@ Uの全幾何学的点で全Abel Artin変形を同じ族が実現する。Abel H
 
 ## D. 未解決の核心と次の一手
 
-**価値を最大化するための優先軸：点模型の実現から、非可換族の所属認識へ。** 曲面も動く非臨界点模型の実section復元により、局所点模型内のAbel存在問題は解決した。さらに、局所幾何的な残余圏の比較核は二つのcohomology障害で判定できる。次は、この点模型に全体のどこまでが属するかと、実際のAbel族が障害に課す制約を調べる。既存の全nの形式・étale局所古典復元と全核認識を用い、一般四次零集合の決定と先行研究比較を並行する。
+**価値を最大化するための優先軸：有限軌道の対象認識と大域核の実現。** 点模型内のAbel存在問題は解決し、同じ数値・自己Extを持つ縮約模型も二次の負Extで排除した。さらに原始的な大域貼合せ対象は、整数障害が消えた後のgerbeを消す。次はこれらの結果が覆わない対象と基底を調べる。全nの形式・étale局所復元と、次数一曲面族の全核認識を使い、I・IIの先行研究比較とIVの四次零集合を並行する。
 
-**最初の構造的課題：点開への所属認識。** `kuznetsov_gluing_nonpoint_models.tex` の縮約対象 `Lπ*I_q` と、`kuznetsov_gluing_moving_abel.tex` の許容Abel条件から再開する。古典companion X を持つ構造対象付き圏の貼合せ対象Nに対し、単純性・数値類・自己Extだけでは点対象を認識できない。まず縮約の具体例の低次数反標準軌道と乗法を計算し、正軌道集中・七生成・豊富性のいずれが点模型との差を検出するかを調べる。点開への所属が証明できた範囲では、既存の全核認識と新しい相対section復元を適用する。全nc族の被覆を先に仮定しない。
+**最初の構造的課題：縮約chartの外での点開認識。** `kuznetsov_gluing_nonpoint_models.tex` の、自己ExtがC[0]⊕W[−1]である対象の二次cone `A_N→W⊗W→B₂(N)` から再開する。A_N=RHom(S_K N[−2],N)で、二次集中の必要十分条件はA_Nのcohomologyが0,1に限られH⁰u_Nが単射となることである。この条件を満たす非点対象を探索し、より高い軌道・七生成・豊富性が点開への所属を強制するかを調べる。既知の縮約対象ではH⁻¹A_N=Cが検出されるため、同じ排除計算を繰り返す必要はない。全simpleモジュライの分類や全nc族の被覆を仮定しない。
 
-**第二の構造的課題：許容Abel族で現れる大域障害。** `kuznetsov_gluing_kernel_obstruction.tex` の `thm:ku-global-kernel-obstruction` から再開する。与えられた局所幾何的残余圏の大域比較核存在はa=b=0で判定できる。次に、元の構造対象と貼合せ加群が整数torsor・線束gerbeの消滅を強制する条件、または非自明障害を持つ実際の許容Abel族を調べる。正規基底では整数側が消える。任意の抽象的なH¹×H²の対がAbel族から実現されるとは扱わない。動くparity核T³とBertini・shiftの比較では、基底線束とμ₂のcoherenceを別に追う。
+**第二の構造的課題：Abel族の貼合せ対象と大域障害。** `kuznetsov_gluing_kernel_obstruction.tex` の大域対象の定理から再開する。N=j^!eのgcd(r,d)=1や、同じ非零数値対を持つflat層のshift表示がAbel公理から従う範囲を調べる。自己Euler−1だけでは原始性は出ず、数値回転の周期六だけでは整数torsorの消滅は出ない。正規基底の原始的対象には大域核が既に存在し、非正規基底でも層shift条件でa=0となる。それらを外れた非自明障害の実Abel族での実現と、moving parity核・基底線束・μ₂のcoherenceを分けて扱う。
 
 **先行研究との優先比較。** Bertiniの実公式 `S_K³≃β*[5]` はElagin–Schneider–Shinder, Lemma 3.17に既知であり、Kuznetsov–Perryの残余Serre公式とLin–Rampazzo–Zhang, Proposition 4.1を適用範囲込みで参照する。Elaginの2026-11-12の講演告知にはShinderとの共同研究によるsmall-degree del Pezzo部分圏の自己同値群計算がある。正確な次数、群、定理文と証明を確認することを優先し、全自己同値群・相対全核・点付きstackの包括的新規性は確定しない。一次資料と未確認範囲は [文献ノート](research/literature.md) を正本とする。
 
@@ -333,13 +339,14 @@ Uの全幾何学的点で全Abel Artin変形を同じ族が実現する。Abel H
 - 残余Euler格子と点数値類：`kuznetsov_gluing_numerical_actions.tex`。IIのfull exceptional列とPicard markingから整数K₀を同定し、Riemann–Rochと交代radicalで全Euler等長群W(E₈)×C₆を求める。DolgachevのCorollary 8.1.17、Lemma 8.2.6、Corollary 8.2.16が既知入力。変換行列のdet、E₈ Gram、2×2のT・Serre行列と六軌道を厳密整数で補助照合したが、一般証明・独立AI点検・形式証明器を区別する。
 - rotation chartと全自己同値：`kuznetsov_gluing_rotation_charts.tex` と `kuznetsov_gluing_full_autoequivalences.tex`。Bertini公式はESS Lemma 3.17、KP Corollary 5.3、LRZ Proposition 4.1の既知入力。全群分類にはKO Propositions 2.9–2.10とIIの `prop:surface-ku-tilting` を追加し、8本の曲線・2本の直線束の像と代数作用を認識する。固定Xの複素関手の自然同型類を扱う。全相対groupoidは `kuznetsov_gluing_relative_autoequivalences.tex` でTVの代数性・HH¹剛性と実標準核から認識する。全nc降下は含めない。非点対象と非分離性は `kuznetsov_gluing_nonpoint_models.tex` に証明する。
 - 動く曲面の全核・点付きstack：`kuznetsov_gluing_moving_equivalences.tex`。`lem:ku-cross-surface-normal-form` の二曲面間KO・tilting認識、`lem:ku-proper-point-opens` のproper開の一致locus、TVの混合核モジュライ、`prop:ku-moving-equivalence-rigidification` の有限型普遍基底上の局所有限型核空間の全C閉点被覆を順に読む。一般Sは有限型表示と任意基底変更で扱い、S自身のJacobson性やIsomの平坦性を仮定しない。全核の線束・2射・pentagonは `thm:ku-moving-full-equivalences`、O標識による消去と普遍点付きstackは `thm:ku-moving-point-gluing-groupoid` と `cor:ku-moving-pointed-gluing-stack`。非qc基底でperfectは局所的な意味である。
-- 局所幾何化済み次数一companionの降下：同節の `thm:ku-degree-one-companion-descent`。IIの `thm:surface-ku-etale-companion` が与える実際の局所核の重なりから古典Isomを取り出し、Stacks Tag 0D40の偏極proper族の降下を使う。U^geom_{2,1}→D_{2,1}と零切断上の恒等性を証明した。次は `rem:ku-companion-kernel-obstruction` のT冪・基底線束・三重coherenceの自明化条件へ進む。原稿証明・主要論点の独立AI点検・一次確認を、新たな計算・形式証明・包括的新規性確認と区別する。
+- 局所幾何化済み次数一companionの降下：同節の `thm:ku-degree-one-companion-descent`。IIの `thm:surface-ku-etale-companion` が与える実際の局所核の重なりから古典Isomを取り出し、Stacks Tag 0D40の偏極proper族の降下を使う。U^geom_{2,1}→D_{2,1}と零切断上の恒等性を証明した。比較核の存在は `thm:ku-global-kernel-obstruction` のa=b=0で判定し、大域対象による消滅条件は `thm:ku-global-object-gerbe-bound` に置く。次は実Abel族に数値・層条件が成立する範囲へ進む。原稿証明・主要論点の独立AI点検・一次確認を、新たな計算・形式証明・包括的新規性確認と区別する。
 - 動く古典曲面の相対点族：`kuznetsov_gluing_relative.tex`。任意スキーム基底のToën–Vaquié対象モジュライ、Altman–Kleiman相対Abel同型を使う。det V≅z*L、正規化N^can、evaluation・随伴・Cartier三角による右射影、全古典Isomへの自然性を保持する。
 - 点gluingと実Abel族：`kuznetsov_gluing_abel_blowdown.tex` の開埋込み・相対Abel縮約から、`kuznetsov_gluing_nc_chart.tex` の全X上の三角族・共通étale chart・基点近傍の実Abel降下へ進む。一般gluingはOrlov Proposition 3.8・Theorem 3.25、heart制限からのcoherentな導来延長はMattis–Weiß Proposition A.2が既知入力である。反標準生成系からのaisle認識は本文で直接証明する。非臨界開全体への復元は下記の相対section定理による。点模型の商と動く点付きstackは上記で認識した。局所幾何化済み次数一companionの降下と大域比較核の存在判定を、未解決の全nc局所幾何化・実障害類の範囲と区別する。非正則基底上で全coherent対象をcompactとしない。
 - Abel実現の臨界境界と全次数判定：`kuznetsov_gluing_boundary.tex` は二次積のscheme構造、`kuznetsov_gluing_cubic.tex` は三次の実Serre cone・Yoneda積と全cohomology、`kuznetsov_gluing_noncritical.tex` はRains heartとの比較・全正次数ACM・各ファイバー環の左右強Noether性を扱う。Fittingの一般原理はStacks Tags 07Z8・07ZA、nef消滅と中央曲線商はRains (2025)の指定箇所、THCRの任意Noether係数での定理はKeeler (2003), Theorems 7.13–7.14を用いる。本文の証明と独立AI点検、一次本文の確認を行った。形式証明器・包括的新規性は未確認。三次の導来fiberと相対cohomology層、全次数集中と反標準豊富性を区別する。
 - 非臨界点の有限生成データ：`kuznetsov_gluing_generation.tex` はg-local heartへの完全局所化と有限振幅の議論で七対象のInd compact生成・classical生成・strong生成を証明する。`kuznetsov_gluing_presentation.tex` は曲線評価kernel・右syzygy・正則中心拡大から生成≤3・関係≤8を得て、関係束の局所分裂によって任意基底変更へ移す。原稿の直接証明を独立AI点検した。有限表示だけから相対Noether性を結論しない。
 - 非臨界点のsection復元：`kuznetsov_gluing_section_reconstruction.tex`、`kuznetsov_gluing_base_change.tex`、`kuznetsov_gluing_artin_section.tex`。右環はR=B(p)^op。体上のbalanced dualizing/χ入力、exact忘却随伴、有限冪零filtrationによる実Hom比較を分けて点検する。相対環のNoether性は `kuznetsov_gluing_relative_noether.tex` のactual restrictionと曲線商を使う。これらの体・一定族・Artinの証明を一般係数へ無条件に外挿しない。
 - 動く非臨界族の相対復元：`kuznetsov_gluing_relative_cohomology.tex` はpro-Torとg局所化によるχ・cd上界・Serre消滅を証明する。`kuznetsov_gluing_relative_section.tex` は全幾何点とNoether剰余体検出による七生成、Hodge線付きCartier列での先行するtarget Hom perfect性、実unitによるtrace、finite-window Morita核と非平坦導来基底変更を証明し、許容Abel降下から `U_X^Ab=U₀` を得る。Keeler Proposition 7.2・Lemma 7.6・Theorems 7.13–7.14、Stacks Tags 0A1J・0E7D・07K7の仮定を確認した。固定Xの証明を入力にし、曲面も動く版では `kuznetsov_gluing_moving_abel_geometry.tex` と `kuznetsov_gluing_moving_abel.tex` が必要な実射・普遍基底・基点chartを検証する。古典companion降下と、大域比較核の二障害の判定は前掲の別定理である。
+- 縮約障害と大域対象：`kuznetsov_gluing_nonpoint_models.tex` の一般二次cone・負Ext・VのAbel locusと、`kuznetsov_gluing_kernel_obstruction.tex` のdeterminant・数値原始性・層shift条件を読む。Orlov Lemma 4.1、KO Proposition 2.10、Lieblich Lemma 3.1.1.8・Theorem A.3・Proposition 3.1.2.1(ii)を一次本文で確認した。主要追加証明は執筆者以外のAIとrootが独立点検した。形式証明・人間の通読・包括的新規性確認ではない。
 - 指定heartの豊富性の障害：`kuznetsov_gluing_root_hearts.tex`。Rains Theorem 11.31の制限比較、§11.3 p.229の実根層、§12.2 p.241の線束twist、Proposition 14.18の数値変換を使う。O標識を保った行列式公式でχ符号を確定し、同一軌道の二中心から非豊富なheartを構成する。一般の数値共鳴・有効性・全Abel非実現を同一視しない。Rains Lemma 16.12の生成次数二は2-torsion translationの場合の本稿の直接計算と照合が残るため、入力から外す。
 - 短い零方向の高次障害：`kuznetsov_null_higher.tex` の一般正規形・Λ、`kuznetsov_short_blowdown.tex` の入力・良い還元、`kuznetsov_short_fourth.tex` の正規化・実四次非消滅・長さ5。元の二次checkerと新しい実四次checkerの役割は別である。内在的な次の入力は `kuznetsov_intrinsic_point_gluing.tex`。
 - 零曲線の正規化と内在性：`kuznetsov_null_curve.tex`。Singular 4.4.1の `sat_with_exp` による有理数体上の飽和計算をrank証明に使う。六節点と行列正規化はSymPyの厳密恒等式・Groebner計算、種数40はStacks Tag 0C1BのRiemann–Hurwitzによる。通常の正規化・随伴曲線・Hilbert–Burchは既知の原理であり、この具体的係数曲線の包括的新規性は未確認。

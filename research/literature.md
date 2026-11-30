@@ -1,6 +1,6 @@
 # 文献・依存関係・新規性の範囲
 
-2026-11-30（JST） / v0.45。完全な書誌は [references.bib](../references.bib)。以下は使用する一次資料の具体的な箇所、現行論文での適用とその限界を示す。外部論文のPDFは収録しない。
+2026-11-30（JST） / v0.46。完全な書誌は [references.bib](../references.bib)。以下は使用する一次資料の具体的な箇所、現行論文での適用とその限界を示す。外部論文のPDFは収録しない。
 
 ## 1. 他研究からの数学的入力
 
@@ -107,7 +107,7 @@ Plücker座標環の正規性・Cohen–Macaulay性にはSvanes (1973) とDe Con
 | 一次資料と参照箇所 | この研究で使う内容と限界 |
 |---|---|
 | Kuznetsov, *Hochschild homology and semiorthogonal decompositions*, [arXiv:0904.4330v1](https://arxiv.org/abs/0904.4330), Proposition 8.1・Theorem 8.5、PDF p.23 | Oの右直交のHHは最高polyvectorを除く。証明のAt(O)=0から制限写像そのものを同定する。未確認の刊行先を付けない。Theorem 8.9の三様体の数値と曲面の計算は分ける |
-| Orlov, *Projective bundles, monoidal transformations, and derived categories of coherent sheaves*, Izv. Math. 41 (1993), 133–141, DOI 10.1070/IM1993v041n01ABEH002182、[著者掲載PDF](https://homepage.mi-ras.ru/~orlov/papers/1992_Izv_Math.pdf)、§4 | 点blow-upの例外対象O_E(−1)と平面の引戻しによるSOD。J_i[−1]とO(−2L),O(−L)のHom・積は本稿で直接計算。Lは平面の直線で、基本偏極Hと区別する |
+| Orlov, *Projective bundles, monoidal transformations, and derived categories of coherent sheaves*, Izv. Math. 41 (1993), 133–141, DOI 10.1070/IM1993v041n01ABEH002182、[著者掲載PDF](https://homepage.mi-ras.ru/~orlov/papers/1992_Izv_Math.pdf)、Lemma 4.1, p.138；Theorem 4.3, p.139 | smooth projective複素多様体のsmooth中心のblow-up。導来引戻しの完全忠実性・実随伴比較と、例外成分を加えたSODを2026-11-30に原典で再確認した。点縮約の非点模型にも同じ入力を使う。J_i[−1]とO(−2L),O(−L)のHom・積は本稿で直接計算。ここでLは平面の直線で、基本偏極Hと区別する |
 | Auroux–Katzarkov–Orlov, *Mirror symmetry for Del Pezzo surfaces: Vanishing cycles and coherent sheaves*, Invent. Math. 166(3) (2006), 537–582, DOI 10.1007/s00222-006-0003-4、[arXiv:math/0506166v1](https://arxiv.org/abs/math/0506166v1)・[著者PDF](https://homepage.mi-ras.ru/~orlov/papers/hmsratl.pdf)、Theorem 2.5、§§2.1・2.3、Construction 2.9、Remark 2.10 | 40頁の著者稿のp.7、pp.11–14を確認。Theorem 2.5のfull strong例外列は任意の相異なるk点を許し、三点共線の弱del Pezzoにも適用できる。三頂点の積とrank 2条件を持つtailによる有限代数模型を使う。pp.13–14の反標準heartの存在は条件付きであり、任意の有限代数からの無条件のAbel復元として引用しない |
 | Dolgachev, *Classical Algebraic Geometry: a modern view*、[著者オンライン稿 CAG.21.pdf](https://sites.lsa.umich.edu/idolga/wp-content/uploads/sites/1334/2024/08/CAG.21.pdf)、§8.3、Lemma 8.3.1・式(8.13)（印刷頁419）、§8.3.2（印刷頁425）、確認日2026-11-29、BibTeX key `DolgachevCAGOnline` | 716頁の確認したオンライン稿を参照する。弱del PezzoのH^{>0}(−mK)=0、反標準次元、(−2)曲線の収縮と次数1・2の標準反標準環を使う。2012年刊行本と同じ頁番号であるとは推定しない。AKO変形のorbit格子の自由性、δ₂の正則性やHessian公式は本稿で証明する |
 | Toën–Vaquié, *Moduli of objects in dg-categories*, Ann. Sci. ENS 40 (2007), 387–444, [著者稿](https://www.math.univ-toulouse.fr/~btoen/ttt.pdf), Theorem 3.6、Corollaries 3.15・3.17・3.21–3.24、Lemma 3.25 | smooth proper dg圏のperfect対象のモジュライ、接複体RHom(E,E)[1]、simple対象のGm-gerbeと同型類の代数空間。同値が開条件であることは二圏の単位・余単位coneを使って記述する。全dg圏のモジュライの代数性の定理ではない |
@@ -277,7 +277,11 @@ S. A. Kuleshov and D. O. Orlov, *Exceptional sheaves on del Pezzo surfaces*, **R
 
 [全自己同値節](../papers/sections/kuznetsov_gluing_full_autoequivalences.tex) はこの分類を、既存の整数Euler格子とIIの `prop:surface-ku-tilting` へ適用する。κ正規化後の8個の例外曲線層と2個のrank1対象の像から新しいblow-downを回収し、Ext次数を揃え、評価積の核から平面配置と幾何自己同型を得る。代数作用のinner誤差を除き、ordinary双加群のtruncationでenhanced関手の同型を示す。本稿にこの全証明を置き、固定した複素次数1曲面の全群Aut(X)×Z、数値kernel〈[2]〉、O標識付き点貼合せの古典点軌道分類を帰結する。KOの対象分類、Orlovのblow-up formula、Bertini公式を本稿の新規結果とは扱わない。全群の同じ結論が上記Elagin–Shinderの告知された研究に含まれる可能性は未確認で、優先権・包括的新規性は留保する。
 
-[縮約模型](../papers/sections/kuznetsov_gluing_nonpoint_models.tex) はLπ*の完全忠実性と普遍ideal族から、点idealと同じ数値類・自己Extを持つ非点対象、X開とdegree2曲面Y開の部分交叉、simple moduliの非分離性を証明する。対象stackの局所有限表示・simple gerbe・接複体には上記Toën–Vaquiéを用いる。普遍族の局所二項解消と全剰余体上の単射性からの平坦性には [Stacks Tag 00MK](https://stacks.math.columbia.edu/tag/00MK), Lemma 10.99.7のNoether局所平坦性判定を用い、2026-11-30に一次本文で仮定を確認した。これは点対象の直接認識を妨げる障害として記録し、その例自体の新規性は主張しない。
+[縮約模型](../papers/sections/kuznetsov_gluing_nonpoint_models.tex) はLπ*の完全忠実性と普遍ideal族から、点idealと同じ数値類・自己Extを持つ非点対象、X開とdegree2曲面Y開の部分交叉、simple moduliの非分離性を証明する。対象stackの局所有限表示・simple gerbe・接複体には上記Toën–Vaquiéを用いる。普遍族の局所二項解消と全剰余体上の単射性からの平坦性には [Stacks Tag 00MK](https://stacks.math.columbia.edu/tag/00MK), Lemma 10.99.7のNoether局所平坦性判定を用い、2026-11-30に一次本文で仮定を確認した。これは数値類・自己Extだけによる点対象の直接認識を妨げる障害として記録し、その例自体の新規性は主張しない。
+
+同じ節の `lem:ku-simple-gluing-second-cone` は、自己ExtがCとW[−1]だけにある一般の貼合せ対象Nに、既存の実Serre coneと単位成分の消去を適用する。`A_N=RHom(S_K N[−2],N)` と二次積から `A_N→W⊗W→B₂(N)` を得て、B₂の次数零集中をA_Nの振幅とH⁰の射の単射性で判定する。縮約対象 `N_E=T Lπ*I_q` では `H⁻¹(N_E)=O_X(−E)`、`H⁰(N_E)=O_X(L−E)`、随伴により `Hom(Lπ*I_q,O_X(−E))=C` となるので、`prop:ku-nonpoint-quadratic-obstruction` は `H⁻²B₂(N_E)=C` を証明する。一次複体は点対象と同じで、最初の負次数は内部次数二である。Iの `def:nc-dp-stack` (2) のexactな反標準自己同値だけで全O標識付き許容Abel実現を排除でき、超曲面表示を仮定しない。さらにKO Proposition 2.10を用い、標識を忘れた圏も滑らかな古典del Pezzo曲面の導来圏ではないと分かる。KOのこの適用箇所も一次確認した。
+
+`cor:ku-contraction-open-abel-locus` が扱うのは、標準点開ν(X)と全ての一本の(−1)曲線の縮約開μ_E(Y_E)の和集合Vである。その中の局所的な許容Abel実現locusは、任意局所Noether基底を含めてν(U₀)に等しい。全simple対象モジュライのAbel locus、一般のheart、弱del Pezzo曲面、別の構造対象を持つnc実現の分類は主張しない。追加本文のconeのshift、切断と最低Hom、モジュライ定義の必要条件、KOの仮定、幾何ファイバー排除から非被約基底の開因子化を独立AI点検した。形式証明・人間の査読・包括的新規性確認とは区別する。
 
 ### 動く次数一曲面族の全核・点付きstack・古典companion
 
@@ -302,10 +306,16 @@ S. A. Kuleshov and D. O. Orlov, *Exceptional sheaves on del Pezzo surfaces*, **R
 | Toën, *Derived Azumaya algebras and generators for twisted derived categories*, Invent. Math. 189 (2012), no.3, 581–652；[著者2011年12月稿](https://www.math.univ-toulouse.fr/~btoen/dgazumaya.pdf)、Theorem 2.4（p.20）、Corollary 2.12と証明（p.26）、Proposition 3.6（p.31）、Theorem 3.7・Corollary 3.8（p.32）、Theorem 0.1・§4.1；`ToenDerivedAzumaya2012` | 2026-11-30に本文を一次確認。locally presentable dg圏のfpqc降下、`Z×BG_m` のdelooping、dg代数表示とcompact local generatorの区別を用いる。generatorの局所存在から大域存在を得る定理はqcqs基底を仮定する。本文の判定は既存Aの核の降下であり、全cohomology類のnc del Pezzo族としての実現定理ではない。誌名・巻頁は[著者出版一覧](https://www.math-beb.fr/publications/)でも確認した |
 | SGA 4, tome 3, Exposé IX, Proposition 3.6(ii)・Remark 3.7；[再組版本文](https://pi.math.cornell.edu/~dkmiller/bin/sga4-3.pdf)、PDF index26、再組版p.20、原版欄外pp.29–30；`SGA4III` | 2026-11-30に本文と該当頁画像を確認。既約かつgeometrically unibranchな基底のH¹_et(Z)消滅を、normal locally Noetherian基底の各連結成分へ適用する。再組版表紙の巻表示には誤記があるためExposé番号を基準にし、tome 3・LNM 305・1973年・DOIは[出版社](https://link.springer.com/book/10.1007/BFb0070714)で確認した |
 | [Stacks Tag 03AJ](https://stacks.math.columbia.edu/tag/03AJ), Lemma 21.4.3 | 2026-11-30に一次本文を確認。任意siteのアーベルsheafに対するH¹とtorsorの分類。H²とbanded gerbeの全分類が同Tagに記載されているとは扱わない |
+| Lieblich, *Twisted sheaves and the period-index problem*, Compos. Math. 144 (2008), no.1, 1–31、DOI [10.1112/S0010437X07003144](https://doi.org/10.1112/S0010437X07003144)；[arXiv:math/0511244v4](https://arxiv.org/abs/math/0511244v4)、Lemma 3.1.1.8, p.7；Theorem A.3, pp.28–29；Proposition 3.1.2.1(ii), p.8；`LieblichPeriodIndex2007` | 2026-11-30に指定版の一次本文を確認。G_m-gerbe上のweight-q可逆層とq倍の類の消滅、perfect複体のdeterminant functor、体上のtwisted vector spaceの階数を割る指数を用いる。書誌年は出版版の2008年、定理番号と頁は2007年のarXiv v4による。一般基底で指数と階数を同一視しない |
+| Lieblich–Olsson, *Deformation theory of perfect complexes and traces*, [arXiv:2104.12736v2](https://arxiv.org/abs/2104.12736v2)、§4.6, 式(4.6.1), p.14；§5.5, 式(5.5.1), p.16 | 2026-11-30に一次本文を補助確認。perfect複体の同型を含むdeterminantと、ringed site上への降下を記述する。今回の本文ではLieblichのTheorem A.3と実際の線束遷移で十分であり、別の証明入力として重ねない |
 
 `cor:ku-normal-kernel-obstruction` では整数側が消え、gerbeの中立性だけが残る。一方 `ex:ku-integer-obstruction-nodal` は二つの有理曲線が二点で交わる基底上に非自明な整数torsorを直接構成する。この例は障害群が一般には零でないことを示し、その整数類を持つnc del Pezzo族の存在までは主張しない。通常のAzumaya類のtorsion性と、derived Azumaya・compact perfect generatorの存在も区別する。本稿の整数はTの冪であり、shift [1]の整数と無条件に同一視しない。
 
-標準的なtorsor・gerbe・dg降下理論を新規の一般定理とは扱わない。今回の独立AI点検は実合成則、cocycleの添字、gauge変換、gerbe中立化からのperfect核の降下、normal基底の生成点による証明、二-gon例とscopeを対象とした。形式証明器・人間による包括的査読・この適用の優先権確認は未実施である。
+大域perfect対象Nを持つ場合には、`thm:ku-global-object-gerbe-bound` が追加の制約を与える。局所像N_iのrankと反標準次数を(r,d)とすると、g(N)=gcd(|r|,|d|)はrotationの整数行列で不変である。a=0の自明化後、det Rf_*(N_i⊗L^k)のweightはRRからq(k)=kd+r k(k+1)/2となり、q(1)=d+rとq(2)=2d+3rのgcdはg(N)である。従ってg(N)b=0、g(N)=1なら実determinant線のBézout積で局所核を正規化し、大域核を降下できる。g(N)>0のとき体上ではindex(b)もg(N)を割る。`cor:ku-normal-primitive-gluing-kernel` は正規locally Noetherian基底とg(N)=1の下で両障害を消す。
+
+非正規基底について、`prop:ku-sheaf-normalized-kernel-obstruction` は、局所像が同じ非零(r,d)のflat coherent層の局所定数shift F_i[s_i]となる場合を扱う。数値作用からm_ij=6n_ij、幾何ファイバーのT⁶=[2]からm_ij=3(s_j−s_i)となり、aはcoboundaryである。この証明は相対T⁶核同型の大域選択を仮定しない。層としての縮約対象F_Eにも適用でき、点対象としての認識を必要としない。一方、任意の許容Abel族のj!eが原始的またはこの層表示を持つことは未証明であり、一般のbの非torsionの可能性や、実際のnc族に現れる障害類の問題は残る。
+
+標準的なtorsor・gerbe・dg降下・twisted determinant理論を新規の一般定理とは扱わない。独立AI点検は、実合成則とcocycle、gerbe中立化、normal基底の証明、二-gon例に加え、新小節のg(N)の内在性、RRのweight、Bézout線による全coherence、体上指数、shiftされた層の整数coboundaryと仮定を対象とした。新しい数値計算は入力せず、形式証明器・人間による包括的査読・この適用の優先権確認は未実施である。
 
 ### 点貼合せの臨界スキームと三次軌道
 
@@ -658,7 +668,7 @@ Hilbert–Burchは [Eisenbud–Sidman, Lectures on the Geometry of Syzygies, The
 
 通常Kuの全次元復元については上記の近接するTorelli・変形研究との比較を先に行う。その他の優先する比較・調査は次の六点である。
 
-1. **動く古典族のAbel実現と先行研究比較。** 固定した複素次数1曲面では、U₀上の任意Noether基底のsection復元と最大Abel開を得た。全残余核の分類は動く次数一曲面族へ進み、古典Isom・局所定数整数・基底線束と全2射を保持する。O標識付き局所点模型は普遍点付き古典曲面stackとなり、実相対核によるétale局所幾何化を持つ次数一残余圏の古典companionは大域降下する。曲面と点が同時に動く非臨界族の実section復元・許容Abel降下・最大locusも証明した。次は全nc範囲での局所模型の存在・被覆、相対Bertini比較、比較核の整数torsor・G_m-gerbeの具体的な非零例や消滅条件を調べる。KO分類、Bertini公式、Toën–Vaquiéの一般基礎環の対象モジュライ、偏極スキームの降下は既知入力である。各ファイバーのHH¹消滅だけで相対flat性やétale性を仮定せず、自己同型群の特殊化を保持する。Elagin–Shinderの告知に対応する全群定理の正確な内容・仮定・証明を取得し、優先権と寄与を確定する。Rainsの指定heartと本稿section heartの違いも保つ。
+1. **動く古典族のAbel実現と先行研究比較。** 固定した複素次数1曲面では、U₀上の任意Noether基底のsection復元と最大Abel開を得た。全残余核の分類は動く次数一曲面族へ進み、古典Isom・局所定数整数・基底線束と全2射を保持する。O標識付き局所点模型は普遍点付き古典曲面stackとなり、実相対核によるétale局所幾何化を持つ次数一残余圏の古典companionは大域降下する。曲面と点が同時に動く非臨界族の実section復元・許容Abel降下・最大locusも証明した。縮約chartを加えた制御された開Vでは二次負Extにより非点対象を排除し、Abel locusをν(U₀)へ同定した。大域primitive対象についても、整数障害消滅後のgerbe中立化と正規基底での大域核を得た。次は全nc範囲での局所模型の存在・被覆、相対Bertini比較、許容Abel族の貼合せ対象に対する数値・層条件、これらの条件外での実障害類を調べる。KO分類、Bertini公式、Toën–Vaquiéの一般基礎環の対象モジュライ、偏極スキームの降下は既知入力である。各ファイバーのHH¹消滅だけで相対flat性やétale性を仮定せず、自己同型群の特殊化を保持する。Elagin–Shinderの告知に対応する全群定理の正確な内容・仮定・証明を取得し、優先権と寄与を確定する。Rainsの指定heartと本稿section heartの違いも保つ。
 2. **全方向中心構成の比較と明示化。** 同じambient上の全方向中心と有限中心商、同じ族のArtin完成を既存の形式中心持上げ・filtered楕円代数・全Abel変形理論と比較する。追加の主開条件の明示、中心元の選択の違い、既知の公式との関係を調べる。
 3. **全方向有限族と既存理論の比較。** 全topの退化曲線、強・積Noether性の零方向への降下、同じ族の相対tails・Serre・smooth proper開近傍を、既存のTHCR・filtered変形・圏の変形理論と比較する。Keelerのmultiple divisors論文の本文と正確な仮定を確認し、体上・相対基底上の適用範囲を整理する。同じ有限族の全Artin普遍性と、全O同値による有限型atlasを区別する。
 4. **滑らかな開集合の明示。** 得られた有限部分対角解消とHom複体から、具体的な係数の非消滅条件を計算する。開近傍の存在証明と、その判別式の明示は異なる状態である。

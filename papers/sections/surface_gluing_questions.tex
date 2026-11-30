@@ -1,5 +1,5 @@
 % !TeX root = ../surface-gluing.tex
-% 2026-11-30 / v0.45
+% 2026-11-30 / v0.46
 \section{動く古典族と大域的な貼合せの課題}
 
 定理\ref{thm:ku-moving-section-reconstruction}と
@@ -7,7 +7,7 @@
 最大Abel実現部分が普遍相対非臨界開となる。
 固定した複素曲面での式は $U_X^{\mathrm{Ab}}=U_0=X\setminus|Z|$ である。
 任意のNoether基底に対する相対 $\chi$ と有限cohomological dimension，
-実section同値，perfect Morita核，任意の導来基底変更とheartの有効降下を含む結論である。
+実section同値，perfect Morita核，任意のNoether基底変更に沿う導来比較とheartの有効降下を含む結論である。
 固定点・全通常Artin変形・環の普遍Noether性はそれぞれの証明を保持し，
 それらだけから開族の存在を推論する方法とは区別する。
 一般の非正則基底では，graded section複体のperfect性を要求せず，
@@ -21,6 +21,9 @@ Rainsの指定heartの非豊富性は，この内在的な別heartによるAbel�
 この結論は，点ideal層と同じ数値類を持つ単純対象全体の分類とは異なる。
 第\ref{sec:ku-gluing-nonpoint-models}節の縮約模型は，
 自己Extまで一致する非点対象と，部分的に重なる別の曲面chartを与える。
+この非点対象では二次軌道に $H^{-2}\simeq\C$ が現れ，許容Abel実現を持たない。
+従って点chartと全縮約chartの和である開部分 $\mathcal V$ のAbel locusは
+元の非臨界点開に一致する。
 
 固定 $X$ の全相対核は，定理\ref{thm:ku-relative-full-autoequivalences}により
 局所定数な $(f,m)$ と基底線束へ認識される。
@@ -52,15 +55,23 @@ Rainsの指定heartの非豊富性は，この内在的な別heartによるAbel�
 $H^1_{\text{ét}}(S,\mathbb Z)$ と
 $H^2_{\text{ét}}(S,\mathbb G_m)$ の二つの障害を与える。
 両方の消滅が大域比較核の存在と同値であり，正規基底では整数側が消える。
-この存在判定を，任意の障害対の非可換del Pezzo族による実現とは区別する。
+大域perfect貼合せ対象が存在すれば，整数障害を消した後に
+$g(N)b=0$，$g(N)=\gcd(\operatorname{rk}N_i,c_1(N_i)\cdot L)$ を得る。
+正規基底で $g(N)=1$ なら大域比較核が存在する。
+同じ非零数値対を持つ平坦層の局所定数shiftとして局所像を選べる場合も整数障害は消える。
+これらを，任意の障害対の非可換del Pezzo族による実現とは区別する。
 
 次の構造課題は，実際の非可換族から得る貼合せ対象が，
 どの条件で上の点開部分に属するかを認識することである。
 古典的な残余圏を持つことだけでは，点idealと同じ数値類・自己Extを持つ
 非点対象を排除できない。
-有限個の反標準軌道とその積，または許容豊富性が，
-この非点対象を検出するかを調べる必要がある。
-また，この許容Abel問題で実際に現れる二つの大域障害の範囲も未決定である。
+縮約模型は二次の負Extで排除できたため，次は $\mathcal V$ の外で同じ問題を調べる。
+一般補題\ref{lem:ku-simple-gluing-second-cone}の複体
+$\operatorname{RHom}(S_{\mathcal K}N[-2],N)$ と二次積は，その有限な検査の入口である。
+二次の集中だけで点開への所属や全Abel実現を結論してはいない。
+また，実際の許容Abel族の $N=j^!e$ に原始性や層のshift表示がある条件，
+それらを満たさないときの整数・gerbe障害の範囲も未決定である。
+自己Euler数だけから原始性は導けず，数値回転の周期六だけから整数torsorは消えない。
 parity核そのものの相対比較には，基底線束と$\mu_2$のcoherenceを別途確認する。
 全ncモジュライ上の局所幾何化，その被覆・成分数はなお未解決である。
 局所点模型のstackや幾何的開上のcompanion射は，この全体を被覆するという主張を含まない。

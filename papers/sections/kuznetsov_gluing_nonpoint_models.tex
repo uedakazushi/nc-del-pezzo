@@ -1,12 +1,14 @@
 % !TeX root = ../surface-gluing.tex
-% 2026-11-30 / v0.45
+% 2026-11-30 / v0.46
 
-\section{縮約から得られる非点対象と単純対象モジュライの非分離性}
+\section{縮約非点対象のAbel障害とモジュライの非分離性}
 \label{sec:ku-gluing-nonpoint-models}
 
 点対象の数値類と自己Extだけでは，点開部分を認識できない。
 本節では，一本の $(-1)$-曲線の縮約から，
 点ideal層と同じ数値類・自己Extを持つ単純な層を構成する。
+その回転像による三角貼合せでは，反標準軌道の次数二に負のExtが現れ，
+構造対象を保つ許容Abel実現が存在しないことを示す。
 さらに縮約先の曲面も単純対象モジュライの開部分となり，
 元の点開部分と真の開集合で交わることを示す。
 これは定理\ref{thm:ku-full-autoequivalence-group}で扱う
@@ -18,7 +20,7 @@ $X$ を滑らかな複素次数1 del Pezzo曲面，$E\subset X$ を $(-1)$-曲�
 \]
 をその縮約とする。$Y$ は滑らかな次数2 del Pezzo曲面であり，
 $X\simeq\operatorname{Bl}_qY$ である。
-$\mathcal K=\OO_X^\perp$，
+$L=\omega_X^{-1}$，$\mathcal K=\OO_X^\perp$，
 $\mathsf T=S_{\mathcal K}^{-1}[2]$ と置く。
 $M_{\mathcal K}^{\mathrm{simp}}$ は
 定理\ref{thm:ku-gluing-point-open}と同じスカラーrigidificationであり，
@@ -72,7 +74,8 @@ $F_E\to\OO_X$ の像は $I_q\OO_X=\OO_X(-E)$ である。
 $s=t^{-1}$ の重なりでは前の生成元の $t^{-1}$ 倍になる。
 よって核は $\OO_E(-1)$ であり，式\eqref{eq:ku-nonpoint-contraction-extension}を得る。
 
-blow-up公式\cite[Theorem~4.3]{OrlovBlowup1993}により $L\pi^*$ は完全忠実である。
+blow-up公式\cite[Lemma~4.1, Theorem~4.3]{OrlovBlowup1993}により
+$L\pi^*$ は完全忠実である。
 この場合は $R\pi_*\OO_X=\OO_Y$ とprojection formulaからも，
 任意のperfect対象 $A,B$ に対する自然な比較
 \begin{equation}\label{eq:ku-nonpoint-pullback-hom}
@@ -124,6 +127,245 @@ $F_E$ は非零の一次元torsion部分層 $\OO_E(-1)$ を持つ。
 その場合もtorsionによって同型は不可能である。
 $\mathsf T$ は自己同値なので最後の主張が従う。
 \end{proof}
+
+\subsection{自己Extから二次反標準複体への判定}
+
+補題\ref{lem:ku-boundary-second-cone}の二次Serre coneは，
+点対象に固有な幾何を使わずに適用できる。
+その仮定と，二次のcohomology集中に必要な条件を明記する。
+
+\begin{lemma}[単純貼合せ対象の二次Serre cone]
+\label{lem:ku-simple-gluing-second-cone}
+$\mathcal K$ をsmooth properな $\C$-線型dg圏とし，
+$N\in\mathcal K$ が
+\[
+ \begin{gathered}
+ \Hom_{\mathcal K}(N,N)=\C\operatorname{id}_N,\qquad
+ \Ext^1_{\mathcal K}(N,N)=W,\\
+ \Ext^i_{\mathcal K}(N,N)=0\quad(i\ne0,1)
+ \end{gathered}
+\]
+を満たすとする。
+$N$ によるsmooth properな三角貼合せ
+$\mathscr C_N=\langle\mathcal K,e\rangle$ は
+\[
+ \begin{gathered}
+ \operatorname{RHom}(e,e)=\C,\qquad
+ \operatorname{RHom}(e,jK)=0,\\
+ \operatorname{RHom}(jK,e)=\operatorname{RHom}_{\mathcal K}(K,N)
+ \end{gathered}
+\]
+で規約を固定する。
+$S=S_{\mathscr C_N}$，$\sigma=S^{-1}[2]$ とし，
+\[
+ F=S_{\mathcal K}N[-2],\qquad
+ A_N=\operatorname{RHom}_{\mathcal K}(F,N),
+\]
+\[
+ \mathbf B_m(N)=\operatorname{RHom}_{\mathscr C_N}(e,\sigma^m e)
+ \quad(m\ge0)
+\]
+と置く。このとき $\mathbf B_0(N)=\C[0]$，$\mathbf B_1(N)=W[0]$ であり，
+自然な完全三角形
+\begin{equation}\label{eq:ku-simple-gluing-second-cone}
+ A_N\xrightarrow{u_N}W\otimes W
+   \xrightarrow{\mu_{11}}\mathbf B_2(N)\longrightarrow A_N[1]
+\end{equation}
+がある。$\mu_{11}$ は実際の反標準軌道積である。
+Serre双対による $W^\vee=\Ext^1_{\mathcal K}(N,F)$ の下で，
+次数零の第一射は
+\[
+ (H^0u_N)(a)(\eta)=a[1]\circ\eta,
+ \qquad a\in\Hom_{\mathcal K}(F,N),\quad
+ \eta\in\Ext^1_{\mathcal K}(N,F)
+\]
+で与えられる。特に
+\begin{equation}\label{eq:ku-simple-gluing-second-criterion}
+ \begin{split}
+ \mathbf B_2(N)\text{ が次数零に集中する}
+ \quad\Longleftrightarrow\quad&
+ H^iA_N=0\quad(i\notin\{0,1\}),\\
+ &H^0u_N\text{ が単射である}.
+ \end{split}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+$e$ は例外対象なので次数零の主張を得る。
+命題\ref{prop:ku-point-serre-cone}の証明は貼合せの評価射とSerre双対だけを使う。
+従って本補題の $N$ にも同じ式が成立する。
+単位のconeは
+\[
+ \operatorname{Cone}\bigl(\C\longrightarrow
+       \operatorname{RHom}_{\mathcal K}(N,N)\bigr)\simeq W[-1]
+\]
+だから，式\eqref{eq:ku-point-first-orbit-ext}より
+$\mathbf B_1(N)\simeq W[0]$ である。
+
+$C=Se=\operatorname{Cone}(jN\to e)$，$J=S_{\mathcal K}N=F[2]$ と置く。
+二次Serre coneの証明で単位成分を消去した三角は，この記号で
+\[
+ C\otimes W^\vee\longrightarrow jJ
+   \longrightarrow S^2e[-1]\longrightarrow C\otimes W^\vee[1]
+\]
+となる。最初の射は
+$\Hom(C,jJ)=\Ext^1_{\mathcal K}(N,F)=W^\vee$
+に対応する普遍evaluationである。
+この消去はdg coneに対して行うので，
+自己Ext代数の高次積の消滅やformalityは仮定しない。
+$\operatorname{RHom}(-,e)[2]$ を施し，
+\[
+ \operatorname{RHom}(C,e)[2]=W,\qquad
+ \operatorname{RHom}(jJ,e)[2]=A_N
+\]
+を使うと式\eqref{eq:ku-simple-gluing-second-cone}を得る。
+境界射の成分は $b:C\to e[2]$ のSerre像 $Sb$ であるため，
+第二の射は軌道積であり，最初の射は表示したYoneda合成である。
+これは補題\ref{lem:ku-boundary-second-cone}の射の同定と同じである。
+
+最後に，$W\otimes W$ は次数零に集中するので
+\[
+ H^i\mathbf B_2(N)\simeq H^{i+1}A_N\quad(i\ne-1,0)
+\]
+であり，残る部分は完全列
+\[
+ 0\longrightarrow H^{-1}\mathbf B_2(N)
+ \longrightarrow H^0A_N\xrightarrow{H^0u_N}W\otimes W
+ \longrightarrow H^0\mathbf B_2(N)
+ \longrightarrow H^1A_N\longrightarrow0
+\]
+となる。これが式\eqref{eq:ku-simple-gluing-second-criterion}を与える。
+\end{proof}
+
+\begin{proposition}[縮約非点対象の最小の反標準障害]
+\label{prop:ku-nonpoint-quadratic-obstruction}
+元の曲面上で $N_E=\mathsf T F_E$ と置き，
+\[
+ G_E=\OO_X(-E),\qquad M_E=L\otimes\OO_X(-E)
+\]
+とする。標準的なcoherent層の $t$-構造に関して
+\begin{equation}\label{eq:ku-nonpoint-rotation-cohomology}
+ \begin{gathered}
+ \mathcal H^{-1}(N_E)=G_E,\qquad
+ \mathcal H^0(N_E)=M_E,\\
+ \mathcal H^i(N_E)=0\quad(i\ne-1,0)
+ \end{gathered}
+\end{equation}
+である。さらに，$A_E=\operatorname{RHom}_{\mathcal K}(F_E,N_E)$ とすると
+\begin{equation}\label{eq:ku-nonpoint-quadratic-negative}
+ H^{-1}A_E\simeq\C,\qquad
+ H^{-2}\mathbf B_2(N_E)\simeq\C.
+\end{equation}
+一方 $\mathbf B_0(N_E)=\C[0]$，$\mathbf B_1(N_E)=T_qY[0]$ である。
+従って反標準軌道の負次数cohomologyが現れる最小の内部次数は二である。
+\end{proposition}
+
+\begin{proof}
+$D=c_1(M_E)=L-E$ と書けば
+\[
+ L\cdot D=0,\qquad D^2=-2.
+\]
+$L$ は豊富で $D\ne0$ だから $H^0(X,M_E)=0$ である。
+また $L\cdot(-2L+E)=-1$ なのでSerre双対から
+$H^2(X,M_E)=H^0(X,\OO_X(-2L+E))^\vee=0$ となる。
+Riemann--Rochは
+\[
+ \chi(M_E)=1+\frac{D\cdot(D+L)}2=0
+\]
+を与える。従って $R\Gamma(X,M_E)=0$ である。
+
+$L|_E\simeq\OO_E(1)$ なので，
+式\eqref{eq:ku-nonpoint-contraction-extension}を $L$ で捻ると
+\[
+ 0\longrightarrow\OO_E\longrightarrow F_E\otimes L
+       \longrightarrow M_E\longrightarrow0
+\]
+を得る。従って $R\Gamma(X,F_E\otimes L)=\C[0]$ であり，
+evaluationは
+\[
+ \OO_X\twoheadrightarrow\OO_E
+       \lhook\joinrel\longrightarrow F_E\otimes L
+\]
+である。そのkernelは $G_E$，cokernelは $M_E$ である。
+補題\ref{lem:ku-point-gluing-rotation}により
+\[
+ N_E=\mathsf L_{\OO_X}(F_E\otimes L)
+     \simeq\operatorname{Cone}(\OO_X\longrightarrow F_E\otimes L)
+\]
+なので，式\eqref{eq:ku-nonpoint-rotation-cohomology}と切断三角
+\[
+ G_E[1]\longrightarrow N_E\longrightarrow M_E\longrightarrow G_E[2]
+\]
+を得る。$F_E,G_E,M_E$ は層であり，層間の負のExtは零だから，
+この三角に $\operatorname{RHom}_X(F_E,-)$ を施すと
+\[
+ H^{-1}A_E\simeq\Hom_X(F_E,G_E)
+\]
+となる。
+
+完全列 $0\to\OO_X(-E)\to\OO_X\to\OO_E\to0$ を押し，
+$R\pi_*\OO_X=\OO_Y$，$R\pi_*\OO_E=\OO_q$ を使うと
+$R\pi_*G_E=I_q$ を得る。よって随伴により
+\[
+ \Hom_X(F_E,G_E)
+  =\Hom_X(L\pi^*I_q,G_E)
+  \simeq\Hom_Y(I_q,I_q)=\C.
+\]
+命題\ref{prop:ku-nonpoint-contraction-model}の自己Ext計算は
+$\mathsf T$ によって $N_E$ にも保たれる。
+また $S_{\mathcal K}N_E[-2]=F_E$ である。
+従って補題\ref{lem:ku-simple-gluing-second-cone}を適用でき，
+その三角の次数 $-2$ の長完全列から
+\[
+ H^{-2}\mathbf B_2(N_E)\simeq H^{-1}A_E\simeq\C
+\]
+を得る。同じ補題の次数零，一の計算が最小性も示す。
+この非消滅には $H^0u_{N_E}$ の階数の決定は不要である。
+\end{proof}
+
+\begin{corollary}[構造対象を保つ許容Abel実現の非存在]
+\label{cor:ku-nonpoint-no-admissible-abel}
+三角貼合せ $(\mathscr C_{N_E},e)$ は，
+定義\paperref{NCDPModuli}{I-def:nc-dp-stack}の
+$\mathfrak M^{\OO}_{2,1}(\C)$ の対象として実現されない。
+より強く，$\mathscr C_{N_E}$ には $e$ と $\sigma^2e$ をともに含むheartは存在しない。
+\end{corollary}
+\begin{proof}
+同じheartに属する二対象の負のExtは零なので，
+式\eqref{eq:ku-nonpoint-quadratic-negative}が後半を与える。
+もし構造対象を保つ許容Abel実現があれば，
+定義\paperref{NCDPModuli}{I-def:nc-dp-stack}(2)の完全自己同値
+$\mathsf H$ が反標準関手 $\sigma=S^{-1}[2]$ を誘導する。
+従って $e$ と $\sigma^2e$ はそれぞれ構造対象 $\OO$ と
+$\mathsf H^2\OO$ に移り，同じ標準heartに属してしまう。
+この矛盾は超曲面表示の存在や同定義(4)の有向ACM条件を使わない。
+構造対象を変更した実現や，一般のheartの存在については結論しない。
+\end{proof}
+
+\begin{corollary}[標識を忘れた古典del Pezzo曲面としての非実現]
+\label{cor:ku-nonpoint-no-classical-model}
+$\mathscr C_{N_E}$ は，いかなる滑らかな複素del Pezzo曲面 $Z'$ に対しても
+$D^b(\operatorname{coh}Z')$ と $\C$-線型完全同値でない。
+この主張では構造対象の標識を保存することを仮定しない。
+\end{corollary}
+\begin{proof}
+そのような同値 $\Phi$ があれば，例外対象 $e$ の像も例外対象である。
+Kuleshov--Orlovの例外対象分類
+\cite[Proposition~2.10, p.~487]{KuleshovOrlov1995}により，
+$\Phi(e)\simeq V[a]$ と書ける。ただし $V$ はcoherent層である。
+Serre関手は同値により保たれるので
+\[
+ \Phi(\sigma^2e)\simeq
+       \bigl(V\otimes\omega_{Z'}^{-2}\bigr)[a].
+\]
+両者は同じshiftの層であり，その負のExtは零である。
+これは式\eqref{eq:ku-nonpoint-quadratic-negative}に矛盾する。
+ここでは $Z'$ の反標準束が豊富であるという例外対象分類の仮定を用いる。
+weak del Pezzo曲面，一般のAbel heart，または別の構造対象を持つ
+非可換del Pezzo実現にはこの議論を拡張しない。
+\end{proof}
+
+\subsection{縮約曲面の開埋込みと許容Abel部分}
 
 \begin{proposition}[縮約先の曲面開部分とその交叉]
 \label{prop:ku-nonpoint-contraction-open}
@@ -210,6 +452,59 @@ $y=q$ の対象は前命題によりどの $N_p$ とも同型でない。
 分離性は用いていない。
 \end{proof}
 
+\begin{corollary}[縮約曲面を加えた開部分の許容Abel locus]
+\label{cor:ku-contraction-open-abel-locus}
+$Z\subset X$ を反標準pencilの臨界零スキーム，$U_0=X\setminus Z$ とする。
+各 $(-1)$-曲線 $E$ について，その縮約を
+$\pi_E:X\to Y_E$，$q_E=\pi_E(E)$ と書くと，$E\cap Z=\varnothing$ である。
+命題\ref{prop:ku-nonpoint-contraction-open}の開埋込みを $\mu_E$ と書き，
+\[
+ \mathcal V=\nu(X)\ \cup\!
+     \bigcup_{E\text{ a }(-1)\text{-curve}}\mu_E(Y_E)
+       \ \subset M_{\mathcal K}^{\mathrm{simp}}
+\]
+と置く。この開部分上で，スカラーgerbeを局所的に持ち上げた対象 $N$ の
+三角貼合せ $(\mathscr C_N,e)$ が許容Abel実現を持つ部分問題は，
+ちょうど開部分 $\nu(U_0)$ である。特に $\mu_E$ によるその逆像は
+\begin{equation}\label{eq:ku-contraction-open-abel-locus}
+ Y_E\setminus\bigl(\{q_E\}\cup\pi_E(Z)\bigr)
+\end{equation}
+である。
+これは任意の局所Noether $\C$-スキーム $B$ からの射 $B\to\mathcal V$ について，
+貼合せ族が局所的に許容Abel実現を持つことと，
+この射が $\nu(U_0)$ を経由することの同値でもある。
+\end{corollary}
+
+\begin{proof}
+反標準member $C$ は整である。
+実際，豊富な $L$ に対する有効因子の各成分の次数は正の整数であり，
+$L\cdot C=1$ だから成分と重複度は一つしかない。
+$C$ は $E$ を成分に持たず，$E\cdot C=1$ である。
+もし $p\in E$ が $C$ の特異点なら，滑らかな曲線 $E$ との局所交点多重度は
+少なくとも二となり矛盾する。従って $E\cap Z=\varnothing$ である。
+
+式\eqref{eq:ku-nonpoint-contraction-intersection}により，
+$\mathcal V$ に $\nu(X)$ 以外から加わる点は各 $\mu_E(q_E)$ だけである。
+これらでは系\ref{cor:ku-nonpoint-no-admissible-abel}が実現を排除し，
+$\nu(Z)$ では定理\ref{thm:ku-boundary-critical-exclusion}が排除する。
+一方，$\nu(U_0)$ 上では
+系\ref{cor:ku-relative-admissible-abel}と
+定理\ref{thm:ku-maximal-abel-noncritical}が許容Abel族を与える。
+$E\cap Z=\varnothing$ と補集合上の同型
+$X\setminus E\simeq Y_E\setminus\{q_E\}$ を合わせると，
+式\eqref{eq:ku-contraction-open-abel-locus}も従う。
+
+族についても，排除に用いた負のExtは幾何学的基底変更で非零のままである。
+よって許容Abel実現を持つ族の全幾何点は開部分 $\nu(U_0)$ に入る。
+開部分を経由する条件は点集合上で判定できるため，
+射 $B\to\mathcal V$ 自体が，冪零構造も含めて $\nu(U_0)$ を経由する。
+逆にこの因子化があれば，任意のNoether係数変更に両立する上記の相対復元を
+$B$ のアフィン開被覆上で適用できる。
+gerbeの持上げを係数線束で替えても局所的な実現可能性は変わらない。
+従ってこの記述はスカラーrigidification上で定まり，
+非quasi-compactな局所Noether基底にも適用できる。
+\end{proof}
+
 \begin{corollary}[同じ一般ファイバーの二つの極限]
 \label{cor:ku-point-moduli-nonseparated}
 $M_{\mathcal K}^{\mathrm{simp}}$ は分離的でない。
@@ -249,4 +544,7 @@ $\mu_E(Y)$ は $\nu(X)$ のどの自己同値像とも一致しない。
 ということである。
 定理\ref{thm:ku-full-autoequivalence-group}の証明は例外生成系全体とその実際の積を用い，
 同じ数値類を持つ全単純対象が点対象であることを必要としない。
+系\ref{cor:ku-contraction-open-abel-locus}は，上で構成した開部分 $\mathcal V$ の
+Abel実現可能性を決めるものであり，
+単純対象モジュライ全体のAbel locusの点認識を主張するものではない。
 \end{remark}

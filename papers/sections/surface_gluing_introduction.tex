@@ -1,5 +1,5 @@
 % !TeX root = ../surface-gluing.tex
-% 2026-11-30 / v0.45
+% 2026-11-30 / v0.46
 \section{Introduction}
 \label{intro:gluing}
 
@@ -366,7 +366,20 @@ $[U_0/\operatorname{Aut}(X)]$ となる。
 （定理\ref{thm:ku-global-kernel-obstruction}）。
 これは整数torsorと線束gerbeの自明化を判定する定理であり，
 全ての抽象的な障害対を本稿のAbel族が実現するという主張ではない。
-正規な局所Noether基底では $a=0$ となるが，非正規基底では整数障害を除けない。
+正規な局所Noether基底では $a=0$ となるが，非正規基底では整数障害が残り得る。
+大域perfect対象 $N\in\mathcal A(S)$ があれば，さらに数値的な制約を得る。
+局所比較像の階数と反標準次数を $(r,d)$ とすると，$g(N)=\gcd(r,d)$ は
+回転による比較核の変更を含めて内在的である。
+$a=0$ の下で，$\chi(N_i\otimes L^k)=kd+r k(k+1)/2$ とdeterminantの重みから
+\[
+                              g(N)b=0
+\]
+を得る（定理\ref{thm:ku-global-object-gerbe-bound}）。
+特に正規基底で $g(N)=1$ なら，実際のdeterminant線で核を大域化できる。
+構造対象付き族では $N=j^!e$ に適用できるが，その原始性を無条件には仮定しない。
+非正規基底でも，同じ非零数値対を持つ平坦層の局所定数shiftとして局所像を取れる場合には，
+幾何ファイバーの $T^6=[2]$ から整数遷移がcoboundaryとなる
+（命題\ref{prop:ku-sheaf-normalized-kernel-obstruction}）。
 また上の局所点模型のstack同値の下で，その許容Abel部分は
 普遍相対非臨界開 $\mathcal U$ に対応する
 （定理\ref{thm:ku-moving-maximal-abel-stack}）。
@@ -375,7 +388,21 @@ $[U_0/\operatorname{Aut}(X)]$ となる。
 第\ref{sec:ku-gluing-nonpoint-models}節では，$(-1)$-曲線を縮約する
 $\pi:X\to Y$ と縮約点 $q$ から $L\pi^*I_q$ を作り，
 点ideal層とは異なる対象と，単純対象モジュライの非分離性を示す。
-この障害があるため，点対象個々の数値的特徴付けに代えて，例外生成系全体とその積を用いる。
+この障害があるため，全自己同値の認識には例外生成系全体とその積を用いる。
+一方，この非点対象の許容Abel実現は，有限の軌道検査で排除できる。
+$F_E=L\pi^*I_q$，$N_E=\mathsf T F_E$ と置くと，
+\[
+ H^{-2}\operatorname{RHom}_{\mathscr C_{N_E}}(e,\sigma^2e)\simeq\C
+\]
+であり，負Extが現れる最小の内部次数は二である
+（命題\ref{prop:ku-nonpoint-quadratic-obstruction}）。
+従って $e$ と $\sigma^2e$ を同じheartへ入れることはできない。
+Kuleshov--Orlovの例外対象分類を併用すると，標識を忘れても
+この圏はいかなる滑らかな古典del Pezzo曲面の導来圏とも同値でない。
+また，点chartにこれらの縮約chartを全て加えた開部分に限れば，
+許容Abel locusはちょうど元の非臨界点開である
+（系\ref{cor:ku-contraction-open-abel-locus}）。
+単純対象モジュライ全体について同じ認識を得たという主張ではない。
 
 \subsection{先行研究と他稿からの入力}
 
@@ -406,6 +433,15 @@ Kuleshov--Orlov\cite[Propositions~2.9--2.10, pp.~486--487]{KuleshovOrlov1995}の
 全自己同値群の証明と点貼合せへの帰結を本文に与えるが，
 Elagin--Shinderの小次数del Pezzo部分圏の自己同値群に関する講演告知に対応する
 具体的な定理本文は未確認であり，包括的新規性と優先権は確定しない。
+
+縮約の導来引戻しにはOrlov\cite[Lemma~4.1]{OrlovBlowup1993}の完全忠実性を用いる。
+二次の負Extの計算は，この引戻しと本稿のSerre coneの比較による。
+大域対象のdeterminantによるgerbeの制約には，
+Lieblich\cite[Lemma~3.1.1.8, Theorem~A.3]{LieblichPeriodIndex2007}の
+weightを持つ可逆層とperfect複体のdeterminantを用いる。
+この一般原理に対し，本稿では次数一残余圏のRiemann--Roch多項式と回転作用から
+最大公約数の制約，実比較核の降下，層のshiftによる整数障害消滅を導く。
+これらの個別の帰結についても，包括的な新規性は未確認である。
 
 本稿で加えるのは，全Artin変形を扱う有限行列表示，構造対象を保つ点模型，
 相対族と実核，低次数積による臨界スキームの検出，および点付き変形と同値の認識である。

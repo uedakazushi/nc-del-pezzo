@@ -1,5 +1,5 @@
 % !TeX root = ../surface-gluing.tex
-% 2026-11-30 / v0.48
+% 2026-12-01 / v0.49
 
 \section{層への集中と例外mutationによる候補の制限}
 \label{sec:ku-gluing-amplitude}
@@ -109,6 +109,214 @@ $\End(F)=\C$ はこれを許さないため，非零次数は連続している�
 数値的な点類と自己Ext形だけからは導いていない。
 特に例外対象についてのKuleshov--Orlovの層認識を，
 自己一次拡大が二次元の対象へそのまま適用することはできない。
+
+\subsection{全cohomology層がtorsion-freeである場合}
+
+\begin{lemma}[楕円曲線上の小さい自己準同型環]
+\label{lem:ku-elliptic-small-end-semistable}
+滑らかな楕円曲線 $C$ 上の非零ベクトル束 $V$ が
+$\dim\End_C(V)\leq2$ を満たすなら，$V$ は傾き半安定である。
+また，正の階数 $r$ を持つcoherent層 $G$ が
+非零のtorsion部分層を持つなら，$\dim\End_C(G)\geq r+2$ である。
+\end{lemma}
+\begin{proof}
+$V$ が半安定でなければ，そのHarder--Narasimhan filtrationの最初の項を
+$A$，商を $B$ とする。$A$ の傾きは $B$ の全Harder--Narasimhan傾きより大きい。
+従って $\Hom_C(A,B)=0$ であり，$\omega_C\simeq\OO_C$ によるSerre双対は
+$\Ext_C^1(B,A)=0$ を与える。この列は分裂する。
+さらに $\chi(B,A)=\operatorname{rk}(B)\deg(A)-\operatorname{rk}(A)\deg(B)>0$
+なので，$\Hom_C(B,A)\ne0$ である。
+二つの恒等射とこの非対角射は線型独立であり，$\dim\End_C(V)\geq3$ となる。
+
+第二の主張では，torsion部分層を $Q$，束商を $W$ とする。
+$\Ext_C^1(W,Q)=H^1(C,W^\vee\otimes Q)=0$ なので $G\simeq W\oplus Q$ である。
+$\dim\Hom_C(W,Q)=r\operatorname{length}(Q)\geq r$ に加え，
+$W$ と $Q$ の恒等射があるから，$\dim\End_C(G)\geq r+2$ を得る。
+\end{proof}
+
+\begin{theorem}[全cohomology層がtorsion-freeである対象の点認識]
+\label{thm:ku-torsionfree-cohomology-point-recognition}
+$X$ を滑らかな複素del Pezzo曲面，$F\in D^b(\coh X)$ とし，
+\[
+ \begin{aligned}
+ [F]&=[I_p]\in K_0(X),\qquad \End_X(F)=\C,\\
+ \dim\Ext_X^1(F,F)&=2,\qquad
+ \Ext_X^j(F,F)=0\quad(j\ne0,1).
+ \end{aligned}
+\]
+と仮定する。全てのcohomology層 $\mathcal H^i(F)$ がtorsion-freeなら，
+一意な $q\in X$ と $k\in\mathbb Z$ について
+\[
+                         F\simeq I_q[2k]
+\]
+である。この主張は $R\Gamma(X,F)=0$ を仮定しない。
+\end{theorem}
+\begin{proof}
+滑らかな反標準曲線 $i:C\hookrightarrow X$ を選び，$H_j=\mathcal H^j(F)$，
+$G_j=H_j\otimes\OO_C$ と置く。各 $H_j$ はtorsion-freeだから，
+反標準切断による乗法は単射であり，Cartier三角から
+$\mathcal H^j(\mathbf Li^*F)=G_j$ を得る。
+楕円曲線のcoherent圏はhereditaryなので，
+\[
+                   \mathbf Li^*F\simeq\bigoplus_jG_j[-j].
+\]
+各非零 $H_j$ は正の階数を持つため，対応する $G_j$ も非零である。
+Cartier三角とSerre双対を自己Extに適用すると，
+\[
+ \Ext_C^{-1}(\mathbf Li^*F,\mathbf Li^*F)=0,
+ \qquad \dim\End_C(\mathbf Li^*F)\leq3
+\]
+となる。後者は $0\to\End_X(F)\to\End_C(\mathbf Li^*F)
+\to\Ext_X^1(F,F\otimes\omega_X)$ の完全性による。
+従って非零cohomology層の個数 $n$ は高々三である。
+曲面上の標準切断三角は，非零cohomologyの間に空いた次数がある場合に分裂する。
+$F$ の単純性により，非零次数は連続している。
+
+$n\geq2$ と仮定する。ある $G_j$ がtorsionを持てば，前補題により
+$\dim\End_C(G_j)\geq3$ である。他の非零 $G_l$ の恒等射もあるから，
+$\dim\End_C(\mathbf Li^*F)\geq4$ となって矛盾する。
+従って $n\geq2$ の場合には，全ての $G_j$ はベクトル束である。
+ここでは $H_j$ が反標準基点で局所自由であるとは仮定していない。
+制限に現れ得るtorsionを，自己準同型の次元によって排除している。
+
+まず $n=2$ とする。最低cohomology次数を $a$ とし，
+$A=H_a$，$B=H_{a+1}$，$A_C=G_a$，$B_C=G_{a+1}$ と書く。
+上の負Ext消滅と楕円曲線上の双対から，
+\[
+ \Hom_C(B_C,A_C)=0,\qquad
+ \dim\End_C(A_C)+\dim\End_C(B_C)+h\leq3,
+ \quad h=\dim\Hom_C(A_C,B_C).
+\]
+従って二つの束の自己準同型次元は高々二であり，前補題から両方とも半安定である。
+また $h\in\{0,1\}$ である。$r_A=\operatorname{rk}(A)$，
+$r_B=\operatorname{rk}(B)$，$\sigma=(-1)^a$ とすると，数値条件は
+\[
+ r_A-r_B=\sigma,\qquad
+ \deg A_C=\deg B_C=d
+\]
+を与える。Riemann--Rochと $\Hom_C(B_C,A_C)=0$ により
+$h=\chi(A_C,B_C)=\sigma d$ である。従って
+\[
+       \mu(B_C)-\mu(A_C)=\frac{h}{r_A r_B}\leq\frac12<1.
+\]
+$C$ への制限の半安定性は，$A,B$ の $-K_X$ に関する傾き半安定性を与える。
+実際，飽和部分層のtorsion-free商にCartier制限を施せば単射が保たれ，
+曲線上の半安定性不等式を曲面上の交点数へ戻せる。
+従って
+\[
+ \mu_{-K_X}(A)>\mu_{-K_X}(B\otimes\omega_X)
+\]
+である。ここで $\mu_{-K_X}(B\otimes\omega_X)=\mu_{-K_X}(B)-K_X^2$，
+$K_X^2\geq1$ を用いた。傾き半安定性とSerre双対から
+\[
+              \Ext_X^2(B,A)=\Hom_X(A,B\otimes\omega_X)^*=0.
+\]
+従って二つのcohomology層を貼り合わせる標準切断三角が分裂し，
+$F$ の単純性に反する。
+
+次に $n=3$ とする。各 $G_j$ の恒等射だけで自己準同型次元三を使い切るため，
+各 $G_j$ は単純であり，隣り合う $G_j,G_{j+1}$ について
+$\Ext_C^1(G_{j+1},G_j)=0$ である。負Ext消滅も合わせると
+\[
+          \Hom_C(G_j,G_{j+1})=\Hom_C(G_{j+1},G_j)=0.
+\]
+前補題から全ての $G_j$ は半安定であり，Riemann--Rochから隣り合う束の傾きは等しい。
+従って上と同じ制限による半安定性判定とSerre双対により
+$\Ext_X^2(H_{j+1},H_j)=0$ である。
+曲面の三次以上の層Extも零なので，標準切断三角を順に分裂させると
+$F$ は三つの非零層のshiftの直和となり，単純性に矛盾する。
+
+従って $n=1$ である。$F$ はtorsion-free層のshiftであり，
+$[F]=[I_p]$ と階数の正値性からshiftは偶数で，層の階数は一，第一Chern類は零となる。
+del Pezzo曲面では $\operatorname{Pic}(X)$ に捩れも $\operatorname{Pic}^0$ もないので，
+この層は有限部分スキーム $W$ のideal $I_W$ である。
+第二Chern類から $\operatorname{length}W=1$，従って $W=\{q\}$ を得る。
+点とshiftの一意性は，唯一のcohomology層と二重双対への包含の余核から従う。
+\end{proof}
+
+
+\begin{proposition}[零次元torsionを持たないcohomology層からの層認識]
+\label{prop:ku-no-zero-dimensional-torsion-recognition}
+前定理の数値類と自己Extの条件を満たす $X,F$ について，
+$F\in\OO_X^\perp$ と仮定する。
+全てのcohomology層が非零の零次元部分層を持たなければ，
+$F$ はcoherent層の偶数shiftである。
+従って定理\ref{thm:ku-simple-acyclic-rankone-classification}により，
+$F$ は $I_q[2k]$ または $F_E[2k]$ である。
+\end{proposition}
+\begin{proof}
+全cohomology層の一次元の随伴点を含まない滑らかな反標準member $C$ を選ぶ。
+零次元の随伴点がないので，その方程式は全cohomology層上の非零因子である。
+従って前定理と同様に
+$\mathbf Li^*F\simeq\bigoplus_jG_j[-j]$，
+$\Ext_C^{-1}(\mathbf Li^*F,\mathbf Li^*F)=0$，
+$\dim\End_C(\mathbf Li^*F)\leq3$ を得る。
+非零cohomology層の個数は高々三で，単純性によりその次数は連続する。
+正の階数を持つcohomology層の制限がtorsionを持てば，
+その自己準同型次元は三以上となる。
+したがってcohomology層が二つ以上あるとき，正階数の制限は全て束である。
+これは，元の層もtorsion-freeであることを意味する。
+実際，divisorial torsionは $C$ 上に非零のtorsionを与え，
+torsion-free商へのCartier制限によってそれが単射で残る。
+
+二つのcohomology層がともに正階数なら，前定理の二層の場合と同じ傾きの議論で矛盾する。
+一方が階数零の場合を考える。
+最低次数の層が純一次元で次の層が正階数であれば，
+曲線上で後者の束から前者の非零零次元層へのHomが存在し，
+負Ext消滅に反する。
+従って偶数shiftの後，$\mathcal H^0(F)=A$ は階数一のtorsion-free層，
+$\mathcal H^1(F)=B$ は純一次元層である。
+$D=c_1(B)$ とすると，$A=I_Z(D)$ と書ける。
+制限の次数を $d=(-K_X)D>0$ と書けば，$B|_C$ の長さは $d$ であり，
+\[
+ \dim\End_C(\mathbf Li^*F)
+ \geq 1+\dim\End_C(B|_C)+\dim\Hom_C(A|_C,B|_C)
+ \geq2+d.
+\]
+従って $d=1$ である。
+$-K_X$ の豊富性から $D$ は被約かつ既約で，$B$ は $D$ 上の階数一torsion-free層である。
+Hodge指数定理と随伴公式から，$D$ は $(-1)$-曲線，
+または $K_X^2=1$ の場合の反標準memberのいずれかである。
+
+$H^2(X,A)=H^0(X,\OO_X(K_X-D))^*=0$ である。
+標準切断三角 $A\to F\to B[-1]$ と $R\Gamma(F)=0$ は
+$R\Gamma(B)\simeq R\Gamma(A)[2]$ を与える。
+層のcohomological次元と上の二次消滅から $R\Gamma(A)=R\Gamma(B)=0$ を得る。
+
+$D=E$ が $(-1)$-曲線なら，$\chi(A)=0$ より $Z$ は長さ一，
+$H^0(I_Z(E))=0$ より $Z$ は $E$ の外にある。
+また $B=\OO_E(-1)$ である。
+従って $A|_E=\OO_E(-1)$，
+$B\otimes\omega_X=\OO_E(-2)$ であり，
+$\Hom_X(A,B\otimes\omega_X)=0$ となる。
+
+$D\sim -K_X$ の場合には，$\chi(A)=0$ より $\operatorname{length}Z=2$ である。
+$H^0(I_Z(D))=0$ により $\operatorname{length}(Z\cap D)\leq1$ である。
+$D$ は整な算術種数一曲線で，$B$ の次数は零である。
+$A|_D$ の有限torsionを除いた商は
+$I_{Z\cap D,D}\otimes\OO_D(D)$ である。
+純一次元層へのHomはこの商を経由するので，
+\[
+ \Hom_X(A,B\otimes\omega_X)
+  =\Hom_D\bigl(I_{Z\cap D,D},B\otimes\OO_D(K_X-D)\bigr)=0.
+\]
+最後の消滅は，左の階数一torsion-free層の次数が少なくとも $-1$，
+右のそれが $-2$ であることによる。
+整な射影曲線上で階数一torsion-free層の非零射は単射であり，
+余核の長さが非負なのでこの次数差は許されない。
+以上の両場合で $\Ext_X^2(B,A)=0$ となり，
+標準切断三角が分裂して $F$ の単純性に反する。
+
+三つのcohomology層がある場合，各制限は単純で，
+隣接する二制限の両方向のHomは零である。
+単純なcoherent層は束または長さ一の零次元層である。
+束から非零零次元層へのHomは零にならないため，
+三つは全て束か，全て零次元層でなければならない。
+後者は $F$ の階数一に反する。
+前者は前定理の三層の場合の傾きの議論で切断三角が分裂する。
+従って非零cohomology層は一つだけである。
+数値条件はその階数一とshiftの偶数性を与え，既存の層分類が適用できる。
+\end{proof}
 
 \subsection{点idealの数値類を保つ一回のmutation}
 

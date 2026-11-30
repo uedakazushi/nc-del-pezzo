@@ -1,6 +1,6 @@
 # 公表用四稿の分担と証明依存
 
-2026-11-30（JST） / v0.48
+2026-12-01（JST） / v0.49
 
 本研究は一つのリポジトリで管理し、公表用原稿を中心結果ごとに四稿へ分ける。研究の入口は [研究方針](../00_research_plan.md)、数学的内容の正本は本repoのmainである。各証明を一稿だけに置き、他稿では必要な仮定・結論・出典を明示して使う。本書は現行の分担と依存を記し、作業履歴・主張台帳の複製は置かない。
 
@@ -46,6 +46,7 @@
 | III（大域対象と実Abel族の障害消滅） | 既存の二障害定理・基点断面；Lieblich Lemma 3.1.1.8・Theorem A.3；RR；I `def:nc-dp-stack` (4)；一般Serre cone | a=0の下でg(N)b=0に加え、`thm:ku-global-object-euler-gerbe-bound` は基点で正規化したdeterminant Dからgcd(r,d,ε)b=0を与える。`lem:ku-admissible-gluing-self-ext` はB₁のrank二・次数零からε=−1を導く。`prop:ku-unobstructed-object-integer-obstruction` はLieblichの滑らかな対象moduliとBrochard Theorem 4.3.2を用い、負Ext消滅・単純・Ext²=0の大域対象からa=0を得る。`cor:ku-admissible-global-kernel` は既に局所幾何化済みのAbel族の全locally Noetherian基底で大域核を与える。与えられた残余圏の実核による局所幾何化を仮定する。全族の局所幾何化・対象そのものの点型は結論しない。実Abel対象の数値原始性は次の二次軌道の定理で別に得る |
 | III（帰結と障害） | 全自己同値定理；点chart交叉；三角gluing；`prop:ku-gluing-morita-heart`；Orlov Lemma 4.1・Theorem 4.3 | `cor:ku-full-point-gluing-orbits` のO標識付き同値類とU₀のsection heart同値。縮約模型 `prop:ku-nonpoint-contraction-model` と実普遍族による非分離性は、同数値類の全simple対象認識を否定する |
 | III（実Abel対象の数値認識） | I `def:nc-dp-stack` (4)；`lem:ku-admissible-gluing-self-ext`；Euler格子E₈⊥Z²とT作用；`lem:ku-simple-gluing-second-cone` | `thm:ku-abel-numerical-point-orbit` はχ(T⁻¹N,N)=||α||²とχ(B₂)=4からα=0、自己Euler数−1からr²+rd+d²=1を得る。数値原始性は帰結であり、層表示を使わない。determinantのAbel系から独立した二次軌道の入力を使う |
+| III（一般複体の二次・三次認識） | 一般Serre cone・反標準制限；Orlov/BFK窓と中心作用；正則列Koszul；graded cuspの導手；相対点開・moving Abelstack | 自己Ext(1,2,0)、χ(B₂)=4、H⁻¹B₂=0で点回転を認識し、H⁻¹B₃=0で非臨界Abel型。一般perfect族へ導来幾何ファイバーで拡張。局所幾何化済みfull Abel部分は普遍非臨界開。全Mの局所幾何化は別 |
 | III（層分類と有限軌道の点認識） | 縮約引戻し・二次Serre cone；曲面RR・rank一反射層；点型の二次集中・三次臨界障害；相対点開とsection復元 | `thm:ku-simple-acyclic-rankone-classification` は単純・非輪状rank一c₁=0層をI_pまたはF_Eに分類する。`cor:ku-rankone-second-orbit-recognition` は次数一でH⁻²B₂=0を点型、さらにH⁻¹B₃=0を非臨界Abel型と同値にする。`cor:ku-rankone-relative-finite-orbit-test` はVを全正規化層locusと同定し、導来幾何ファイバー・開因子化・gerbeで非被約族を認識する。一般のAbel対象の層正規化は別問題 |
 | IV | II：`thm:surface-ku-formal`、`prop:surface-ku-parity`、`thm:usual-ku-formal-companion`、`thm:usual-ku-etale-companion` | companion、二次差、偶性、全次元の形式・étale局所復元。一般高次元Torelliは仮定しない |
 | IV | III：`thm:ku-gluing-formal-universality`、`prop:ku-gluing-poisson-six`、`prop:ku-orbit-koszul`、`prop:ku-orbit-finite-products` | Ku固定Abel変形の有限行列模型、幾何Poisson方向の係数6、有限perfect軌道複体と積。点貼合せの全非臨界点のAbel実現は二次差の証明に使わない |
@@ -89,7 +90,13 @@
 
 [振幅と単回mutation](../papers/sections/kuznetsov_gluing_amplitude.tex) は、Pirozhkov Lemma 2.25・Corollary 2.26のhyperExt不等式とKO Remark 2.5・Corollary 2.6から、零次元torsionのないcohomology層のn+e≤3を得る。単回mutationの分類はKO Propositions 2.9–2.10、既存Euler格子、実evaluation三角を使い、単純性からkr≤2、E₈の偶性からrが奇数、従って非自明な場合r=1を導く。一般対象のmutation表示は仮定しない。
 
-[反標準制限](../papers/sections/kuznetsov_gluing_anticanonical.tex) は、滑らかな曲線のhereditary性、Cartier三角、非輪状性のhypercohomology、rank一torsion-free層の二重双対を使う。単純な制限からF=I_q[2k]を得る証明はFの自己Ext形にも上のn+e不等式にも依存しない。自己Ext(1,2,0)ではSerre traceの交代性と同じCartier三角によってΠ非零⇔点ideal even shift、q≠p₀を得る。全Π零では自己Ext(3,3)の制限があっても振幅は未決定である。
+[反標準制限](../papers/sections/kuznetsov_gluing_anticanonical.tex) は、滑らかな曲線のhereditary性、Cartier三角、非輪状性のhypercohomology、rank一torsion-free層の二重双対を使う。単純な制限からF=I_q[2k]を得る証明はFの自己Ext形にも上のn+e不等式にも依存しない。自己Ext(1,2,0)ではSerre traceの交代性と同じCartier三角によってΠ非零⇔点ideal even shift、q≠p₀を得る。全Π零には次の二次評価射と中心作用を用いる。
+
+[二次軌道の一般認識](../papers/sections/kuznetsov_gluing_zero_pencil.tex) の依存は、一般Serre cone → u(η_s)=TΠ_s → H⁻¹B₂からη_s=0 → IIのOrlov窓で中心作用零 → 正則列のKoszul分裂 → 非完備graded cuspの導手分類 → IIIの点入力Ψ(I_p₀)=qB[−1] → 単純な直和因子の回転認識、の順である。非零Πの場合は前段の単純反標準制限を使う。次数一の主定理はamplitude節のtorsion仮定付き認識には依存せず、一般対象のheart・安定性も仮定しない。cuspの局所有限表現型はGreuel–Knörrerに既知であり、ここでは必要なgraded版を直接証明する。
+
+相対有限認識は有限型C基底へのspreadと、その基底でのJacobson性により代数閉拡大体へ移す。その後、任意locally Noetherian基底では相対単純対象moduliの整数添字の互いに素な開chartへ因子化し、gerbe中立化から基底線束を回収する。全locally geometric Abel部分の同定はこの結果と既存のmoving点貼合せgroupoid・最大Abelstackを合わせる。実相対核によるétale局所幾何化は依然仮定し、既存U^geomという選んだ開とfull部分問題を区別する。
+
+amplitude節の全次数の二つの新認識は、滑らかな反標準制限のEnd≤3、楕円束の小さいEndからの半安定性、曲面の隣接Ext²の消滅を用いる。零次元部分層なしの場合には純一次元層の反標準次数1と既存rank一層分類も使う。一次元torsionが反標準memberに乗る場合のH²・隣接層の相殺は、正階数cohomologyのtorsion-free性を先に得て排除する。
 
 ## 3. 分割ソースの所属
 

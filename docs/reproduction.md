@@ -1,6 +1,6 @@
 # 再現手順と検証範囲
 
-2026-11-30（JST） / v0.48
+2026-12-01（JST） / v0.49
 
 ## 組版
 
@@ -252,15 +252,15 @@ python3 computations/verify_kuznetsov_orbit_shadow.py --r 7 --configuration lega
 
 ### 本版で実施した確認
 
-第III稿の `kuznetsov_gluing_kernel_obstruction.tex` に、単純・負自己Ext消滅・Ext²=0の大域対象から整数障害a=0を得る命題と、局所幾何化済み許容Abel族の任意locally Noetherian基底上の大域perfect比較核を記載した。滑らかなscalar-rigidified対象モジュライ、その回転商のqcかつseparatedな対角、Brochardの整数torsor消滅、元の大域対象への引戻しを用いる。点数値類・自己Euler−1を持つperfect対象があってもa≠0となる二-gon上の一般圏族を構成し、nodeで単純性と負Ext消滅を失うことを明記した。一般の二障害定理、正規基底での一般消滅、determinant制約、層shiftによる消滅も保持する。
+第III稿の `kuznetsov_gluing_zero_pencil.tex` に、二次軌道の評価射と反標準交代写像の一致、窓での実中心作用、正則列のKoszul分裂、非完備graded cuspの導手分類、基点の回転軌道の認識を記載した。自己Ext(1,2,0)・χ(B₂)=4・H⁻¹B₂=0から層仮定なしに点型を認識し、H⁻¹B₃=0で非臨界Abel型を判定する。相対的な開因子化と全同値群oidの認識から、実étale局所幾何化済みfull Abel部分を普遍非臨界開へ同定した。全Mの局所幾何化・被覆は仮定していない。
 
-`kuznetsov_gluing_amplitude.tex` では、零次元torsionのないcohomology層の個数nと自己一次拡大総次元eに対するn+e≤3、および数値点型を保つ単回例外mutationの単純対象の完全分類を記載した。後者はI_pまたは縮約層F_Eを与える。`kuznetsov_gluing_anticanonical.tex` では、[F]=[I_p]とRΓF=0の下で単純な滑らか反標準制限からF=I_q[2k]を証明し、自己Ext(1,2,0)の場合にΠ_(F,s)非零とq≠p₀の点ideal even shiftを同値にした。全Π零の一般対象認識、零次元torsionの自動消滅、任意対象の単回mutation表示は未証明である。
+`kuznetsov_gluing_amplitude.tex` に、全次数del Pezzoの数値点型・自己Ext(1,2,0)について、全cohoがtorsion-freeならI_q[2k]、さらに非輪状性の下で零次元部分層なしならI_q[2k]またはF_E[2k]という別の認識を記載した。既存の一般n+e≤3、単回mutation分類、単純反標準制限の証明も保持する。
 
-**独立の証明点検。** 執筆担当以外のAIとrootが主要証明を読合せた。整数障害ではmoduliのsmooth性、higher Extを仮定しない変形持上げ、各finite-type test chartの有限振幅、商の対角のqc・分離性、torsorのcoherenceを確認した。反例ではshiftの方向、二開の二つの交叉成分、bounded free complexの各導来ファイバー、Toënの有効降下を確認した。振幅不等式ではhyperExtの次数と二つの射のkernel/cokernelを、mutationではEuler格子の奇数rank、二方向Hom、Yoneda列、実evaluation余核を追った。反標準制限では曲線上の分裂、曲面上の零次元cohomology、H²消滅とhypercohomology退化、traceの交代性、特異memberにも有効なperfect restrictionを確認した。この限定した点検に具体的なgapは見つからなかったが、全上流証明の再監査・人間の査読・形式証明を意味しない。
+**独立の証明点検。** 執筆担当以外のAIとrootが、βによる前合成同型、Yoneda積の型とshift、H⁻¹B₂=ker H⁰u、窓のcutoff差、Koszulの中心的自然性、導手によるgraded分解、B[1]=B(3)、Ψ(I_p₀)=qB[−1]、単純な直和因子の認識を確認した。縮約層のdim H⁻¹B₂≥2も別計算で整合を確認した。全次数の補助定理では楕円束のHN分裂、反標準基点の非自由性、純一次元層の二場合と隣接Ext²消滅を点検した。相対判定では有限型spreadと一般基底の開因子化を分け、実核の局所幾何化仮定と選んだU^geom開の範囲を保持した。これは限定したAIによる証明点検であり、全上流の再監査・人間の査読・形式証明ではない。
 
-**一次資料。** Lieblich *Moduli of complexes on a proper morphism* のTheorems 3.1.1・4.2.1、Lemma 4.3.2、Corollary 4.3.3、Brochard Theorem 4.3.2とquasi-separatedの規約・著者erratum、Stacks Tags 0DLC・0DLG・0DPV、Toën Theorems 2.4・3.7を確認した。Pirozhkov Lemma 2.25・Corollary 2.26とKO Remark 2.5・Corollary 2.6・Propositions 2.9–2.10を適用箇所と照合した。反標準交代写像はBottacin §4・Proposition 6.2、Li–Zhao §3 Lemma 3.1の既知構成と比較し、安定性を仮定した全Poisson定理との範囲を区別した。Elagin–Shinderの全群定理本文は再検索でも特定できず、新規性の留保を維持する。書誌・参照箇所は [文献ノート](../research/literature.md) を正本とする。
+**一次資料。** OrlovのTheorem 2.5(i)、Proposition 2.17、Corollary 2.18とBFK Theorem 6.13の重み付き窓を照合し、very ampleを仮定するOrlov Theorem 2.13を用いないことを明記した。Greuel–Knörrer MPIM 84-11のAppendix (1.1)を確認し、既知の局所A₂分類と本文の非完備graded証明を区別した。Bottacin、Li–Zhao、Pirozhkov、KO等の既存入力の適用範囲は文献ノートに保持する。包括的新規性とElagin–Shinderの全群定理本文は未確認である。
 
-本版の新しい数学的主張は記載した一般証明による。新しい数値計算、大規模orbit計算、既存のQQ行列消去、数学checker一式は再実行していない。組版・静的検査・画像確認は下記で別に扱う。既存の単純非輪状rank一層分類、相対有限軌道認識、基点正規化determinant、一次・二次軌道の数値点型については、保存済みの証明と限定した独立点検・Euler式の補助計算の状態を保持する。
+本版の新しい主張は記載した一般証明による。新しい数値計算、大規模orbit計算、既存のQQ行列消去、数学checker一式は再実行していない。組版・静的検査・画像確認は下記で別に記す。既存の大域核・層分類・相対全核・数値点型の証明と、これまで確認した範囲を保持する。
 
 ### 既存結果に対する点検の保持範囲
 
@@ -363,9 +363,9 @@ orbitの有限体計算を標数零の二次乗法係数の出力へ読み替え
 
 orbit checkerは `verify_kuznetsov_gluing_normal_form.py`、点配置の `verify_surface_kuznetsov.py` などの既存helpersをimportする。配置の一般位置、普遍行列式・slice階数・tail jetの関連証明書もこの実行で再検算される。shadow抽出CLIは、三つのN×(N+1)行列をキー `matrices`、z²列の0始まり番号を `z2_column` とするJSONを受け取り、z²係数1/2の核の三つの係数列を返す。一般の入力行列を自動で生成する機能とは区別する。
 
-**組版の確認状態（2026-11-30、v0.48）：** 四稿全てのLuaLaTeX・latexmk組版が終了コード0で完了した。PDFはI 231頁、II 38頁、III 203頁、IV 142頁であり、各稿と同名のSyncTeXを同じbuild出力先へ生成した。`scripts/check_papers.py` は四稿・107節ソース・1,552ラベル・218ローカルMarkdownリンクを検査し、inputの所属・root・参照・引用・文献キーの欠落や重複はない。証明依存はI→II、I・II→III、I・II・III→IVを保つ。最終四ログのoverfull、未解決参照・引用、ラベル重複、欠落文字は零であり、`git diff --check` も成功した。非致命的な和文倍率・フォント・旧式記法の通知とLuaTeX-jaのarray追加patch失敗通知は残る。PDFと組版中間物はGitで追跡しない。
+**組版の確認状態（2026-12-01、v0.49）：** 四稿全てのLuaLaTeX・latexmk組版が終了コード0で完了した。PDFはI 231頁、II 39頁、III 215頁、IV 142頁であり、各稿と同名のSyncTeXを同じbuild出力先へ生成した。`scripts/check_papers.py` は四稿・108節ソース・1,579ラベル・224ローカルMarkdownリンクを検査し、inputの所属・root・参照・引用・文献キーの欠落や重複はない。証明依存はI→II、I・II→III、I・II・III→IVを保つ。最終四ログのoverfull、未解決参照・引用、ラベル重複、欠落文字は零であり、`git diff --check` も成功した。非致命的な和文倍率・フォント・旧式記法の通知とLuaTeX-jaのarray追加patch失敗通知は残る。PDFと組版中間物はGitで追跡しない。
 
-最終PDFのIII 1–2・11–14・172–177・188–195・198–203頁、計26頁を画像で確認した。新しい整数障害の消滅と二-gon反例、振幅制限・単回mutation、反標準制限の点認識、概要・Introduction・未解決課題・一次文献比較を含む。rootと別担当3名が担当頁を個別に実表示し、数式・日本語の欠落、重なり、はみ出し、未解決参照、見出しの孤立は見つからなかった。主要新ラベルと本文番号もauxに照合した。これは指定26頁の視覚確認であり、全四稿614頁の目視や全証明の再監査を意味しない。
+最終PDFのIII 1–2・9–13・188–206・209–215頁、計33頁を画像で確認した。新しい中心作用・Koszul分裂・graded cuspの分類、一般複体と相対族の有限点認識、局所幾何化済みAbel部分の同定、全次数のcohomology認識、概要・Introduction・未解決課題・一次文献比較を含む。rootと別担当3名が担当頁を個別に実表示し、自己Ext条件の長い式を二行へ直した後に該当頁を再確認した。数式・日本語の欠落、重なり、はみ出し、未解決参照、見出しの孤立は見つからなかった。主要新ラベルと本文番号もauxに照合した。これは指定33頁の視覚確認であり、全四稿627頁の目視や全証明の再監査を意味しない。
 
 VS Code UI・SyncTeXクリック・形式証明器・人間の通読・外部査読・包括的新規性調査は今回実施していない。
 

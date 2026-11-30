@@ -1,0 +1,649 @@
+% !TeX root = ../surface-gluing.tex
+% 2026-12-01 / v0.49
+
+\section{二次軌道による一般の点認識}
+\label{sec:ku-gluing-zero-pencil}
+
+$X$ は滑らかな複素次数一del Pezzo曲面とし，
+$L=\omega_X^{-1}$，$\mathcal K=\OO_X^\perp$，
+$\mathsf T=S_{\mathcal K}^{-1}[2]$ とする。
+前節で残した零pencil部分を，二次軌道の評価射と反標準環の中心作用により認識する。
+結論には，cohomology層のtorsion消滅や振幅の仮定を要しない。
+正規化された数値点型の対象については，二次軌道の次数 $-1$ の消滅だけで十分である。
+証明は，この消滅から得る二つの中心元の零作用を，
+基点に対応する次数付きcuspの加群分類へ移す。
+Orlovの特異圏比較と既存の窓は入力であり，
+その上で評価射を比較する点認識の包括的な新規性は未確認である。
+
+\subsection{二次軌道と反標準pencilの中心作用}
+
+\begin{lemma}[反標準交代写像と二次軌道の同じ合成]
+\label{lem:ku-anticanonical-central-evaluation}
+$F\in\mathcal K$ とし，$N=\mathsf T F$ と置く。
+左mutationの単位を
+\[
+ \beta_F:F\otimes L\longrightarrow\mathsf T F
+\]
+と書き，$s\in H^0(X,L)$ に対して
+\[
+ \eta_s(F)=\beta_F\circ s_F:
+ F\longrightarrow\mathsf T F
+\]
+と定める。自然な同型
+\[
+ \Ext^1_X(N,F)\xrightarrow{\ \beta_F^*\ }
+ \Ext^1_X(F\otimes L,F)
+ \simeq\Ext^1_X(F,F\otimes\omega_X)
+\]
+によって入力を同定する。このとき，任意の
+$a\in\Ext^1_X(N,F)$ について
+\begin{equation}\label{eq:ku-anticanonical-central-evaluation}
+ \eta_s(F)[1]\circ a
+       =\mathsf T\bigl(\Pi_{F,s}(a)\bigr)
+       \quad\text{in }\Ext^1_X(N,N).
+\end{equation}
+ここで $\Pi_{F,s}$ は切断 $s$ による乗法であり，
+この等式自体には $F$ の自己Extの次元条件は不要である。
+
+特に $F$ の自己Extが次数零に $\C$，次数一に二次元，
+他の次数に零であるとき，
+補題\ref{lem:ku-simple-gluing-second-cone}の写像について
+\[
+ (H^0u_N)(\eta_s(F))=\mathsf T\circ\Pi_{F,s}
+\]
+が成立する。従って
+\begin{equation}\label{eq:ku-zero-pencil-central-annihilation}
+ H^{-1}\mathbf B_2(N)=0,
+ \qquad \Pi_{F,s}=0\ \text{for all }s
+ \quad\Longrightarrow\quad
+ \eta_s(F)=0\ \text{for all }s.
+\end{equation}
+この含意には $\mathbf B_2(N)$ の全次数集中は不要である。
+\end{lemma}
+\begin{proof}
+評価三角
+\[
+ R\Gamma(X,F\otimes L)\otimes\OO_X
+ \longrightarrow F\otimes L\xrightarrow{\beta_F}N
+\]
+において，$R\operatorname{Hom}_X(\OO_X,F)=0$ と
+$R\operatorname{Hom}_X(\OO_X,N)=0$ が成立する。
+従って $\beta_F$ による前合成は，
+$F$ または $N$ を標的とする全次数のHomに対して同型である。
+
+$\widetilde a=a\beta_F:F\otimes L\to F[1]$ と置く。
+tensorによる入力の同定と切断の自然性から
+\[
+             \Pi_{F,s}(a)=\widetilde a\,s_F
+                         \quad\text{in }\Ext^1_X(F,F).
+\]
+$\beta$ の自然性と $\mathsf T=\mathsf L_{\OO_X}(-\otimes L)$ により
+\[
+ \begin{aligned}
+ \mathsf T(\Pi_{F,s}(a))\,\beta_F
+  &=\beta_F[1]\bigl((\widetilde a\,s_F)\otimes L\bigr)\\
+  &=\beta_F[1]s_F[1]\widetilde a\\
+  &=\bigl(\eta_s(F)[1]a\bigr)\beta_F.
+ \end{aligned}
+\]
+第二の等号は，射 $\widetilde a:F\otimes L\to F[1]$ に対する
+$s$ による乗法の自然性である。
+$\beta_F$ による前合成の単射性が
+式\eqref{eq:ku-anticanonical-central-evaluation}を与える。
+
+自己Extの次元条件の下では，二次coneの第一射はまさに
+$a\mapsto\eta_s(F)[1]a$ である。
+その長完全列から，$A_N$ に負次数cohomologyがあっても常に
+\[
+ H^{-1}\mathbf B_2(N)
+  \simeq\ker\bigl(H^0u_N:
+    \Hom_X(F,N)\longrightarrow W\otimes W\bigr)
+\]
+となる。従って $H^{-1}\mathbf B_2(N)=0$ なら
+$H^0u_N$ は単射であり，零pencilは全ての $\eta_s(F)$ を零にする。
+\end{proof}
+
+\begin{lemma}[窓同値における中心作用の具体的な比較]
+\label{lem:ku-anticanonical-window-central-action}
+$R=\bigoplus_{m\ge0}H^0(X,L^m)$ を反標準環とし，
+補題\paperref{NCDPKuznetsov}{II-lem:weighted-window-rotation-general}の
+窓同値を
+\[
+ \Psi:\mathcal K\xrightarrow{\sim}D_{\mathrm{sg}}^{\mathrm{gr}}(R),
+ \qquad\Psi(F)=qR\Gamma_{\ge0}(F)
+\]
+と書く。Gorenstein parameterは $1$ であり，
+重み付きの場合にはOrlov\cite[Theorem~2.5(i), Proposition~2.17, Corollary~2.18]{OrlovSingularities2009}
+と同変窓の記述\cite[Theorem~6.13]{BFK2014Kernels}を用いる。
+非常に豊富な偏極を仮定する同論文のTheorem~2.13は用いない。
+自然同型 $\Psi\mathsf T\simeq(1)\Psi$ の下で，
+$\Psi(\eta_s(F))$ は $s\in R_1=H^0(X,L)$ の中心作用
+\[
+                s:\Psi(F)\longrightarrow\Psi(F)(1)
+\]
+に等しい。
+\end{lemma}
+\begin{proof}
+$R\Gamma(X,F)=0$ なので，内部シフトにより生じ得る次数 $-1$ の成分は零であり，
+\[
+ R\Gamma_{\ge0}(F\otimes L)
+                  \simeq R\Gamma_{\ge0}(F)(1)
+\]
+となる。切断 $s_F$ に導来切断を施した射は，定義から $s$ による乗法である。
+一方 $R\Gamma_{\ge0}(\OO_X)=R$ であるから，
+$\beta_F$ のconeは導来切断と $q$ の下で
+\[
+ q\bigl(R\Gamma(X,F\otimes L)\otimes R\bigr)[1]=0
+\]
+となる。括弧内は有限次元の有界複体と自由 $R$-加群のtensorであり，perfectである。
+従って $qR\Gamma_{\ge0}(\beta_F)$ は同型であり，
+この同型が既存の $\Psi\mathsf T\simeq(1)\Psi$ を構成している。
+ゆえに $\beta_Fs_F$ は同定の下で文字通り $s$ による乗法となる。
+\end{proof}
+
+
+\subsection{正則列のKoszul対象とgraded cusp}
+
+本節で用いる次数付き特異圏を
+\[
+ D_{\mathrm{sg}}^{\mathrm{gr}}(R)
+   =D^b(\operatorname{grmod}R)/\operatorname{Perf}^{\mathrm{gr}}(R)
+\]
+と書く。内部次数のshiftは $M(a)_d=M_{d+a}$ の規約を用いる。
+次の二補題では，通常の次数付き多項式環とその商を扱い，
+完備化による対象の分類や降下は用いない。
+局所的な $A_2$ cuspのtorsion-free加群が元の環と正規化だけを
+直既約加群として持つことは既知である
+\cite[Appendix~(1.1), printed p.~17 of the preprint]{GreuelKnoerrer1985}。
+ここでは必要な非完備の次数付き環について，導手から直接証明する。
+
+\begin{lemma}[零作用を持つ対象のKoszul分裂]
+\label{lem:ku-zero-pencil-koszul-retract}
+$R$ を可換Noether次数付き環，
+$f_1,\ldots,f_c$ を次数 $a_1,\ldots,a_c$ の斉次正則列とし，
+$A=R/(f_1,\ldots,f_c)$ と置く。
+導来tensorと制限は関手
+\[
+ \mathbf Lq^*:D_{\mathrm{sg}}^{\mathrm{gr}}(R)
+       \longrightarrow D_{\mathrm{sg}}^{\mathrm{gr}}(A),
+ \qquad
+ q_*:D_{\mathrm{sg}}^{\mathrm{gr}}(A)
+       \longrightarrow D_{\mathrm{sg}}^{\mathrm{gr}}(R)
+\]
+を誘導する。
+$M\in D_{\mathrm{sg}}^{\mathrm{gr}}(R)$ について，
+全ての乗法射
+\[
+                       f_i:M(-a_i)\longrightarrow M
+\]
+がこの特異圏で零なら，非標準的な同型
+\begin{equation}\label{eq:ku-zero-pencil-koszul-splitting}
+ q_*\mathbf Lq^*M
+   \simeq
+   \bigoplus_{J\subset\{1,\ldots,c\}}
+          M\left(-\sum_{j\in J}a_j\right)[|J|]
+\end{equation}
+がある。特に $M$ は $q_*\mathbf Lq^*M$ の直和因子である。
+\end{lemma}
+\begin{proof}
+$A$ はKoszul複体によって $R$ 上有限自由解消を持つので，
+$-\otimes_R^{\mathbf L}A$ は有界複体を有界複体へ，
+$R$ 上のperfect対象を $A$ 上のperfect対象へ送る。
+また $A$ 上の有限自由加群は $R$ 上perfectである。
+従って両関手は指定したVerdier商へ降下する。
+
+$R$ 上の $q_*\mathbf Lq^*M$ は
+$M\otimes_R K_R(f_1,\ldots,f_c)$ で表される。
+一つ目のKoszul操作は
+\[
+ \operatorname{Cone}\bigl(f_1:M(-a_1)\to M\bigr)
+       \simeq M\oplus M(-a_1)[1]
+\]
+と分裂する。各 $f_i$ の乗法は，内部shiftとの間の自然変換である。
+したがってこの分裂の同型も $f_i$ の作用と可換であり，
+残る $f_i$ は右辺の各直和因子に零で作用する。
+同じ議論を順に適用すると
+式\eqref{eq:ku-zero-pencil-koszul-splitting}を得る。
+零射のconeの分裂を選ぶので，同型の標準性は主張しない。
+\end{proof}
+
+\begin{lemma}[次数付きcuspのtorsion-free加群]
+\label{lem:ku-zero-pencil-graded-cusp}
+\[
+ A=\C[t^2,t^3]\subset B=\C[t],\qquad \deg t=1
+\]
+とする。有限生成次数付きtorsion-free $A$ 加群は，
+$A(a)$ と $B(b)$ の有限直和である。
+従って $D_{\mathrm{sg}}^{\mathrm{gr}}(A)$ の各対象は
+$B(b)$ の有限直和と同型である。
+またこの特異圏では
+\begin{equation}\label{eq:ku-zero-pencil-cusp-syzygy}
+                              B[1]\simeq B(3)
+\end{equation}
+である。
+\end{lemma}
+\begin{proof}
+$M$ を有限生成次数付きtorsion-free $A$ 加群とする。
+$\C(t)\otimes_A M$ の中で
+$\widetilde M=B\cdot M$ と置く。
+$B$ は $A$ 上有限であり，$\widetilde M$ は
+有限生成次数付きtorsion-free $B$ 加群なので，次数付き自由加群である。
+導手は $t^2B\subset A$ だから
+\[
+                       t^2\widetilde M\subset M\subset\widetilde M.
+\]
+$V=\widetilde M/t^2\widetilde M$，
+$U=M/t^2\widetilde M$ と置く。
+導手を法とする $A$ の作用はスカラー作用なので，
+$U$ は $V$ の次数付き $\C$ 部分空間である。
+$B\cdot M=\widetilde M$ から
+$U\to V/tV$ は全射となる。
+
+$\widetilde M/t\widetilde M$ の斉次基底を $M$ の斉次元
+$e_1,\ldots,e_r$ へ持ち上げる。
+次数付きNakayamaと $B$ 上の自由性により，
+これらは $\widetilde M$ の $B$ 基底である。
+$E=\bigoplus_i\C\bar e_i$ と書くと
+\[
+                  V=E\oplus tE,
+                  \qquad U=E\oplus(U\cap tE).
+\]
+$U\cap tE=tW$ となる次数付き部分空間 $W\subset E$ がある。
+各次数内で基底を選び直すことにより，
+$W$ はある基底元の部分集合で張られるとできる。
+この基底変更を $B$ 上へ延ばすと，
+$M$ の対応する直和成分は $W$ に属する基底元について $Be_i$，
+残る基底元について
+\[
+                     (\C+t^2B)e_i=Ae_i
+\]
+となる。これが最初の分類を与える。
+
+特異圏の任意の対象を有界次数付き複体で表し，
+十分左まで有限生成次数付き自由解消を取る。
+perfectな有限部分を商で除くと，その対象は一つのsyzygy加群の
+cohomological shiftと同型になる。
+一段以上のsyzygyは自由加群の部分加群なのでtorsion-freeである。
+上の分類を適用し，perfectな $A(a)$ の直和因子を除くと，
+$B(b)$ のcohomological shiftの有限直和を得る。
+
+このshiftを内部次数へ移すため，$w=t^2$，$z=t^3$ と置く。
+自然な全射
+\[
+ A\oplus A(-1)\longrightarrow B,
+                 \qquad (u,v)\longmapsto u+tv
+\]
+の核は
+\[
+ B(-3)\longrightarrow A\oplus A(-1),
+                 \qquad h\longmapsto(-t^3h,t^2h)
+\]
+の像である。実際，$v\in A$ と $tv\in A$ が同時に成立する条件は
+$v\in t^2B$ である。
+従って次数付き完全列
+\begin{equation}\label{eq:ku-zero-pencil-cusp-resolution}
+ 0\longrightarrow B(-3)
+  \xrightarrow{\ (-t^3,t^2)\ }A\oplus A(-1)
+  \xrightarrow{\ (1,t)\ }B\longrightarrow0
+\end{equation}
+を得る。中項は特異圏で零なので
+$B\simeq B(-3)[1]$，すなわち
+式\eqref{eq:ku-zero-pencil-cusp-syzygy}となる。
+これによって全てのcohomological shiftを内部shiftへ置き換えられる。
+\end{proof}
+
+\begin{corollary}[cusp商から来る有限直和因子]
+\label{cor:ku-zero-pencil-cusp-summand}
+補題\ref{lem:ku-zero-pencil-koszul-retract}の商 $A$ が
+補題\ref{lem:ku-zero-pencil-graded-cusp}の次数付きcuspと同型であるとする。
+$f_i$ が全て零で作用する $M$ は，
+$D_{\mathrm{sg}}^{\mathrm{gr}}(R)$ において
+$q_*B(b)$ の有限直和の直和因子である。
+また $q_*B[1]\simeq q_*B(3)$ が成立する。
+\end{corollary}
+\begin{proof}
+前二補題を順に適用すれば直和因子の主張を得る。
+最後の同型は $q_*$ を
+式\eqref{eq:ku-zero-pencil-cusp-resolution}へ適用することでも分かる。
+その中項は $R$ 上perfectなのである。
+\end{proof}
+
+\subsection{共通零作用と有限軌道による認識}
+
+\begin{proposition}[反標準一次中心が零で作用する単純対象]
+\label{prop:ku-central-annihilator-basepoint}
+$F\in\mathcal K$ が $\End_X(F)=\C$ を満たすとする。このとき
+\[
+ \eta_s(F)=0\quad\text{for every }s\in H^0(X,L)
+ \quad\Longleftrightarrow\quad
+ F\simeq\mathsf T^mI_{p_0}\quad\text{for some }m\in\mathbb Z
+\]
+である。さらに $[F]=[I_p]$ なら，
+$m=6k$ であり $F\simeq I_{p_0}[2k]$ となる。
+自己一次拡大の次元と高次自己Extの消滅は，本命題の仮定に含めない。
+\end{proposition}
+\begin{proof}
+反標準環を
+\[
+ R=\C[x,u,y,z]/\bigl(z^2+y^3+yA_4(x,u)+B_6(x,u)\bigr),
+ \qquad \deg(x,u,y,z)=(1,1,2,3)
+\]
+と表示する。$x,u$ は $R_1=H^0(X,L)$ の基底である。
+$R$ は三次元Cohen--Macaulay環であり，
+\[
+ A=R/(x,u)=\C[y,z]/(z^2+y^3)\simeq\C[t^2,t^3]
+\]
+は一次元なので，$x,u$ は斉次正則列である。
+ここでは例えば $y=-t^2,z=t^3$ と取る。
+
+$M=\Psi(F)$ と置く。
+補題\ref{lem:ku-anticanonical-window-central-action}によって，
+仮定は $x,u$ の $M$ 上の中心作用がともに零となることを意味する。
+系\ref{cor:ku-zero-pencil-cusp-summand}から，
+$M$ は $q_*B(b_i)$ の有限直和の直和因子である。ただし $B=\C[t]$ である。
+
+この $B$ は基点 $p_0$ の次数付き点加群である。
+実際，$L|_{p_0}$ の基底を一つ選ぶと
+\[
+ B=\bigoplus_{n\ge0}H^0(p_0,L^n|_{p_0})
+\]
+となり，$x,u$ は零で作用する。
+点idealの三角形に $qR\Gamma_{\ge0}$ を施せば，
+$R\Gamma_{\ge0}(\OO_X)=R$ が特異圏で零であることから
+\begin{equation}\label{eq:ku-zero-pencil-basepoint-window}
+                    \Psi(I_{p_0})\simeq q_*B[-1]
+\end{equation}
+を得る。これは命題\ref{prop:ku-point-mf-window}の基点での同定でもある。
+また式\eqref{eq:ku-zero-pencil-cusp-syzygy}を $q_*$ で移すと
+$q_*B[1]\simeq q_*B(3)$ である。
+従って $\Psi\mathsf T=(1)\Psi$ の下で
+\[
+             \Psi^{-1}(q_*B(b_i))
+                         \simeq\mathsf T^{b_i+3}I_{p_0}.
+\]
+ゆえに $F$ はこれらの有限直和の直和因子である。
+
+各 $G_i=\mathsf T^{b_i+3}I_{p_0}$ は $\End(G_i)=\C$ を満たす。
+直和因子の射を成分ごとに $f_i:F\to G_i$，$g_i:G_i\to F$ と書くと
+$\sum_i g_if_i=\operatorname{id}_F$ である。
+$\End(F)=\C$ だから，ある $i$ について
+$g_if_i=\lambda\operatorname{id}_F$，$\lambda\ne0$ となる。
+$g_i$ を正規化すると，$f_ig_i$ は $\End(G_i)=\C$ の非零冪等元なので恒等である。
+従って $F\simeq G_i$ を得る。
+逆に $q_*B$ とその内部shift上では $x,u$ が零で作用するので，
+式\eqref{eq:ku-zero-pencil-basepoint-window}と中心作用の比較から逆向きも従う。
+
+最後に $[F]=[I_p]$ なら，定理\ref{thm:ku-numerical-point-orbit}の
+六つの数値回転類は相異なるため $m\equiv0\pmod6$ である。
+$\mathsf T^6=[2]$ により最後の主張を得る。
+\end{proof}
+
+\begin{theorem}[数値点型の一般複体に対する二次認識]
+\label{thm:ku-quadratic-point-recognition}
+$F\in\mathcal K$ が
+\[
+ [F]=[I_p],\qquad \End_X(F)=\C,\qquad
+ \dim\Ext_X^1(F,F)=2,\qquad
+ \Ext_X^j(F,F)=0\quad(j\ne0,1)
+\]
+を満たすとし，$N=\mathsf T F$ と置く。次の三条件は同値である。
+\begin{enumerate}
+ \item $H^{-1}\mathbf B_2(N)=0$ である。
+ \item $\mathbf B_2(N)$ は次数零に集中する。
+ \item 一意な $q\in X$ と $k\in\mathbb Z$ によって
+       $F\simeq I_q[2k]$ と書ける。
+\end{enumerate}
+さらに，これらの条件の下で
+\begin{equation}\label{eq:ku-general-finite-abel-test}
+ H^{-1}\mathbf B_3(N)=0
+ \quad\Longleftrightarrow\quad q\in U_0
+ \quad\Longleftrightarrow\quad
+ (\mathscr C_N,e)\text{ は許容Abel実現を持つ}
+\end{equation}
+である。coherent層のshift表示，安定性，cohomology層のtorsion消滅は仮定しない。
+\end{theorem}
+\begin{proof}
+第一条件を仮定する。
+ある $s$ について $\Pi_{F,s}\ne0$ なら，
+系\ref{cor:ku-anticanonical-nonzero-point-recognition}により
+$F\simeq I_q[2k]$，$q\ne p_0$ である。
+全ての $\Pi_{F,s}$ が零なら，
+補題\ref{lem:ku-anticanonical-central-evaluation}は
+$\eta_s(F)=0$ を全ての $s$ について与える。
+前命題から $F\simeq I_{p_0}[2k]$ となる。
+これで第一条件から第三条件を得た。
+点とshiftの一意性は，唯一のcohomology層とその二重双対への包含から従う。
+
+第三条件の下では $N=N_q[2k]$ である。
+残余圏の自己同値 $[2k]$ を貼合せに適用すると，
+構造対象を保つ同値 $(\mathscr C_{N_q},e_q)\simeq(\mathscr C_N,e)$ を得る。
+この同値はSerre関手と全ての軌道複体を保つ。
+点模型の二次軌道は全 $X$ 上で次数零に集中するので，第二条件が従う。
+第二条件から第一条件は直ちに従う。
+
+同じ貼合せ同値により三次も点模型へ戻せる。
+定理\ref{thm:ku-cubic-exact-fibers}は
+$H^{-1}\mathbf B_3$ の消滅と $q\in U_0$ を同値にする。
+最大Abel開の定理\ref{thm:ku-maximal-abel-noncritical}を適用すれば
+式\eqref{eq:ku-general-finite-abel-test}を得る。
+\end{proof}
+
+\begin{corollary}[幾何的残余圏を持つ貼合せの有限判定]
+\label{cor:ku-geometric-gluing-finite-recognition}
+$N\in\mathcal K$ の自己Extが次数零に $\C$，次数一に二次元，
+他の次数に零であるとする。
+このとき
+\begin{equation}\label{eq:ku-general-unormalized-finite-test}
+ \chi(\mathbf B_2(N))=4,\qquad
+ H^{-1}\mathbf B_2(N)=0
+\end{equation}
+は，ある $q\in X$ と $m\in\mathbb Z$ による
+$N\simeq\mathsf T^mN_q$ と同値である。
+この条件に $H^{-1}\mathbf B_3(N)=0$ を加えることは，
+構造対象を保つ許容Abel実現の存在と同値である。
+特に，残余圏が実際に $\mathcal K$ と同値である全ての次数一許容Abel対象は，
+非臨界点模型によって表される。
+\end{corollary}
+\begin{proof}
+式\eqref{eq:ku-general-unormalized-finite-test}の第一条件と
+定理\ref{thm:ku-abel-numerical-point-orbit}により，実rotationを施して
+$[\mathsf T^{-1}N]=[I_p]$ とできる。
+残余自己同値は構造対象付き貼合せと軌道複体を保つので，
+第二条件はこの正規化後にも成立する。
+前定理を適用し，偶数shiftを $\mathsf T^6=[2]$ によって吸収すればよい。
+逆向きは点模型の二次軌道から従う。
+三次の判定は前定理による。
+実際の許容Abel対象では，自己Extの仮定と二次のEuler数，
+二次・三次の負次数消滅は定義から従う。
+\end{proof}
+
+\begin{remark}[縮約層に現れるもう一つの二次負次数]
+\label{rem:ku-contraction-quadratic-minus-one}
+縮約層 $F_E$ では，既知の
+$H^{-2}\mathbf B_2(\mathsf T F_E)\simeq\C$ に加えて
+\[
+        \dim H^{-1}\mathbf B_2(\mathsf T F_E)\ge2
+\]
+が成立する。実際，$R\Gamma(F_E\otimes L)=\C[0]$ なので，
+$\eta_s(F_E)=0$ なら乗法 $s:F_E\to F_E\otimes L$ は $\OO_X$ を経由する。
+しかし $F_E$ のtorsion部分 $\OO_E(-1)$ から $\OO_X$ への射は零であるのに対し，
+その部分上の乗法
+\[
+            s:\OO_E(-1)\longrightarrow\OO_E
+\]
+は $s\ne0$ なら非零である。なぜなら $L-E$ は豊富因子 $L$ との交点数が零の
+非零類なので有効ではなく，$s|_E=0$ となる非零切断は存在しないからである。
+従って $H^0(X,L)\to\Hom(F_E,\mathsf T F_E)$ は単射である。
+$F_E$ の反標準交代写像は全て零なので，
+補題\ref{lem:ku-anticanonical-central-evaluation}により
+この二次元像は $\ker H^0u_N=H^{-1}\mathbf B_2(N)$ に含まれる。
+これは二次coneの全次数を計算した主張ではなく，次数 $-1$ の下界である。
+\end{remark}
+
+\subsection{相対的な有限判定と局所幾何化済みAbel部分}
+
+\begin{lemma}[幾何的係数体への有限認識の移送]
+\label{lem:ku-finite-recognition-geometric-fields}
+系\ref{cor:ku-geometric-gluing-finite-recognition}の点型認識と
+二次・三次の有限判定は，任意の代数閉拡大体 $K/\C$ 上でも成立する。
+\end{lemma}
+\begin{proof}
+必要な拡張を，有限型基底への移送により確認する。
+$K$ 上の曲面 $X$ とperfect対象 $N$ を，ある有限型 $\C$-スキーム $B$ 上の
+滑らかな次数一del Pezzo曲面族 $X_B\to B$ とperfect対象 $N_B$ へ降ろす。
+元の $K$-点を含む開部分へ縮小し，$R f_*N_B=0$ を要求できる。
+さらに相対自己Homの単位のconeが階数二のベクトル束の $[-1]$ シフトとなること，
+$\chi(\mathbf B_2)=4$，および
+$H^{-1}(\mathbf B_2\otimes^{\mathbf L}\kappa(b))=0$ を課す。
+最初と最後はperfect複体の導来ファイバーについての開条件であり，
+Euler数は局所定数である。従ってこれらも元の点を保って実現できる。
+
+定理\ref{thm:ku-relative-point-open}の相対単純対象moduliにおいて
+\[
+ \mathcal V_B=
+ \bigcup_{m\in\mathbb Z}\mathsf T_B^m\nu_B(X_B)
+\]
+は開部分である。
+各複素閉点では系\ref{cor:ku-geometric-gluing-finite-recognition}を適用できるので，
+$N_B$ のrigidified moduliへの射の全ての複素閉点は $\mathcal V_B$ に入る。
+その逆像の補集合は $B$ の閉部分であり，複素閉点を持たない。
+$B$ は有限型 $\C$-スキームでJacobsonだから，この補集合は空である。
+特に元の $K$-点でも $N$ は回転された点対象である。
+
+三次の条件も課す場合は同じ開条件の縮小を行い，
+$\mathcal V_B$ を $\bigcup_m\mathsf T_B^m\nu_B(U(X_B/B))$ に置き換える。
+複素閉点での三次の判定と同じ議論により，点は非臨界開に入る。
+十分性は既存の相対非臨界復元を引き戻せばよい。
+ここでJacobson性を使ったのは有限型の移送先 $B$ だけであり，
+後で扱う任意の局所Noether基底にはこの性質を課していない。
+\end{proof}
+
+\begin{theorem}[一般perfect族の二次・三次有限認識]
+\label{thm:ku-general-relative-finite-recognition}
+$S$ を局所Noetherな複素スキーム，$f:X\to S$ を滑らかで固有な
+次数一del Pezzo曲面族とし，$N\in\mathcal K_{X/S}$ を基底上局所的にperfectな対象とする。
+各幾何点 $\bar s\to S$ で
+\[
+ \dim\Ext^i(N_{\bar s},N_{\bar s})=
+ \begin{cases}1&i=0,\\2&i=1,\\0&i\ne0,1,\end{cases}
+ \qquad \chi(\mathbf B_2(N_{\bar s}))=4
+\]
+と仮定する。次の条件は同値である。
+\begin{enumerate}
+ \item 全ての幾何点で $H^{-1}\mathbf B_2(N_{\bar s})=0$ である。
+ \item 一意な局所定数関数 $m:S\to\mathbb Z$ と断面 $p:S\to X$，
+       および同型を除いて一意な基底線束 $H$ があり，
+       各開かつ閉な部分 $S_a=\{m=a\}$ 上で
+ \begin{equation}\label{eq:ku-general-relative-point-orbit}
+ N|_{X_{S_a}}\simeq
+ \mathsf T_{S_a}^{a}
+   \bigl(L(\mathrm{id}_{X_{S_a}}\times_{S_a}p)^*
+               \mathscr N^{\mathrm{can}}\bigr)
+                 \otimes f^*H|_{S_a}
+ \end{equation}
+ と書ける。
+\end{enumerate}
+これらの条件の下で，さらに次の条件も同値である。
+\begin{enumerate}
+ \item 全ての幾何点で $H^{-1}\mathbf B_3(N_{\bar s})=0$ である。
+ \item $p$ は相対反標準pencilの非臨界開 $U(X/S)$ に値を持つ。
+ \item $(\mathscr C_N,e)$ は局所的に構造対象を保つ許容Abel実現を持つ。
+\end{enumerate}
+従って，一般のperfect族に対する許容Abel実現は
+\[
+ H^{-1}\mathbf B_2(N_{\bar s})=
+ H^{-1}\mathbf B_3(N_{\bar s})=0
+ \qquad\text{for every geometric }\bar s
+\]
+で判定できる。ここで使うcohomologyは全て導来ファイバーのものである。
+\end{theorem}
+\begin{proof}
+反標準束は相対的に豊富なので，$X/S$ は基底上局所的にprojectiveであり，
+既存の相対点開部分の構成を適用できる。
+相対自己Homの単位のconeはperfectであり，全幾何ファイバーで
+次数一にだけ次元二のcohomologyを持つ。
+従って階数二のベクトル束の $[-1]$ シフトである。
+この事実はスカラーEndと負の自己Ext消滅を任意の基底変更後にも与えるので，
+$N$ は相対単純対象moduliへの実際の射を定める。
+
+相対回転 $\mathsf T_S$ は自己同値であるから，
+各 $\nu_a=\mathsf T_S^a\nu_S:X\to M_{\mathcal K/S}^{\mathrm{simp}}$ は開埋込みである。
+異なる整数 $a,b$ に対する像は交わらない。
+実際，交叉に幾何点があれば，同じ幾何ファイバーにおいて
+$\mathsf T^aN_p\simeq\mathsf T^bN_q$ となる。
+曲面，二点，この同型と逆同型を有限型の $\C$-基底へ降ろして開部分へ縮小し，
+その複素閉点に定理\ref{thm:ku-rotation-point-charts}を適用すると $a=b$ を得る。
+有限型の移送先には複素閉点が存在するため，任意の幾何体でも同じ結論となる。
+従って $\coprod_{a\in\mathbb Z}X$ は相対moduliの開部分をなす。
+
+第一条件と前補題から，$N$ の全幾何点はこの開部分に入る。
+開部分への因子化は基底の点集合上で判定できるので，
+非被約構造も含めた $S$ 自体の射がこの開部分を経由する。
+各chartの逆像は互いに素な開かつ閉な部分 $S_a$ であり，これが一意な $m$ を与える。
+開埋込みの単射性が $p$ の一意性を，
+各普遍族 $\mathsf T^a\mathscr N^{\mathrm{can}}$ によるgerbeの中立化が
+式\eqref{eq:ku-general-relative-point-orbit}と線束 $H$ を与える。
+線束の自己同型もこの中立化に保持される。
+逆にこの表示があれば，各幾何ファイバーは点対象の回転なので二次条件を満たす。
+
+三次条件は前補題の非臨界判定により，各幾何点が $U(X/S)$ に入ることと同値である。
+再び開因子化により断面 $p$ 自体がこの開部分を経由する。
+回転と基底線束tensorを残余圏の同値として使えば，
+式\eqref{eq:ku-general-relative-point-orbit}は構造対象を保つ点貼合せとの同値を与える。
+定理\ref{thm:ku-moving-maximal-abel-stack}の相対section復元がAbel実現を与える。
+そのheartと核の有効降下により，大域的な許容Abel実現も得られる。
+逆に許容Abel実現があれば，$e,\sigma^2e,\sigma^3e$ が同じheartに属するため，
+必要な負Extは全幾何ファイバーで消える。
+非準コンパクトな $S$ でも構成は局所的であり，$m$ の全体有界性を要求しない。
+また，ここでは相対的な同型 $\mathsf T_S^6\simeq[2]$ を選んでいない。
+\end{proof}
+
+\begin{corollary}[局所幾何化済みAbel部分の完全な認識]
+\label{cor:ku-locally-geometric-abel-stack-recognition}
+$\mathscr A^{\OO,\mathrm{geom}}$ を $\mathfrak M^{\OO}_{2,1}$ のfull部分問題で，
+構造対象の残余圏が実際の相対perfect Morita核により
+\'{e}tale局所的に滑らかな次数一曲面族の $\OO^\perp$ と同値になるものとする。
+局所幾何化や残余圏の大域標識は追加データにしない。
+このとき
+\begin{equation}\label{eq:ku-locally-geometric-abel-stack-recognition}
+ \mathscr A^{\OO,\mathrm{geom}}
+      =\mathscr A^{\OO,\mathrm{pt}}
+      \simeq\mathcal U
+\end{equation}
+である。右辺は古典stack $\mathcal D_{2,1}$ 上の普遍非臨界開であり，
+同値は構造対象の比較を指定した全てのAbel同値とその自然変換を保持する。
+\end{corollary}
+\begin{proof}
+局所幾何化を選び，貼合せ対象 $N=j^!e$ を局所的な $\mathcal K_{X/S}$ へ移す。
+一次のSerre coneが自己Extの形 $(1,2,0)$ を，
+AbelのHilbert条件が $\chi(\mathbf B_2)=4$ を与える。
+同じheartにある反標準軌道対象間の負Ext消滅により，
+前定理の二次・三次条件が全幾何ファイバーで成立する。
+従って残余圏の回転と基底線束tensorを施せば，
+元の構造対象付きMorita族は局所的に非臨界点貼合せ模型となる。
+これは既に与えられているAbel heartを別の候補へ勝手に変更する操作ではなく，
+構造対象を保つ実Morita比較である。
+命題\ref{prop:ku-gluing-morita-heart}によるheartの一意性が
+その比較を元のAbel圏の完全同値へ制限する。
+逆に点模型の残余圏は定義から局所幾何的である。
+
+したがって左の二部分問題は全ての対象と射について一致する。
+定理\ref{thm:ku-moving-maximal-abel-stack}を適用して右の同値を得る。
+局所点模型の間の遷移は
+定理\ref{thm:ku-moving-point-gluing-groupoid}により点付き古典同型へ認識されるため，
+非自明な降下データも失われない。
+\end{proof}
+
+\begin{remark}[幾何化開の記号と未解決範囲]
+既存の $\mathfrak U^{\mathrm{geom}}_{2,1}$ は，
+IIの系\paperref{NCDPKuznetsov}{II-cor:surface-ku-geometric-open}で選んだ，
+$\mathfrak U_{2,1}$ 内の可換零切断を含む開部分である。
+これは定義上，左辺のfull部分問題全体を表す記号ではない。
+新しい同値の下で，この既存の開部分は $\mathcal U$ のある開部分に対応する。
+全ての許容非可換族の残余圏が実際に\'{e}tale局所幾何化されることは依然未証明であり，
+式\eqref{eq:ku-locally-geometric-abel-stack-recognition}を
+全 $\mathfrak M^{\OO}_{2,1}$ の被覆・成分分類と同一視しない。
+固定された残余圏内の対象moduliでは整数chartと基底線束のgerbeが残る。
+構造対象付き貼合せに移り残余圏の標識を忘れた後に，
+既存の全同値群oidの認識を用いて普遍点付き曲面の問題を得ている。
+\end{remark}

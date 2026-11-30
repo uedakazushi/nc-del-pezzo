@@ -1,5 +1,5 @@
 % !TeX root = ../surface-gluing.tex
-% 2026-11-30 / v0.48
+% 2026-12-01 / v0.49
 
 \section{反標準曲線への制限による点対象の認識}
 \label{sec:ku-gluing-anticanonical-recognition}
@@ -13,7 +13,7 @@ $\mathsf T=S_{\mathcal K}^{-1}[2]$ と置く。
 本節では，$F$ がcoherent層であることを仮定せず，
 滑らかな反標準曲線への導来制限が単純である場合の点認識を証明する。
 この条件は，反標準切断が自己Ext上に誘導する交代写像の非消滅と同値になる。
-全ての交代写像が零となる場合は別に残す。
+全ての交代写像が零となる場合は，次節で二次軌道と中心作用を用いて扱う。
 
 反標準切断によるcotangentからtangentへの写像そのものは既知である。
 Bottacin\cite[Section~4, equation~(4.2), and Proposition~6.2]{Bottacin1995Poisson}は
@@ -210,7 +210,7 @@ $s\mapsto\Pi_{F,s}$ は線型なので，第一条件があれば
 前補題をもう一度使えば第一条件を得る。
 \end{proof}
 
-\begin{remark}[零pencilに残る認識問題]
+\begin{remark}[零pencilと二次軌道を併用する必要性]
 \label{rem:ku-anticanonical-zero-pencil-scope}
 基点の $I_{p_0}$ と，
 命題\ref{prop:ku-nonpoint-contraction-model}の縮約層 $F_E$ は，
@@ -223,6 +223,8 @@ $s\mapsto\Pi_{F,s}$ は線型なので，第一条件があれば
 許容Abel対象の数値的正規化に本節の非零判定を適用できれば，
 $\mathsf T^6=[2]$ によって偶数shiftも実rotationで除くことができ，
 点模型を得る。非臨界性は既存の三次軌道の判定から従う。
-一般の零pencil対象のcohomological amplitudeを決定することは未解決であり，
-本節から全許容Abel対象の点認識は結論しない。
+零pencil条件だけでは対象を認識できないが，
+次節の定理\ref{thm:ku-quadratic-point-recognition}は
+$H^{-1}\mathbf B_2=0$ を加えることで基点idealの偶数shiftを認識する。
+その結果，幾何的残余圏を持つ許容Abel対象には層表示を仮定しない点認識が成立する。
 \end{remark}

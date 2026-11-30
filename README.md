@@ -2,7 +2,7 @@
 
 **大川新之介・植田一石の共同研究。** 研究プロジェクトの共同性を示すもので、論文の著者確定とは区別する。共有用の入口は [research-hub-okawa](https://github.com/uedakazushi/research-hub-okawa)。
 
-**2026-11-30（JST） / v0.35 — 現行研究一式**
+**2026-11-30（JST） / v0.36 — 現行研究一式**
 
 最初に [研究方針](00_research_plan.md) を読む。対象は一般の `n ≥ 2`、次数 `d=1,2`。構造対象 **Oだけを標識**し、射には全てのO保存完全Abel同値を採用する。GitHub mainが正本である。
 
@@ -119,9 +119,13 @@ rank 2の二次零incidence上では、四次商障害を有限型の標識付�
 
 **点gluingは、基点を含むZariski開集合上の実際の非可換del Pezzo族となる。** 点族Nから全X上にsmooth properな三角dg族C_Xを構成し、既存のétale古典companionの実ファイバーから全射étale比較S→U⊂Xと実Morita核を得た。O保存Morita同値は反標準軌道が生成する標準aisleを保つため、Abel同値に制限される。heart制限からの導来延長のcoherentな一意性を用いると、Abel族とperfect核がUへ降下し、KuはK_Uに相対的に同定される。基点の完成は既知のKu固定形式ファイバーに一致する。[代数的貼合せ族と実Abel実現](papers/sections/kuznetsov_gluing_nc_chart.tex) に完全な証明を置く。
 
-実現が存在する全Zariski開の合併 `U_X^Ab` では、heartはC_Xと例外対象eから一意に決まる。**全ての滑らかな次数1曲面で `U_X^Ab≠X` と証明した。** 反標準pencilの臨界スキームZは長さ12で、節点数と尖点数は `n_node+2n_cusp=12` を満たす。従って支持は6〜12点であり、各p∈Zで `dim H^(−1)RHom(e,σ³e)≥2`、`σ=S_C^(−1)[2]` となる。この負のExtはeを構造対象とする反標準heartの存在を妨げるため、`p₀∈U_X^Ab⊂X\Z⊊X` である。
+実現が存在する全Zariski開の合併 `U_X^Ab` では、heartはC_Xと例外対象eから一意に決まる。**全ての滑らかな次数1曲面で `p₀∈U_X^Ab⊆X\Z⊊X` である。** 反標準pencilの臨界スキームZは長さ12で、節点数と尖点数は `n_node+2n_cusp=12` を満たす。支持は6〜12点であり、各p∈Zでは三次軌道のH⁻¹が正確に2次元、H⁰が9次元となる。非臨界点の三次軌道はH⁰の7次元だけである。この負Extはeを構造対象としσを完全自己同値とするheartを排除する。
 
-この障害は、一次・二次のHom次元だけでは捉えられない。反標準一次束は全XでT_X、二次複体も全Xで次数0・階数4である一方、一次どうしの積の階数がZで3から2へ下がる。二次関係は節点で `⟨uv,vu⟩`、尖点で `⟨uv−vu,u²⟩` となり、その三次の重なりを実Serre coneを用いて負のExtへ埋め込む。重み付き超曲面表示を仮定せず、定義した全Abel問題から排除する。[低次反標準積と臨界点の非実現](papers/sections/kuznetsov_gluing_boundary.tex) に完全な証明を置く。`U_X^Ab=X\Z` かどうかは未決定であり、smooth proper性や形式変形の滑らかさとAbel実現を区別する。包括的新規性は未確認である。
+**二次積は、臨界スキームの重複度まで復元する。** 全XでB₁=T_X、B₂は階数4の束であり、対称二次積について `0→Sym²T_X→B₂→I_Z⊗L³⊗(det H⁰(L))⁻¹→0` がある。その3×3小行列式はI_Zを生成する。節点の長さ1と尖点の長さ2を区別でき、B₂のChern数はc₁=6L、c₂=67となる。[二次積と臨界スキーム](papers/sections/kuznetsov_gluing_boundary.tex) に証明を置く。
+
+**三次複体自身は、全X上の階数7のtorsion-free層である。** 臨界局所環Rでは `0→R²→R⁹→B₃→0` という最小自由解消を持ち、負Extは導来ファイバーのTor₁として現れる。相対層のH⁻¹は零である。三次層のFitt₇は臨界idealより真に小さく、非局所自由スキームはZの厚み付けとなる。[三次軌道の完全計算](papers/sections/kuznetsov_gluing_cubic.tex) は実Serre coneとYoneda積による直接証明である。
+
+**非臨界点では、全ての正次数のACM消滅と、各ファイバー環の左右強Noether性が成立する。** 可逆なq=O_E(p₀−p)に対するRainsの非可換有理曲面heartを、eを構造対象に保つ同値で本稿のC_pへ移す。整反標準曲線のnef性から全次数のExt消滅を得るので、この点貼合せ族の全次数集中locusは `⋂_(m≥0)V_m=V₃=X\Z` と決定できる。中央な次数1の正則元による商は曲線のTHCRとなり、各B(p)は任意の可換Noether係数拡大後も左右Noetherである。[非臨界点のheart・消滅・反標準環](papers/sections/kuznetsov_gluing_noncritical.tex) を参照。残る核心は反標準列の豊富性、section圏との同値、相対族への降下であり、`U_X^Ab=X\Z` はまだ証明していない。既知のRains・Keelerの入力と本稿の適用を区別し、包括的新規性は未確認とする。
 
 **点貼合せ圏の全通常Morita変形は、任意の点pで点付き古典曲面(X,p)の変形に一致する。** 例外対象eは一意な同型類で持ち上がり、残余圏の全Artin古典復元と相対点開埋込みから全変形を回収する。形式空間は10次元で滑らかであり、`0→T_pX→HH²(C_p)→H¹(T_X)→0`、`HH⁰=C`、他次数は零となる。Abel実現開への所属を仮定しない。未切断の高次群oidではなく、特殊ファイバーを標識した通常Artin同型類関手の定理である。[全点の変形](papers/sections/kuznetsov_gluing_deformations.tex) に証明を置く。
 

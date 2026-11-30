@@ -1,5 +1,5 @@
 % !TeX root = ../nc-del-pezzo.tex
-% 2026-11-30 / v0.35
+% 2026-11-30 / v0.36
 
 \section{貼合せ族の低次反標準積と臨界点の非実現}
 \label{sec:ku-gluing-boundary}
@@ -302,6 +302,211 @@ $\mathbf B_2$ はperfectなので，これは全 $X$ 上で階数四のベクト
 積の階数と表示\eqref{eq:ku-boundary-quadratic-relations}も従う。
 \end{proof}
 
+\subsection{二次積からの臨界スキームの復元}
+
+$V=H^0(X,L)$ と置く。以下の $\det V$ は基底 $\Spec\C$ 上の一次元空間であり，
+その自明化は選ばない。前定理の交換的な二次積を
+\[
+ \mu_{11}^{\mathrm{sym}}:\operatorname{Sym}^2T_X\longrightarrow B_2
+\]
+と書く。
+
+\begin{theorem}[二次積のFitting idealと臨界スキーム]
+\label{thm:ku-boundary-quadratic-critical-scheme}
+全 $X$ 上で自然な完全列
+\begin{equation}\label{eq:ku-boundary-quadratic-ideal-sequence}
+ 0\longrightarrow\operatorname{Sym}^2T_X
+ \xrightarrow{\ \mu_{11}^{\mathrm{sym}}\ }B_2
+ \longrightarrow I_Z\otimes L^3\otimes(\det V)^{-1}
+ \longrightarrow0
+\end{equation}
+がある。特に $\mathcal M_2=\operatorname{coker}(\mu_{11}^{\mathrm{sym}})$ とすると
+\begin{equation}\label{eq:ku-boundary-quadratic-fitting}
+                \operatorname{Fitt}_1(\mathcal M_2)=I_Z.
+\end{equation}
+左辺は，階数三から階数四への束写像
+$\mu_{11}^{\mathrm{sym}}$ を表す行列の $3\times3$ 小行列式が生成するidealである。
+従って二次積の階数が二以下となる退化スキームは，臨界スキーム $Z$ そのものである。
+節点での被約な長さ一と，尖点での長さ二の構造の両方を復元する。
+\end{theorem}
+
+\begin{proof}
+\emph{普遍mutationのパラメータ線。}
+$U=X\setminus\{p_0\}$ とし，この上の評価完全列を
+\begin{equation}\label{eq:ku-boundary-pencil-kernel-line}
+ 0\longrightarrow K\longrightarrow V\otimes_\C\OO_U
+       \longrightarrow L|_U\longrightarrow0
+\end{equation}
+と書く。従って $K=(\det V)\otimes L^{-1}|_U$ である。
+$X\times U$ の射影を $p_1,p_2$，対角を $i:\Delta_U\hookrightarrow X\times U$ とする。
+$H^{>0}(X,L)=0$ と評価の全射性から
+\[
+ Rp_{2*}(I_{\Delta_U}\otimes p_1^*L)=K
+\]
+であり，左mutationを定める三角形は短完全列
+\begin{equation}\label{eq:ku-boundary-universal-mutation-line}
+ 0\longrightarrow p_2^*K
+ \longrightarrow I_{\Delta_U}\otimes p_1^*L
+ \longrightarrow\mathscr N|_{X\times U}\longrightarrow0
+\end{equation}
+となる。第一射の像は普遍pencil memberの方程式であり，
+$p_2^*K$ を基底上の自明な線と無条件に同一視してはいない。
+
+\emph{対角上の二項複体。}
+全パラメータ空間上のperfect複体を
+\[
+ \mathbf A=Rp_{2*}R\mathcal Hom
+              (I_\Delta,\mathscr N)
+\]
+とする。そのファイバーは前節の $A_p$ である。
+$Rp_{2*}\mathscr N=0$ なので，対角idealの三角形から
+\[
+ \mathbf A|_U
+  \simeq Rp_{2*}R\mathcal Hom(\OO_{\Delta_U},\mathscr N)[1]
+  \simeq Li^*\mathscr N\otimes L[-1]
+\]
+を得る。最後はcodimension二の対角のKoszul双対性であり，
+そのnormal束の行列式が $\det T_X=L$ であることを使った。
+
+この計算を行列で明示する。
+局所座標を $u,v$，二つの因子の座標差を $q_1,q_2$ とし，
+$I_{\Delta_U}=(q_1,q_2)$ とする。基底上の局所pencil座標を $f(u,v)$ と書き，
+$L$ と $K$ を局所的に自明化すると，普遍memberの式は
+\[
+ g=f(u+q_1,v+q_2)-f(u,v)=q_1a+q_2b,
+ \qquad a|_\Delta=f_u,\quad b|_\Delta=f_v
+\]
+となる。従って $\mathscr N$ は，係数線を局所的に自明化した表示で
+$I_{\Delta_U}/(g)$ であり，その自由解消は
+\begin{equation}\label{eq:ku-boundary-universal-relation-matrix}
+ 0\longrightarrow\OO^{\oplus2}
+ \xrightarrow{\ D\ }\OO^{\oplus2}\longrightarrow\mathscr N\longrightarrow0,
+ \qquad
+ D=\begin{pmatrix}-q_2&a\\q_1&b\end{pmatrix}.
+\end{equation}
+行列式は $-g$ なので，この第一射は単射である。
+対角へ引き戻し，上の双対化とシフトを施すと，
+$\mathbf A$ の微分は局所的に
+\begin{equation}\label{eq:ku-boundary-diagonal-jacobian-matrix}
+ \OO^{\oplus2}
+ \xrightarrow{\left(\begin{smallmatrix}0&f_u\\0&f_v\end{smallmatrix}\right)}
+ \OO^{\oplus2}
+ \qquad\text{（次数零から一）}
+\end{equation}
+となる。代数的な\'{e}tale座標でも同じ行列を使える。
+完備局所環で計算する場合には，完成の忠実平坦性により以下のidealの等式も元の局所環へ戻る。
+
+\emph{線束を保ったcohomology。}
+対角idealのKoszul解消により
+\[
+ \mathcal H^{-1}(Li^*I_{\Delta_U})=\wedge^2\Omega_X^1|_U,
+ \qquad
+ \mathcal H^0(Li^*I_{\Delta_U})=\Omega_X^1|_U.
+\]
+式\eqref{eq:ku-boundary-universal-mutation-line}から誘導される次数零の写像は
+$d:K\to\Omega_X^1\otimes L$ であり，局所的には $df$ を掛ける写像である。
+$d$ は単射である。実際，$U$ は整であり，pencilは非定数なので，
+この線束からの写像は一般点で非零である。
+導来制限のcohomology完全列は
+\[
+ 0\longrightarrow\OO_U\longrightarrow\mathcal H^{-1}(Li^*\mathscr N)
+ \longrightarrow K\xrightarrow{d}\Omega_X^1\otimes L
+ \longrightarrow\mathcal H^0(Li^*\mathscr N)\longrightarrow0
+\]
+である。$d$ の単射性により
+$\mathcal H^{-1}(Li^*\mathscr N)=\OO_U$，
+$\mathcal H^0(Li^*\mathscr N)=\operatorname{coker}(d)$ となる。
+従って大域的な分裂を仮定せずに
+\begin{equation}\label{eq:ku-boundary-relation-cohomology-sheaves}
+ \mathcal H^0\mathbf A|_U=L|_U,
+ \qquad
+ \mathcal H^1\mathbf A|_U
+   =\operatorname{coker}(K\otimes L\xrightarrow{d\otimes L}\Omega_X^1\otimes L^2)
+\end{equation}
+を与える。
+臨界idealは局所的に $(f_u,f_v)$ である。
+$Z$ は有限なので，臨界点では二つの偏微分は正則局所環のパラメータ系をなす。
+この二元のKoszul完全列，または $d\otimes L$ との外積写像により
+\[
+ \operatorname{coker}(d\otimes L)
+   \simeq I_Z\otimes
+       \det(\Omega_X^1\otimes L^2)\otimes(K\otimes L)^{-1}
+   = I_Z\otimes L^2\otimes K^{-1}
+   = I_Z\otimes L^3\otimes(\det V)^{-1}
+\]
+を得る。ここで $\det(\Omega_X^1\otimes L^2)=L^3$ を用いた。
+
+\emph{基点への延長と二次積。}
+基点は $Z$ に属さない。
+補題\ref{lem:ku-boundary-relation-cohomology}により，
+$p_0$ の $Z$ と交わらない近傍では $\mathbf A$ の全ての幾何ファイバーの
+cohomology次元は次数零と一でそれぞれ一，他で零である。
+局所自由な有界複体で表示すると，この条件から各微分の階数は一定となる。
+$X$ は被約なので，定階数の単元minorを消去した残りの微分は零であり，
+$\mathcal H^0\mathbf A$ と $\mathcal H^1\mathbf A$ はこの近傍の線束である。
+従って式\eqref{eq:ku-boundary-relation-cohomology-sheaves}とその余核の同定は，
+滑らかな曲面のcodimension二をまたぐ線束の同型の一意な延長により，全 $X$ へ延びる。
+
+式\eqref{eq:ku-boundary-second-cone}の構成は相対Serre評価とconeによるため，
+全 $X$ 上でも完全三角形
+\[
+                   \mathbf A\longrightarrow T_X\otimes T_X
+                    \longrightarrow B_2\longrightarrow\mathbf A[1]
+\]
+を与える。そのcohomology完全列は
+\[
+ 0\longrightarrow\mathcal H^0\mathbf A\longrightarrow T_X\otimes T_X
+  \longrightarrow B_2\longrightarrow\mathcal H^1\mathbf A\longrightarrow0
+\]
+である。
+$U$ 上では $t(p)\ne0$ となるpencil切断 $t$ の射 $a_t$ によって，
+$\mathcal H^0\mathbf A$ の像は $\wedge^2T_X$ となる。
+基点でも古典的二次積の核が非零交代元であるため同じ同定が成立する。
+この交代成分を除けば式\eqref{eq:ku-boundary-quadratic-ideal-sequence}を得る。
+
+最後に，Fitting idealは有限表示の選択に依存せず，局所化と基底変更に可換する
+\cite[Tags~07Z8, 07ZA]{StacksProject}。
+臨界点の局所環で $I_Z=(a,b)$ と書けば，正則列の解消
+\[
+ 0\longrightarrow\OO\xrightarrow{\binom{-b}{a}}\OO^{\oplus2}
+    \longrightarrow I_Z\longrightarrow0
+\]
+から $\operatorname{Fitt}_1(I_Z)=(a,b)$ である。
+線束によるtensorはFitting idealを変えず，$Z$ の外では余核が線束だから，
+式\eqref{eq:ku-boundary-quadratic-fitting}が全 $X$ 上で従う。
+\end{proof}
+
+\begin{corollary}[二次軌道束のChern類]
+\label{cor:ku-boundary-second-chern}
+交点数の記法で
+\[
+                         c_1(B_2)=6L,\qquad c_2(B_2)=67
+\]
+である。
+\end{corollary}
+\begin{proof}
+$c_1(T_X)=L$，$L^2=1$，$c_2(T_X)=11$ である。
+分裂原理によって
+\[
+ c_1(\operatorname{Sym}^2T_X)=3L,
+ \qquad
+ c_2(\operatorname{Sym}^2T_X)=2L^2+4c_2(T_X)=46.
+\]
+一方，$I_Z\otimes L^3\otimes(\det V)^{-1}$ の第一Chern類は $3L$，
+第二Chern類は $\operatorname{length}Z=12$ である。
+式\eqref{eq:ku-boundary-quadratic-ideal-sequence}のChern類を取ると
+$c_1=3L+3L=6L$，$c_2=46+(3L)(3L)+12=67$ となる。
+\end{proof}
+
+\begin{remark}[スキームの認識と三次の導来ファイバー]
+式\eqref{eq:ku-boundary-quadratic-fitting}は，二次の束写像だけから
+臨界スキームの非被約構造まで取り出す。
+三次複体の導来ファイバーに現れる負次数cohomologyと，
+相対cohomology層 $\mathcal H^{-1}\mathbf B_3$ は別に扱う必要がある。
+例えば次数零の非平坦な層でも，導来ファイバーには $\operatorname{Tor}_1$ が現れる。
+本定理は，三次のcohomology層の支持やそのFitting idealを同定するものではない。
+\end{remark}
+
 \subsection{三次の負ExtによるAbel実現の排除}
 
 次の比較は，二次関係の重なりを実際の三次Hom複体へ埋め込む。
@@ -446,8 +651,9 @@ $U_X^{\mathrm{Ab}}\ne X$ となる。
 二次積の階数二だけを用いると，生成重み $(1,1,2,3)$ の超曲面表示には
 属さないことは分かるが，定義\ref{def:nc-dp-stack}の全Abel問題からの排除にはならない。
 前定理では，二次関係の実際の重なりを三次の負Extへ送る比較がその不足を埋めている。
-本節では $\dim H^{-1}\mathbf B_3(p)=2$ という等号や，
-$X\setminus Z$ の全点でのAbel実現はまだ主張しない。
+負Extの次元が正確に二であることと非臨界点の三次消滅は，
+次節の定理\ref{thm:ku-cubic-exact-fibers}で証明する。
+$X\setminus Z$ の全点での非可換del Pezzo Abel実現は，なお未証明である。
 \end{remark}
 
 \subsection{例外曲線による最初の検査は退化しない}

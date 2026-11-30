@@ -1,6 +1,6 @@
 # 文献・依存関係・新規性の範囲
 
-2026-11-30（JST） / v0.35。完全な書誌は [references.bib](../references.bib)。以下は使用する一次資料の具体的な箇所、現行論文での適用とその限界を示す。外部論文のPDFは収録しない。
+2026-11-30（JST） / v0.36。完全な書誌は [references.bib](../references.bib)。以下は使用する一次資料の具体的な箇所、現行論文での適用とその限界を示す。外部論文のPDFは収録しない。
 
 ## 1. 他研究からの数学的入力
 
@@ -244,20 +244,36 @@ Bondal–Orlov, *Reconstruction of a variety from the derived category and group
 
 相対section復元の一次資料として、[Stacks Tag 0C6J, Lemma 29.44.17](https://stacks.math.columbia.edu/tag/0C6J) と [Tag 01QJ, Lemma 28.29.3](https://stacks.math.columbia.edu/tag/01QJ) の本文を2026-11-30に確認した。前者はuniversally closed射と相対ample線束から相対Projによる復元を与え、本稿ではproper射へ適用する。後者はample線束のsection加群からquasi-coherent層を自然に回復し、基底のaffine開ごとに関手Gを古典pushforwardと認識するために使う。スキームの復元と関手の復元を区別する。
 
-### 点貼合せの境界とRainsの豊富性条件
+### 点貼合せの臨界スキームと三次軌道
 
-`kuznetsov_gluing_boundary.tex` の `lem:ku-boundary-critical-length`、`thm:ku-boundary-quadratic-product`、`lem:ku-boundary-cubic-overlap`、`thm:ku-boundary-critical-exclusion` は本稿の直接証明である。節点・尖点の局所ExtとSerre coneの実際の射を比較し、二次関係の重なりを三次軌道の負Extへ単射として送る。`dim H⁻¹RHom(e,σ³e)≥2` は反標準pencilの全臨界点を、重み付き表示を仮定せずAbel問題から排除する。臨界スキームの長さ12はWeierstrass判別式の次数と局所臨界idealから計算する。(−1)曲線に対応する最初の貼合せHomが全点で一定なことは `prop:ku-boundary-exceptional-curve` の直接計算であり、境界をそのHomの跳びで検出する方法の限界を示す。これらをRainsの既存の境界定理からの引用とは扱わない。証明を独立に点検したが、形式証明器による検証・包括的新規性の確認は未了である。
+[kuznetsov_gluing_boundary.tex](../papers/sections/kuznetsov_gluing_boundary.tex) の `thm:ku-boundary-quadratic-critical-scheme` は、二次積の余核の第一Fitting idealを臨界ideal `I_Z` と同定する本稿の直接証明である。普遍mutationの係数線を保持し、余核を `I_Z⊗L³⊗(det V)⁻¹` と計算することで、節点の長さ一と尖点の長さ二をschemeとして回復する。臨界スキームの長さ12はWeierstrass判別式の次数と局所臨界idealから得る。二次軌道束のChern類 `c₁(B₂)=6L, c₂(B₂)=67` もこの完全列から従う。
 
-以下はRains, *The (noncommutative) geometry of difference equations*, [arXiv:2504.16187v1の一次本文](https://arxiv.org/pdf/2504.16187v1)を2026-11-30に確認した範囲である。
+[kuznetsov_gluing_cubic.tex](../papers/sections/kuznetsov_gluing_cubic.tex) の `thm:ku-cubic-exact-fibers` は、三次軌道の全cohomologyを決定する。非臨界点では `B₃(p)=C⁷[0]`、臨界点では `h⁻¹=2, h⁰=9`、他の次数は零である。二回転の点層表示とSerre coevaluationから補助三角の境界写像を逆順のYoneda合成へ同定し、その単射性を証明する。これにより二次関係の重なりは負Ext全体と同型になる。相対複体自身は階数七のtorsion-free層であり、臨界ファイバーの負Extはその非平坦性によるTorである。`Fitt₇(B₃)⊆m_p²⊊I_Z` という三次の非局所自由スキームの真の厚みも保持する。この直接証明はRainsのheartや残余Serre関手の周期性を仮定しない。
 
-| 確認箇所（印刷頁） | 適用範囲 |
+全臨界点をAbel問題から排除する `thm:ku-boundary-critical-exclusion` と、(−1)曲線からの最初の貼合せHomが全点で一定である `prop:ku-boundary-exceptional-curve` も本稿で証明している。後者はそのHomの跳びによる境界検出の限界を示す。これらをRainsの既存の境界定理からの引用とは扱わない。複数のAI担当が本文を独立に点検したが、形式証明器による検証・包括的新規性の確認は未了である。
+
+### 非臨界点の全次数消滅、強Noether性、有限検査
+
+Rains, *The (noncommutative) geometry of difference equations*, [arXiv:2504.16187v1の一次本文](https://arxiv.org/pdf/2504.16187v1)、BibTeX key `Rains2025Difference` の以下の箇所を2026-11-30に確認した。これらは [kuznetsov_gluing_noncritical.tex](../papers/sections/kuznetsov_gluing_noncritical.tex) の既知入力である。
+
+| 確認箇所（印刷頁） | 本稿での適用と限定 |
 |---|---|
-| Theorem 11.31、Remark 1（pp.231–232） | 古典companionと可逆なq∈Pic⁰(E)によるgluing。逆構成のheartにはblow-down構造を使う。非局所自由なcompactified Picard点のheartを与える記述ではない |
-| Definition 16.1、Theorem 16.2（p.285） | formal (−2)-curveの定義と、m≥1のruled blow-down表示での有効monoidの生成。Eの成分・formal (−1)/(−2)-curveを保持する |
-| Proposition 16.7（p.289） | 線束の差DがnefでD·E≥1なら高次Ext消滅、D·E≥2なら大域生成 |
-| §16.2冒頭（pp.288–289）、Theorem 16.10（p.291） | nef錐内部の整数類が豊富列を与える。nef錐の境界での豊富性の完全判定は述べていない |
+| Theorem 11.31、式(11.69)、Remark 1（pp.231–232） | 古典曲面X、反標準曲線E、可逆なq∈Pic⁰(E)とblowdown構造から実際の非可換有理曲面のheartを構成する。我々の非臨界点では `q=O_E(p₀−p)` と `N_p=i_*q` を同定し、Oを保つenhanced gluing同値を得る。非局所自由なcompactified Picard点には適用しない |
+| Corollary 11.9、Propositions 11.11・11.19–11.20（pp.218–224）、Lemma 11.17（p.222） | Gorenstein性・反標準divisorがblowupで保存され、`S=θ[2]` のθはheart上完全である。反標準自然変換とθの可換性が次数一の中心元を与える |
+| Definition 12.1（p.241） | Oを含むline bundleの類はθの作用で閉じる。`θᵐO` とOに消滅定理を適用し、逆方向の閉性を別に仮定しない |
+| Proposition 13.1、Proposition 13.4・Corollary 13.5、Theorem 13.7（pp.254–258） | 局所NoetherなGrothendieck圏と、体上での `Perf=Db(coh)`。移送したheartがboundedであることと有限検査の最後の段階に使用 |
+| Definition 16.1、Proposition 16.1、Theorem 16.2（p.285） | formal (−2)-curveの定義・simple rootへの帰着と、m≥1のruled blowdown表示における有効monoidの生成。整なQに対する交点数1・1・0からQのnef性を得る |
+| Proposition 16.7（p.289） | line bundleの差DがnefでD·Q≥1なら高次Ext消滅。本稿では `L′=θᵐO, L=O, D=mQ` とし、全m>0に適用する |
+| §16.4、式(16.27)（p.295） | 反標準環の次数一の中心元による商と曲線切断環。本稿では正則性と各次数の完全列を別途確認し、整なQ・次数一の線束によるTHCRを得る。Lemma 16.12の生成重みの記述は入力にしない |
+| §16.2冒頭（pp.288–289）、Theorem 16.10（p.291） | nef錐内部の整数類から豊富列を得る十分条件。nef錐境界での豊富性の完全判定ではない |
 
-研究ノートのroot非共鳴条件 `O_E(α)∉⟨q⟩` は、この既知入力を本稿の点gluingへ適用するための条件付き案である。制限行列式・構造対象・heartを照合した上でのファイバーの十分条件と、Zariski近傍を持つ相対Abel実現は別段階である。これらの引用から `U_X^Ab=X\Z`、共鳴点の一律排除、全nc companionの大域降下を結論しない。
+Keeler, *Ample filters of invertible sheaves* の [訂正を含む一次本文](https://arxiv.org/pdf/math/0108068)、BibTeX key `Keeler2003` も同日に確認した。Proposition 7.3（p.30）は曲線のcoherent圏の自己同値を `L⊗τ*` と記述し、Theorems 7.13–7.14（pp.32–33）は可換Noether基底上のσ-amplenessと左右Noether性を与える。本稿はτを誘導自己同値から定義し、qとのtranslationの係数規約を推測しない。整な種数一曲線でdeg L=1、τが各ファイバーの次数を保つことから、固定したB(p)の任意の可換Noether係数拡大に適用する。中心拡大の随伴次数環と、全次数ごとに有限であるg進消去を用いる証明は本文に置く。
+
+この適用により `thm:ku-noncritical-positive-orbits` は全非臨界点の全正次数の消滅、`cor:ku-noncritical-all-degrees` は `V₃=⋂ₘVₘ=X\|Z|`、`prop:ku-noncritical-strong-noether` は各ファイバー環の左右強Noether性を与える。torsion点や数値的root共鳴点を一律に除く仮定はない。これらの一般入力は既知であり、具体的点族への適用の包括的新規性は未確認である。
+
+`prop:ku-noncritical-finite-spanning` は、窓の既知の周期 `(6)=[2]` とrotationの同定から `S_K⁶=[10]` を得て、七対象 `e,σe,…,σ⁶e` によるbounded圏上の共同conservativityを本稿で証明する。全Homが消える対象Mの六段のSerre軌道がK内に入り、`σ⁶M=M[2]` とboundedな完全heartが両立しないことを使う。Ind圏上の生成や豊富性の定理としては使わない。
+
+研究ノートのroot非共鳴条件 `O_E(α)∉⟨q⟩` は豊富性の十分条件を探る条件付き案である。有効なformal (−2)-curveの存在、制限行列式条件、構造対象の比較を別々に検証する必要があり、共鳴から有効性・非実現を推論しない。全次数集中と各ファイバーの強Noether性は証明済みだが、反標準豊富性、section関手によるheartの復元、全 `X\|Z|` 上の相対Noether性とAbel降下はなお別の課題である。`U_X^Ab=X\Z` や全nc companionの大域降下は結論していない。
 
 ### 逆被覆の分岐とモノドロミー
 
@@ -480,7 +496,7 @@ Hilbert–Burchは [Eisenbud–Sidman, Lectures on the Geometry of Syzygies, The
 
 通常Kuの全次元復元については上記の近接するTorelli・変形研究との比較を先に行う。その他の優先する比較・調査は次の六点である。
 
-1. **Kuznetsov成分の高次復元と既存模型の比較。** 曲面の一般Hessian公式、極消滅、s=0を入力に、実際の零二次方向での高次障害を調べる。shadow固定の偶Poisson座標の直線上の四次差と、補正方向を許す高次持上げ問題を区別する。高次元では一般係数公式、相対比較核の大域貼合せ・stack降下を扱う。一般延長に使うAKOの任意distinct点の例外列、弱del Pezzoの反標準環、実orbitの有理較正を、既存の非可換吹上げ・marked quiver・周期研究と比較する。全nの多重巡回二次差、Fermatの厳密環、nc-cubicの古典Torelliからの無標識不一致も含め、包括的な優先権を調べる。
+1. **点貼合せのAbel実現・高次復元と既存模型の比較。** 全次数集中 locus `X\|Z|`、各ファイバーの強Noether性、七対象の共同conservativityを入力に、反標準豊富性とsection関手の復元、相対Abel降下をRainsのheart・非可換吹上げ理論と比較する。三次の正確な境界と二次積による臨界スキーム復元の包括的新規性も確認する。曲面の一般Hessian公式、極消滅、s=0を入力とする高次障害では、shadow固定の偶Poisson座標の直線上の四次差と、補正方向を許す高次持上げ問題を区別する。高次元では一般係数公式、相対比較核の大域貼合せ・stack降下を扱う。一般延長に使うAKOの任意distinct点の例外列、弱del Pezzoの反標準環、実orbitの有理較正を、既存の非可換吹上げ・marked quiver・周期研究と比較する。全nの多重巡回二次差、Fermatの厳密環、nc-cubicの古典Torelliからの無標識不一致も含め、包括的な優先権を調べる。
 2. **全方向中心構成の比較と明示化。** 同じambient上の全方向中心と有限中心商、同じ族のArtin完成を既存の形式中心持上げ・filtered楕円代数・全Abel変形理論と比較する。追加の主開条件の明示、中心元の選択の違い、既知の公式との関係を調べる。
 3. **全方向有限族と既存理論の比較。** 全topの退化曲線、強・積Noether性の零方向への降下、同じ族の相対tails・Serre・smooth proper開近傍を、既存のTHCR・filtered変形・圏の変形理論と比較する。Keelerのmultiple divisors論文の本文と正確な仮定を確認し、体上・相対基底上の適用範囲を整理する。同じ有限族の全Artin普遍性と、全O同値による有限型atlasを区別する。
 4. **滑らかな開集合の明示。** 得られた有限部分対角解消とHom複体から、具体的な係数の非消滅条件を計算する。開近傍の存在証明と、その判別式の明示は異なる状態である。

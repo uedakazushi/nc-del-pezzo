@@ -1,6 +1,6 @@
 # 再現手順と検証範囲
 
-2026-11-30（JST） / v0.35
+2026-11-30（JST） / v0.36
 
 ## 組版
 
@@ -224,7 +224,15 @@ python3 computations/verify_kuznetsov_orbit_shadow.py --r 7 --configuration lega
 
 ## 検証の状態
 
-**低次反標準積と臨界点非実現の点検。** `kuznetsov_gluing_boundary.tex` を執筆し、B2のnode/cusp局所ExtとPoisson pairing、B3の二つのSerre三角・全シフト・実Yoneda合成・二次関係の重なりの単射を複数のAI担当が独立に導出した。critical点での評価coneのkernel ω_Xとcokernel k_p、負Extによる全Abel問題からの排除を点検した。判別式の次数12、node/cuspでの位数1/2とcriticalスキームの局所長、(-1)曲線からのHomの全域的な非跳躍も確認した。これらは本文の構造的証明の点検であり、数値実験や形式証明器の検証ではない。Z以外の全点のAbel実現・B3の負Ext次元の等号は未証明である。
+**二次積による臨界スキームの復元。** `kuznetsov_gluing_boundary.tex` の局所Ext・Poisson pairingに加え、普遍mutationの係数線、二次積の相対関係写像、Jacobian行列との同定を複数のAI担当が独立に点検した。余核 `I_Z⊗L³⊗(det V)⁻¹` と `Fitt₁(coker μ₁₁^sym)=I_Z` により、節点・尖点の局所長一・二を含む臨界スキームそのものを復元する。二次軌道束の `c₁=6L, c₂=67`、判別式によるlength Z=12、(-1)曲線からのHomの全域的な非跳躍も確認した。
+
+**三次軌道の全cohomologyと相対層。** `kuznetsov_gluing_cubic.tex` の二回転の点層表示、Serre coevaluation、全シフト、逆順の実Yoneda合成、補助三角の境界写像の単射性を複数のAI担当が独立に導出・点検した。pとBertini像が異なる場合の点idealの境界、像が同じ場合のSerre双対と非零Poisson切断による同型を照合し、滑らかな二捩れ点も含めて検証した。非臨界点では `B₃(p)=C⁷[0]`、臨界点では `h⁻¹=2, h⁰=9`、他の次数は零と確定した。相対複体自体は階数七のtorsion-free層で、臨界点での最小解消 `0→R²→R⁹→B₃,p→0`、ファイバーの負ExtがTor₁であること、`Fitt₇(B₃)⊆m_p²⊊I_Z` も独立に点検した。反標準heartや残余Serre周期をこの三次計算の入力にしていない。
+
+**全非臨界点の全次数消滅と各ファイバーの強Noether性。** `kuznetsov_gluing_noncritical.tex` では `N_p=i_*O_E(p₀−p)` とRainsの貼合せを構造対象付きで比較し、Noetherなbounded heartとσの完全性を得る。整な反標準類Qのnef性、`Ext^{>0}(θᵐO,O)=0` への適用、全次数の階数 `1+m(m+1)/2`、任意導来基底変更と両立するベクトル束を複数のAI担当が独立に点検した。三次計算と合わせて `V₃=⋂ₘVₘ=X\|Z|` を確認した。中心正則元とTHCR商、Keelerの一般Noether係数基底への適用、全次数ごとに有限であるg進初期項消去により、各B(p)の左右強Noether性を証明した。Rains Theorem 11.31/Remark 1、Corollary 11.9、Propositions 11.11・11.19–11.20、Definition 12.1、Proposition 13.1・13.4/Corollary 13.5/Theorem 13.7、Theorem 16.2/Proposition 16.7/§16.4と、Keeler Proposition 7.3/Theorems 7.13–7.14の一次本文・仮定を確認した。詳しい頁と適用範囲は [文献と依存](../research/literature.md) を参照する。
+
+**七対象によるbounded圏上の有限検査。** 窓の `(6)=[2]` と `T=S_K⁻¹[2]` から `S_K⁶=[10]` を得る段階、`RHom(σʳe,M)=0` と六段のSerre軌道がK内にあることの同値、`j!S_Cj=S_K` の反復、`σ⁶M=M[2]` とboundedな完全heartによる矛盾を複数のAI担当が独立に点検した。結論は `e,σe,…,σ⁶e` の共同conservativityに限定し、Ind圏上の生成や豊富性へ読み替えていない。
+
+以上は本文の構造的証明と一次資料への適用の点検であり、数値実験や形式証明器による検証ではない。今回、新しい大規模orbit計算は行っていない。Z以外での全次数集中と各ファイバーの強Noether性は証明済みである一方、反標準豊富性、section関手のAbel同値、全 `X\|Z|` 上の相対Noether性・Abel降下と `U_X^Ab=X\Z` は未証明である。
 
 **全点の変形・点開部分保存同値の点検。** `kuznetsov_gluing_deformations.tex` と `kuznetsov_gluing_point_equivalences.tex` の証明を執筆し、別担当が独立に点検した。三角対角からのHH完全三角、全点でのHH⁰/HH²、例外対象の持上げ、残余比較核の剛性、全通常Artin変形の実復元を確認した。相対点開からの古典同型、基点のcross-Homによる線束回収、全導来圏への拡張、relative Projの向き、相対HH⁰による充満忠実性も点検した。Kuznetsov Theorem 7.7/Remark 7.8、Bondal–Orlov Theorem 3.1、Stacks Tags 0C6J・01QJのrelative Projとsection復元を一次本文で確認した。形式証明器・人間の通読・包括的新規性確認は未実施である。既存の大規模orbit計算は再実行していない。
 
@@ -277,7 +285,7 @@ orbitの有限体計算を標数零の二次乗法係数の出力へ読み替え
 
 orbit checkerは `verify_kuznetsov_gluing_normal_form.py`、点配置の `verify_surface_kuznetsov.py` などの既存helpersをimportする。配置の一般位置、普遍行列式・slice階数・tail jetの関連証明書もこの実行で再検算される。shadow抽出CLIは、三つのN×(N+1)行列をキー `matrices`、z²列の0始まり番号を `z2_column` とするJSONを受け取り、z²係数1/2の核の三つの係数列を返す。一般の入力行列を自動で生成する機能とは区別する。
 
-**組版の確認状態：** v0.35の臨界点非実現・全点変形・点開部分保存同値の三節を含むLuaLaTeX・latexmk全体組版が通過し、464頁のPDFとSyncTeXを同じbuild出力先へ生成した。全78ソースの1,078ラベル、1,611参照、373引用・89文献キー、77 inputと主要Markdownの84ローカルリンクを確認し、欠落・重複はない。最終ログのTeXエラー、未解決参照・引用、overfull・underfull、欠落文字は零。既存の非致命的な和文倍率・フォント・旧式記法の警告は残る。表紙・追加結果を含む概要・目次・序論、および追加三節の全掲載頁（1・3・4・24–26・336–349頁、計20頁）をPNGで実際に視覚点検し、文字・数式・改頁・参照表示を確認した。全464頁の目視確認や数学的再監査を行ったという意味ではない。PDF・組版の中間生成物はGitで追跡しない。
+**組版の確認状態（2026-11-30、v0.36）：** LuaLaTeX・latexmkによる全体組版が通過し、476頁のPDFとSyncTeXを同じbuild出力先へ生成した。全80ソースの1,121ラベル、1,661参照、386引用・89文献キー、79 inputに欠落・重複はなく、主要Markdownのローカルリンクにも参照切れはない。最終ログのTeXエラー、未解決参照・引用、overfull・underfull、欠落文字は零である。既存の非致命的な和文倍率・フォント・旧式記法の警告は残る。表紙・概要・目次・序論と二次scheme復元・三次完全計算・非臨界点の全次数結果の掲載頁（1・3・4・24–26・341–355頁、計21頁）をPNGで視覚点検した。全476頁の目視確認や数学的再監査を行ったという意味ではない。PDF・組版の中間生成物はGitで追跡しない。
 
 VS Code UI・SyncTeXクリック・形式証明器・人間の通読・外部査読・包括的新規性調査は今回実施していない。
 

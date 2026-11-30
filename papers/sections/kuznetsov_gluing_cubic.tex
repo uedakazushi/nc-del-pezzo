@@ -1,0 +1,339 @@
+% !TeX root = ../nc-del-pezzo.tex
+\section{三次軌道の完全計算と相対反標準層}
+\label{sec:ku-gluing-cubic}
+
+第\ref{sec:ku-gluing-boundary}節の二つのSerre三角を使い，
+三次軌道複体の全cohomologyを決定する。
+新たな点は，補助三角の境界写像を実際のYoneda積として同定し，
+その次数零部分の単射性を証明することである。
+これにより二次関係の重なりからの単射は同型となる。
+証明は反標準heartの存在や残余Serre関手の周期公式を用いない。
+
+記法は前節と同じとする。すなわち
+\[
+ I=I_p,\qquad N=T I,\qquad T=S_{\mathcal K}^{-1}[2],
+ \qquad W=\operatorname{Ext}^1_{\mathcal K}(N,N),
+\]
+\[
+ A_p=\operatorname{RHom}_{\mathcal K}(I,N),\qquad
+ A_p^{(2)}=\operatorname{RHom}_{\mathcal K}(I,T^2I),\qquad
+ E_p'=\operatorname{RHom}_{\mathscr C_p}(S(jS_{\mathcal K}N),e)[4]
+\]
+と置く。$Z$ は反標準pencilの臨界零スキームである。
+点ごとの写像を扱う際には，一次元の係数線の自明化とconeの符号を固定する。
+単射性と以下のcohomologyの次元は，これらの選択に依存しない。
+
+\subsection{二回転と境界写像の幾何的表示}
+
+\begin{lemma}[二回転の点層表示]
+\label{lem:ku-cubic-second-rotation}
+$p\ne p_0$ とする。$E=E_p$ が $p$ で滑らかな場合，
+$\OO_E(2p_0-p)$ の非零切断の零点を $q$ と置く。
+これは $E$ の滑らかな点である。
+$p\in Z$ の場合には $q=p$ と置く。
+一次元の係数線を固定すれば，$F=T^2I$ について完全三角形
+\begin{equation}\label{eq:ku-cubic-second-rotation}
+ \omega_X[1]\longrightarrow F\longrightarrow k_q
+                 \longrightarrow\omega_X[2]
+\end{equation}
+と同型 $TF\simeq I_q[1]$ がある。
+従って
+\begin{equation}\label{eq:ku-cubic-second-ext}
+ A_p^{(2)}\simeq\operatorname{RHom}_X(I_p,k_q),\qquad
+ \bigl(h^0A_p^{(2)},h^1A_p^{(2)}\bigr)=
+ \begin{cases}
+ (1,0),&q\ne p,\\
+ (2,1),&q=p,
+ \end{cases}
+\end{equation}
+であり，他の次数のcohomologyは零である。
+\end{lemma}
+\begin{proof}
+まず $E$ が $p$ で滑らかであるとする。
+命題\ref{prop:ku-point-gluing-integral-fibres}より
+\[
+ N=i_*\OO_E(p_0-p),\qquad
+ N\otimes L=i_*\OO_E(2p_0-p).
+\]
+次数一の後者の線束は $h^0=1$，$h^1=0$ を持つ。
+非零切断の零因子は長さ一の有効Cartier因子なので，
+その支持 $q$ は滑らかな点である。
+評価写像 $\OO_X\to N\otimes L$ のkernelは $I_E\simeq\omega_X$，
+cokernelは $k_q$ となる。
+$F=j^*(N\otimes L)$ はこの評価写像のconeなので
+式\eqref{eq:ku-cubic-second-rotation}を得る。
+
+$p\in Z$ の場合には，正規化 $\nu:\mathbb P^1\to E$ による前節の表示
+$N\otimes L\simeq i_*\nu_*\OO_{\mathbb P^1}$ を使う。
+同じ評価写像のkernelは $I_E$，cokernelは $k_p$ なので，同じ三角が得られる。
+
+この三角へ $j^*(-\otimes L)$ を施す。
+$j^*\OO_X=0$ であり，点idealの三角から
+$j^*k_q\simeq I_q[1]$ なので，$TF\simeq I_q[1]$ となる。
+また $I_p\in\mathcal K={}^{\perp}\omega_X$ より
+$\operatorname{RHom}(I_p,\omega_X)=0$ である。
+従って式\eqref{eq:ku-cubic-second-ext}の同型を得る。
+$q\ne p$ では $I_p$ は $q$ の近傍で自由階数一であり，
+$q=p$ では点idealの二段の局所自由解消を使えば，表示した次元が従う。
+\end{proof}
+
+\begin{remark}
+$p$ が $E_p$ の滑らかな点なら，$p+q\sim 2p_0$ であり，
+$q$ はBertini対合による $p$ の像である。
+上の証明はこの対合による残余圏の周期性を入力としていない。
+特に $q=p$ となる滑らかな二捩れ点も，以下の議論に含まれる。
+\end{remark}
+
+\begin{lemma}[補助三角の境界写像は単射]
+\label{lem:ku-cubic-boundary-injective}
+$p\ne p_0$ とする。
+式\eqref{eq:ku-boundary-third-auxiliary-triangle}の次数零の写像
+\begin{equation}\label{eq:ku-cubic-boundary-map}
+ \delta_p:H^0A_p^{(2)}\longrightarrow W\otimes H^1A_p
+\end{equation}
+は単射である。
+この主張は $p\in Z$ でも成立する。
+\end{lemma}
+\begin{proof}
+まず写像そのものを確認する。
+Serre双対性により
+\[
+ (H^1A_p)^\vee
+   =\operatorname{Ext}^1_{\mathcal K}(N,T^{-1}I).
+\]
+$a:I\to F$ と $g:N\to T^{-1}I[1]$ を取り，
+$h=T^{-1}a:T^{-1}I\to N$ と置く。
+命題\ref{prop:ku-point-serre-cone}のcoevaluationの定義から，
+$\delta_p(a)$ の $g$ における値は
+\begin{equation}\label{eq:ku-cubic-boundary-composition}
+                    h[1]\circ g\in\operatorname{Ext}^1(N,N)
+\end{equation}
+である。具体的には，$J=S_{\mathcal K}N=I[2]$ のSerre coneにおいて，
+$S_{\mathcal K}J=T^{-1}I[4]$ と書く。
+次数零の $a$ に対応する $h[4]$ は
+$S_{\mathcal K}J\to N[4]$ という射であり，
+$g$ はそのcoevaluationの次数 $-3$ 成分
+$N\to S_{\mathcal K}J[-3]$ である。
+両者の合成は式\eqref{eq:ku-cubic-boundary-composition}となる。
+単位成分を除くconeへの射は次数一の自己Extに対して恒等なので，
+この合成をそのまま $W$ の元として取れる。
+
+前補題の $TF\simeq I_q[1]$ を用い，$T^2$ で移した表示を取る。
+\[
+ \xi=T a\in\operatorname{Ext}^1(N,I_q),\qquad
+ s=T^2g[-1]\in\operatorname{Hom}(I_q,N).
+\]
+すると
+\begin{equation}\label{eq:ku-cubic-reverse-composition}
+ T^2\bigl(h[1]\circ g\bigr)=(\xi\circ s)[1].
+\end{equation}
+従って求める写像は，同型
+$\operatorname{Ext}^1(N,N)\simeq\operatorname{Ext}^1(I_q,I_q)$ の下で，
+\[
+ \operatorname{Ext}^1(N,I_q)\longrightarrow
+ \operatorname{Hom}\bigl(\operatorname{Hom}(I_q,N),
+                         \operatorname{Ext}^1(I_q,I_q)\bigr),
+ \qquad \xi\longmapsto(s\longmapsto\xi\circ s)
+\]
+となる。この合成順序は $s[1]\circ\xi$ とは異なる。
+
+\smallskip
+\noindent\textbf{$q\ne p$ の場合。}
+この場合，$p,q$ はともに $E$ の滑らかな点であり，
+$\operatorname{Ext}^1(N,I_q)$ は一次元である。
+非零の商 $b:N\to k_q$ を取る。
+$N$ は一次元に台を持つため $\operatorname{Hom}(N,\OO_X)=0$ であり，
+\[
+ 0\longrightarrow I_q\longrightarrow\OO_X\longrightarrow k_q\longrightarrow0
+\]
+の境界による $\xi=\partial(b)$ は非零である。従ってこの空間を張る。
+
+また $R\Gamma N=0$ から
+\[
+       \operatorname{Hom}(I_q,N)\simeq\operatorname{Ext}^1(k_q,N)
+\]
+である。非零の $s:I_q\to N$ を取る。
+$q$ における正則局所座標で $I_q=(x,y)$，$E=(y=0)$，
+$N\simeq R/(y)$ と書くと，$s(y)=0$ であり，
+上のExt類は $s(x)$ の $x$ による剰余である。
+従って $s(x)(q)\ne0$ であり，$b\circ s\ne0$ となる。
+点idealの変形の境界
+\[
+ \operatorname{Hom}(I_q,k_q)\longrightarrow\operatorname{Ext}^1(I_q,I_q)
+\]
+は単射である。実際，その直前の
+$\operatorname{Hom}(I_q,\OO_X)\to\operatorname{Hom}(I_q,k_q)$ は零である。
+境界射の自然性により
+$\xi\circ s=\partial(b\circ s)\ne0$ なので，この場合の単射性を得る。
+
+\smallskip
+\noindent\textbf{$q=p$ の場合。}
+$p\ne p_0$ なので，$t\in H^0(X,L)$ を $t(p)\ne0$ となるように選べる。
+前節と同じ射
+\[
+           s=a_t:I_p\xrightarrow{\ t\ }I_pL\longrightarrow N
+\]
+を使う。この成分
+\[
+ V_s:\operatorname{Ext}^1(N,I_p)\longrightarrow\operatorname{Ext}^1(I_p,I_p),
+             \qquad\xi\longmapsto\xi\circ s
+\]
+が同型であることを示す。
+$X$ 上のSerre双対によるその双対は
+\[
+ \operatorname{Ext}^1(I_p,I_p\omega_X)
+       \xrightarrow{\ s\otimes\omega_X\ }
+ \operatorname{Ext}^1(I_p,N\omega_X)
+\]
+である。$N$ を定めるmutation列に $\omega_X$ をtensorすると
+\[
+ 0\longrightarrow\omega_X\longrightarrow I_p\longrightarrow N\omega_X
+                       \longrightarrow0
+\]
+を得る。$s\otimes\omega_X$ は $I_p\omega_X\xrightarrow{t}I_p$ と
+この商写像の合成なので，双対写像は
+\begin{equation}\label{eq:ku-cubic-dual-poisson-map}
+ \operatorname{Ext}^1(I_p,I_p\omega_X)
+  \xrightarrow{\ t\ }\operatorname{Ext}^1(I_p,I_p)
+  \xrightarrow{\ \sim\ }\operatorname{Ext}^1(I_p,N\omega_X)
+\end{equation}
+と分解する。
+第二射は $\operatorname{RHom}(I_p,\omega_X)=0$ により同型である。
+第一射は点のKoszul解消で $t(p)$ 倍となるので同型である。
+従って $V_s$ は同型であり，$\delta_p$ は単射となる。
+この証明では $N$ の局所自由性を使っていないので，臨界点にも適用できる。
+\end{proof}
+
+\subsection{ファイバーの全cohomologyと相対層}
+
+\begin{theorem}[三次反標準複体の完全計算]
+\label{thm:ku-cubic-exact-fibers}
+全ての $p\in X$ について，$\mathbf B_3(p)$ のcohomologyは次の通りである：
+\begin{equation}\label{eq:ku-cubic-complete-cohomology}
+ \begin{array}{c|cc}
+   &p\notin Z&p\in Z\\\hline
+  \dim H^{-1}\mathbf B_3(p)&0&2\\
+  \dim H^0\mathbf B_3(p)&7&9
+ \end{array}
+\end{equation}
+他の次数のcohomologyは全て零である。
+特に三次軌道が次数零に集中する点集合は，正確に $X\setminus Z$ である。
+\end{theorem}
+\begin{proof}
+$p=p_0$ では，係数線を自明化すると
+$(\mathscr C_{p_0},e)\simeq(D^b(X),\OO_X)$ であり，
+$\sigma$ は $L$ のtensor積である。
+従って $\mathbf B_3(p_0)\simeq R\Gamma(X,3L)\simeq\C^7[0]$ である。
+
+以下 $p\ne p_0$ とし，$d=h^0A_p=h^1A_p$ と置く。
+補題\ref{lem:ku-boundary-relation-cohomology}により，
+$d=1$ は $p\notin Z$ に，$d=2$ は $p\in Z$ に対応する。
+前補題と式\eqref{eq:ku-boundary-third-auxiliary-triangle}の長完全列から
+\begin{equation}\label{eq:ku-cubic-auxiliary-cohomology}
+ H^0E_p'\simeq W\otimes H^0A_p,\qquad
+ 0\longrightarrow\operatorname{coker}(\delta_p)
+   \longrightarrow H^1E_p'\longrightarrow H^1A_p^{(2)}\longrightarrow0
+\end{equation}
+を得る。他の次数のcohomologyは零である。
+式\eqref{eq:ku-cubic-second-ext}より $\chi(A_p^{(2)})=1$ なので，
+\[
+                    h^0E_p'=2d,\qquad h^1E_p'=2d-1.
+\]
+
+この $H^0E_p'$ から $B_2(p)\otimes W$ への射は，
+式\eqref{eq:ku-boundary-overlap-product-map}で既に実際の積と比較した写像である。
+$H^0A_p\simeq R_2(p)$ と同定すると，従って
+\begin{equation}\label{eq:ku-cubic-overlap-isomorphism}
+ H^{-1}\mathbf B_3(p)\simeq
+       (W\otimes R_2(p))\cap(R_2(p)\otimes W).
+\end{equation}
+ここでは $H^0E_p'$ 全体が $W\otimes H^0A_p$ に一致したため，
+前節で得た単射が同型になっている。
+
+$p\notin Z$ では $R_2(p)=\Lambda^2W$ である。
+二つの交代条件を満たす三重tensorは $\Lambda^3W$ に入り，
+$\dim W=2$ なので式\eqref{eq:ku-cubic-overlap-isomorphism}の右辺は零となる。
+$p\in Z$ では，式\eqref{eq:ku-boundary-quadratic-relations}の節点型・尖点型の
+いずれについても，前節の明示基底によりこの交わりは二次元である。
+
+最後に式\eqref{eq:ku-boundary-third-orbit-triangle}から
+\[
+ 0\longrightarrow
+ \operatorname{coker}\bigl(H^0E_p'\to B_2(p)\otimes W\bigr)
+ \longrightarrow H^0\mathbf B_3(p)\longrightarrow H^1E_p'\longrightarrow0
+\]
+を得る。他の次数は $-1,0$ を除いて零である。
+$\dim(B_2(p)\otimes W)=8$ を使えば
+\[
+ h^0\mathbf B_3(p)
+   =8-2d+h^{-1}\mathbf B_3(p)+(2d-1)
+   =7+h^{-1}\mathbf B_3(p)
+\]
+となり，主張が従う。
+\end{proof}
+
+\begin{proposition}[相対三次層と臨界ファイバーのTor]
+\label{prop:ku-cubic-torsion-free}
+全 $X$ 上の相対複体 $\mathbf B_3$ は次数零のcoherent層
+$B_3=\mathcal H^0\mathbf B_3$ と同型である。
+$B_3$ は階数七のtorsion-free層であり，$X\setminus Z$ 上では局所自由である。
+その非局所自由locusの台は正確に $|Z|$ である。
+
+臨界点 $p$ で $R=\OO_{X,p}$ と置くと，最小自由解消は
+\begin{equation}\label{eq:ku-cubic-minimal-resolution}
+             0\longrightarrow R^2\longrightarrow R^9
+                         \longrightarrow (B_3)_p\longrightarrow0
+\end{equation}
+という形を持つ。特に
+\[
+ \mathcal H^{-1}(\mathbf B_3)=0,
+ \qquad
+ H^{-1}\bigl(\mathbf B_3\otimes^{\mathbf L}_{\OO_X}k(p)\bigr)
+       =\operatorname{Tor}^{R}_1((B_3)_p,k(p))\simeq k(p)^2.
+\]
+後者の負cohomologyは，相対複体の負cohomology層ではなく，
+その次数零の層の非平坦性を記録する。
+\end{proposition}
+\begin{proof}
+$\mathbf B_3$ はperfectであり，その導来ファイバーは前定理により
+全点で振幅 $[-1,0]$ を持つ。
+従って局所的には二項のベクトル束複体で表される。
+稠密開 $X\setminus Z$ では負cohomologyが零なので，
+その次数 $-1$ の微分はgenericに単射である。
+$X$ は整であり，微分の始域は局所自由だから，そのkernelは零である。
+よって相対複体自身はcoherent層 $B_3$ と同型になる。
+
+この層は $X\setminus Z$ で局所自由階数七である。
+臨界点では二項局所自由表示から射影次元が高々一となり，
+二次元正則局所環上の深さは少なくとも一である。
+従って臨界点に台を持つ非零有限長部分加群は存在しない。
+臨界点以外では局所自由であり，$Z$ は有限なので，これでtorsion-free性が従う。
+
+臨界点における最小生成元数は
+$h^0\mathbf B_3(p)=9$，第一syzygyの最小生成元数は
+$h^{-1}\mathbf B_3(p)=2$ である。
+射影次元が高々一なので，これが式\eqref{eq:ku-cubic-minimal-resolution}を与える。
+特に臨界点では局所自由ではなく，表示したTorの同定も従う。
+\end{proof}
+
+\begin{remark}[三次の非局所自由スキームと判定の範囲]
+三次層の非局所自由スキームは，二次積から復元した臨界スキームよりも厚い。
+実際，臨界点 $p$ の極大idealを $\mathfrak m_p$ とすると，
+式\eqref{eq:ku-cubic-minimal-resolution}の $9\times2$ 行列の全成分は
+$\mathfrak m_p$ に入る。その二次小行列式から
+\[
+ \operatorname{Fitt}_7(B_3)_p\subseteq\mathfrak m_p^2
+                              \subsetneq I_{Z,p}
+\]
+となる。第二の包含が真であるのは，$I_{Z,p}$ が節点で極大ideal，
+尖点で長さ二のidealであり，どちらも非零の一次項を持つためである。
+$Z$ の外では $\operatorname{Fitt}_7(B_3)=\OO_X$ なので，
+このFitting idealが定める非局所自由スキームは $Z$ の真の厚み付けとなる。
+その正確なidealと長さは，ここでは決定していない。
+
+$X\setminus Z$ で三次軌道が次数零に集中することは，
+Abel実現の必要条件の一つを満たすことを意味する。
+次節では指定した構造対象を保つRains heartとの比較を構成し，
+全正次数の消滅と各ファイバー環の強Noether性を証明する。
+それらを合わせても，反標準豊富性と相対族の降下は別に示す必要がある。
+\end{remark}

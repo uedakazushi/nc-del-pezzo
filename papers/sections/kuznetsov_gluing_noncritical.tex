@@ -1,0 +1,374 @@
+% !TeX root = ../nc-del-pezzo.tex
+% 2026-11-30 / v0.36
+
+\section{非臨界点における全反標準軌道と強Noether性}
+\label{sec:ku-gluing-noncritical}
+
+$X$ を滑らかな複素次数1 del Pezzo曲面とし，
+$\mathscr C_X=\langle\mathcal K_X,e\rangle$，$\sigma$，$\mathbf B_m$，
+反標準基点 $p_0$，および臨界スキーム $Z$ を
+第\ref{sec:ku-gluing-boundary}節のものとする。
+$U_0=X\setminus |Z|$ と置く。
+本節では，Rainsの非可換有理曲面の構成を各 $p\in U_0$ に適用し，
+全ての正次数の $\mathbf B_m(p)$ が次数零に集中することを示す。
+さらに各点の反標準環が左右強Noetherであることを証明する。
+ここで用いるheartはblowdown構造を選んで得られるものであり，
+反標準豊富性や $U_0$ 全体でのAbel族の降下は別の問題として残る。
+
+\subsection{貼合せに一致するRainsのheart}
+
+\begin{lemma}[非臨界貼合せのNoether heart]
+\label{lem:ku-noncritical-rains-heart}
+任意の $p\in U_0$ に対し，$\mathscr C_p$ にNoetherなbounded heart
+$\mathcal A_p$ が存在し，
+\[
+ \mathscr C_p\simeq D^b(\mathcal A_p),\qquad
+ e_p\in\mathcal A_p,\qquad
+ \sigma_p(\mathcal A_p)=\mathcal A_p
+\]
+となる。
+$p\ne p_0$ の場合は，$p$ を通る反標準曲線 $i:E\hookrightarrow X$ と
+\begin{equation}\label{eq:ku-noncritical-line-parameter}
+                 q_p=\OO_E(p_0-p)\in\operatorname{Pic}^0(E)
+\end{equation}
+から構成されるRainsの非可換有理曲面 $Y_p$ のcoherent heartを取れる。
+この場合，実際のenhanced同値
+\begin{equation}\label{eq:ku-noncritical-rains-equivalence}
+ \mathscr C_p\xrightarrow{\sim}\Perf(Y_p)=D^b(\coh Y_p)
+\end{equation}
+は $e_p$ を $\OO_{Y_p}$ へ送る指定した同型を持つ。
+その反標準曲線 $Q\subset Y_p$ は $E$ と同型で，整かつ $Q^2=1$ である。
+\end{lemma}
+
+\begin{proof}
+$p=p_0$ なら命題\ref{prop:ku-gluing-global-dg-family}の
+$\mathscr C_{p_0}\simeq\Perf(X)$ と通常のcoherent heartを用いる。
+以下 $p\ne p_0$ とする。
+全ての反標準memberは整であり，$p\notin Z$ なので $p$ は $E$ の滑らかな点である。
+基点 $p_0$ も全member上で滑らかである。
+従って式\eqref{eq:ku-noncritical-line-parameter}は可逆層である。
+算術種数一の整曲線上の次数一の可逆層は一次元の切断空間を持つため，
+$p\ne p_0$ より $q_p\not\simeq\OO_E$ となる。
+従って $H^0(E,q_p)=H^1(E,q_p)=0$ であり，$i_*q_p\in\mathcal K$ である。
+
+$L=\omega_X^{-1}$ と置く。
+$H^0(X,I_pL)$ は一次元で，その非零切断は $E$ を定める。
+評価射の余核は
+\[
+ 0\longrightarrow\OO_X\longrightarrow I_pL
+   \longrightarrow i_*\bigl(I_{p/E}\otimes L|_E\bigr)
+   \longrightarrow0
+\]
+で与えられる。
+$L|_E=\OO_E(p_0)$ と，$T=S_{\mathcal K}^{-1}[2]$ が
+$(-)\otimes L$ の左射影であることを使うと，
+一次元の係数線の同定を一つ選んで
+\begin{equation}\label{eq:ku-noncritical-gluing-sheaf}
+                       N_p=T(I_p)\simeq i_*q_p
+\end{equation}
+を得る。この同定の選択は，以下の構造対象付き同値の存在には影響しない。
+
+$X$ のHirzebruch曲面へのblowdown構造を一つ選ぶ。
+これは七回の点のblowupの逆として取れる。
+各段階の例外曲線と反標準曲線との交点数は一なので，
+中心は反標準曲線の滑らかな点であり，反標準曲線そのものは変わらない。
+Rains\cite[Theorem~11.31, Remark~1, pp.~231--232]{Rains2025Difference}は，
+三つ組 $(X,E,q_p)$ とこのblowdown構造から非可換有理曲面 $Y_p$ を構成する。
+同定した残余圏の対象 $K\in\mathcal K$ と構造対象との間のenhanced貼合せは
+\[
+ \operatorname{RHom}_{Y_p}(K,\OO_{Y_p})
+       \simeq\operatorname{RHom}_X(K,i_*q_p)
+\]
+である。同じ文献の式~(11.69)と式\eqref{eq:ku-noncritical-gluing-sheaf}により，
+これは $\mathscr C_p$ の貼合せ加群そのものである。
+従って三角dg貼合せの同値により
+式\eqref{eq:ku-noncritical-rains-equivalence}を得る。
+
+この構成の $\operatorname{Qcoh}(Y_p)$ は局所NoetherなGrothendieck圏である
+\cite[Proposition~13.1, Theorem~13.7, pp.~254, 258]{Rains2025Difference}。
+体上では各coherent対象がperfectであり，perfect対象はbounded coherent複体である
+\cite[Proposition~13.4, Corollary~13.5, p.~256]{Rains2025Difference}。
+さらにGorenstein性と反標準divisorは点のblowupで保たれ，Serre関手は
+\[
+                         S_{Y_p}=\theta[2]
+\]
+と書ける。ここで $\theta$ はheart上の完全な自己同値である
+\cite[Corollary~11.9, Propositions~11.11, 11.19--11.20,
+ pp.~218--224]{Rains2025Difference}。
+従って $\sigma_p$ は $\theta^{-1}$ に対応し，移送したheartに関して完全である。
+反標準曲線とその数値類は同じblowdown構造を通じて対応するので，
+$Q\simeq E$ と $Q^2=1$ も従う。
+\end{proof}
+
+\begin{theorem}[非臨界点における全正次数の消滅]
+\label{thm:ku-noncritical-positive-orbits}
+全ての $p\in U_0$ と $m\ge0$ に対し
+\begin{equation}\label{eq:ku-noncritical-orbit-concentration}
+ \mathcal H^i\mathbf B_m(p)=0\quad(i\ne0),\qquad
+ \dim_\C H^0\mathbf B_m(p)=1+\frac{m(m+1)}2
+\end{equation}
+である。
+従って $\mathbf B_m|_{U_0}$ は階数 $1+m(m+1)/2$ のベクトル束であり，
+任意の導来基底変更と可換する。
+この結論には，$q_p$ の非torsion性やrootに関する非共鳴条件を仮定しない。
+\end{theorem}
+
+\begin{proof}
+$p=p_0$ は古典的反標準環の消滅定理から従う。
+$p\ne p_0$ では前補題のheartを用いる。
+まず，$Y_p$ の反標準類 $Q$ はnefである。
+実際，Rains\cite[Definition~16.1, Proposition~16.1, Theorem~16.2,
+ p.~285]{Rains2025Difference}によれば，
+有効divisor類のモノイドは $Q$ の成分，formal $(-1)$-curve，
+およびformal $(-2)$-curveの類で生成される。
+今回は $Q$ が整で，これらの生成元に対してそれぞれ
+\[
+ Q\cdot Q=1,\qquad Q\cdot D_{-1}=1,\qquad Q\cdot D_{-2}=0
+\]
+である。最後の等式はformal $(-2)$-curveが適当なblowdown構造で
+反標準類に直交するsimple rootとなることによる。
+全ての交点数が非負なので $Q$ はnefである。
+
+Rainsのline bundleの定義は $\OO_{Y_p}$ を含み，$\theta$ による作用で閉じている
+\cite[Definition~12.1, p.~241]{Rains2025Difference}。
+従って $m>0$ に対し $L'=\theta^m\OO_{Y_p}$ と $L=\OO_{Y_p}$ はline bundleであり，
+\[
+                   c_1(L)-c_1(L')=mQ,
+                   \qquad (mQ)\cdot Q=m>0
+\]
+となる。Rains\cite[Proposition~16.7, p.~289]{Rains2025Difference}を適用すると
+\[
+ \operatorname{Ext}^{i}_{Y_p}(\OO_{Y_p},\theta^{-m}\OO_{Y_p})
+   \simeq\operatorname{Ext}^{i}_{Y_p}(\theta^m\OO_{Y_p},\OO_{Y_p})=0
+       \qquad(i>0)
+\]
+を得る。負次数の消滅は，両対象が同じheartに属することから従う。
+$m=0$ は $e_p$ の例外性である。
+
+$\mathbf B_m$ は連結な $X$ 上のperfect複体なので，Euler標数は一定である。
+基点 $p_0$ での古典的Riemann--Roch計算から
+\[
+                 \chi(\mathbf B_m(p))=
+                 \chi(X,\omega_X^{-m})=1+\frac{m(m+1)}2
+\]
+となり，次数零の次元も得られる。
+perfect複体の全ファイバーが次数零に集中する開部分上では，その複体は局所自由層である。
+従ってベクトル束の主張が従う。
+元の相対Hom複体は任意の導来基底変更と可換するため，この束の同定も同様である。
+\end{proof}
+
+\begin{corollary}[全次数集中開の決定]
+\label{cor:ku-noncritical-all-degrees}
+$V_m\subset X$ を，$\mathbf B_m$ のファイバーが次数零に集中する最大開部分とする。
+このとき
+\begin{equation}\label{eq:ku-noncritical-all-degrees-locus}
+ V_0=V_1=V_2=X,\qquad
+ V_3=\bigcap_{m\ge0}V_m=X\setminus |Z|.
+\end{equation}
+特に全反標準軌道のcohomology集中を調べる限り，
+三次軌道が全ての除外点を検出する。
+\end{corollary}
+
+\begin{proof}
+最初の三つの等式は例外性，命題\ref{prop:ku-boundary-first-orbit}，
+および定理\ref{thm:ku-boundary-quadratic-product}による。
+前定理から $U_0\subset V_m$ が全ての $m$ に対して成り立つ。
+一方，定理\ref{thm:ku-cubic-exact-fibers}により臨界点では
+$H^{-1}\mathbf B_3(p)\simeq\C^2$ である。
+従って $V_3=U_0$ であり，交わりの等式も従う。
+ここでの等式は開部分スキームとしての等式であり，
+臨界スキーム $Z$ の非被約構造そのものをこの集合式から回収しているわけではない。
+\end{proof}
+
+\subsection{中心元による曲線商と係数拡大}
+
+点 $p\in U_0$ を固定し，
+\[
+                 B(p)=\bigoplus_{m\ge0}H^0\mathbf B_m(p)
+\]
+と置く。次数 $m,n$ の射 $a:e\to\sigma^m e$，$b:e\to\sigma^n e$ の積は
+$\sigma^m(b)\circ a$ とする。
+以下はこの一つの点の環に関する主張である。
+
+\begin{proposition}[一次の中心元とtwisted曲線環]
+\label{prop:ku-noncritical-central-curve}
+$p\ne p_0$ では前補題の $Q\simeq E_p$ を取り，
+$p=p_0$ では任意の整な反標準member $Q\subset X$ を取る。
+環 $B(p)$ は正則な中心元 $g\in B(p)_1$ を持つ。
+また $Q$ の自己同型 $\tau$ と次数一の可逆層 $\mathcal L$ が存在して，
+\begin{equation}\label{eq:ku-noncritical-thcr}
+ B(p)/(g)\simeq
+ \bigoplus_{m\ge0}H^0(Q,\mathcal L_m),\qquad
+ \mathcal L_m=\mathcal L\otimes\tau^*\mathcal L\otimes\cdots
+                   \otimes(\tau^{m-1})^*\mathcal L
+\end{equation}
+となる。右辺の積は，次数 $m$ の切断と，$\tau^m$ で引き戻した次数 $n$ の切断との積である。
+特に右辺はtwisted homogeneous coordinate ringである。
+\end{proposition}
+
+\begin{proof}
+反標準divisorの自然変換 $\theta\to\mathrm{id}$ を $\sigma=\theta^{-1}$ で移し，
+$\OO\to\sigma\OO$ を得る。その切断を $g$ とする。
+この自然変換は $\theta$ と可換する
+\cite[Lemma~11.17, p.~222]{Rains2025Difference}ので，$g$ は中心元である。
+反標準divisorの完全列を $\sigma^m$ で移すと
+\begin{equation}\label{eq:ku-noncritical-divisor-sequence}
+ 0\longrightarrow\sigma^{m-1}\OO
+   \xrightarrow{\ g\ }\sigma^m\OO
+   \longrightarrow i_*\mathcal L_m\longrightarrow0
+       \qquad(m\ge1)
+\end{equation}
+を得る。ここで $i:Q\hookrightarrow Y_p$ であり，
+$\mathcal L_m=(\sigma^m\OO)|_Q$ は可逆層で次数 $mQ^2=m$ を持つ。
+この列の左側の単射から $g$ は右正則であり，中心性から左正則でもある。
+定理\ref{thm:ku-noncritical-positive-orbits}の消滅により，
+切断を取った列も
+\[
+ 0\longrightarrow B(p)_{m-1}\xrightarrow{\ g\ }B(p)_m
+       \longrightarrow H^0(Q,\mathcal L_m)\longrightarrow0
+\]
+と完全である。
+次数零では $B(p)_0=H^0(Q,\OO_Q)=\C$ である。
+
+$\sigma$ は $Q$ 上のcoherent層の圏に完全な自己同値 $\sigma_Q$ を誘導する。
+この自己同値を
+\[
+                  \sigma_Q(F)=\mathcal L\otimes\tau^*F,
+                  \qquad\mathcal L=\sigma_Q(\OO_Q)
+\]
+と書く。曲線の自己同型と可逆層によるこの記述には
+\cite[Proposition~7.3]{Keeler2003}を使える。
+これが $\tau$ と $\mathcal L$ の規約であり，
+$q_p$ と $\tau$ の間のtranslationの係数は仮定しない。
+制限関手と合成との整合性から式\eqref{eq:ku-noncritical-thcr}を積も含めて得る。
+これはRains\cite[\S16.4, p.~295, equation~(16.27)]{Rains2025Difference}の中心商の記述でもある。
+今回は $Q$ が整で $Q^2=1$ なので，その記述に現れる次数零成分の縮約は生じない。
+古典点の場合も同じ反標準divisor列を用い，$\tau=\mathrm{id}$ とすればよい。
+\end{proof}
+
+\begin{proposition}[各ファイバーの左右強Noether性]
+\label{prop:ku-noncritical-strong-noether}
+任意の $p\in U_0$ と任意の可換Noether $\C$-代数 $A$ に対して，
+\[
+                             B(p)\otimes_\C A
+\]
+は左右Noetherである。
+従って $B(p)$ は左右強Noetherな連結次数付き代数であり，有限生成である。
+\end{proposition}
+
+\begin{proof}
+$R=B(p)\otimes_\C A$ と置く。
+$\C$ 上の基底変更は平坦なので，前命題の正則な中心元 $g$ は $R$ でも正則であり，
+\[
+ R/gR\simeq
+ \bigoplus_{m\ge0}H^0(Q_A,\mathcal L_{m,A}),
+ \qquad Q_A=Q\times\operatorname{Spec}A
+\]
+となる。ここで $\tau_A$ と $\mathcal L_A$ は前命題のデータの基底変更である。
+$Q$ は幾何学的に整な固有曲線で，$\mathcal L$ の次数は一なので，
+$\mathcal L_A$ は $A$ 上豊富である。
+さらに $\tau_A$ は各幾何学的ファイバーの次数を保つため，
+相対数値的divisor群への作用は恒等である。
+従ってKeeler\cite[Theorems~7.13--7.14, pp.~32--33]{Keeler2003}を適用でき，
+$R/gR$ は左右Noetherとなる。
+この適用は $A$ の被約性や $\C$ 上の有限型性を必要としない。
+積のoppositeの規約による違いも左右両側の結論には影響しない。
+
+中心拡大の議論を，完備化を用いずに記す。
+$g$-進の減少filtrationを取ると，正則性から
+\begin{equation}\label{eq:ku-noncritical-associated-graded}
+        \operatorname{gr}_g R\simeq(R/gR)[t]
+\end{equation}
+であり，$t$ は中心変数である。従ってこの随伴次数環は左右Noetherである。
+斉次左ideal $I\subset R$ の初期idealは有限生成であるから，
+その生成元を有限個の斉次元 $f_1,\ldots,f_s\in I$ へ持ち上げる。
+全次数 $d$ の $f\in I$ に対し，初期項をこれらの元で消す操作は
+全次数を保ち，$g$-進位数を真に増加させる。
+しかし
+\[
+                           (g^{d+1}R)_d=0
+\]
+なので，この操作は有限回で止まり，$f\in\sum_iRf_i$ となる。
+よって全ての斉次左idealは有限生成である。
+一般の左idealには全次数の増加filtrationを用い，
+その斉次初期idealの有限生成元を持ち上げて最高次数を順次下げれば，同じ結論を得る。
+右idealにも同じ証明が適用できる。
+これで $R$ の左右Noether性が証明された。
+
+最後に $A=\C$ とし，正次数ideal $B(p)_{\ge1}$ の有限個の斉次左加群生成元を取る。
+次数に関する帰納法から，これらは $B(p)$ を $\C$-代数として生成する。
+従って有限生成性も従う。
+\end{proof}
+
+\begin{proposition}[七つの軌道対象によるbounded圏上の有限検査]
+\label{prop:ku-noncritical-finite-spanning}
+$p\in U_0$ とする。$\mathscr C_p$ の七つの対象
+\[
+                         e_p,\sigma_pe_p,\ldots,\sigma_p^6e_p
+\]
+はbounded圏上で右spanningである。すなわち $M\in\mathscr C_p$ に対して
+\begin{equation}\label{eq:ku-noncritical-finite-orthogonality}
+ \operatorname{RHom}_{\mathscr C_p}(\sigma_p^r e_p,M)=0
+                  \quad(0\le r\le6)
+\end{equation}
+ならば $M=0$ である。従ってこれらの七つの導来Hom関手は共同conservativeである。
+\end{proposition}
+
+\begin{proof}
+補題\ref{lem:ku-point-gluing-rotation}と
+命題\ref{prop:ku-point-mf-window}の窓の規約では，
+$T=S_{\mathcal K}^{-1}[2]$ は内部シフト $(1)$ に対応する。
+次数六の行列因子化の周期性 $(6)=[2]$
+（補題\ref{lem:weighted-window-rotation-general}）から
+\begin{equation}\label{eq:ku-noncritical-residual-period}
+                      T^6=[2],\qquad S_{\mathcal K}^6=[10]
+\end{equation}
+を得る。
+
+$S=S_{\mathscr C_p}$ と書く。
+$\sigma^r e=S^{-r}e[2r]$ なので，
+式\eqref{eq:ku-noncritical-finite-orthogonality}は
+\[
+                 \operatorname{RHom}(e,S^rM)=0
+                             \quad(0\le r\le6)
+\]
+と同値である。従って $M,S M,\ldots,S^6M$ は全て
+$e^\perp=\mathcal K$ に入る。
+包含 $j:\mathcal K\hookrightarrow\mathscr C_p$ に対するSerre関手の公式
+$j^!Sj=S_{\mathcal K}$ を各段階に適用すると
+\[
+                         S^rM\simeq jS_{\mathcal K}^rM
+                                      \quad(0\le r\le6)
+\]
+となる。ここでは $M$ を $\mathcal K$ の対象とも書いている。
+式\eqref{eq:ku-noncritical-residual-period}から $S^6M\simeq M[10]$，従って
+\[
+                              \sigma^6M\simeq M[2]
+\]
+を得る。
+補題\ref{lem:ku-noncritical-rains-heart}のbounded heartに関して $\sigma$ は完全なので，
+$\sigma^6M$ の非零cohomologyの次数範囲は $M$ のそれと一致する。
+非零なbounded対象の次数範囲は，二だけずらした範囲とは一致しない。
+従って $M=0$ である。射のconeへ適用すれば共同conservativityも従う。
+\end{proof}
+
+\begin{remark}[全次数集中とAbel実現の間に残る条件]
+\label{rem:ku-noncritical-scope}
+以上で証明したのは，各非臨界点での反標準自己同値に関して完全なheartの存在，
+全正次数の消滅，およびその点の環の任意の可換Noether係数拡大に対するNoether性である。
+前者のheartは選んだblowdown構造から得られる。
+全次数集中や環のNoether性だけでは，
+$\{\sigma^{-m}\OO\}_{m\ge0}$ がそのheartの豊富列であること，
+section関手が $\operatorname{qgr}B(p)$ とのAbel同値を与えること，
+またはこれらのheartが $U_0$ 上で相対的に降下することはまだ従わない。
+命題\ref{prop:ku-noncritical-finite-spanning}もbounded圏上で対象を検出する主張であり，
+これだけからInd圏上の生成や反標準豊富性を結論していない。
+従って本節から最大Abel実現開 $U_X^{\mathrm{Ab}}=U_0$ を結論しない。
+
+同様に，命題\ref{prop:ku-noncritical-strong-noether}の係数環 $A$ は
+固定した一つの $B(p)$ の係数拡大である。
+これは $U_0$ 上の次数付き代数族全体の相対Noether性とは区別する。
+また $Q$ のnef性はformal $(-2)$-curveの存在と両立するため，
+rootの制限と $q_p$ の冪との等式だけから，
+そのrootの有効性やAbel実現の失敗を導くことはできない。
+\end{remark}

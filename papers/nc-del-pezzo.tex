@@ -42,7 +42,7 @@
 \newcommand{\Perf}{\operatorname{Perf}}
 \newcommand{\rank}{\operatorname{rank}}
 \newcommand{\HH}{\operatorname{HH}}
-\newcommand{\Version}{0.35}
+\newcommand{\Version}{0.36}
 \title{次数1・2の非可換del Pezzo多様体\texorpdfstring{\\}{ }構造対象付き変形とモジュライの局所構造}
 \author{}
 \date{2026年11月30日\quad v\Version\quad 公表用研究稿}
@@ -179,10 +179,19 @@ evaluationとCartier制限の三角によって相対Abel右射影を直接計�
 このAbel実現が曲面全体へ延びないことも示す。
 逆Serre軌道の一次複体は全曲面上で接束に一致し，二次複体も階数四のベクトル束である。
 一方，反標準pencilの節点・尖点では一次部分の積に追加の二次関係が現れ，
-その重なりが三次軌道の少なくとも二次元の負Extへ単射する。
+その重なりは三次軌道の二次元の負Extと同型になる。
 従ってこれらの点は，指定した例外対象を構造対象とする非可換del Pezzo Abel実現を持たない。
 臨界スキームの長さは十二で，その台は六点以上十二点以下からなる。
+対称二次積の余核は，この臨界スキームのideal層に線束をtensorしたものとなり，
+$3\times3$ 小行列式は尖点での長さ二も含めて臨界スキームを復元する。
+三次複体は相対的には階数七のtorsion-free層であり，
+臨界点の負Extはその導来ファイバーの二次元のTorとして現れる。
+非臨界点ではRainsの非可換有理曲面heartとの比較とnef消滅により，
+全ての非負次数の軌道複体が所定の階数で次数零に集中する。
+従ってこの点貼合せ族では，全次数集中の条件は三次の検査と同値である。
+各非臨界ファイバーの反標準環は，中央な次数一の正則元と曲線の切断環によって左右強Noether性を持つ。
 最大Abel実現開は基点を含み，この臨界集合を避ける真の開部分である。
+臨界集合の補集合全体での反標準豊富性とAbel族の実現は未解決である。
 全ての点で，この貼合せ圏の通常Artin Morita変形を点付き古典曲面の変形と同定し，
 その形式空間が十次元で滑らかであることを示す。
 点開部分を保存する残余圏の相対同値は，古典曲面族の同型と基底線束から来る。
@@ -895,15 +904,25 @@ $Z\subset X\setminus\{p_0\}$ を反標準pencilの臨界零スキームとする
  \item $\mathbf B_1\simeq T_X[0]$ であり，$\mathbf B_2$ は全 $X$ 上で
        次数零に集中する階数四のベクトル束である。
        一次部分の積は交換的で，階数は $X\setminus Z$ で三，$Z$ の点で二となる。
+       $L=\omega_X^{-1}$，$V=H^0(X,L)$ とすると，自然な完全列
+       \[
+       0\longrightarrow\operatorname{Sym}^2T_X\longrightarrow B_2
+        \longrightarrow I_Z\otimes L^3\otimes(\det V)^{-1}\longrightarrow0
+       \]
+       がある。従ってこの対称二次積の $3\times3$ 小行列式は $I_Z$ を生成する。
  \item $Z$ の長さは十二である。
        節点と尖点の個数をそれぞれ $n_{\mathrm{node}},n_{\mathrm{cusp}}$ とすると
        $n_{\mathrm{node}}+2n_{\mathrm{cusp}}=12$ であり，
        その台の点数は六以上十二以下である。
  \item 任意の $p\in Z$ において
        \[
-       \dim H^{-1}\operatorname{RHom}_{\mathscr C_p}(e,\sigma^3e)\ge2.
+       \dim H^{-1}\operatorname{RHom}_{\mathscr C_p}(e,\sigma^3e)=2,
+       \qquad \dim H^0\mathbf B_3(p)=9.
        \]
-       従って $e$ を構造対象に送り，$\sigma$ をheartの完全自己同値として実現する
+       $p\notin Z$ では $\mathbf B_3(p)\simeq\C^7[0]$ であり，
+       全点で次数 $-1,0$ 以外のcohomologyは零である。
+       従って臨界点 $p\in Z$ では，$e$ を構造対象に送り，
+       $\sigma$ をheartの完全自己同値として実現する
        非可換del Pezzo Abel実現は存在しない。特に
        \[
                   p_0\in U_X^{\mathrm{Ab}}\subset X\setminus Z\subsetneq X
@@ -913,15 +932,41 @@ $Z\subset X\setminus\{p_0\}$ を反標準pencilの臨界零スキームとする
 \end{theorem}
 \begin{proof}
 命題\ref{prop:ku-boundary-first-orbit}，
-定理\ref{thm:ku-boundary-quadratic-product}，
+定理\ref{thm:ku-boundary-quadratic-product}と
+\ref{thm:ku-boundary-quadratic-critical-scheme}，
 補題\ref{lem:ku-boundary-critical-length}と
-定理\ref{thm:ku-boundary-critical-exclusion}による。
+定理\ref{thm:ku-boundary-critical-exclusion}，
+\ref{thm:ku-cubic-exact-fibers}による。
 \end{proof}
 二次関係の空間は，節点では $\langle uv,vu\rangle$，
 尖点では $\langle uv-vu,u^2\rangle$ となる。
 二次のHom次元は四のままだが，これらの関係の重なりが三次の負Extを与える。
 排除は例外対象 $e$ の標識を保つ実現についてのものであり，
 三角dg族のsmooth proper性は全点で保たれる。
+
+\begin{theorem}[非臨界点の全次数集中と反標準環]
+\label{thm:main-ku-noncritical-orbits}
+上と同じ点貼合せ族について
+\[
+ \bigl\{p\in X:\mathbf B_m(p)\in D^0\text{ for every }m\ge0\bigr\}
+ =\bigl\{p\in X:\mathbf B_3(p)\in D^0\bigr\}=X\setminus Z
+\]
+である。この開集合上で，各 $\mathbf B_m$ は階数 $1+m(m+1)/2$ の
+ベクトル束であり，任意の基底変更と両立する。
+各 $p\in X\setminus Z$ の反標準環
+$B(p)=\bigoplus_{m\ge0}H^0\mathbf B_m(p)$ は左右強Noetherである。
+ここで強Noether性は，固定した一つのファイバー環の任意の可換Noether係数拡大についての主張である。
+\end{theorem}
+\begin{proof}
+定理\ref{thm:ku-noncritical-positive-orbits}，
+系\ref{cor:ku-noncritical-all-degrees}と
+命題\ref{prop:ku-noncritical-strong-noether}による。
+\end{proof}
+Rains \cite[Theorem~11.31, Remark~1; Theorem~16.2; Proposition~16.7]{Rains2025Difference}
+の既知の構成と消滅定理を，構造対象を保つ実際の貼合せ同値を通じて適用する。
+非臨界点のNoether heartと反標準関手の完全性は得られるが，
+反標準列の豊富性はこの結論に含まれない。
+従って上の全次数条件と $U_X^{\mathrm{Ab}}$ への所属の同値は，なお未証明である。
 
 古典曲面族 $f:X\to T$ 自体も動かすときは，$L=\omega_{X/T}^{-1}$，
 $V=f_*L$，反標準基点断面 $z:T\to X$ に対して
@@ -1475,6 +1520,8 @@ $(-(n-1))[n]$ と長さ $n+5$（次数1），$n+3$（次数2）のcompact生成�
 \input{sections/kuznetsov_gluing_relative}
 \input{sections/kuznetsov_gluing_nc_chart}
 \input{sections/kuznetsov_gluing_boundary}
+\input{sections/kuznetsov_gluing_cubic}
+\input{sections/kuznetsov_gluing_noncritical}
 \input{sections/kuznetsov_gluing_deformations}
 \input{sections/kuznetsov_gluing_point_equivalences}
 \input{sections/kuznetsov_orbit_compute}
@@ -1564,11 +1611,14 @@ affine有限表示であることも与える。
 第\ref{sec:ku-gluing-nc-chart}節では，三角dg族を曲面全体に構成し，
 基点のZariski開近傍で実際の非可換Abel族と同定した。
 第\ref{sec:ku-gluing-boundary}節では一次・二次のHom複体を全曲面上で計算し，
-反標準pencilの臨界点では三次軌道の負Extが非零となることから，
-最大Abel実現開が全曲面より真に小さいことを証明した。
+二次積のFitting idealから臨界スキームを復元した。
+第\ref{sec:ku-gluing-cubic}節では三次の全cohomologyと相対torsion-free層を決定し，
+臨界点での二次元の負ExtによってAbel実現を排除した。
+第\ref{sec:ku-gluing-noncritical}節では，非臨界点の全正次数ACMと
+各ファイバーの反標準環の左右強Noether性を証明した。
 第\ref{sec:ku-gluing-deformations}節では任意の点の全通常Morita変形を点付き曲面へ復元し，
 第\ref{sec:ku-point-equivalences}節では点開部分を保つ同値を古典同型と基底線束で認識した。
-次は臨界集合の補集合に残るAbel実現の境界と，
+次は臨界集合の補集合での反標準豊富性と実Abel族への比較，および
 点開部分を保たない同値による異なる点chartの同一視を調べる。
 曲面の残余圏については，第\ref{sec:kuznetsov-surface}・\ref{sec:kuznetsov-relative}節で
 相対構成，通常Artin変形の古典的復元，\'{e}tale局所幾何化と粗射を得た。

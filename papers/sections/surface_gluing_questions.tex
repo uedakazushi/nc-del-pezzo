@@ -1,6 +1,6 @@
 % !TeX root = ../surface-gluing.tex
-% 2026-11-30 / v0.41
-\section{点chartの同一視と大域的な貼合せの課題}
+% 2026-11-30 / v0.42
+\section{相対自己同値と大域的な貼合せの課題}
 
 定理\ref{thm:ku-maximal-abel-noncritical}により，固定した滑らかな次数一曲面では
 最大Abel実現開が $U_X^{\mathrm{Ab}}=U_0=X\setminus|Z|$ と決まった。
@@ -12,24 +12,28 @@
 tails内のcompact像と相対核を扱う。
 Rainsの指定heartの非豊富性は，この内在的な別heartによるAbel実現と両立する。
 
-第\ref{sec:ku-gluing-numerical-actions}--\ref{sec:ku-gluing-rotation-charts}節により，
-全自己同値の点数値類は回転の六類に限られ，回転とshiftで移るchartの
-交叉・実普遍族・gerbeの比較も決まった。
-標準部分群は $\Gamma_X\simeq\operatorname{Aut}(X)\times\mathbb Z$ であり，
-その点chartの安定化群は古典自己同型群である。
+定理\ref{thm:ku-full-autoequivalence-group}により，固定した複素曲面では
+全残余自己同値群が $\operatorname{Aut}(X)\times\mathbb Z$ と決まった。
+従って自己同値で移る点chartは正確に $\mathcal U_m$ であり，
+構造対象付きの点貼合せの同値類も古典自己同型の点軌道で分類される。
+この結論は，点ideal層と同じ数値類を持つ単純対象全体の分類とは異なる。
+第\ref{sec:ku-gluing-nonpoint-models}節の縮約模型は，
+自己Extまで一致する非点対象と，部分的に重なる別の曲面chartを与える。
 
-次の構造課題は，数値作用を $C_6$ で正規化した自己同値 $\Phi$ に対し，
-$\Phi(\mathcal U)$ が既知の $\mathcal U_{6k}=[2k]\mathcal U$ のいずれかになるかを
-認識することである。対象の数値類が一致しても，対象自体の同型は従わない。
-同じ数値類の単純対象のcohomological振幅，実相対Hom，
-点付き貼合せの構造を使って，普遍点族の特徴付けを探す。
-全ての $\Phi$ の像が標準chartとなることを示せば，
-既存の $\operatorname{Isom}\times\operatorname{Pic}$ 認識により
-全自己同値群が $\Gamma_X$ に一致する。
-これは本稿では未証明であり，任意のchartの非空交叉を全体の一致とみなさない。
-固定生成系のmutationを使う場合も，自己同値の実核を別途構成する必要がある。
-先行研究の全自己同値群に関する正確な定理・仮定との比較を先に行う。
-これらは全nc companionの大域降下と，chart全体の商を作るための入力となる。
+次の構造課題は，この関手の認識を相対化することである。
+まず固定 $X$ と局所Noether基底 $S$ 上のperfect自己同値核について，
+各幾何点で得られる整数 $m$ の局所定数性を示し，
+$\mathsf T^{-m}$ による正規化後の普遍点族の保存を非被約基底上で証明する。
+その上で第\ref{sec:ku-point-equivalences}節の
+$\operatorname{Isom}\times\operatorname{Pic}$ 認識を適用し，
+基底線束とその同型を保持した相対groupoidを記述する必要がある。
+幾何点ごとの分類だけでは，実核の大域同型や2射の降下を結論しない。
+
+曲面 $X$ 自体が動く一般の族では，parity核の比較，
+基底線束と $\mu_2$ に関するcoherence，相対section復元を別途確認する。
+全nc companionの大域降下，全モジュライの被覆と成分数，
+全自己同値groupoidによる商stackの構成はなお未解決である。
+全自己同値群に関する先行研究の正確な定理・仮定との比較も公表前に必要である。
 
 三次層のFittingイデアルが与える臨界スキームの厚みも，
 二次積から回収する $Z$ のscheme構造とは別に決定すべきである。

@@ -1,5 +1,5 @@
 % !TeX root = ../surface-gluing.tex
-% 2026-11-30 / v0.41
+% 2026-11-30 / v0.42
 
 \section{回転で移る点開部分の交叉と比較}
 \label{sec:ku-gluing-rotation-charts}
@@ -256,7 +256,7 @@ Bertini対合は反標準pencilとその臨界零スキームを保つ。
 全 $X$ 上の実際の普遍族比較をこの開部分へ制限すればよい。
 \end{proof}
 
-\subsection{標準部分群と残る自己同値の認識問題}
+\subsection{標準部分群と全自己同値への帰着}
 
 自然同型類の群 $\operatorname{Aut}_{\mathrm{Mor}}(\mathcal K)$ の中で
 \[
@@ -302,7 +302,7 @@ $\Phi=f_*\mathsf T^m\in\Gamma_X$ についてこの比較があれば，
 この群の記述は自然同型類についてであり，スカラー2自己同型を除去するものではない。
 \end{proof}
 
-\begin{remark}[全自己同値への帰着と未解決範囲]
+\begin{remark}[全自己同値への帰着]
 \label{rem:ku-rotation-full-auto-scope}
 系\ref{cor:ku-point-open-stabilizer}と合わせると，
 $\operatorname{Aut}_{\mathrm{Mor}}(\mathcal K)=\Gamma_X$ という等式は，
@@ -311,15 +311,13 @@ $\Phi(\mathcal U)=\mathcal U_m$ を満たす，という主張と同値である
 実際，この等式があれば $\mathsf T^{-m}\Phi$ は点開部分を保つので古典自己同型となる。
 逆向きは式\eqref{eq:ku-rotation-standard-subgroup}から従う。
 
-この全自己同値についての条件は未証明であり，
-任意の $\Phi(\mathcal U)$ と $\mathcal U_m$ の非空交叉だけから
-両者の全体が等しいとは結論しない。
-また数値類を標準点類へ戻した後にも，既に $[2k]\mathcal U=\mathcal U_{6k}$ という
-互いに異なる開部分がある。
-従って残る認識問題の核心は，これら既知の偶数shiftを除いた上で，
-同じ数値類を持つ他の点開部分が存在するかを決定することである。
-本節はこの標準部分群の作用を記述しており，
-全自己同値群の分類，mutationの任意の列が残余圏の自己同値になること，
-全非可換companionの大域降下を主張しない。
-全自己同値群についての先行研究との包括的比較も引き続き必要である。
+第\ref{sec:ku-gluing-full-autoequivalences}節では，例外生成系の分類と
+tilting代数の積を用いて，この条件を全ての自己同値に対して証明する。
+その証明は任意の二chartの非空交叉から全体の一致を導くものではない。
+実際，第\ref{sec:ku-gluing-nonpoint-models}節の縮約模型は，
+数値類と自己Extだけでは点ideal層を認識できないことを示す。
+数値類を標準点類へ戻した後にも，$[2k]\mathcal U=\mathcal U_{6k}$ という
+互いに異なる開部分は残る。
+全自己同値群の記述と，全非可換companionの大域降下，
+一般基底上の関手と2射の分類は区別する。
 \end{remark}

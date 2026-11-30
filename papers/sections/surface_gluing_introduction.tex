@@ -1,5 +1,5 @@
 % !TeX root = ../surface-gluing.tex
-% 2026-11-30 / v0.41
+% 2026-11-30 / v0.42
 \section{Introduction}
 \label{intro:gluing}
 
@@ -210,9 +210,10 @@ heartと核は $U_0$ 上へ有効降下し，
 第\ref{sec:ku-point-equivalences}節では，局所Noether基底上のperfect核による
 点開部分保存同値を，曲面同型と基底線束のgroupoid $\operatorname{Isom}\times\operatorname{Pic}$
 として認識する。基点対象の同型も標識すればPic因子が除かれる。
-点開部分を保つという仮定を外した全自己同値の分類は含まない。
+この相対認識では点開部分の保存を仮定する。
+固定した複素曲面に対しては，以下でこの仮定を外して全自己同値を分類する。
 
-\subsection{数値的正規化と回転による点開部分}
+\subsection{数値格子，回転chartと全自己同値群}
 
 $\mathsf T=S_{\mathcal K}^{-1}[2]$ とし，点開部分を
 $\mathcal U=\{[N_p]\mid p\in X\}$ と書く。
@@ -254,9 +255,41 @@ $\Gamma_X\simeq\operatorname{Aut}(X)\times\mathbb Z$ である。
 shiftで移り合うこれらの開部分を同一視すると三種類となるが，
 これは全モジュライの成分数を述べるものではない。
 また全 $W(E_8)$ の実自己同値による実現は主張しない。
-残る問題は，数値類を正規化し既知の偶数shiftを区別した後，
-任意の $\Phi(\mathcal U)$ を標準chartとして認識できるかどうかである。
-任意の二つのchartの非空交叉から，全体の一致を推論しない。
+任意の自己同値を認識するためには，この数値的制約に加えて実際の対象と積を調べる必要がある。
+ここで例外生成系を用いると，次の完全な記述を得る。
+
+\begin{theorem}[残余圏の全自己同値と点貼合せの同値類]
+\label{intro:gluing-full-autoequivalences}
+$X$ を滑らかな複素次数一del Pezzo曲面，
+$\mathcal K=\OO_X^\perp$，$\mathsf T=S_{\mathcal K}^{-1}[2]$ とする。
+$\mathbb C$-線型なenhanced exact Morita自己同値の自然同型類の群について，
+\[
+ \operatorname{Aut}(X)\times\mathbb Z
+ \xrightarrow{\ \sim\ }\operatorname{Aut}_{\mathrm{Mor}}(\mathcal K),
+ \qquad (f,m)\longmapsto f_*\mathsf T^m
+\]
+は同型である。特に $\Phi(\mathcal U)=\mathcal U_m$ となる整数 $m$ は一意であり，
+$\mathcal U$ の安定化群は $\operatorname{Aut}(X)$ である。
+任意の $p,q\in X(\mathbb C)$ について，構造対象付きの貼合せ圏
+$(\mathscr C_p,e_p)$ と $(\mathscr C_q,e_q)$ がMorita同値であることと，
+$q=f(p)$ を満たす $f\in\operatorname{Aut}(X)$ が存在することは同値である。
+$p,q\in U_0$ では，これは復元したsection heartの構造対象保存Abel同値とも同値である。
+\end{theorem}
+
+証明は第\ref{sec:ku-gluing-full-autoequivalences}節に置く。
+数値作用を $C_6$ で正規化すると，Kuleshov--Orlovの例外対象分類により，
+八本の例外曲線の層と二本の直線束からなる生成系の像を具体的に決定できる。
+Extの次数がshiftを揃え，tilting代数の積の核が平面内の八点配置を復元する。
+最後に残る代数自己同型がinnerであることを確認し，
+対象の同型だけでなく実際のperfect双加群の同型を得る。
+この定理は固定した複素曲面上の関手の自然同型類を扱い，
+任意基底上の自己同値groupoidやスカラー2自己同型の消去を主張しない。
+
+同じ数値類と自己Extを持つ単純対象の全てを点ideal層として認識する方法は成立しない。
+第\ref{sec:ku-gluing-nonpoint-models}節では，$(-1)$-曲線を縮約する
+$\pi:X\to Y$ と縮約点 $q$ から $L\pi^*I_q$ を作り，
+点ideal層とは異なる対象と，単純対象モジュライの非分離性を示す。
+この障害があるため，点対象個々の数値的特徴付けに代えて，例外生成系全体とその積を用いる。
 
 \subsection{先行研究と他稿からの入力}
 
@@ -279,8 +312,14 @@ Lin--Rampazzo--Zhang\cite[Proposition~4.1]{LinRampazzoZhang2026}を用い，
 Kuznetsov--Perry\cite[Corollary~5.3]{KuznetsovPerry2021Residual}を参照する。
 整数Picard格子の $E_8$ 部分とその等長群は
 \cite[Lemma~8.2.6, Corollary~8.2.16]{DolgachevCAGOnline}による。
-本稿ではこれらを，点模型の整数Euler格子，実普遍族と点開部分保存同値の認識に結び付ける。
-この組合せによるchartの記述の包括的新規性や，全自己同値群についての優先権は未確認である。
+例外対象が例外層のshiftであり，例外層が局所自由または $(-1)$-曲線上の直線束であることは
+Kuleshov--Orlov\cite[Propositions~2.9--2.10, pp.~486--487]{KuleshovOrlov1995}の定理を用いる。
+同定理は反標準基点を持つ次数一の曲面を含む。
+本稿ではこれらを，点模型の整数Euler格子，実普遍族，
+別稿の命題\paperref{NCDPKuznetsov}{II-prop:surface-ku-tilting}のtilting代数と結び付ける。
+全自己同値群の証明と点貼合せへの帰結を本文に与えるが，
+Elagin--Shinderの小次数del Pezzo部分圏の自己同値群に関する講演告知に対応する
+具体的な定理本文は未確認であり，包括的新規性と優先権は確定しない。
 
 本稿で加えるのは，全Artin変形を扱う有限行列表示，構造対象を保つ点模型，
 相対族と実核，低次数積による臨界スキームの検出，および点付き変形と同値の認識である。

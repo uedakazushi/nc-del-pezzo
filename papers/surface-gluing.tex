@@ -2,10 +2,10 @@
 \externaldocument[I-]{../build/nc-del-pezzo}[nc-del-pezzo.pdf]
 \externaldocument[II-]{../build/kuznetsov-components}[kuznetsov-components.pdf]
 
-\title{非可換del Pezzo曲面の貼合せ\texorpdfstring{\\}{ }次数1の点幾何とAbel実現}
+\title{非可換del Pezzo曲面の貼合せ\texorpdfstring{\\}{ }次数1の点幾何・自己同値・Abel実現}
 \author{}
 \date{2026年11月30日\quad v\Version\quad 公表用研究稿}
-\hypersetup{pdftitle={非可換del Pezzo曲面の貼合せ：次数1の点幾何とAbel実現},pdfauthor={}}
+\hypersetup{pdftitle={非可換del Pezzo曲面の貼合せ：次数1の点幾何・自己同値・Abel実現},pdfauthor={}}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -36,8 +36,12 @@ perfect Morita核，任意の導来基底変更，内在的な豊富heartの有�
 任意の自己同値による点対象の数値軌道は回転による六類に限られる。
 既知のBertini公式を用いて，回転とshiftで移る点開部分の交叉と普遍族を比較し，
 それらが互いに素な整数添字のchartをなすことを示す。
-幾何学的自己同型と回転の生成する部分群は $\operatorname{Aut}(X)\times\mathbb Z$ となる。
-全自己同値群の分類と同じ数値類を持つ一般の点開部分の認識は残る課題である。
+例外対象の既知の分類とtilting代数の評価積から，任意のenhanced自己同値を認識し，
+全自己同値群が $\operatorname{Aut}(X)\times\mathbb Z$ に等しいことを証明する。
+従って構造対象を保つ点貼合せ圏の同値類は，古典点の $\operatorname{Aut}(X)$ 軌道で分類される。
+一方，縮約から得る非点対象は点ideal層と同じ数値類・自己Extを持ち，
+単純対象モジュライの非分離性を示す。
+一般の相対自己同値の分類と，全非可換companionの大域降下は残る課題である。
 \end{abstract}
 \tableofcontents
 \input{sections/surface_gluing_introduction}
@@ -64,8 +68,16 @@ perfect Morita核，任意の導来基底変更，内在的な豊富heartの有�
 \input{sections/kuznetsov_gluing_point_equivalences}
 \input{sections/kuznetsov_gluing_numerical_actions}
 \input{sections/kuznetsov_gluing_rotation_charts}
+\input{sections/kuznetsov_gluing_full_autoequivalences}
+\input{sections/kuznetsov_gluing_nonpoint_models}
 \input{sections/kuznetsov_orbit_compute}
 \input{sections/surface_gluing_questions}
+\makeatletter
+\let\OriginalBibliography\thebibliography
+\renewcommand{\thebibliography}[1]{%
+  \OriginalBibliography{#1}%
+  \clubpenalty=10000\@clubpenalty=10000\widowpenalty=10000}
+\makeatother
 \bibliographystyle{alpha}
 \bibliography{../references}
 \end{document}

@@ -1,6 +1,6 @@
 # 文献・依存関係・新規性の範囲
 
-2026-11-30（JST） / v0.41。完全な書誌は [references.bib](../references.bib)。以下は使用する一次資料の具体的な箇所、現行論文での適用とその限界を示す。外部論文のPDFは収録しない。
+2026-11-30（JST） / v0.42。完全な書誌は [references.bib](../references.bib)。以下は使用する一次資料の具体的な箇所、現行論文での適用とその限界を示す。外部論文のPDFは収録しない。
 
 ## 1. 他研究からの数学的入力
 
@@ -234,7 +234,7 @@ Altman–Kleiman, *Compactifying the Picard scheme*, Advances in Mathematics **3
 | Bondal–Orlov, *Reconstruction of a variety from the derived category and groups of autoequivalences*, Compos. Math. **125** (2001), 327–344, DOI [10.1023/A:1002470302976](https://doi.org/10.1023/A:1002470302976)。[著者稿](https://homepage.mi-ras.ru/~orlov/papers/rec.pdf) Appendix Definition A.1 / Proposition A.3, pp.14–15 | 豊富列からheartと導来自己同値を認識する先行原理。今回の相対補題はGrothendieck圏の全射的生成系とbrutal切断からaisleを直接回復する。非正則基底上の全coherent対象をperfectとする仮定は置かない。2026-11-30確認 |
 | Mattis–Weiß, *The derived ∞-category of Cartier Modules*, [arXiv:2410.17102v2](https://arxiv.org/pdf/2410.17102v2), 17 February 2026、Appendix Proposition A.2, pp.32–33、Remark A.7 | Grothendieck圏からの余極限を保つt-exact導来関手と、heart上の余極限を保つ完全関手の圏の同値。標的t構造のright completeness、left separatedness、filtered-colimit compatibilityを確認して使用。これによりF=D(F^heart)を自然変換・合成・係数作用のcoherenceを含めて認識し、実Abel族とperfect核をČech降下する。著者稿と最新v2の該当本文を2026-11-30確認 |
 
-`kuznetsov_gluing_nc_chart.tex` の具体的な前進は、既存の実companion chartの固定古典ファイバーからS→Xを作り、点族のKS同型でétaleと示して、基点を含むZariski開上の実Abel族へ降ろすことにある。形式同型だけからheartや核の代数化を推論しない。既知のgluing・豊富列・導来普遍性と、この具体的な比較を区別する。最大Abel実現開は、下記の直接証明により全臨界点を避ける。さらに固定した滑らかな複素次数一曲面Xでは、相対section復元により `U_X^Ab=U₀=X\|Z|` と決定する。rotationとshiftによるpoint chartの交差は下記で決定する。全残余自己同値によるchartの同一視、全nc companionの大域降下、一般基底でX自身も動く族への拡張と、包括的新規性の確認は残る。
+`kuznetsov_gluing_nc_chart.tex` の具体的な前進は、既存の実companion chartの固定古典ファイバーからS→Xを作り、点族のKS同型でétaleと示して、基点を含むZariski開上の実Abel族へ降ろすことにある。形式同型だけからheartや核の代数化を推論しない。既知のgluing・豊富列・導来普遍性と、この具体的な比較を区別する。最大Abel実現開は、下記の直接証明により全臨界点を避ける。さらに固定した滑らかな複素次数一曲面Xでは、相対section復元により `U_X^Ab=U₀=X\|Z|` と決定する。rotationとshiftによるpoint chartの交差は下記で決定する。固定した複素Xの全自己同値によるchart同一視は、下記の例外生成系の認識で解決した。相対全groupoid、全nc companionの大域降下、X自身も動く一般族への拡張、包括的新規性の確認は残る。
 
 ### 全点の貼合せ変形と点開部分保存同値
 
@@ -259,11 +259,19 @@ Bondal–Orlov, *Reconstruction of a variety from the derived category and group
 
 [kuznetsov_gluing_rotation_charts.tex](../papers/sections/kuznetsov_gluing_rotation_charts.tex) の `thm:ku-rotation-point-charts` は、既知の `T³≃β*[1]` と上記の数値作用、点ideal層が非零shiftと同型にならないことから、点開部分とその `T^a[b]` 像の交差を決定する。交差があるのは `a=3r, b=−r` の場合だけで、このときは全点開部分が一致する。普遍点族・係数線・gerbeを保持し、固定Xの任意Noether係数変更と両立させる。従ってrotation・shiftで動く実chartは整数 `a+3b` により区別される。例えば `[2]` は数値類を変えないが点chartを変えるので、六つの数値類から全chartを同一視することはできない。恒等式自体とこの交差判定の基本部分は既知入力の直接の帰結として位置づけ、包括的新規性は別途調査する。
 
-`cor:ku-rotation-standard-subgroup` は幾何学的自己同型、T、shiftが生成する標準部分群を `Aut(X)×Z` と記述する。点開部分の安定化群はAut(X)であり、全自己同値群との一致は、全ての自己同値が標準点開部分をいずれかの整数chartへ送るという未証明の条件と同値である。任意の自己同値像との非空交差だけから全chartの一致を導いていない。
+`cor:ku-rotation-standard-subgroup` は幾何学的自己同型、T、shiftが生成する標準部分群をAut(X)×Zと記述する。全自己同値群との一致は、次項のKO分類とtilting代数による独立の証明で得る。点開部分の全安定化群はAut(X)、全自己同値像は整数chart U_mとなる。任意のsimple対象の点認識や、非空交叉だけによる全chartの一致は使わない。
 
 数値節の整数性・RRの符号・交代radical・rank二等長群・実rotation、点chart節のideal層によるshift判定・正規化普遍族・gerbe・パラメータを揃えた三重cocycle・標準部分群の証明は別のAI担当が限定して独立点検した。補助検算ではSymPyの厳密整数演算でPicard基底変更の行列式−1、根Gram行列式1、`MᵗHM=H`、`H^(-1)Hᵗ=M^(-1)`、`M⁶=I` と点類の六軌道を確認し、再現式は [再現手順](../docs/reproduction.md) に置く。有限行列の検算と一般の整数等長群の証明、原稿に記した族の証明、形式証明器による検証は異なる状態であり、形式証明と人間の包括的査読は未実施である。
 
 **全自己同値群と先行研究の留保。** Elagin, *A categorical Torelli theorem for quartic del Pezzo surfaces*, [arXiv:2603.26579v1](https://arxiv.org/abs/2603.26579v1)、Lemmas 2.5・2.18、Proposition 2.12（`Elagin2026Quartic`）では次数四をweighted projective lineの導来圏へ移し、自己同値群とAut(X)からのsplit injectionを扱う。この記述を次数一・二へ転用しない。同稿Introduction p.2では次数一・二を後続研究の対象としている。また、Elaginの[2026-11-12の講演告知](https://www.mathnet.ru/php/seminars.phtml?option_lang=rus&presentid=52682)にはShinderとの共同研究としてsmall-degree del Pezzoの部分圏の自己同値群を計算する旨があるが、具体的次数・群・定理番号や原稿へのリンクはない。[Elaginの著者論文一覧](https://alexeyelagin.github.io/papers/)等の一次著者ページも調べた範囲では、対応する定理本文は未確認であり、告知だけを全自己同値分類の入力にしない。ESS本文の該当箇所と限定全文検索でも今回の `W(E₈)×C₆`・点chart分類は確認できなかったが、未発見を未公表・先行結果の不存在・優先権確定の根拠にはしない。点対象モジュライの一般表現可能性は上記Toën–Vaquiéを用い、同数値類の全simple対象が点族で尽くされるとは主張しない。
+
+### 例外対象分類、全残余自己同値、非点対象
+
+S. A. Kuleshov and D. O. Orlov, *Exceptional sheaves on del Pezzo surfaces*, **Russian Acad. Sci. Izv. Math. 44** (1995), no. 3, 479–513, DOI [10.1070/IM1995v044n03ABEH001609](https://doi.org/10.1070/IM1995v044n03ABEH001609)、[著者PDF](https://homepage.mi-ras.ru/~orlov/papers/1994_Izv_Math.pdf)、BibTeX key `KuleshovOrlov1995`。原ロシア版は1994年58巻3号53–87頁。2026-11-30に英訳の一次本文を確認した。§1.0, p.480の仮定はsmooth projective surface over Cと−K ample。Proposition **2.9**, p.486は例外層が局所自由または(−1)曲線上のO_C(d)であること、Proposition **2.10**, p.487は全例外対象が例外層のshiftであることを示す。Remark **2.5**, p.484で次数1の反標準基点を明示し、Corollary 2.7のrigid層に0次元torsionがない性質を使うため、次数1を除外していない。
+
+[全自己同値節](../papers/sections/kuznetsov_gluing_full_autoequivalences.tex) はこの分類を、既存の整数Euler格子とIIの `prop:surface-ku-tilting` へ適用する。κ正規化後の8個の例外曲線層と2個のrank1対象の像から新しいblow-downを回収し、Ext次数を揃え、評価積の核から平面配置と幾何自己同型を得る。代数作用のinner誤差を除き、ordinary双加群のtruncationでenhanced関手の同型を示す。本稿にこの全証明を置き、固定した複素次数1曲面の全群Aut(X)×Z、数値kernel〈[2]〉、O標識付き点貼合せの古典点軌道分類を帰結する。KOの対象分類、Orlovのblow-up formula、Bertini公式を本稿の新規結果とは扱わない。全群の同じ結論が上記Elagin–Shinderの告知された研究に含まれる可能性は未確認で、優先権・包括的新規性は留保する。
+
+[縮約模型](../papers/sections/kuznetsov_gluing_nonpoint_models.tex) はLπ*の完全忠実性と普遍ideal族から、点idealと同じ数値類・自己Extを持つ非点対象、X開とdegree2曲面Y開の部分交叉、simple moduliの非分離性を証明する。対象stackの局所有限表示・simple gerbe・接複体には上記Toën–Vaquiéを用いる。普遍族の局所二項解消と全剰余体上の単射性からの平坦性には [Stacks Tag 00MK](https://stacks.math.columbia.edu/tag/00MK), Lemma 10.99.7のNoether局所平坦性判定を用い、2026-11-30に一次本文で仮定を確認した。これは点対象の直接認識を妨げる障害として記録し、その例自体の新規性は主張しない。
 
 ### 点貼合せの臨界スキームと三次軌道
 
@@ -373,7 +381,7 @@ Keeler, *Ample filters of invertible sheaves* の [訂正を含む一次本文](
 
 [kuznetsov_gluing_relative_section.tex](../papers/sections/kuznetsov_gluing_relative_section.tex) の `thm:ku-relative-section-reconstruction` は、七対象の相対生成と実section関手から `Ind(C_A)≃D(QGr_r R_A)` およびcompact部分の同値を構成する。曲線商との随伴単位を比較して負一次軌道のtraceを同定し、sourceのSerre pairingによるsplit injectionから全負軌道の実Hom写像を同型と示す。Cartier三角ではHodge線を保持する。任意Noether基底変更は、軌道RHomのperfect性と基底変更、導来tensorによるtorsion商の比較から証明する。一般Aでcompact圏と `D^b(qgr_r R_A)` を同一視せず、後者の同定は幾何学的体ファイバーに限る。
 
-`cor:ku-relative-admissible-abel` はMの全条件を確認する。既存の反標準aisle認識とMattis–Weiß Proposition A.2によるcoherentな導来延長を用いてheartと実perfect Morita核を降下し、臨界点の負Ext障害と合わせて `thm:ku-maximal-abel-noncritical` の `U_X^Ab=U₀` を得る。全Artin実現の冪零filtrationだけから開族を代数化したものではない。rotation・shiftによるpoint chartの交差は上記で決定するが、一般基底でX自身が動く族の復元、全nc companionの大域降下、全残余自己同値による異なるpoint chartの同一視は未解決である。
+`cor:ku-relative-admissible-abel` はMの全条件を確認する。既存の反標準aisle認識とMattis–Weiß Proposition A.2によるcoherentな導来延長を用いてheartと実perfect Morita核を降下し、臨界点の負Ext障害と合わせて `thm:ku-maximal-abel-noncritical` の `U_X^Ab=U₀` を得る。全Artin実現の冪零filtrationだけから開族を代数化したものではない。固定した複素Xの全残余自己同値によるpoint chartの同一視は、上記のKO分類とtilting代数の別証明で決定した。一般基底でX自身が動く族の復元、相対全自己同値groupoid、全nc companionの大域降下は未解決である。
 
 相対二節には証明を記載し、局所コホモロジー比較、有限次元性とunbounded局所化の順序、実unitとtrace、負Hom、非平坦基底変更、Mの条件とheart降下の主要論証を複数のAI担当が独立に点検した。新たな数値再実行や形式証明器による検証ではなく、既存入力全体の再証明・人間の通読・包括的新規性の確認も意味しない。中央商・Serre対応・compact生成・Morita理論の一般原理は既知であり、本点族への相対適用と最大Abel開の決定の優先権は別途調査する。
 
@@ -604,7 +612,7 @@ Hilbert–Burchは [Eisenbud–Sidman, Lectures on the Geometry of Syzygies, The
 
 通常Kuの全次元復元については上記の近接するTorelli・変形研究との比較を先に行う。その他の優先する比較・調査は次の六点である。
 
-1. **相対section復元・Abel実現と残余自己同値の比較。** 固定した滑らかな複素次数一曲面Xの動くU₀族では、任意Noether基底の実section同値・heartと核の降下、および `U_X^Ab=U₀` を証明した。全自己同値の点数値類を六種へ帰着し、rotation・shiftによる実point chartの交差も決定した。次は数値作用を正規化した自己同値が点族を保つ条件、全nc companionの大域降下、一般基底でX自身が動く場合の必要条件を調べる。Elagin–Shinderの講演で告知された全自己同値群の計算を含む先行研究の具体的な定理・仮定を確認する。Rainsの指定heartの非豊富性は別のsection heartと両立し、既存模型との具体的な差、包括的新規性と優先権の確認は継続する。
+1. **全自己同値の相対認識と先行研究比較。** 固定した複素次数1曲面では、U₀上の任意Noether基底のsection復元と最大Abel開、全残余自己同値群Aut(X)×Z、O標識付き点貼合せの古典点軌道分類を証明した。KO Propositions 2.9–2.10とBertini公式は一次本文で確認した既知入力。次は任意Noether基底の全自己同値核を、整数m・古典同型・基底線束と2射へ認識するための条件を確認する。Elagin–Shinderの告知に対応する全群定理の正確な内容・仮定・証明を取得し、優先権と寄与を確定する。全nc companionの降下、X自体が動く相対section復元は別問題。Rainsの指定heartと本稿section heartの違いも保つ。
 2. **全方向中心構成の比較と明示化。** 同じambient上の全方向中心と有限中心商、同じ族のArtin完成を既存の形式中心持上げ・filtered楕円代数・全Abel変形理論と比較する。追加の主開条件の明示、中心元の選択の違い、既知の公式との関係を調べる。
 3. **全方向有限族と既存理論の比較。** 全topの退化曲線、強・積Noether性の零方向への降下、同じ族の相対tails・Serre・smooth proper開近傍を、既存のTHCR・filtered変形・圏の変形理論と比較する。Keelerのmultiple divisors論文の本文と正確な仮定を確認し、体上・相対基底上の適用範囲を整理する。同じ有限族の全Artin普遍性と、全O同値による有限型atlasを区別する。
 4. **滑らかな開集合の明示。** 得られた有限部分対角解消とHom複体から、具体的な係数の非消滅条件を計算する。開近傍の存在証明と、その判別式の明示は異なる状態である。

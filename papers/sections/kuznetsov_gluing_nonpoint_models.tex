@@ -1,0 +1,251 @@
+% !TeX root = ../surface-gluing.tex
+% 2026-11-30 / v0.42
+
+\section{縮約から得られる非点対象と単純対象モジュライの非分離性}
+\label{sec:ku-gluing-nonpoint-models}
+
+点対象の数値類と自己Extだけでは，点開部分を認識できない。
+本節では，一本の $(-1)$-曲線の縮約から，
+点ideal層と同じ数値類・自己Extを持つ単純な層を構成する。
+さらに縮約先の曲面も単純対象モジュライの開部分となり，
+元の点開部分と真の開集合で交わることを示す。
+これは定理\ref{thm:ku-full-autoequivalence-group}で扱う
+点開部分の自己同値像とは別の構成である。
+
+$X$ を滑らかな複素次数1 del Pezzo曲面，$E\subset X$ を $(-1)$-曲線とし，
+\[
+ \pi:X\longrightarrow Y,\qquad q=\pi(E)
+\]
+をその縮約とする。$Y$ は滑らかな次数2 del Pezzo曲面であり，
+$X\simeq\operatorname{Bl}_qY$ である。
+$\mathcal K=\OO_X^\perp$，
+$\mathsf T=S_{\mathcal K}^{-1}[2]$ と置く。
+$M_{\mathcal K}^{\mathrm{simp}}$ は
+定理\ref{thm:ku-gluing-point-open}と同じスカラーrigidificationであり，
+$\nu:X\hookrightarrow M_{\mathcal K}^{\mathrm{simp}}$ は
+$p\mapsto[N_p]=[\mathsf T I_p]$ で定まる点開埋込みとする。
+
+\begin{proposition}[縮約点のideal層の導来引戻し]
+\label{prop:ku-nonpoint-contraction-model}
+$F_E=L\pi^*I_q$ と置く。次が成り立つ。
+\begin{enumerate}
+ \item $F_E$ は次数0に集中するcoherent層であり，非分裂完全列
+ \begin{equation}\label{eq:ku-nonpoint-contraction-extension}
+  0\longrightarrow\OO_E(-1)\longrightarrow F_E
+   \longrightarrow\OO_X(-E)\longrightarrow0
+ \end{equation}
+ を持つ。この拡大の空間は一次元である。
+ \item $F_E\in\mathcal K$ であり，任意の $p\in X(\C)$ に対し
+ \begin{equation}\label{eq:ku-nonpoint-contraction-class}
+  (\operatorname{rk}F_E,c_1(F_E),\chi(F_E))=(1,0,0),
+  \qquad [F_E]=[I_p]\quad\text{in }K_0(\mathcal K)
+ \end{equation}
+ である。また
+ \begin{equation}\label{eq:ku-nonpoint-contraction-ext}
+  \End_{\mathcal K}(F_E)=\C,\qquad
+  \Ext^1_{\mathcal K}(F_E,F_E)\simeq T_qY,\qquad
+  \Ext^i_{\mathcal K}(F_E,F_E)=0\quad(i\ne0,1).
+ \end{equation}
+ \item $F_E$ はどの点ideal層のshiftとも同型でない。
+ 従って $\mathsf T F_E$ は $N_p$ と同じ数値類・自己Extを持つが，
+ 点開部分 $\nu(X)$ には属さない。
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+$q$ の近傍で正則座標 $x,y$ を取り，必要なら\'{e}tale局所で計算する。
+$I_q=(x,y)$ の局所自由解消は
+\[
+ 0\longrightarrow\OO_Y
+   \xrightarrow{\binom{-y}{x}}\OO_Y^{\oplus2}
+   \longrightarrow I_q\longrightarrow0
+\]
+である。blow-upのchart $y=xt$ に引き戻すと，左の写像は
+$x\binom{-t}{1}$ となる。
+$x$ は非零因子なのでこの写像は単射であり，別のchartでも同様である。
+従って $L\pi^*I_q$ に負次数のcohomologyはなく，coherent層 $F_E$ である。
+
+$F_E\to\OO_X$ の像は $I_q\OO_X=\OO_X(-E)$ である。
+上のchartでその核は $\binom{-t}{1}$ の像が生成し，$x$ によって消える。
+別のchart $x=ys$ での生成元は $\binom{-1}{s}$ であり，
+$s=t^{-1}$ の重なりでは前の生成元の $t^{-1}$ 倍になる。
+よって核は $\OO_E(-1)$ であり，式\eqref{eq:ku-nonpoint-contraction-extension}を得る。
+
+blow-up公式\cite[Theorem~4.3]{OrlovBlowup1993}により $L\pi^*$ は完全忠実である。
+この場合は $R\pi_*\OO_X=\OO_Y$ とprojection formulaからも，
+任意のperfect対象 $A,B$ に対する自然な比較
+\begin{equation}\label{eq:ku-nonpoint-pullback-hom}
+ R\Hom_X(L\pi^*A,L\pi^*B)\simeq R\Hom_Y(A,B)
+\end{equation}
+を得る。$R\pi_*\OO_E(-1)=0$ なので，随伴から
+$\Hom_X(F_E,\OO_E(-1))=0$ である。
+式\eqref{eq:ku-nonpoint-contraction-extension}が分裂すれば
+このHomに非零の射影が存在するため，分裂しない。
+また
+\[
+ \Ext^1_X(\OO_X(-E),\OO_E(-1))
+ =H^1(E,\OO_E(-2))=\C
+\]
+である。
+
+$R\Gamma(Y,\OO_Y)=\C$ であり，
+$\OO_Y\to\OO_q$ は大域切断上で同型を与えるので $R\Gamma(Y,I_q)=0$ である。
+projection formulaから $R\Gamma(X,F_E)=0$ となり，$F_E\in\mathcal K$ を得る。
+式\eqref{eq:ku-nonpoint-contraction-extension}からrankは1，第一Chern類は0であり，
+$\chi(F_E)=0$ でもある。
+補題\ref{lem:ku-numerical-integral-kzero}の整数 $K_0$ 座標により
+式\eqref{eq:ku-nonpoint-contraction-class}が従う。
+
+自己Extを確認する。
+一般に $Y$ の任意の複素点 $y$ について，$I_y$ の二重双対は $\OO_Y$ なので
+$\End_Y(I_y)=\C$ である。
+Serre双対と $H^0(Y,\omega_Y)=0$ により
+\[
+ \Ext^2_Y(I_y,I_y)
+ =\Hom_Y(I_y,I_y\otimes\omega_Y)^*=0.
+\]
+Riemann--Rochから $\chi(I_y,I_y)=\chi(\OO_Y)-2=-1$ となり，
+$\dim\Ext^1_Y(I_y,I_y)=2$ を得る。
+点idealの変形による写像
+\[
+ T_yY=\Hom_Y(I_y,\OO_y)\longrightarrow\Ext^1_Y(I_y,I_y)
+\]
+は完全列 $0\to I_y\to\OO_Y\to\OO_y\to0$ の境界写像である。
+$\End(I_y)\to\Hom(I_y,\OO_Y)$ は一次元空間の同型なので境界写像は単射であり，
+両辺の次元から同型である。
+これらの計算は，$\C$ を任意の代数閉拡大体に替えても成立する。
+式\eqref{eq:ku-nonpoint-pullback-hom}を $y=q$ に適用すると
+式\eqref{eq:ku-nonpoint-contraction-ext}を得る。
+
+$F_E$ は非零の一次元torsion部分層 $\OO_E(-1)$ を持つ。
+一方，全ての $I_p$ はtorsion-freeである。
+両者が層であることから，$F_E\simeq I_p[m]$ ならまず $m=0$ でなければならず，
+その場合もtorsionによって同型は不可能である。
+$\mathsf T$ は自己同値なので最後の主張が従う。
+\end{proof}
+
+\begin{proposition}[縮約先の曲面開部分とその交叉]
+\label{prop:ku-nonpoint-contraction-open}
+$Y\times Y$ の対角idealを $I_{\Delta_Y}$ とし，第二因子をパラメータとする。
+\begin{equation}\label{eq:ku-nonpoint-contraction-family}
+ \mathscr F_E=L(\pi\times\mathrm{id}_Y)^*I_{\Delta_Y},
+ \qquad \mathscr P_E=\mathsf T_1\mathscr F_E
+\end{equation}
+と置く。$\mathscr F_E$ は $Y$ 上平坦なcoherent層でもあるperfect族であり，
+全てのファイバーが $\mathcal K$ に属する。
+$\mathscr P_E$ は開埋込み
+\begin{equation}\label{eq:ku-nonpoint-contraction-open}
+ \mu_E:Y\hookrightarrow M_{\mathcal K}^{\mathrm{simp}},
+ \qquad y\longmapsto[\mathsf T L\pi^*I_y]
+\end{equation}
+を定め，この開部分上の $\Gm$-gerbeを中立化する。
+さらに二つの開埋込み $\nu,\mu_E$ のファイバー積は
+\begin{equation}\label{eq:ku-nonpoint-contraction-intersection}
+ X\mathbin{\times}_{M_{\mathcal K}^{\mathrm{simp}}}Y
+   \simeq X\setminus E\simeq Y\setminus\{q\}
+\end{equation}
+である。第一の同型において，$p\in X\setminus E$ に対応する組は $(p,\pi(p))$ である。
+\end{proposition}
+
+\begin{proof}
+$I_{\Delta_Y}$ はperfectなので，その導来引戻し $\mathscr F_E$ もperfectである。
+導来基底変更により，その幾何ファイバーは常に $L\pi^*I_y$ である。
+$y\ne q$ では $\pi$ は $y$ の近傍で同型なので
+\begin{equation}\label{eq:ku-nonpoint-away-contraction}
+ L\pi^*I_y\simeq I_{\pi^{-1}(y)}.
+\end{equation}
+$y=q$ では前命題の層 $F_E$ となる。
+
+族自体の平坦性も確認する。
+対角は余次元二の正則閉埋込みなので，そのidealは局所的に長さ一の局所自由解消を持つ。
+この解消を引き戻した左の写像は単射である。
+実際，対角の近傍で第二因子の座標を $a,b$ とすると，
+前命題のchart上の列ベクトルは $\binom{b-xt}{x-a}$ であり，
+積 $X\times Y$ の局所整域上で零写像ではない。
+従って $\mathscr F_E$ 自体もcoherent層である。
+実際，$x-a,xt-b$ は $\pi$ のグラフを定める正則列なので，
+この表示は $\mathscr F_E\simeq I_{\Gamma_\pi}$ も与える。
+この二項解消はパラメータに関してflatな項からなり，
+全ての幾何ファイバーで左の写像が単射であることを既に確認した。
+よって各パラメータの剰余体との $\operatorname{Tor}_1$ は零であり，
+局所平坦性判定\cite[Tag~00MK, Lemma~10.99.7]{StacksProject}により
+$\mathscr F_E$ は $Y$ 上flatである。
+
+任意の $y$ で $R\Gamma(Y,I_y)=0$ だから，全ファイバーは $\mathcal K$ に属する。
+族としての消滅も，$I_{\Delta_Y}\to\OO_{Y\times Y}\to\OO_{\Delta_Y}$ を第二射影で押し，
+$\OO_Y\to\OO_Y$ が恒等になることと $R\pi_*\OO_X=\OO_Y$ から従う。
+したがって式\eqref{eq:ku-nonpoint-contraction-family}は実際の $\mathcal K$-族である。
+
+式\eqref{eq:ku-nonpoint-pullback-hom}と前命題の $I_y$ の計算により，
+$\mathscr P_E$ の各幾何ファイバーの自己Extは次数0，1にだけあり，その次元は1，2である。
+自己Homの相対perfect複体における単位のconeは，
+階数二のベクトル束を次数一に置いた複体となる。
+従って任意の基底変更後もスカラーEndと負の自己Ext消滅が保たれ，
+$\mathscr P_E$ は単純対象stackへの射を定める。
+
+そのKodaira--Spencer写像は，点ideal族の境界写像を
+$L\pi^*$ と $\mathsf T$ によって移したものであり，各幾何点で同型である。
+ここでは式\eqref{eq:ku-nonpoint-pullback-hom}は実際の関手が誘導する比較なので，
+接空間の次元だけを比較してはいない。
+対象モジュライの接複体は自己Homの $[1]$ シフトであり
+\cite[Corollary~3.17]{ToenVaquie2007}，$\Ext^2=0$ である。
+定理\ref{thm:ku-gluing-point-open}の証明と同じ平方零厚化の議論により，
+スカラーrigidificationへの射 $\mu_E$ は形式的\'{e}taleである。
+この代数空間は局所有限表示なので $\mu_E$ は\'{e}taleとなる。
+一方，任意の代数閉拡大体上で
+$\mathsf T L\pi^*I_y\simeq\mathsf T L\pi^*I_{y'}$ なら，
+$\mathsf T^{-1}$ と $R\pi_*$ を施して $I_y\simeq I_{y'}$ を得る。
+二重双対への包含の余核を比較すると $y=y'$ である。
+よって $\mu_E$ は普遍的単射であり，開埋込みである。
+普遍族 $\mathscr P_E$ がこの開部分上のgerbeの中立化を与える。
+
+式\eqref{eq:ku-nonpoint-away-contraction}は
+$X\setminus E\simeq Y\setminus\{q\}$ 上で両族の実際の同型を与える。
+$y=q$ の対象は前命題によりどの $N_p$ とも同型でない。
+従って二つの開部分の幾何点としての交叉はちょうど上の補集合である。
+両射が開埋込みなので，そのファイバー積は $X$ および $Y$ の開部分スキームであり，
+この点集合の比較と補集合上の族の同型から
+式\eqref{eq:ku-nonpoint-contraction-intersection}がスキームとして従う。
+分離性は用いていない。
+\end{proof}
+
+\begin{corollary}[同じ一般ファイバーの二つの極限]
+\label{cor:ku-point-moduli-nonseparated}
+$M_{\mathcal K}^{\mathrm{simp}}$ は分離的でない。
+より具体的に，任意の $p\in E(\C)$ に対し，ある離散付値環 $R$ 上の
+二つのperfect $\mathcal K$-族で，一般ファイバーは同型であり，
+特殊ファイバーはそれぞれ $N_p$ と $\mathsf T F_E$ となるものが存在する。
+この非分離性は，点対象と同じ数値類および自己Extを持つsmoothな開部分の中で既に生じる。
+\end{corollary}
+
+\begin{proof}
+$p$ を通り $E$ に横断的な滑らかな局所曲線を取り，
+その $p$ における離散付値環を $R$ とする。
+対応する射を $a:\Spec R\to X$，$b=\pi a:\Spec R\to Y$ と書く。
+$a$ の一般点は $X\setminus E$ にあり，$a$ の特殊点は $p$，$b$ の特殊点は $q$ である。
+点idealの普遍族を $a$ で引き戻した $I_{\Gamma_a}$ と，
+$\mathscr F_E$ を $b$ で引き戻した族は，いずれも $R$ 上flatなcoherent層かつperfect族である。
+前命題により，一般ファイバーは同型で，特殊ファイバーは $I_p$ と $F_E$ である。
+各族に相対回転 $\mathsf T_R$ を施せば，求める二つの $\mathcal K$-族を得る。
+従って $\nu a$ と $\mu_E b$ は一般点で等しく特殊点で異なる
+$\Spec R\to M_{\mathcal K}^{\mathrm{simp}}$ であり，分離性の付値判定の一意性に反する。
+
+最後の主張は，前命題の二つの開部分が $X,Y$ という滑らかな曲面であり，
+全ての対象の自己Extが式\eqref{eq:ku-nonpoint-contraction-ext}と同じであることによる。
+実際，その和集合は $X$ と $Y$ を
+$X\setminus E\simeq Y\setminus\{q\}$ に沿って貼り合わせた開部分スキームである。
+\end{proof}
+
+\begin{remark}[全自己同値の認識との両立]
+\label{rem:ku-nonpoint-autoequivalence-scope}
+$L\pi^*$ は縮約先からの完全忠実な関手であり，$\mathcal K$ の自己同値ではない。
+従って本節の $Y$-開部分は，自己同値で移した点開部分の分類に対する反例ではない。
+実際，系\ref{cor:ku-full-point-chart-orbits}と
+式\eqref{eq:ku-nonpoint-contraction-intersection}を合わせると，
+$\mu_E(Y)$ は $\nu(X)$ のどの自己同値像とも一致しない。
+この例が示すのは，同じ数値類・単純性・自己Extの振幅と次元，
+または二つの一般の開部分の非空交叉だけから点開部分全体を認識することはできない，
+ということである。
+定理\ref{thm:ku-full-autoequivalence-group}の証明は例外生成系全体とその実際の積を用い，
+同じ数値類を持つ全単純対象が点対象であることを必要としない。
+\end{remark}

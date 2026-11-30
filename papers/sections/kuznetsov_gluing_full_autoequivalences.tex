@@ -1,0 +1,441 @@
+% !TeX root = ../surface-gluing.tex
+% 2026-11-30 / v0.42
+
+\section{次数一残余圏の全自己同値と点貼合せの軌道}
+\label{sec:ku-gluing-full-autoequivalences}
+
+$X$ を滑らかな複素次数一del Pezzo曲面とし，
+$L=-K_X$，$\mathcal K=\OO_X^\perp$，
+$\mathsf T=S_{\mathcal K}^{-1}[2]$ と置く。
+本節の $\operatorname{Aut}_{\mathrm{Mor}}(\mathcal K)$ は，
+固定したenhancement上の $\C$-線型exact Morita自己同値の自然同型類の群である。
+従って数値作用の節で用いた $\operatorname{Aut}_{\mathrm{enh}}(\mathcal K)$ と
+同じ群を扱う。スカラー自然自己同型を含む群oidそのものとは区別する。
+
+数値的な位相 $\kappa$ を零にすると，階数と反標準次数が保存される。
+この条件を例外生成対象に適用し，Kuleshov--Orlovの既知の分類から
+その像を実際の層のshiftとして認識する。
+次いでIIの点配置tilting代数の積を使ってshiftと古典同型を決め，
+最後に通常の双加群への切断によりenhanced関手自体を同定する。
+同じ数値類を持つ一般の単純対象が層であることや，
+単純対象モジュライの分離性は仮定しない。
+
+\subsection{数値的正規化と例外生成対象の像}
+
+証明のためにblow-up表示
+\[
+ \pi:X=\operatorname{Bl}_{p_1,\ldots,p_8}\PP^2\longrightarrow\PP^2
+\]
+を一つ選ぶ。$h=\pi^*\OO_{\PP^2}(1)$，$E_i=\pi^{-1}(p_i)$，
+$e_i=[E_i]\in\operatorname{Pic}(X)$ とし，
+\begin{equation}\label{eq:ku-full-auto-exceptional-generators}
+ J_i=\OO_{E_i}(-1),\qquad
+ B=\OO_X(-2h),\qquad A=\OO_X(-h)
+\end{equation}
+と書く。曲線上の層は $X$ へのpushforwardを省略して表す。
+$L=3h-\sum_i e_i$ であり，$h$ と反標準類 $L$ を区別する。
+命題\paperref{NCDPKuznetsov}{II-prop:surface-ku-tilting}によって
+$J_1,\ldots,J_8,B,A$ は $\mathcal K$ のfull exceptional列である。
+
+\begin{lemma}[正規化した自己同値による例外列の像]
+\label{lem:ku-full-auto-normalized-collection}
+$\Psi\in\operatorname{Aut}_{\mathrm{Mor}}(\mathcal K)$ が
+$\kappa(\Psi)=0$ を満たすとする。
+このとき，互いに交わらない八本の $(-1)$ 曲線 $E'_1,\ldots,E'_8$，
+それらを収縮するblow-down
+\[
+ \pi':X\longrightarrow\PP^2,\qquad q_i=\pi'(E'_i),
+ \qquad h'=(\pi')^*\OO_{\PP^2}(1)
+\]
+および一つの整数 $s$ が存在して
+\begin{equation}\label{eq:ku-full-auto-common-shift}
+ \begin{gathered}
+ \Psi(J_i)\simeq\OO_{E'_i}(-1)[2s]\quad(1\le i\le8),\\
+ \Psi(B)\simeq\OO_X(-2h')[2s],\qquad
+ \Psi(A)\simeq\OO_X(-h')[2s]
+ \end{gathered}
+\end{equation}
+となる。点 $q_i$ は互いに異なり，滑らかなdel Pezzoのblow-up配置である。
+\end{lemma}
+\begin{proof}
+定理\ref{thm:ku-numerical-point-orbit}と
+定理\ref{thm:ku-numerical-euler-isometries}によって，
+$\Psi_*$ は $P$ 上で恒等，$E=L^\perp$ 上である $w\in W(E_8)$ として作用する。
+整数直和 $\operatorname{Pic}(X)=E\oplus\mathbb ZL$ を使い，
+\begin{equation}\label{eq:ku-full-auto-picard-extension}
+ \widetilde w(\alpha+dL)=w(\alpha)+dL
+\end{equation}
+と延長する。これは交点形式と $L$ を保つPicard格子の自己同型であり，
+任意の $F\in\mathcal K$ に対して
+\[
+ r(\Psi F)=r(F),\qquad
+ c_1(\Psi F)=\widetilde w(c_1(F))
+\]
+を満たす。ここではまだ $\widetilde w$ を古典自己同型とは同定していない。
+
+$\mathcal K\hookrightarrow D^b(\operatorname{coh}X)$ は完全忠実なので，
+上の十個の対象の像は $D^b(\operatorname{coh}X)$ の例外対象である。
+Kuleshov--Orlov \cite[Propositions~2.9--2.10, pp.~486--487]{KuleshovOrlov1995}
+によれば，滑らかな複素del Pezzo曲面の例外対象は例外層のshiftであり，
+その層は局所自由か，$(-1)$ 曲線 $C$ 上の $\OO_C(a)$ である。
+この入力は次数一を含む全ての滑らかな複素del Pezzo曲面に適用される。
+原典\cite[Remark~2.5 and Corollary~2.7, pp.~484--485]{KuleshovOrlov1995}では，
+反標準系に基点がある次数一の場合も，rigid層の零次元torsionの消滅を用いて扱っている。
+
+$J_i$ の階数・反標準次数・Euler標数は $(0,1,0)$ である。
+従って $\Psi(J_i)$ は正階数の局所自由層のshiftではなく，
+ある $(-1)$ 曲線 $E'_i$ 上の $\OO_{E'_i}(a_i)[t_i]$ となる。
+その反標準次数は $(-1)^{t_i}$ だから $t_i$ は偶数である。
+さらに $\Psi(J_i)\in\mathcal K$ よりEuler標数が零であり，
+$a_i+1=0$ を得る。ゆえに
+\[
+ \Psi(J_i)\simeq J'_i[2s_i],\qquad J'_i=\OO_{E'_i}(-1),
+ \qquad [E'_i]=\widetilde w(e_i).
+\]
+$A,B$ の階数は一であるから，同じ分類において層は階数一の局所自由層，
+shiftは偶数となる。$h'=\widetilde w(h)$ と一旦定めれば
+\begin{equation}\label{eq:ku-full-auto-individual-shifts}
+ \Psi(B)\simeq\OO_X(-2h')[2s_B],\qquad
+ \Psi(A)\simeq\OO_X(-h')[2s_A].
+\end{equation}
+Picard群の整数座標を用いているので，第一Chern類が指定する線束に曖昧さはない。
+
+交点形式の保存から，$E'_i$ は相異なり，$E'_i\cdot E'_j=0$ $(i\ne j)$ である。
+相異なる既約曲線の局所交点数は非負なので，これら八本は互いに交わらない。
+古典的な $(-1)$ 曲線の収縮を施して $\pi':X\to Y$ を得る。
+$Y$ は滑らかな有理曲面で $K_Y^2=9$ である。
+また
+\[
+ (\pi')^*(-K_Y)=L+\sum_i[E'_i]
+\]
+の非例外曲線との交点は正であるから，Nakaiの判定法により $-K_Y$ はampleである。
+従って次数九のdel Pezzo曲面の分類から $Y\simeq\PP^2$ となる
+（\cite[Corollary~8.1.17]{DolgachevCAGOnline}）。
+収縮曲線は互いに交わらないので，その像 $q_i$ は相異なる。
+一方，式\eqref{eq:ku-full-auto-picard-extension}を $3h=L+\sum_i e_i$ に適用すると
+\[
+ 3h'=L+\sum_i[E'_i]=3(\pi')^*\OO_{\PP^2}(1)
+\]
+である。$\operatorname{Pic}(X)$ はtorsion-freeなので，
+$h'=(\pi')^*\OO_{\PP^2}(1)$ と確認できる。
+
+残るshiftは実際のExt次数から決まる。
+IIのtilting計算を二つのblow-up表示に適用すると
+\begin{equation}\label{eq:ku-full-auto-shift-synchronization}
+ \begin{gathered}
+ R\Hom(B,A)\simeq\C^3[0],\qquad
+ R\Hom(J_i,B)\simeq R\Hom(J_i,A)\simeq\C[-1],\\
+ R\Hom(B',A')\simeq\C^3[0],\qquad
+ R\Hom(J'_i,B')\simeq R\Hom(J'_i,A')\simeq\C[-1],
+ \end{gathered}
+\end{equation}
+ただし $B'=\OO_X(-2h')$，$A'=\OO_X(-h')$ である。
+$\Psi$ が第一のHom複体を保つことから $s_A=s_B$，
+第二のHom複体を保つことから $s_i=s_B$ を得る。
+従って全ての整数は一つの $s$ に等しく，
+式\eqref{eq:ku-full-auto-common-shift}が従う。
+\end{proof}
+
+\subsection{点配置代数の積から実関手を認識する}
+
+前補題の共通shiftを除いた関手について考える。
+$P_i=J_i[-1]$，$P'_i=J'_i[-1]$ とし，
+\begin{equation}\label{eq:ku-full-auto-tilting-models}
+ \begin{gathered}
+ G=\bigoplus_{i=1}^8P_i\oplus B\oplus A,\qquad
+ G'=\bigoplus_{i=1}^8P'_i\oplus B'\oplus A',\\
+ \Lambda=\End(G),\quad\Lambda'=\End(G')
+ \end{gathered}
+\end{equation}
+と置く。IIの命題\paperref{NCDPKuznetsov}{II-prop:surface-ku-tilting}より，
+これらはtilting生成対象で，$\Lambda,\Lambda'$ は次数零の通常代数である。
+両代数の次元は二十九，大域次元は二以下である。
+
+\begin{lemma}[点配置代数による幾何学的作用の認識]
+\label{lem:ku-full-auto-configuration-algebra}
+自己同値 $\Psi_0$ が，式\eqref{eq:ku-full-auto-tilting-models}の各直和因子を
+対応するprimed因子へ送るとする。
+このとき $f\in\operatorname{Aut}(X)$ が存在し，
+$f_*P_i\simeq P'_i$，$f_*B\simeq B'$，$f_*A\simeq A'$ となる。
+さらに $f_*^{-1}\Psi_0$ が $\Lambda$ 上に誘導する代数自己同型は，
+これらの対象同型を用いた表示でinnerである。
+\end{lemma}
+\begin{proof}
+対象同型を選ぶと，$\Psi_0$ は頂点の冪等元を対応させる代数同型
+$\varphi:\Lambda\xrightarrow{\sim}\Lambda'$ を誘導する。
+対角を除く非零cornerは
+\begin{equation}\label{eq:ku-full-auto-algebra-corners}
+ V=\Hom(B,A)\simeq\C^3,\qquad
+ W_i=\Hom(P_i,B)\simeq\C,\qquad
+ Z_i=\Hom(P_i,A)\simeq\C
+\end{equation}
+だけである。非自明な積は
+\begin{equation}\label{eq:ku-full-auto-evaluation-product}
+ \mu_i:V\otimes W_i\longrightarrow Z_i
+\end{equation}
+であり，一次元空間の基底を選ぶと点 $p_i$ での線型形式の評価に一致する。
+従って
+\[
+ K_i=\{v\in V\mid\mu_i(v,W_i)=0\}=\ker(\operatorname{ev}_{p_i})
+\]
+は基底の選択に依存しない二次元部分空間である。
+そのannihilatorが定める点 $[K_i^\perp]\in\PP(V^\vee)$ は正確に $p_i$ である。
+同じことがprimed代数と $q_i$ に成り立つ。
+
+$u=\varphi|_V:V\xrightarrow{\sim}V'$ と置く。
+積の保存から $u(K_i)=K'_i$ である。従って射影同型
+\begin{equation}\label{eq:ku-full-auto-plane-projectivity}
+ g:\PP(V^\vee)\xrightarrow{\sim}\PP((V')^\vee),
+ \qquad [\ell]\longmapsto[\ell\circ u^{-1}]
+\end{equation}
+は順序を保って $p_i$ を $q_i$ へ送る。
+blow-upの普遍性により $g$ は一意に $f:X\xrightarrow{\sim}X$ へ持ち上がり，
+\[
+ \pi'\circ f=g\circ\pi
+\]
+を満たす。従って $f_*J_i\simeq J'_i$，$f_*B\simeq B'$，$f_*A\simeq A'$ である。
+pushforwardの $V$ 上の作用が誘導する射影同型は，
+式\eqref{eq:ku-full-auto-plane-projectivity}と同じ $g$ である。
+
+ここで $f_*^{-1}\Psi_0$ に置き換える。
+各因子は自分自身へ移り，誘導される代数自己同型 $\theta$ は各冪等元を固定する。
+$V$ の射影化への作用は恒等なので，$\theta|_V=c\,\mathrm{id}_V$
+となる $c\in\C^*$ がある。
+$W_i,Z_i$ への作用をそれぞれ $a_i,b_i\in\C^*$ と書くと，
+式\eqref{eq:ku-full-auto-evaluation-product}の全射性と積の保存から
+\begin{equation}\label{eq:ku-full-auto-arrow-scalars}
+ b_i=c\,a_i
+\end{equation}
+となる。頂点の冪等元を $\varepsilon_i,\varepsilon_B,\varepsilon_A$ と書けば，
+対角単元
+\[
+ d=\sum_{i=1}^8a_i^{-1}\varepsilon_i+\varepsilon_B+c\varepsilon_A
+ \quad\in\Lambda^*
+\]
+による $x\mapsto dxd^{-1}$ は，$V,W_i,Z_i$ 上でそれぞれ
+$c,a_i,c a_i$ を掛ける。
+これらのcornerと冪等元が代数全体を張るので，
+$\theta=\operatorname{Ad}(d)$ である。
+対象の同型だけでなく，生成対象間の全ての積がこの段階で一致した。
+\end{proof}
+
+\begin{lemma}[通常tilting代数上のenhanced関手の認識]
+\label{lem:ku-full-auto-ordinary-bimodule}
+$\Lambda$ を次数零の通常代数とし，
+$F$ を $\Perf(\Lambda)$ のenhanced Morita自己同値とする。
+右加群として $F(\Lambda)\simeq\Lambda$ であり，この同型による
+$\End(\Lambda)$ への作用がinnerなら，$F\simeq\mathrm{id}$ が
+Morita双加群の同型として成立する。
+\end{lemma}
+\begin{proof}
+$F$ を可逆な導来 $\Lambda$--$\Lambda$ 双加群 $M$ で表す。
+右加群を使う規約では $F(-)=-\otimes_\Lambda^L M$ である。
+$F(\Lambda)\simeq\Lambda$ より，$M$ のcohomologyは次数零以外で消える。
+したがって通常の包絡代数上の導来圏で標準的な切断を取り，
+\begin{equation}\label{eq:ku-full-auto-bimodule-truncation}
+ M\simeq H^0(M)
+ \qquad\text{in }D(\Lambda\text{-}\operatorname{Mod}\text{-}\Lambda)
+\end{equation}
+を得る。この同型は片側加群だけの同型ではなく，双加群としての同型である。
+
+右加群 $H^0(M)\simeq\Lambda$ を同定すると，左作用は
+$\Lambda\to\End_\Lambda(\Lambda)$ という通常の代数同型で与えられる。
+これは $F$ の生成対象のendomorphismへの作用そのものである。
+仮定によりこの作用のtwistはinnerなので，対角の可逆元で上の右加群同型を調整すると
+$H^0(M)\simeq\Lambda$ は両側の作用を保つ。
+式\eqref{eq:ku-full-auto-bimodule-truncation}から $M\simeq\Lambda$ となり，
+$F\simeq\mathrm{id}$ を得る。
+この議論により，対象と次数零の射の比較に残り得るenhancementの問題を，
+通常の双加群の標準切断で解決している。
+\end{proof}
+
+\begin{proposition}[数値位相零の自己同値]
+\label{prop:ku-full-auto-phase-zero}
+$\kappa(\Psi)=0$ なら，ある $f\in\operatorname{Aut}(X)$ と $s\in\mathbb Z$ に対して
+\begin{equation}\label{eq:ku-full-auto-phase-zero}
+                       \Psi\simeq f_*[2s]
+\end{equation}
+がenhanced関手の同型として成り立つ。
+\end{proposition}
+\begin{proof}
+補題\ref{lem:ku-full-auto-normalized-collection}の共通shiftを除き，
+$\Psi_0=\Psi[-2s]$ と置く。
+補題\ref{lem:ku-full-auto-configuration-algebra}は，$f$ を構成するとともに
+$f_*^{-1}\Psi_0$ がtilting生成対象 $G$ を保ち，
+そのendomorphism代数への作用がinnerであることを示す。
+tilting Morita同値 $\mathcal K\simeq\Perf(\Lambda)$ へ移し，
+補題\ref{lem:ku-full-auto-ordinary-bimodule}を適用すれば
+$f_*^{-1}\Psi_0\simeq\mathrm{id}$ を得る。
+従って式\eqref{eq:ku-full-auto-phase-zero}が従う。
+smooth proper圏の間の同値を表す核はperfectなので，
+これは元の残余圏上のperfect Morita核の同型でもある。
+\end{proof}
+
+\subsection{全自己同値群，数値作用，点貼合せ}
+
+\begin{theorem}[次数一残余圏の全自己同値群]
+\label{thm:ku-full-autoequivalence-group}
+任意の滑らかな複素次数一del Pezzo曲面 $X$ に対して，群準同型
+\begin{equation}\label{eq:ku-full-autoequivalence-group}
+ \operatorname{Aut}(X)\times\mathbb Z
+   \xrightarrow{\sim}\operatorname{Aut}_{\mathrm{Mor}}(\mathcal K),
+ \qquad(f,m)\longmapsto(f_*|_{\mathcal K})\mathsf T^m
+\end{equation}
+は同型である。従って全ての $\C$-線型exact enhanced自己同値は，
+一意な $f\in\operatorname{Aut}(X)$ と $m\in\mathbb Z$ によって
+$f_*\mathsf T^m$ と表示される。
+この表示で $\kappa(f_*\mathsf T^m)=m\bmod6$，
+$[1]=\beta_*\mathsf T^3$，$[2]=\mathsf T^6$ である。
+\end{theorem}
+\begin{proof}
+任意の $\Phi$ に対して，$k\in\mathbb Z$ を $\kappa(\Phi)$ の代表として取る。
+定理\ref{thm:ku-numerical-point-orbit}により
+$\Psi=\mathsf T^{-k}\Phi$ は $\kappa(\Psi)=0$ を満たす。
+命題\ref{prop:ku-full-auto-phase-zero}から $\Psi\simeq f_*[2s]$ となる。
+幾何学的pushforwardと $\mathsf T$ の自然な可換性，および
+補題\ref{lem:ku-rotation-bertini-parity}の $\mathsf T^6\simeq[2]$ により
+\[
+                       \Phi\simeq f_*\mathsf T^{k+6s}.
+\]
+従って式\eqref{eq:ku-full-autoequivalence-group}は全射である。
+その群準同型性，単射性と $[1]$ の表示は
+系\ref{cor:ku-rotation-standard-subgroup}で証明した。
+よって同式は同型である。$\kappa$ の式は数値作用から従う。
+\end{proof}
+
+\begin{corollary}[数値作用の像とkernel]
+\label{cor:ku-full-numerical-kernel}
+全数値作用
+\[
+ \rho:\operatorname{Aut}_{\mathrm{Mor}}(\mathcal K)
+           \longrightarrow O(K_{\mathrm{num}}(\mathcal K),\chi)
+           =W(E_8)\times C_6
+\]
+について，$\operatorname{Aut}(X)$ の $E=L^\perp$ への作用は忠実であり，
+\begin{equation}\label{eq:ku-full-numerical-image-kernel}
+ \begin{gathered}
+ \rho(f_*\mathsf T^m)=(f_*|_E,M^m),\qquad
+ \operatorname{im}\rho=(\operatorname{Aut}(X)|_E)\times C_6,\\
+ \ker\rho=\langle\mathsf T^6\rangle=\langle[2]\rangle\simeq\mathbb Z
+ \end{gathered}
+\end{equation}
+となる。
+\end{corollary}
+\begin{proof}
+古典自己同型は階数と $L$-次数を保ち，$\mathsf T$ は $E$ 上で恒等に作用する。
+従って $\rho$ の式は定理\ref{thm:ku-numerical-euler-isometries}と
+命題\ref{prop:ku-numerical-actual-rotation}から従う。
+
+$f_*|_E=\mathrm{id}$ と仮定する。
+$L$ も固定されるので，$\operatorname{Pic}(X)=E\oplus\mathbb ZL$ 上の作用は恒等である。
+$(-1)$ 曲線の類を持つ既約曲線は一意である。
+実際，同じ類の相異なる二曲線があれば，その交点数は自己交点 $-1$ となり矛盾する。
+従って $f$ は各 $E_i$ を保ち，$|h|$ の写像を通じて
+八点 $p_i$ を個々に固定する平面自己同型へ降りる。
+滑らかなdel Pezzoのblow-up配置には三点共線がないから，
+そのうち四点は射影frameであり，この平面自己同型は恒等である。
+$f$ は例外曲線の補集合で恒等となるので，$X$ 全体で恒等である。
+これで $\operatorname{Aut}(X)$ の $E$ への作用の忠実性を得た。
+
+主定理の正規形と忠実性から，数値作用が自明である条件は
+$f=\mathrm{id}_X$ かつ $m\in6\mathbb Z$ である。
+$\mathsf T^6=[2]$ と正規形の一意性により最後の式を得る。
+\end{proof}
+
+\begin{corollary}[全自己同値による点開部分の像]
+\label{cor:ku-full-point-chart-orbits}
+$\mathcal U=\nu(X)$，$\mathcal U_m=\mathsf T^m\mathcal U$ とする。
+全自己同値 $\Phi=f_*\mathsf T^m$ に対して
+\begin{equation}\label{eq:ku-full-point-chart-image}
+ \Phi(\mathcal U)=\mathcal U_m,\qquad
+ \Phi\circ\nu=\nu_{m,0}\circ f
+\end{equation}
+である。従って自己同値で移り合う点開部分は正確に
+$\{\mathcal U_m\}_{m\in\mathbb Z}$ であり，互いに素である。
+特に任意の自己同値による像と標準点開部分との交叉が非空なら，両者は全体で等しい。
+\end{corollary}
+\begin{proof}
+古典同型に関する正規化普遍点族の自然性から
+$f_*\circ\nu=\nu\circ f$ であり，$f_*$ と $\mathsf T$ は自然に可換する。
+主定理と系\ref{cor:ku-rotation-chart-orbits}を合わせればよい。
+ここでの非空交叉から全体一致への帰結は全自己同値の分類によるものであり，
+モジュライの分離性から導いてはいない。
+\end{proof}
+
+\begin{corollary}[構造対象付き点貼合せの同値類]
+\label{cor:ku-full-point-gluing-orbits}
+$p,q\in X(\C)$ とし，命題\ref{prop:ku-gluing-global-dg-family}の
+構造対象付き点貼合せを $(\mathscr C_p,e_p)$，$(\mathscr C_q,e_q)$ とする。
+次の二条件は同値である。
+\begin{enumerate}
+ \item $e_p$ を $e_q$ へ送るenhanced Morita同値
+       $\mathscr C_p\simeq\mathscr C_q$ が存在する。
+ \item $q=f(p)$ となる $f\in\operatorname{Aut}(X)$ が存在する。
+\end{enumerate}
+従って，固定した $X$ の全複素点から得る構造対象付き点貼合せの同値類の集合は
+$X(\C)/\operatorname{Aut}(X)$ である。
+
+さらに $p,q\in U_0(\C)=U_X^{\mathrm{Ab}}(\C)$ のとき，
+$R_p=B(p)^{\mathrm{op}}$，$R_q=B(q)^{\mathrm{op}}$ と置くと，
+この二条件は構造対象を保つ $\C$-線型exact Abel同値
+\[
+             \operatorname{qgr}_rR_p\simeq\operatorname{qgr}_rR_q
+\]
+の存在とも同値である。これはGrothendieck圏
+$\operatorname{QGr}_rR_p\simeq\operatorname{QGr}_rR_q$ の同じ条件の同値とも同値である。
+従って，この非臨界点族のAbel同値類の集合は
+$U_0(\C)/\operatorname{Aut}(X)$ である。
+\end{corollary}
+\begin{proof}
+構造対象を保つMorita同値はその右直交成分を保つので，
+$\Phi\in\operatorname{Aut}_{\mathrm{Mor}}(\mathcal K)$ を誘導する。
+命題\ref{prop:ku-gluing-global-dg-family}の三角模型では，
+貼合せ加群は $R\Hom_{\mathcal K}(-,N_p)$ である。
+従って同値は $\Phi(N_p)\simeq N_q$ という比較を与える。
+複素体上の一次元係数線はこの同型の存在に影響しない。
+逆に，残余同値とこの比較から三角dg圏の同値を得る。
+
+主定理によって $\Phi=f_*\mathsf T^m$ と書く。
+$\Phi(N_p)\simeq N_q$ があれば，
+式\eqref{eq:ku-full-point-chart-image}と点開部分の互いに素性から $m=0$ である。
+その後 $f_*N_p\simeq N_{f(p)}$ と点開埋込み性により $q=f(p)$ を得る。
+逆に $q=f(p)$ なら，普遍点族の自然性が必要な貼合せ加群の比較を与える。
+これは定理\ref{thm:ku-point-open-equivalence-recognition}および
+系\ref{cor:ku-rotation-standard-subgroup}の点保存の場合とも一致する。
+
+非臨界点については，系\ref{cor:ku-relative-admissible-abel}の許容Abel実現と
+命題\ref{prop:ku-gluing-morita-heart}を用いる。
+構造対象を保つMorita同値は，内在的に認識されたInd圏のheartを保ち，
+$\operatorname{QGr}$ 間のexact Abel同値を誘導する。
+同値はNoether対象を保つので，これはcoherent部分である
+$\operatorname{qgr}$ 間の同値へ制限する。
+逆に $\operatorname{qgr}$ 間のexact同値はInd延長により
+$\operatorname{QGr}$ 間の同値を与え，その導来延長はcompact部分を保つ。
+幾何学的ファイバーでは
+$D^b(\operatorname{qgr}_rR_p)=D(\operatorname{QGr}_rR_p)^c$ であるから，
+構造対象を保つMorita同値を得る。
+$\operatorname{Aut}(X)$ は $U_0$ を保つので，主張した軌道集合を得る。
+\end{proof}
+
+\begin{remark}[分類の範囲と先行研究]
+\label{rem:ku-full-auto-scope}
+本節は固定した滑らかな複素次数一曲面のenhanced自己同値を自然同型類で分類した。
+例外対象の層としての認識はKuleshov--Orlovの既知の定理であり，
+tilting表示はII，Bertini周期は補題\ref{lem:ku-rotation-bertini-parity}の一次文献に依存する。
+本節で組み合わせたのは，残余Euler格子による正規化，例外列のshift同期，
+点配置代数の積とinner作用，および双加群切断による実関手の認識である。
+Elagin--Shinderによる小次数del Pezzo残余圏の自己同値群計算については，
+2026年11月12日の講演告知が存在する
+\footnote{\url{https://www.mathnet.ru/php/seminars.phtml?option_lang=eng&presentid=52682}
+（2026年11月30日確認）。}。
+対応する公開一次原稿の正確な定理との比較は未完了であり，
+式\eqref{eq:ku-full-autoequivalence-group}の包括的新規性や優先権は主張しない。
+
+自己同値の相対族全体やその群stackは本節では分類していない。
+特に，任意の基底上の自己同値族が大域的に一つの $f_*\mathsf T^m$ と基底線束へ分かれることを，
+複素点の分類だけから結論しない。
+点保存同値の相対群oidには定理\ref{thm:ku-point-open-equivalence-recognition}の仮定を保持し，
+そこでの基底線束とスカラー2自己同型も残す。
+系\ref{cor:ku-full-point-gluing-orbits}は同値類の集合についての主張であり，
+全非可換companionの大域商stackや全モジュライの被覆を与えるものではない。
+\end{remark}

@@ -271,7 +271,7 @@ orbitの有限体計算を標数零の二次乗法係数の出力へ読み替え
 
 orbit checkerは `verify_kuznetsov_gluing_normal_form.py`、点配置の `verify_surface_kuznetsov.py` などの既存helpersをimportする。配置の一般位置、普遍行列式・slice階数・tail jetの関連証明書もこの実行で再検算される。shadow抽出CLIは、三つのN×(N+1)行列をキー `matrices`、z²列の0始まり番号を `z2_column` とするJSONを受け取り、z²係数1/2の核の三つの係数列を返す。一般の入力行列を自動で生成する機能とは区別する。
 
-**組版の確認状態：** v0.33のgluing・Hilbert節を含むLuaLaTeX・latexmk全体組版を確認し、PDFとSyncTeXを同じbuild出力先へ生成した。μ4節を含む最終組版・追加節のPNG点検は実行後にここへ反映する。PDF・組版の中間生成物はGitで追跡しない。
+**組版の確認状態：** v0.33のgluing・Hilbert・μ4四次節を含むLuaLaTeX・latexmk全体組版が通過し、436頁のPDFとSyncTeXを同じbuild出力先へ生成した。未解決の参照・引用とoverfull boxは零。全73ソースの993ラベルの重複・参照切れ、文献キー、主要Markdownのローカルリンクを確認した。表紙と追加三節の主要定理・数式・結末の計13頁をPNGで点検した。全436頁の目視確認や数学的再監査を行ったという意味ではない。PDF・組版の中間生成物はGitで追跡しない。
 
 68個のTeXソース、914個のlabel、全参照・引用、82件の文献項目を静的に照合し、重複label・文献キー、未解決参照・引用、欠落inputはない。Markdownのローカルリンク71件も全て解決する。最終組版ログのTeXエラー・Overfull・Underfull・欠落文字・未解決参照と引用は0件。既存の非致命的警告6件（和文倍率、addjfontfeature、RSFSのサイズ代替、旧式のrm、分数記法overとサイズ要約）は保持し、組版環境の設定を変更していない。
 

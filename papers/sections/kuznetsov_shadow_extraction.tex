@@ -1,4 +1,4 @@
-% !TeX root = ../nc-del-pezzo.tex
+% !TeX root = ../poisson-shadows.tex
 \subsection{有限乗法表からのshadowの回収}
 \label{subsec:ku-finite-shadow-extraction}
 
@@ -39,8 +39,8 @@ $z^2/2+f$ で割ったものである。
 重み $e$ の単項式は，次数1の場合
 $16+6+1=23$ 個，次数2の場合 $15+6+1=22$ 個である。
 $z^2$ 以外の単項式は古典環の次数 $e$ の基底を与える。
-反標準環の各次数部分は第\ref{sec:relative-serre-artin}節の相対Serre公式，
-定理\ref{thm:artin-saturation-acm}および古典点のコホモロジー消滅により
+反標準環の各次数部分は\paperref{NCDPModuli}{I-sec:relative-serre-artin}の相対Serre公式，
+定理\paperref{NCDPModuli}{I-thm:artin-saturation-acm}および古典点のコホモロジー消滅により
 有限自由であり，任意Artin基底変更と可換する。
 その階数は $1+dm(m+1)/2$ である。
 
@@ -65,7 +65,7 @@ $F^{\mathrm{sh}}=\operatorname{Sym}^{-1}\Omega$ の $z^2$ 係数は $1/2$ であ
 しかし非線型の生成元変更に対して完全対称化が可換するとは限らないため，
 その核を直ちに既存の $F^{\mathrm{sh}}$ と呼んではいけない。
 本命題のshadowとの同定には，中心商正規形との比較を入力として使う。
-補題\ref{lem:all-graded-isom-weighted-linear}による正規形間の
+補題\paperref{NCDPModuli}{I-lem:all-graded-isom-weighted-linear}による正規形間の
 重み付き線型変更には対称化が可換する。
 全Artin次数で実際のshadow方程式を求める場合は，
 この正規化の確認も計算証明書に含める必要がある。
@@ -234,8 +234,8 @@ Hessian sliceの係数をそのままPoisson方向と同一視してはいけな
 次数1で三ray，次数2で六rayがあれば足りる。
 計算資産 \texttt{extract\_shadow\_jet.py} は与えられた三つの行列から核を回収し，
 独立な二つのPBW中心商の乗法表で式を検査する。
-入力する中心式は定理\ref{thm:explicit-finite-pbw-casimir}の
-式\eqref{eq:finite-casimir-explicit}の特殊化である。
+入力する中心式は定理\paperref{NCDPModuli}{I-thm:explicit-finite-pbw-casimir}の
+式\papereqref{NCDPModuli}{I-eq:finite-casimir-explicit}の特殊化である。
 これらの検査例を，一般Ku固定族のshadow計算の完了とは扱わない。
 
 \subsection{四次shadowの回収に必要な精度と座標補正}

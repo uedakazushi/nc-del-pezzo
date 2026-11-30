@@ -1,0 +1,52 @@
+\input{shared/preamble}
+\externaldocument[I-]{../build/nc-del-pezzo}[nc-del-pezzo.pdf]
+\externaldocument[II-]{../build/kuznetsov-components}[kuznetsov-components.pdf]
+
+\title{非可換del Pezzo曲面の貼合せ\texorpdfstring{\\}{ }次数1の点幾何とAbel実現}
+\author{}
+\date{2026年11月30日\quad v\Version\quad 公表用研究稿}
+\hypersetup{pdftitle={非可換del Pezzo曲面の貼合せ：次数1の点幾何とAbel実現},pdfauthor={}}
+\begin{document}
+\maketitle
+\begin{abstract}
+滑らかな複素次数1 del Pezzo曲面 $X$ の残余圏を固定し，
+点 $p\in X$ から構造対象付きのsmooth properな三角貼合せ圏 $\mathscr C_p$ を構成する。
+貼合せ対象は $N_p=S_{\operatorname{Ku}(X)}^{-1}(I_p)[2]$ であり，
+基点では古典曲面を回収する。点族の対象モジュライへの開埋込みと相対Abel対応を記述し，
+基点のZariski開近傍で実際のAbel族を得る。
+反標準軌道の二次積から長さ12の臨界スキームを復元し，
+臨界点では三次の負ExtがAbel実現を妨げることを示す。
+非臨界点では全正次数集中，反標準環の左右強Noether性，
+生成次数3・関係次数8以下の相対有限表示と，七軌道対象によるstrong生成を得る。
+さらに右section環 $R_p=B(p)^{\mathrm{op}}$ による実際の導来同値
+$\mathscr C_p\simeq D^b(\operatorname{qgr}_rR_p)$ を構成し，
+各非臨界点でNoetherな反標準豊富heartを得る。
+Rainsの指定heartが非豊富となる例でも，この別heartによる復元は成立する。
+この体上の復元と，非臨界開全体における相対Noether性・Abel降下は区別する。
+全点の通常Artin Morita変形は点付き古典曲面の変形に一致し，
+点開部分を保つ残余同値は曲面同型と基底線束から認識される。
+
+\end{abstract}
+\tableofcontents
+\input{sections/surface_gluing_introduction}
+\researchstatement
+\input{sections/kuznetsov_gluing_normal_form}
+\input{sections/kuznetsov_gluing_poisson_scale}
+\input{sections/kuznetsov_intrinsic_point_gluing}
+\input{sections/kuznetsov_gluing_abel_blowdown}
+\input{sections/kuznetsov_gluing_relative}
+\input{sections/kuznetsov_gluing_nc_chart}
+\input{sections/kuznetsov_gluing_boundary}
+\input{sections/kuznetsov_gluing_cubic}
+\input{sections/kuznetsov_gluing_noncritical}
+\input{sections/kuznetsov_gluing_presentation}
+\input{sections/kuznetsov_gluing_generation}
+\input{sections/kuznetsov_gluing_root_hearts}
+\input{sections/kuznetsov_gluing_section_reconstruction}
+\input{sections/kuznetsov_gluing_deformations}
+\input{sections/kuznetsov_gluing_point_equivalences}
+\input{sections/kuznetsov_orbit_compute}
+\input{sections/surface_gluing_questions}
+\bibliographystyle{alpha}
+\bibliography{../references}
+\end{document}

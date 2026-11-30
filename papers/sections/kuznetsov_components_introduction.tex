@@ -1,0 +1,235 @@
+% !TeX root = ../kuznetsov-components.tex
+% 2026-11-30 / v0.38
+\section{Introduction}
+\label{intro:ku}
+
+非可換変形によって多様体の導来圏全体が変化するとき，
+その残余圏の変形はどこまで古典幾何で説明できるだろうか。
+本稿では，滑らかな複素del Pezzo多様体 $X$，
+\[
+ n=\dim X\ge2,\qquad -K_X=(n-1)H,\qquad H^n=d\in\{1,2\}
+\]
+に対し，通常例外blockの右直交
+\begin{equation}\label{intro:ku-definition}
+ \mathcal K_X=\operatorname{Ku}(X)
+ :=\langle\OO_X,\OO_X(H),\ldots,\OO_X((n-2)H)\rangle^\perp
+ \subset\Perf(X)
+\end{equation}
+を扱う。全ての圏にはdg enhancementを付け，同値はMorita同値とする。
+右直交とは，blockの各対象からの導来Homが零となる部分圏である。
+曲面では $\mathcal K_X=\OO_X^\perp$ であるが，
+$n\ge3$ では一対象の右直交と式\eqref{intro:ku-definition}を区別する。
+
+中心となる結果は，構造対象 $\OO_X$ を標識した全Abel Artin変形の
+通常残余圏が，古典del Pezzo族の通常残余圏として復元されることである。
+この復元は特殊ファイバーを固定した同値類について一意かつ自然であり，
+非可換変形の形式空間から古典変形の形式空間へのretractionを与える。
+三次元以外では，さらに，compact generatorを持つsmooth properな
+通常Artin Morita変形の全てが古典的である。
+三次元では余分な一次元のHochschild方向が現れるため，
+rotationの持上げが存在する部分関手を取り出すことが本質的となる。
+
+\subsection{主結果と変形問題の範囲}
+\label{intro:ku-results}
+
+試験環は剰余体 $\C$ を持つ通常の可換局所Artin環とする。
+$\Def_X$ は特殊ファイバーと $X$ の同型を固定した古典変形の同型類関手，
+$\Def_X^{\OO}$ は同じ枠と構造対象を持つAbel変形の同値類関手である。
+圏の変形では，smooth proper性，冪等完備性とcompact generatorの存在を要求する。
+曲率付き変形や未切断の高次群oidをこれらの集合値関手と同一視しない。
+
+基本偏極による方程式を $F$，その重みを $h$ とすると，
+$d=1$ では重み $(1^n,2,3)$・$h=6$，
+$d=2$ では重み $(1^{n+1},2)$・$h=4$ である。
+$\mathcal J=\operatorname{Jac}(F)$ と置き，
+$\mathcal J_h$ を重み $h$ の部分とする。
+rotationは
+\[
+ R_X=L_{\OO_X}\circ(-\otimes\OO_X(H))\big|_{\mathcal K_X}
+\]
+で与えられる自己同値であり，重み付き行列因子化の内部シフトに対応する。
+
+\begin{theorem}[低次Hochschild群と幾何的方向の復元]
+\label{intro:ku-tangent}
+全ての $n\ge2$，$d=1,2$ について
+\[
+ \HH^{<0}(\mathcal K_X)=0,\qquad
+ \HH^0(\mathcal K_X)=\C,\qquad \HH^1(\mathcal K_X)=0
+\]
+であり，
+\[
+ \HH^2(\mathcal K_X)=
+ \begin{cases}
+  \mathcal J_h\oplus L_X,&n=3,\quad\dim L_X=1,\\
+  \mathcal J_h,&n\ne3.
+ \end{cases}
+\]
+rotationの共役作用は $\mathcal J_h$ 上で恒等，$L_X$ 上で $-1$ である。
+幾何的Kodaira--Spencer写像は同型
+\[
+ H^1(X,T_X)\xrightarrow{\sim}\HH^2(\mathcal K_X)^{R_X=1}
+\]
+を与える。
+\end{theorem}
+
+これは定理\ref{thm:rotation-hochschild-general}と
+定理\ref{thm:geometric-ks-rotation-fixed}をまとめたものである。
+固定部分の次元は
+\[
+ b_{n,1}=\binom{n+5}{6}+\binom{n+3}{4}-n^2,
+ \qquad b_{n,2}=\binom{n+4}{4}-(n+1)^2
+\]
+となる。高次奇数Hochschild群の一律消滅は主張せず，
+形式復元にもそのような消滅は使用しない。
+
+\begin{theorem}[通常Artin基底上の古典companion]
+\label{intro:ku-formal}
+全ての $[\mathcal D_A,\OO_A]\in\Def_X^{\OO}(A)$ に対し，
+その通常残余圏 $\mathcal K_A$ と，滑らかな古典del Pezzo $A$-族
+$X_A^{\mathrm{cat}}$ の残余圏の間に，特殊ファイバー上恒等の同値
+\[
+ \mathcal K_A\simeq\operatorname{Ku}(X_A^{\mathrm{cat}}/A)
+\]
+が存在する。$X_A^{\mathrm{cat}}$ のframed同型類は一意であり，
+自然なretraction
+\[
+ \widehat\rho_X:\Def_X^{\OO}\longrightarrow\Def_X
+\]
+を定める。
+古典変形関手は，$R_X$ の自己同値としての持上げが存在する
+$\mathcal K_X$ の実際の変形の部分関手と一致する。
+$n\ne3$ では，全てのsmooth properな通常Artin Morita変形が古典的である。
+\end{theorem}
+
+証明は定理\ref{thm:usual-ku-formal-companion}と
+系\ref{cor:usual-ku-all-actual-nonthreefold}にある。
+自己同値の持上げは存在条件であり，選んだrotationやその周期関係を
+変形の追加標識とはしない。
+また，古典族の同型類の一意性は，普遍同値核を標準的に選べることを意味しない。
+核のスカラー自己同型は残る。
+
+$S_X=\C[[t_1,\ldots,t_{b_{n,d}}]]$ を古典形式環とする。
+全Abel形式環についての入力と上の復元を合わせると，
+$\widehat\rho_X$ は非標準的な $S_X$-代数表示
+\begin{equation}\label{intro:ku-formal-rings}
+ \begin{cases}
+ S_X[[D_1,\ldots,D_n]],&d=1,\\[2pt]
+ S_X[[p_{ij}\ (0\le i<j\le n)]]/I_{\mathrm{Pl}},&d=2
+ \end{cases}
+\end{equation}
+の係数環の包含に対応する
+（系\ref{cor:usual-ku-formal-fibres}）。
+ここで $I_{\mathrm{Pl}}$ は $\operatorname{Gr}(2,n+1)$ のPl\"ucker idealである。
+従って残余圏を固定した形式ファイバーは，次数1では $n$ 次元形式円板，
+次数2ではGrassmann錐の頂点完備化となる。
+この表示を得る際には古典変数を変更する。
+中心方程式の対称化から得るPoisson shadowと，古典companionが
+高次まで一致するという主張は含まない。
+
+\begin{theorem}[実同値核を伴う\'{e}tale局所復元]
+\label{intro:ku-etale}
+構造対象付き非可換del Pezzoモジュライの構成された有限型開において，
+全可換点を含む開近傍上で通常残余圏は全構造対象保存Abel同値に降下する。
+各可換点の\'{e}tale近傍 $T$ 上には古典族 $X_T^{\mathrm{cat}}$ と
+perfect bimoduleによる相対同値
+\[
+ \operatorname{Ku}(\mathcal Q_T/T)
+    \simeq\operatorname{Ku}(X_T^{\mathrm{cat}}/T)
+\]
+が存在する。
+対応する古典モジュライの\'{e}tale chartへの射は，縮小後に平坦で，
+相対次元は次数1で $n$，次数2で $2n-1$ である。
+次数1および $(n,d)=(2,2)$ では滑らかである。
+次数2・$n\ge3$ の可換点では，式\eqref{intro:ku-formal-rings}の錐特異性が残る。
+\end{theorem}
+
+この主張の正確な開近傍と基底変更の範囲は
+命題\ref{prop:usual-block-full-descent}，
+定理\ref{thm:usual-ku-etale-companion}に記す。
+曲面では，古典的カテゴリーTorelliを追加の入力として，
+局所companionから古典粗モジュライへの射を得る
+（系\ref{cor:surface-ku-coarse-companion}）。
+全次元の古典スタックへの大域的な射や，同値核の大域的貼合せは未解決である。
+
+\subsection{証明の構造と先行研究}
+\label{intro:ku-method}
+
+証明の第一段階は自然な接写像を同定することである。
+Orlovの重み付き窓と特異点圏の比較
+\cite[Theorem~2.5]{OrlovSingularities2009}，
+Ballard--Favero--Katzarkovの同変行列因子化の公式
+\cite[Theorem~5.39]{BFK2014Kernels}を用い，
+重みとsectorの偶奇から低次Hochschild群とrotation作用を計算する。
+曲面のHochschild制限公式はKuznetsov
+\cite[Theorem~8.5]{KuznetsovHH2009}の既知結果である。
+高次元では重み付きresidueと局所双対性
+\cite[Theorems~1.2, 2.2 and Proposition~2.3]{Tu1986WeightedTorelli}を使い，
+必要なJacobian積の全射性をこの重み系について直接示す。
+Hochschild homologyの加法性とTodd補正付きcap積の互換性
+\cite[Theorem~1.4]{CalaqueRossiVdB2012}により，
+この計算を自然な幾何的Kodaira--Spencer写像の単射性に結び付ける。
+三様体における幾何的Kodaira--Spencer単射性は
+\cite{JLLZ2023}でも既に証明されており，本稿の新しい主張とはしない。
+
+第二段階は，接空間の同定を実際の圏の全Artin比較へ進めることである。
+そのために，二つの既存の圏の間のperfect同値核を小拡大に沿って持ち上げる。
+核の持上げ障害は $\HH^2(\mathcal K_X)$ に入り，
+両圏上にrotationが存在するためその固定部分に属する。
+古典パラメータの変更は，この障害を幾何的Kodaira--Spencer類だけ変える。
+この差の計算は，Lowenのcharacteristic morphismと対象の障害の対応
+\cite[Theorem~4.8]{LowenCharacteristic2008}を原型とする。
+本文では，相対dg双加群のbar模型で必要な差を記述する。
+第一段階の同型で障害を消し，$\HH^1=0$ で持上げの同型類を一意にする。
+この議論は補題\ref{lem:autoequivalence-fixed-formal-reconstruction}に分離した。
+抽象的なHochschild形式空間の各点が圏を表すという仮定や，
+$\HH^3$ の全消滅には依存しない。
+
+第三段階では，To\"en--Vaqui\'eのperfect対象のモジュライ
+\cite[Corollaries~3.15, 3.17, 3.21--3.22]{ToenVaquie2007}を
+二つの相対残余圏の双加群に適用する。
+単純な同値核のスカラーgerbeを局所的に中立化し，
+第二段階の障害消去を指定された核に適用して，実際の\'{e}tale局所族を得る。
+ここで形式変形の存在と代数的な相対同値核の存在を区別する。
+
+非可換曲面の古典残余圏と貼合せについては，
+Rains\cite[Theorem~4.30]{RainsBirational2019}に先行する記述がある。
+本稿の曲面部分は点配置tilting代数による全通常Artin変形の復元を与え，
+高次元部分は全例外blockとrotationを用いる。
+古典曲面の一意性に使うLin--Rampazzo--Zhang
+\cite[Theorem~1.2]{LinRampazzoZhang2026}の結果は外部入力であり，
+本稿ではTorelli定理そのものを証明しない。
+これらの既知結果と，今回の全Artin比較・局所幾何化との役割を区別する。
+全結果の包括的な先行性の確認は完了していない。
+
+\subsection{非可換モジュライから使う入力と本稿の境界}
+\label{intro:ku-inputs}
+
+非可換ambientの構成と全Abel変形の分類は，関連稿
+\emph{次数1・2の非可換del Pezzo多様体}
+（\texttt{nc-del-pezzo.tex}）に証明の正本を置く。
+本稿で使う入力は次の三つである。
+第一に，全構造対象付きAbel Artin変形の形式環
+（定理\paperref{NCDPModuli}{I-thm:abel-formal-ring}）。
+第二に，全Artin変形の重み付き中心超曲面表示とsmooth proper性
+（系\paperref{NCDPModuli}{I-cor:all-artin-weighted-hypersurface-presentation}，
+定理\paperref{NCDPModuli}{I-thm:artin-smooth-proper}）。
+第三に，全可換零切断を含む有限型近傍での通常次数付き表示による全同値認識
+（系\paperref{NCDPModuli}{I-cor:zero-neighborhood-full-graded-recognition}）である。
+これらは全非可換モジュライの被覆や代数性を仮定するものではない。
+
+本稿の接空間計算と，古典族から始めるMorita変形の復元は，
+Poisson比較の一般次数やshadowの高次障害を用いない。
+次数1曲面の点貼合せとAbel実現は関連稿
+\emph{非可換del Pezzo曲面の貼合せ：次数1の点幾何とAbel実現}
+（\texttt{surface-gluing.tex}），
+companionとPoisson shadowの差および同時固定変形は関連稿
+\emph{非可換del Pezzo多様体のPoisson shadow：古典companionとの差と同時固定変形}
+（\texttt{poisson-shadows.tex}）で扱う。
+古典復元・Abelheartの実現・Poisson shadowとの一致はそれぞれ別の問題である。
+
+曲面のtilting模型から読み始める場合は第\ref{sec:kuznetsov-surface}節を，
+全次元の機構を優先する場合は第\ref{sec:rotation-hochschild-general}節を入口とする。
+第\ref{sec:usual-ku-formal-companion}節で全Artin比較を証明し，
+第\ref{sec:kuznetsov-standard-relative}節で全同値による降下と局所幾何化を行う。
+曲面の粗モジュライへの復元とその追加Torelli入力は
+第\ref{sec:kuznetsov-relative}節で明示する。

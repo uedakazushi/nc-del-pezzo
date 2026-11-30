@@ -1,0 +1,38 @@
+\input{shared/preamble}
+\externaldocument[I-]{../build/nc-del-pezzo}[nc-del-pezzo.pdf]
+
+\title{次数1・2のdel Pezzo多様体のKuznetsov成分\texorpdfstring{\\}{ }古典変形の復元と相対同値核}
+\author{}
+\date{2026年11月30日\quad v\Version\quad 公表用研究稿}
+\hypersetup{pdftitle={次数1・2のdel Pezzo多様体のKuznetsov成分：古典変形の復元と相対同値核},pdfauthor={}}
+\begin{document}
+\maketitle
+\begin{abstract}
+滑らかな複素del Pezzo多様体 $X$，$n=\dim X\ge2$，
+$-K_X=(n-1)H$，$H^n\in\{1,2\}$ の通常Kuznetsov成分の変形を研究する。
+重み付き行列因子化とresidueを用い，rotation固定のHochschild二次群が
+幾何的Kodaira--Spencer像と一致することを示す。
+三次元ではrotationが反不変に作用する一次元の補空間があり，それ以外では全二次群が幾何的である。
+実際のperfect同値核の障害を固定部分へ制限することで，構造対象付き全Abel Artin変形の
+通常残余圏を古典del Pezzo族の残余圏として一意に復元する。
+三次元以外ではcompact generatorを持つsmooth properな通常Artin Morita変形は全て古典的となる。
+古典companionを固定した形式ファイバーは，次数1では $n$ 次元形式円板，
+次数2では $\operatorname{Gr}(2,n+1)$ の錐の頂点完備化である。
+全可換点を含む有限型開近傍上で通常例外blockの右直交を全構造対象保存同値に降下し，
+\'{e}tale局所的な古典族と相対Morita同値核を構成する。
+曲面の古典粗モジュライへの復元には既知のカテゴリーTorelliを入力する。
+同値類の形式復元，実際の局所同値核，古典スタックへの大域降下を区別し，
+最後の問題は未解決として残す。
+
+\end{abstract}
+\tableofcontents
+\input{sections/kuznetsov_components_introduction}
+\researchstatement
+\input{sections/kuznetsov_surface}
+\input{sections/kuznetsov_rotation_deformations}
+\input{sections/kuznetsov_relative}
+\input{sections/kuznetsov_standard_relative}
+\input{sections/kuznetsov_components_questions}
+\bibliographystyle{alpha}
+\bibliography{../references}
+\end{document}

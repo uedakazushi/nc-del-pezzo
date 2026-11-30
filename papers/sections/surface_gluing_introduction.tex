@@ -1,0 +1,171 @@
+% !TeX root = ../surface-gluing.tex
+% 2026-11-30 / v0.38
+\section{Introduction}
+\label{intro:gluing}
+
+残余圏が古典的な幾何を保つとき，非可換変形の情報は例外対象との貼合せに現れる。
+本稿は，次数1・2の曲面のKu固定変形を有限行列で記述し，
+特に次数1では貼合せパラメータを古典曲面自身の点として内在化する。
+中心的な問題は，このsmooth properな三角圏の族が，どの点で
+構造対象を持つ非可換del Pezzo Abel圏として実現できるかである。
+圏の生成性，軌道環のNoether性，指定したheartの豊富性を別々に扱う。
+
+\subsection{点模型とAbel実現の範囲}
+
+$X$ を滑らかな複素次数1 del Pezzo曲面，$L=-K_X$，
+$p_0$ を反標準pencilの基点とし，
+$\mathcal K=\OO_X^\perp\subset\Perf(X)$ と置く。
+点の理想層 $I_p$ は $\mathcal K$ に属するので，
+\[
+ N_p=S_{\mathcal K}^{-1}(I_p)[2],\qquad
+ \mathscr C_p=\langle\mathcal K,e_p\rangle,\qquad
+ \operatorname{RHom}_{\mathscr C_p}(A,e_p)
+       =\operatorname{RHom}_{\mathcal K}(A,N_p)
+\]
+により構造対象 $e_p$ を持つ三角貼合せを定める。
+ここで $\langle\mathcal K,e_p\rangle$ は指定したcross-Homを持つdg貼合せであり，
+Abelheartの存在をその定義に含めない。
+
+\begin{theorem}[点貼合せと局所Abel族]
+\label{intro:gluing-point-family}
+点族 $p\mapsto N_p$ は，$\mathcal K$ のsimple対象モジュライの
+スカラーを剛体化した空間への開埋込みを与える。
+その上のgerbeは $X\times B\mathbb G_m$ である。
+$\mathscr C_p$ は全 $X$ 上のsmooth properな族をなし，
+$(\mathscr C_{p_0},e_{p_0})\simeq(\Perf(X),\OO_X)$ となる。
+基点を含むZariski開近傍上では実際の非可換del Pezzo Abel族と相対Morita核が存在する。
+存在する反標準豊富heartは構造対象付き圏から一意に認識される。
+\end{theorem}
+
+証明は定理\ref{thm:ku-gluing-point-open}，
+第\ref{sec:ku-gluing-relative}節と第\ref{sec:ku-gluing-nc-chart}節に置く。
+特異な反標準memberも整Gorenstein種数1曲線であり，
+$p\ne p_0$ では $N_p$ をその上の階数一捩れなし層として記述する。
+相対Abel対応の普遍対象には基底線束の捻りが現れるため，
+幾何点での一致だけで相対同型を結論しない。
+
+反標準pencilの臨界スキームを $Z$，$U_0=X\setminus|Z|$ とする。
+$\sigma_p=S_{\mathscr C_p}^{-1}[2]$ と置き，
+$\mathbf B_m=\operatorname{RHom}(e,\sigma^m e)$ を相対軌道複体とする。
+
+\begin{theorem}[低次数の積と臨界点の障害]
+\label{intro:gluing-boundary}
+$\mathbf B_1=T_X$，$\mathbf B_2$ は階数4の束であり，
+$V=H^0(X,L)$ とすると完全列
+\[
+ 0\longrightarrow\operatorname{Sym}^2T_X
+ \longrightarrow\mathbf B_2
+ \longrightarrow I_Z\otimes L^3\otimes(\det V)^{-1}
+ \longrightarrow0
+\]
+を持つ。$Z$ の長さは12であり，節点・尖点の局所長は1・2である。
+三次複体の幾何ファイバーは，$U_0$ 上では次数0の七次元だけであるが，
+臨界点では $H^{-1}$ が二次元，$H^0$ が九次元となる。
+従って最大Abel実現開 $U_X^{\mathrm{Ab}}$ は
+\[
+                 p_0\in U_X^{\mathrm{Ab}}\subset U_0\subsetneq X
+\]
+を満たす。
+\end{theorem}
+
+二次積と三次の全導来計算は，第\ref{sec:ku-gluing-boundary}節と
+第\ref{sec:ku-gluing-cubic}節で証明する。
+相対 $\mathbf B_3$ 自身は階数7のtorsion-free層である。
+上の負次数は導来ファイバーのTorであり，相対複体の負のcohomology層ではない。
+
+\begin{theorem}[非臨界点の軌道環と生成]
+\label{intro:gluing-section-ring}
+$p\in U_0$ なら，全 $m\ge0$ について
+\[
+ H^i\operatorname{RHom}(e_p,\sigma_p^m e_p)=0\quad(i\ne0),
+ \qquad \dim\operatorname{Hom}(e_p,\sigma_p^m e_p)=1+\frac{m(m+1)}2.
+\]
+各ファイバーの軌道環は左右強Noetherである。
+$U_0$ 上の族は生成次数3・関係次数8以下の有限表示を持ち，
+生成束・関係束による表示は任意基底変更と両立する。
+さらに $\bigoplus_{r=0}^6\sigma_p^r e_p$ はInd圏のcompact generator，
+$\mathscr C_p$ のclassicalかつstrong generatorとなる。
+\end{theorem}
+
+証明は第\ref{sec:ku-gluing-noncritical}--\ref{sec:ku-gluing-generation}節に置く。
+全非臨界点でRainsの指定heartを用いて計算できるが，
+そのheartで $(e_p,\sigma_p)$ が豊富になるとは限らない。
+第\ref{sec:ku-gluing-root-hearts}節では，$\theta=\sigma^{-1}$ で固定される球面層を構成し，
+元の構造対象に関するEuler標数を追って非豊富性を示す。
+線束によるMorita変換で構造対象を変える操作を，元の標識のままの消滅とは混同しない。
+
+\begin{theorem}[非臨界点でのsection復元]
+\label{intro:gluing-reconstruction}
+$p\in U_0(\C)$ とし，右section環を $R_p=B(p)^{\mathrm{op}}$ と置く。
+構造対象と反標準自己同値を保つ同値
+\[
+ \mathscr C_p\simeq D^b(\operatorname{qgr}_rR_p),\qquad
+ e_p\longmapsto\mathcal O,\qquad \sigma_p\longmapsto(1)
+\]
+が存在する。移送したheartはNoetherで，$(e_p,\sigma_p)$ はample pairをなし，
+homological dimensionは二，Serre関手は $(-1)[2]$ である。
+\end{theorem}
+
+第\ref{sec:ku-gluing-section-reconstruction}節で実際の導来section関手を構成する。
+中心元による曲線商から $\chi$ 条件と有限cohomologyを得て，
+Cartier三角とsectionのunitを比較し，負twistのtraceが非零に移ることを確かめる。
+この比較と七対象生成から完全忠実性を，smoothなsourceと豊富性から本質的全射性を導く。
+軌道Extの次元の一致だけを同値の根拠にしていない。
+Rainsの指定heartの非豊富性は，この別のheartの存在と両立する。
+ただし結論は固定複素点上であり，相対Noether性，任意Noether基底変更およびheartの降下を伴う
+開族としての $U_X^{\mathrm{Ab}}=U_0$ は未証明である。
+
+\subsection{変形と同値の認識}
+
+第\ref{sec:ku-gluing-deformations}節では，全ての $p\in X$ に対して
+\[
+ \Def_{(X,p)}\simeq\Def^{\mathrm{Mor}}_{(\mathscr C_p,e_p)}
+                 \simeq\Def^{\mathrm{Mor}}_{\mathscr C_p}
+\]
+を証明する。これは特殊ファイバーの枠を固定した通常Artin同型類関手の同型であり，
+スカラー2自己同型を消した主張ではない。
+形式変形空間は滑らかな十次元で，接空間は完全列
+\[
+0\longrightarrow T_pX\longrightarrow HH^2(\mathscr C_p)
+ \longrightarrow H^1(X,T_X)\longrightarrow0
+\]
+を持つ。臨界点でAbel実現が失敗しても，このMorita変形の分類は成立する。
+
+第\ref{sec:ku-point-equivalences}節では，局所Noether基底上のperfect核による
+点開部分保存同値を，曲面同型と基底線束のgroupoid $\operatorname{Isom}\times\operatorname{Pic}$
+として認識する。基点対象の同型も標識すればPic因子が除かれる。
+点開部分を保つという仮定を外した全自己同値の分類は含まない。
+
+\subsection{先行研究と他稿からの入力}
+
+曲面の古典companionと貼合せの構図はRainsの既知の結果である
+\cite[Theorem~4.30, Remarks~1--3]{RainsBirational2019}。
+同定理は非可換平面・非可換Hirzebruch曲面の反復blow-upを扱い，
+古典曲面と反標準曲線上の $\operatorname{Pic}^0$ の元から $\OO^\perp$ と貼合せを記述する。
+統合稿では\cite[Theorem~11.31]{Rains2025Difference}を参照する。
+種数1のAbel対応はAltman--Kleiman
+\cite[Example~8.9(iii)]{AltmanKleiman1980}，
+simple対象のモジュライはTo\"en--Vaqui\'e
+\cite[Corollaries~3.15, 3.17, 3.21--3.22]{ToenVaquie2007}，
+smoothな三角貼合せはOrlov\cite[Proposition~3.8, Theorem~3.25]{OrlovGluing2016}
+を既知の入力とする。
+
+本稿で加えるのは，全Artin変形を扱う有限行列表示，構造対象を保つ点模型，
+相対族と実核，低次数積による臨界スキームの検出，および点付き変形と同値の認識である。
+非臨界点でのsection復元には，twisted曲線環のbalanced dualizing complex
+\cite[Theorem~7.3]{Yekutieli1992Balanced}，
+normal元によるその持上げと $\chi$ の判定
+\cite[Theorems~5.1(1), 4.5]{YekutieliZhang1999Auslander}，
+projective cohomologyの有限性・消滅\cite[Theorem~4.2]{YZ1997}を用いる。
+豊富列によるheartの認識にはBondal--Orlov
+\cite[Appendix]{BondalOrlov2001}の原理と，
+heart制限からの導来延長\cite[Proposition~A.2]{MattisWeiss2024}を用いる。
+これらの一般原理を新しい定理として扱わず，本稿固有の結論の包括的新規性は未確認とする。
+
+モジュライ稿\cite{NCDPModuli}からは，構造対象付きAbel変形の定義，
+可換零切断近傍の実有限型族，全同値層の表現可能性を使う。
+残余圏稿\cite{NCDPKuznetsov}からは，曲面の全Artin古典復元，
+相対Kuと実比較核を使う。これらの入力は既存Abel族の比較に用い，
+任意のsmooth proper圏に豊富heartが存在することを仮定しない。
+有限軌道複体による二次・四次のshadow計算は別稿\cite{NCDPShadows}が扱う。
+本稿の点模型と生成定理は，その高次比較の結論を証明入力にしない。

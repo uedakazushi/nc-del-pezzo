@@ -1,9 +1,9 @@
-% !TeX root = ../nc-del-pezzo.tex
+% !TeX root = ../poisson-shadows.tex
 \section{巡回対称性による二次差の計算とshadow非保存}
 \label{sec:kuznetsov-shadow-obstruction}
 
 本節は曲面 $n=2$ に限る。
-第\ref{sec:kuznetsov-surface}節の二次差を，中央変数を一つ持つ具体的な族で計算する。
+\paperref{NCDPKuznetsov}{II-sec:kuznetsov-surface}の二次差を，中央変数を一つ持つ具体的な族で計算する。
 有限巡回群で同変化すると，元の有理曲面の残余圏には現れなかった
 楕円曲線の奇数Hodge構造が現れる。
 その変形を使うことにより，中心方程式の完全対称化とカテゴリー的な古典復元が
@@ -18,7 +18,7 @@
 $R$ を剰余体 $\C$ の局所Artin環とし，$\mathcal Q_R$ を古典曲面 $X$ の
 本稿の非可換変形とする。有限群 $G$ が $R$-線型に作用し，構造対象を保つとする。
 特殊ファイバーの作用は $X$ の幾何学的な作用から来ると仮定する。
-定理\ref{thm:surface-ku-formal}で復元した $X$ の古典変形 $Y_R$ には，
+定理\paperref{NCDPKuznetsov}{II-thm:surface-ku-formal}で復元した $X$ の古典変形 $Y_R$ には，
 特殊ファイバーの作用を延長する $G$-作用が一意に存在する。
 さらに特殊ファイバーで恒等となるMorita同値
 \[
@@ -37,7 +37,7 @@ $H^0(X,T_X)=0$ なので，還元で恒等な $Y_R$ の自己同型はない。
 残余圏の同値を $F$ とする。
 $Fg$ と $gF$ を与える二つのperfect bimoduleは同じ特殊ファイバーを持つ。
 その相対Hom複体は $R$-perfectであり，特殊ファイバーのコホモロジーは
-定理\ref{thm:surface-ku-hochschild}により次数0と2だけにあり，次数0は $\C$ である。
+定理\paperref{NCDPKuznetsov}{II-thm:surface-ku-hochschild}により次数0と2だけにあり，次数0は $\C$ である。
 局所環上の有限自由複体で可縮な単元対を消すと，次数0と2だけの最小複体になる。
 従ってその次数0コホモロジーは階数1の自由 $R$-加群で，基底変更と両立する。
 特殊ファイバーで指定した自然同型を持ち上げられ，そのconeの還元は零だから，
@@ -108,8 +108,8 @@ $Q$ の三角分解を反復すれば式\eqref{eq:ku-central-cyclic-sod}を得�
 $m$ はそれぞれ4または6である。
 augmentationの有限自由解消とAS--Gorenstein双対性から
 $D^b(\operatorname{qgr}A)$ は $m$ 個の標準例外対象で生成される。
-中心商 $D$ は，第\ref{sec:elliptic-relative}節および
-第\ref{sec:degree-one-integral-curve}節の相対twisted homogeneous coordinate ringであり，
+中心商 $D$ は，\paperref{NCDPModuli}{I-sec:elliptic-relative}および
+\paperref{NCDPModuli}{I-sec:degree-one-integral-curve}の相対twisted homogeneous coordinate ringであり，
 可換点近傍で $D^b(\operatorname{qgr}D)\simeq D^b(E)$ となる滑らかな楕円曲線族 $E$ を持つ。
 この同定は解消したpoint curveを用い，可換点での二重対角線を曲線と同一視しない。
 
@@ -176,7 +176,7 @@ Morita不変性と接続の自然性には
  \qquad \alpha(\alpha^2-4\beta^2)\ne0
 \]
 とする。$[x,y]=hz$ を与えるPoisson方向を $\pi$ と書く。
-定義\eqref{eq:surface-ku-quadratic-discrepancy}の二次差は
+定義\papereqref{NCDPKuznetsov}{II-eq:surface-ku-quadratic-discrepancy}の二次差は
 \begin{equation}\label{eq:ku-degree-two-hessian-obstruction}
  \delta_{2,X}(\pi,\pi)
   =\frac18[\det\operatorname{Hess}_{x,y}(f)]
@@ -187,7 +187,7 @@ Morita不変性と接続の自然性には
 ここで角括弧は反標準方程式のJacobian商による変形類を表す。
 \end{theorem}
 \begin{proof}
-第\ref{sec:elliptic-degree-two-finite}節の $A_{\alpha,\beta,h}$ と，
+\paperref{NCDPModuli}{I-sec:elliptic-degree-two-finite}の $A_{\alpha,\beta,h}$ と，
 $z^2$ 係数を $1/2$ としたその最高活性中心元 $\Omega$ を使い，
 \[
  C_h=A_{\alpha,\beta,h}[u]/(\Omega+u^4)
@@ -199,7 +199,7 @@ $q=h^2$ とし，
 \[
  a=1+\frac23\beta q,\qquad b=-2+\frac23\beta q,\qquad c=\alpha q
 \]
-と置く。式\eqref{eq:elliptic-point-determinant}を第二射影の座標について二次式と見る。
+と置く。式\papereqref{NCDPModuli}{I-eq:elliptic-point-determinant}を第二射影の座標について二次式と見る。
 その判別式は
 \begin{equation}\label{eq:ku-degree-two-point-discriminant}
  D(t)=4a^2bc(1+t^4)
@@ -217,7 +217,7 @@ $\alpha_E(1+t^4)/4+\beta_Et^2$ と書けば，
 
 一方，中心元の完全対称化を
 $z^2/2+\alpha_{\rm sh}(x^4+y^4)/4+\beta_{\rm sh}x^2y^2$ と書く。
-第\ref{sec:shadow-top-inverse}節の次数2の中心式で $z'=hz$ とし，
+\paperref{NCDPModuli}{I-sec:shadow-top-inverse}の次数2の中心式で $z'=hz$ とし，
 中心元を $h^2$ で割って元の規格化へ戻すと
 \begin{equation}\label{eq:ku-degree-two-shadow-jet}
  \alpha_{\rm sh}=\alpha-2\alpha\beta h^2+O(h^4),\qquad
@@ -285,12 +285,12 @@ Jacobian商で $x^4+y^4=-(4\beta/\alpha)x^2y^2$ を代入すれば
 \end{equation}
 \end{theorem}
 \begin{proof}
-第\ref{sec:elliptic-degree-one-finite}節の重み $(1,2,3)$ の代数と中心元を使い，
+\paperref{NCDPModuli}{I-sec:elliptic-degree-one-finite}の重み $(1,2,3)$ の代数と中心元を使い，
 $C_h=A_h[u]/(\Omega_h+u^6)$ を作る。
 $\mu_6$ の作用は $u$ の回転である。
-第\ref{sec:degree-one-integral-curve}節の解消したpoint curveは，
+\paperref{NCDPModuli}{I-sec:degree-one-integral-curve}の解消したpoint curveは，
 $k^2=-\alpha$，$\gamma=6\beta-4k^3$，$a=1+kh^2$，$c=-2$ を用いた
-式\eqref{eq:degree-one-integral-point-curve}で与えられる。
+式\papereqref{NCDPModuli}{I-eq:degree-one-integral-point-curve}で与えられる。
 これを $q$ について二次式と見た判別式を $D(t)$ とすると，
 \begin{align}
  -\frac{D(t)}{12h^2}
@@ -342,7 +342,7 @@ $(\eta^4\widetilde\alpha,\eta^6\widetilde\beta)$ へ変更すれば，
 式\eqref{eq:ku-degree-one-point-jet}を得る。
 この尺度変更も恒等に還元するため，標識付き変形類は変わらない。
 
-shadow側には式\eqref{eq:degree-one-shadow-top-center}を使う。
+shadow側には式\papereqref{NCDPModuli}{I-eq:degree-one-shadow-top-center}を使う。
 $y'=h^2y$，$z'=h^3z$，$\alpha'=\alpha h^4$，$\beta'=\beta h^6$ として
 $h=1$ の表示へ移し，中心元を $h^6$ で割って戻す。
 その後 $y^2$ 項を消すと
@@ -527,7 +527,7 @@ $\mathcal S_d$ を滑らかな次数 $d=1,2$ のdel Pezzo曲面の古典DMスタ
 この主張は，古典復元射の古典スタックへの大域的持上げを要求しない。
 \end{lemma}
 \begin{proof}
-定理\ref{thm:surface-ku-etale-companion}のétale局所幾何化を，
+定理\paperref{NCDPKuznetsov}{II-thm:surface-ku-etale-companion}のétale局所幾何化を，
 零切断上で恒等同値核を選んで用いる。
 古典スタックの滑らかなétale chartと非可換側のétale chartを取れば，
 古典復元とshadowは零切断で同じ古典chartへ写る代数的射として表される。
@@ -551,7 +551,7 @@ $\Omega^1\to\mathcal I/\mathcal I^2$ とみなし，
 
 二つのchartの重なりを考える。
 各複素閉点の特殊ファイバー標識を固定すると，二つの古典復元は
-定理\ref{thm:surface-ku-formal}による同じ形式変形を表す。
+定理\paperref{NCDPKuznetsov}{II-thm:surface-ku-formal}による同じ形式変形を表す。
 特殊ファイバーの恒等へ還元する古典同型は $H^0(T_X)=0$ により一意であるから，
 二つの局所テンソルはその点で同じ $\delta_{2,X}$ を与える。
 重なりは被約であり，局所テンソルは局所自由層の射なので，
@@ -653,7 +653,7 @@ $X\in\mathcal S_d^\circ(\C)$，$d=1,2$ とし，
 $r=d+1=\dim H^0(X,-K_X)$，$b=\dim H^1(X,T_X)$ と置く。
 標識付き形式変形空間で，shadowと残余圏の双方が $X$ の自明変形に対応する
 閉部分形式スキームを $Z_X$ とする。
-命題\ref{prop:surface-ku-parity}の偶座標 $p$ をshadowの固定ファイバーに選べば
+命題\paperref{NCDPKuznetsov}{II-prop:surface-ku-parity}の偶座標 $p$ をshadowの固定ファイバーに選べば
 \begin{equation}\label{eq:ku-fixed-shadow-intersection}
  Z_X\simeq\Spec\frac{\C[[p_1,\ldots,p_r]]}
  {\bigl(\lambda(\delta_{2,X}(p,p)):
@@ -682,7 +682,7 @@ $d$ & $k$ & Hilbert関数 & $\operatorname{length}Z_X$\\
 現れるという主張ではない。
 \end{theorem}
 \begin{proof}
-命題\ref{prop:surface-ku-parity}の座標では
+命題\paperref{NCDPKuznetsov}{II-prop:surface-ku-parity}の座標では
 \[
  \operatorname{sh}(t,p)=t,\qquad
  \rho(t,-p)=\rho(t,p),\qquad

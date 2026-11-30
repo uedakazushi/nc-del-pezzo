@@ -1,0 +1,57 @@
+% 共通の組版・記法。数学的な証明本文は各稿に一度だけ置く。
+\RequirePackage{fix-cm}
+\documentclass[a4paper,11pt]{ltjsarticle}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs}
+\usepackage[margin=25mm]{geometry}
+\usepackage{booktabs,longtable,array}
+\usepackage{xr-hyper}
+\usepackage[unicode,colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+% Use the Japanese fonts bundled with TeX Live; no system Noto fonts required.
+\usepackage[haranoaji]{luatexja-preset}
+\numberwithin{equation}{section}
+\theoremstyle{plain}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{proposition}[theorem]{命題}
+\newtheorem{lemma}[theorem]{補題}
+\newtheorem{corollary}[theorem]{系}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{定義}
+\newtheorem{assumption}[theorem]{仮定}
+\newtheorem{example}[theorem]{例}
+\newtheorem{conjecture}[theorem]{予想}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{注意}
+\renewcommand{\proofname}{証明}
+\newcommand{\C}{\mathbb C}
+\newcommand{\A}{\mathbb A}
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Gr}{\operatorname{Gr}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\Spf}{\operatorname{Spf}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\Isom}{\operatorname{Isom}}
+\newcommand{\QGr}{\operatorname{QGr}}
+\newcommand{\qgr}{\operatorname{qgr}}
+\newcommand{\Qcoh}{\operatorname{Qcoh}}
+\newcommand{\coh}{\operatorname{coh}}
+\newcommand{\Def}{\operatorname{Def}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\Perf}{\operatorname{Perf}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\HH}{\operatorname{HH}}
+
+\newcommand{\Version}{0.38}
+% External references carry a bibliographic citation; imported labels are prefixed.
+\newcommand{\paperref}[2]{\cite[\ref*{#2}]{#1}}
+\newcommand{\papereqref}[2]{\cite[式~(\ref*{#2})]{#1}}
+\newcommand{\researchstatement}{%
+\paragraph{原稿の状態とAIの利用.}
+本稿は公表準備中の研究草稿であり，生成AIを研究の補助，執筆，計算および点検に用いた。
+本文の証明，限定した論理点検，厳密計算と組版の確認を区別する。
+全証明の人間による確認，形式証明器による検証および包括的な新規性確認は未完了である。
+}

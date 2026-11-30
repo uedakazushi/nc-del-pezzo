@@ -1,0 +1,56 @@
+\input{shared/preamble}
+\externaldocument[I-]{../build/nc-del-pezzo}[nc-del-pezzo.pdf]
+\externaldocument[II-]{../build/kuznetsov-components}[kuznetsov-components.pdf]
+\externaldocument[III-]{../build/surface-gluing}[surface-gluing.pdf]
+
+\title{非可換del Pezzo多様体のPoisson shadow\texorpdfstring{\\}{ }古典companionとの差と同時固定変形}
+\author{}
+\date{2026年11月30日\quad v\Version\quad 公表用研究稿}
+\hypersetup{pdftitle={非可換del Pezzo多様体のPoisson shadow：古典companionとの差と同時固定変形},pdfauthor={}}
+\begin{document}
+\maketitle
+\begin{abstract}
+非可換del Pezzo多様体には，残余圏が復元する古典companionと，
+対称化中心から得られるPoisson shadowという二つの古典模型がある。
+両者は可換点と一次変形で一致するが，一般には異なる。
+全次元の多重巡回族で二次差を計算し，曲面では全係数・全方向のHessian公式を証明する。
+一般Poissonファイバーの五枚・四枚の残余圏は曲面の場合に相互に非同値となる。
+両模型を同時に固定する標識付き形式変形について，
+Fermat模型の厳密な局所環と次数2の全多重次数Hilbert関数を決定する。
+次数1曲面では二次差に零方向を持つ実粗モジュライが，
+唯一の節点を持つ整アフィン曲線であり，その正規化は種数9曲線から13点を除いたものとなる。
+実際の軌道積の計算証明書と良い還元により，短い例と三つの対称的な点で
+四次障害の非消滅と長さ5の固定環を得る。
+四次零因子の残る支持・位数と一般四次式の多項式延長は未解決である。
+
+\end{abstract}
+\tableofcontents
+\input{sections/poisson_shadows_introduction}
+\researchstatement
+\input{sections/kuznetsov_shadow_obstruction}
+\input{sections/kuznetsov_multicyclic}
+\input{sections/kuznetsov_fermat_plucker}
+\input{sections/kuznetsov_plucker_hilbert}
+\input{sections/kuznetsov_cyclic_fibres}
+\input{sections/kuznetsov_intrinsic_period}
+\input{sections/kuznetsov_hessian_rigidity}
+\input{sections/kuznetsov_nodal_extension}
+\input{sections/kuznetsov_hessian_counterexample}
+\input{sections/kuznetsov_degree_one_candidate_geometry}
+\input{sections/kuznetsov_degree_one_nodal_extension}
+\input{sections/kuznetsov_poisson_symmetry_obstruction}
+\input{sections/kuznetsov_shadow_extraction}
+\input{sections/kuznetsov_orbit_reduction}
+\input{sections/kuznetsov_shadow_polynomial_extension}
+\input{sections/kuznetsov_null_higher}
+\input{sections/kuznetsov_short_blowdown}
+\input{sections/kuznetsov_short_fourth}
+\input{sections/kuznetsov_mu4_blowdown}
+\input{sections/kuznetsov_mu4_fourth}
+\input{sections/kuznetsov_null_incidence}
+\input{sections/kuznetsov_null_global}
+\input{sections/kuznetsov_null_curve}
+\input{sections/poisson_shadows_questions}
+\bibliographystyle{alpha}
+\bibliography{../references}
+\end{document}

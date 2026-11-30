@@ -1,0 +1,665 @@
+% !TeX root = ../nc-del-pezzo.tex
+% 2026-11-30 / v0.38
+\section{問題と主結果}
+\label{sec:introduction}
+次数1・2のdel Pezzo多様体のPoisson構造は、一般の次元でも単純な相対錐により記述できる。
+本稿の目標は、この記述を構造対象付き非可換射影多様体の変形とモジュライへ結び付けることである。
+基本偏極や豊富列を固定した表示の分類と、構造対象 $\OO$ のみを保つ全Abel同値による分類を区別する。
+比較の方法は非可換三次三様体の研究\cite{CubicModuli}を踏まえるが、
+重み付き生成元を持つ本件では次数一生成や二次包絡をそのまま仮定しない。
+残余圏の高次元での比較には，別稿\cite{NCCubicRealization2026}の
+可換実現の障害・生成対象による認識と，次数1三様体の被覆対合を保つ形式変形が関係する。
+本稿では全 $n\ge2$ で通常残余圏の全Artin古典復元と\'{e}tale局所幾何化を証明する。
+rotationが幾何的変形を識別し，三様体にだけある余分な一次元を排除する。
+次数1三様体ではこの結果と別稿の三重積の判別を組み合わせ，
+偶符号族の横断方向がambientのAbel変形から来ないことを示す。
+
+\subsection{中心となる形式局所結果}
+$b_{n,d}$ を通常のdel Pezzoモジュライの次元とし、
+\begin{align}
+ b_{n,1}&=\binom{n+3}{4}+\binom{n+5}{6}-n^2,
+ &b_{n,2}&=\binom{n+4}{4}-(n+1)^2
+ \label{eq:base-dimensions}
+\end{align}
+とおく。特殊ファイバーを固定し、全Abel変形の射を自然同型で割ったとき、
+$\OO$-marked変形の同型類関手を表す環は非標準的に
+\begin{equation}
+ R_X\simeq
+ \begin{cases}
+ \C[[t_1,\ldots,t_{b_{n,1}},D_1,\ldots,D_n]],& d=1,\\[2pt]
+ \C[[t_1,\ldots,t_{b_{n,2}},p_{ij}\ (0\le i<j\le n)]]/(q_{ijk\ell}),& d=2,
+ \end{cases}
+ \label{eq:main-formal-ring}
+\end{equation}
+である。ここで
+$q_{ijk\ell}=p_{ij}p_{k\ell}-p_{ik}p_{j\ell}+p_{i\ell}p_{jk}$
+($i<j<k<\ell$) である。証明は第\ref{sec:formal-abel}節に置く。
+この環は特殊ファイバーの枠を固定した変形を表す。
+第\ref{sec:formal-groupoid}節では微小自己同値の消滅を証明し、
+枠を忘れた形式群oidを $[\Spf R_X/\Aut(X)]$ と同定する。
+$\OO$ の標識を保つ自然自己同型は自明である。
+定理\ref{thm:all-artin-are-nc-dp}により、同じ表示が
+$\mathfrak M^{\OO}_{n,d}$ とその重み付き超曲面部分問題のArtin完成を与える。
+
+次数1では全一次変形が延長する。次数2では
+一次Poisson方向 $Q\in\wedge^2\C^{n+1}$ の二次障害は $Q\wedge Q$ であり、
+通常の多様体の変形方向を加えても相殺できない。
+これらは全ての通常の局所Artin係数環を対象とする主張であり、
+固定した一つの形式量子化族だけの接空間計算ではない。
+
+\subsection{有限型族と全同値の表現可能性}
+以下の結果は同じ全方向中心商族について成立する。
+$r=n-1$ とし，滑らかな可換模型の零切断全体を含む有限型開集合を $V$ と書く。
+定理\ref{thm:simultaneous-smooth-ncdp-open}により，その中心商 $B_V$ は
+相対smooth properな非可換del Pezzo族を与える。
+$R=B_V^{(r)}$ とし，$V\times V$ 上の二つの引戻しを $R_1,R_2$ と書く。
+第\ref{sec:finite-full-equivalences}節の主張は
+\begin{equation}\label{eq:intro-finite-equivalence}
+ \mathcal E:=\underline{\operatorname{Eq}}_{\mathcal O}
+       (\QGr B_1,\QGr B_2)
+ \simeq\underline{\operatorname{Isom}}_{\mathrm{gr}}(R_1,R_2)/\Gm
+\end{equation}
+であり，$\mathcal E\to V\times V$ はaffineかつ有限表示である。
+商はfppf層商であり，この表示は任意の許された基底変更と合成に両立する。
+基本シフトを標識した同値だけに射を制限していない。
+証明では相対Serre関手をcompactな反標準軌道上で比較し，豊富列から全Abel同値を復元する。
+Veronese環の有限生成・有限関係を右Noether性から証明し，
+同型と逆同型の次数1行列を使ってスカラー商のaffine性を得る。
+
+さらに，$V$ を全可換零切断を保って縮小すると，
+$\mathcal E\to V\times V$ はquasi-finiteかつunramifiedとなる
+（系\ref{cor:finite-equivalence-unramified}）。
+従って各幾何学的点の全 $\mathcal O$ 保存自己同値群は有限である。
+この段階の主張は幾何学的自己同値群の有限性である。
+基底上での同値スキームの有限性は第\ref{sec:separated-coarse-moduli}節で別に証明し，
+零切断上までの慣性の平坦性は仮定しない。
+別に，命題\ref{prop:simultaneous-hochschild-rigid-open}は，同じ種類の開近傍で
+任意の非平坦な係数変更後にも相対 $HH^{<0}=0$，$HH^0=\mathcal O$，$HH^1=0$ を与える。
+
+$n\ge3$ では，非零方向部分に非空稠密開集合 $U\subset V$ を構成でき，
+その上で式\eqref{eq:intro-finite-equivalence}を
+\[
+ \mathcal E|_{U\times U}
+ \simeq\underline{\operatorname{Isom}}_{\mathrm{gr}}(B_1,B_2)/\Gm
+\]
+へ強められる（系\ref{cor:finite-full-graded-recognition}）。
+$n=2$ では $r=1$ なので初めから $R=B$ である。
+稠密開の構成では，中央一次Casimir束 $\mathcal K$ に対する
+$\operatorname{Sym}\mathcal K$ 上の普遍平坦性を証明し，
+中心条件 $Z(B)_r=\operatorname{Sym}^r\mathcal K$ を一つの有限交換子行列で課す。
+任意の滑らかな可換係数 $f$ と非零Poisson方向 $\xi$ から出る直線
+$(f,h\xi)$ は，この開集合と非空な非零部分で交わる。
+全次数の中心が最小となる開集合の存在は用いない。
+さらに方向解消のproper性により，零切断全体を含む開近傍 $V^\circ$ を取り，
+$V^\circ\setminus Z\subset U$ とできる。
+基本シフトを保つ矢の開性と可換零切断の同値不変性を合わせると，
+通常の $B$ による上の全同値認識は，非被約基底を含めて
+$V^\circ\times V^\circ$ 全体で成立する
+（系\ref{cor:zero-neighborhood-full-graded-recognition}）。
+
+\subsection{可換零切断を含む全同値の有限型モジュライ}
+第\ref{sec:finite-moduli}節では，式\eqref{eq:intro-finite-equivalence}の
+全同値群oidのsourceとtargetを調べる。
+可換零切断の矢 $\alpha:x\to y$ で，$g_1=n^2$，$g_2=(n+1)^2$ と置くと
+\[
+ \widehat{\mathcal O}_{\mathcal E,\alpha}
+ \simeq R_X[[u_1,\ldots,u_{g_d},v_1,\ldots,v_{g_d}]],
+ \qquad
+ \widehat{\mathcal O}_{V,x}\simeq R_X[[u_1,\ldots,u_{g_d}]]
+\]
+となり，sourceは後者の包含に対応する。
+全Artin比較を実際のclassifying mapに沿って用いるため，
+次数2のPl\"ucker錐の特異点でも相対滑らかさが成立する。
+また，可換零切断は全同値でschemeとして保たれる。
+
+非零方向では，通常graded同型の低次数成分を比較すると，
+生成元の写像は重み付き線型変換に限られ，残る係数差は
+$\operatorname{Sym}^6K$ または $\operatorname{Sym}^4K$ の中央係数だけとなる。
+その係数方向における有限中心元の微分を $J_\Omega$ と書くと，
+方向解消の例外因子上で $J_\Omega=1$ である。
+有限行列の階数条件とproperな悪条件像の除去により，
+零切断を保って $J_\Omega$ を可逆にできる。
+平方零拡大の中心差 $\Delta$ を
+\[
+                     \xi=J_\Omega^{-1}\Delta
+\]
+で一意に補正することで，非零方向の全矢についてsourceの持上げを得る。
+これは中心元の係数依存が線型であることや，大域的に単射であることを要求しない。
+
+従って，滑らかな可換零切断全体を含む不変な有限型開集合 $W_d$ 上で，
+全同値群oid $\mathcal E_{W_d}\rightrightarrows W_d$ のsourceとtargetは
+相対次元 $g_d$ で滑らかとなる。
+その商
+\[
+             \mathfrak U_{n,d}=[W_d/\mathcal E_{W_d}]
+\]
+は有限型で整なDeligne--Mumfordスタックである
+（定理\ref{thm:zero-neighborhood-full-dm}）。
+局所Noether fppf site上では，これは構成族へfppf局所的に入る対象の
+\emph{全ての} $\mathcal O$ 保存完全Abel同値を射とするfullな部分問題であり，
+全滑らかな可換模型とその全framed Abel Artin変形を含む。
+次数1，および次数2の $n=2$ では滑らかである。
+次数2の $n\ge3$ では，非smoothな点の集合は可換部分に一致する。
+
+各可換点 $X$ では，$\Gamma=\operatorname{Aut}(X)$ 不変な実際の横断slice
+$T\subset(f+N)\times C_{n,d}$ を取り，
+\[
+                   [T/\Gamma]\longrightarrow\mathfrak U_{n,d}
+\]
+をrepresentableな\'{e}tale射にできる
+（系\ref{cor:finite-etale-slice-near-classical}）。
+可換点の残余gerbe上で同型となり，既存の形式商
+$[\operatorname{Spf}R_X/\Gamma]$ と両立する。
+
+\subsection{全モジュライ内の開性と分離的な粗空間}
+前節までに構成した全同値商を，零切断全体を保ってさらに縮める。
+第\ref{sec:noncommutative-abel-versality}節から
+第\ref{sec:separated-coarse-moduli}節の結論をまとめると，次を得る。
+
+\begin{theorem}[零切断近傍の非可換モジュライ]
+\label{thm:main-open-coarse-moduli}
+各 $n\ge2$，$d=1,2$ に対し，全滑らかな可換模型を含む
+\[
+ \mathfrak U_{n,d}\hookrightarrow\mathfrak M^{\mathcal O}_{n,d}
+\]
+という開埋込みがあり，次の性質を持つ。
+\begin{enumerate}
+\item $\mathfrak U_{n,d}$ は整な有限型DMスタックであり，対角は有限である。
+      全ての幾何学的点で，全framed $\mathcal O$-marked Abel Artin変形を実現する。
+\item 分離的で整な有限型粗モジュライ代数空間 $M^{\mathrm{nc}}_{n,d}$ が存在する。
+      一般安定化群は自明で，非零方向に稠密な滑らかな代数空間の開部分を持つ。
+      次元は
+      \begin{equation}\label{eq:intro-generic-moduli-dimension}
+       \dim\mathfrak U_{n,d}=\dim M^{\mathrm{nc}}_{n,d}
+       =\begin{cases}b_{n,1}+n,&d=1,\\b_{n,2}+2n-1,&d=2\end{cases}
+      \end{equation}
+      である。
+\item 各可換点 $X$ では，$\Gamma_X=\operatorname{Aut}(X)$ とすると，
+      上記のsliceを縮めて $T/\Gamma_X\to M^{\mathrm{nc}}_{n,d}$ を\'{e}taleにでき，
+      \[
+       \widehat{\mathcal O}_{M^{\mathrm{nc}}_{n,d},[X]_{\mathrm c}}
+       \simeq R_X^{\Gamma_X}
+      \]
+      となる。この点で粗空間は正規，Cohen--Macaulayかつ解析的に一分枝である。
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+開埋込みと全Artin比較は定理\ref{thm:zero-neighborhood-open-full-moduli}，
+有限対角は定理\ref{thm:zero-neighborhood-finite-diagonal}，
+粗空間，一般安定化群と局所模型は
+系\ref{cor:zero-neighborhood-separated-coarse}，
+\ref{cor:stabilizer-preserving-slice-generic-trivial}，
+\ref{cor:algebraic-coarse-local-model}による。
+\end{proof}
+
+全非可換点のArtin比較では，fullな部分問題の接空間が
+$HH^2_{\mathrm{Ab}}$ に単射となることを用いる。
+次数1と次数2の $n=2$ では，perfectな相対Hochschild複体の半連続性で
+接空間の次元が一致する。次数2の $n\ge3$ では，可換点の二次障害が
+Pl\"ucker関係をちょうど張ることから，非零分解可能方向 $\pi$ における
+\[
+ \operatorname{rank}[\pi,-]=\binom{n-1}{2}
+\]
+を得る。これを実際に持ち上がる有限窓のHochschild一次微分と同定し，
+方向解消上の有限行列とproperな悪条件像の除去によって一様化する。
+$HH^3$ の消滅や一定次元性は必要ない。
+任意の全モジュライ族と構成族の間の同値層をaffine有限表示として復元した後，
+全Artin持上げ判定により開埋込みへ移る。
+
+分離性には別の入力を使う。全同値スキーム上の被約性から，
+非零方向での重み付き線型性を零・冪零方向にも延長する。
+対称化した中心方程式
+$F^{\mathrm{sh}}=\operatorname{Sym}^{-1}(\Omega)$ の滑らかな可換模型を取り出すと，
+非可換同値はその古典同型層の中の有限個の閉条件で記述される。
+古典対角の有限性から非可換対角の有限性が従う。
+この構成は可換モジュライへの表現可能な射
+$\operatorname{sh}:\mathfrak U_{n,d}\to\mathcal D_{n,d}$ も与える。
+
+任意の実際の族において，滑らかな可換ファイバーの周りは上の開部分に入る。
+完備局所基底上では，任意の許容族と構成模型の形式同値も実際の同値になる。
+全モジュライの代数性，全対象の被覆，可換部分に接しない成分の不存在は，
+これらの近傍の結果からは結論しない。
+
+\subsection{Poisson模型との\'{e}tale比較と相対幾何}
+可換模型 $F^{\mathrm{sh}}=\operatorname{Sym}^{-1}(\Omega)$ に，
+非可換代数の低次数交換子から取り出した方向を組み合わせる。
+次数1では $[x_i,y]=D_i z$，次数2では $[x_i,x_j]=p_{ij}z$ と書き，
+$D=\sum_iD_i\partial_{x_i}$，$P=\sum_{i<j}p_{ij}\partial_{x_i}\wedge\partial_{x_j}$ とおく。
+得られる二重ベクトルは
+\[
+ \Pi^{\mathrm{sh}}=
+ \begin{cases}
+ \iota_{dF^{\mathrm{sh}}}(D\wedge\partial_y\wedge\partial_z),&d=1,\\
+ \iota_{dF^{\mathrm{sh}}}(P\wedge\partial_z),&d=2.
+ \end{cases}
+\]
+次数2ではPl\"ucker関係からJacobi恒等式が従う。
+この恒等式と全同値による変換則を非被約係数上でも証明する。
+以下で $\mathcal P_{n,d}\to\mathcal D_{n,d}$ は
+\cite{PoissonDP}の内在的Poissonモジュライである。
+
+\begin{theorem}[Poisson比較と平坦性]\label{thm:main-poisson-shadow-comparison}
+定理\ref{thm:main-open-coarse-moduli}の開部分を全可換零切断を保って縮めると，
+次が成立する。
+\begin{enumerate}
+\item 上の構成は，表現可能，分離的，有限表示，stabilizer preservingな\'{e}tale射
+ $\Theta:\mathfrak U_{n,d}\to\mathcal P_{n,d}$ を与える。
+ 零Poisson構造の逆像は可換零切断であり，その上の射は恒等である。
+\item 粗空間の射 $\overline\Theta:M^{\mathrm{nc}}_{n,d}\to N_{n,d}$ も
+ 分離的\'{e}taleで，スタックと粗空間の正方形はCartesianである。
+ $M^{\mathrm{nc}}_{n,d}$ は正規Cohen--Macaulayな整な準アフィンスキームである。
+\item $\operatorname{sh}:\mathfrak U_{n,d}\to\mathcal D_{n,d}$ は
+ 準アフィン，有限表示，平坦かつ全射で，相対次元は $n$ または $2n-1$ である。
+ 一方，古典粗空間を $M^{\mathrm{cl}}_{n,d}$ とすると
+ \[
+  \operatorname{Flat}(\overline{\operatorname{sh}})
+  =\overline{\operatorname{sh}}^{-1}((M^{\mathrm{cl}}_{n,d})_{\mathrm{sm}}).
+ \]
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Poisson構造とその全同値降下は命題\ref{prop:poisson-shadow-morphism}，
+可換点の形式比較は命題\ref{prop:poisson-shadow-formal-comparison}，
+\'{e}tale化は定理\ref{thm:poisson-shadow-etale}による。
+相対幾何と粗空間は系\ref{cor:shadow-flat-cone-fibers}と
+定理\ref{thm:coarse-shadow-etale-flat-locus}で証明する。
+\end{proof}
+
+次数2では $\operatorname{Bl}_{\mathcal D_{n,2}}\mathfrak U_{n,2}$ が滑らかなDMスタックとなる。
+例外因子は相対 $\Gr(2,n+1)$ で，法束は $\mathcal O(-1)$，
+$K_{\widetilde{\mathfrak U}}=\rho^*K_{\mathfrak U}+nE$ である
+（系\ref{cor:nc-shadow-zero-blowup-resolution}）。
+$n\ge3$ ではこれは特異点解消である。
+Gorenstein性とterminal性は\'{e}tale atlas上の主張であり，粗空間には移さない。
+
+この比較の大域的な多価性と一般モノドロミーは，両次数について次のように決まる。
+\begin{theorem}[比較の一般次数と対称群モノドロミー]
+\label{thm:main-degree-two-shadow-degree}
+全ての $n\ge2$ について，$\delta_{n,d}=[K(M^{\mathrm{nc}}_{n,d}):K(N_{n,d})]$ と置くと，
+\[
+ (\delta_{n,1},\delta_{n,2})=(5,4).
+\]
+対応する関数体拡大のGalois閉包の群はそれぞれ $\mathfrak S_5,\mathfrak S_4$ で，
+次数は120，24である。
+Poisson粗モジュライのある稠密開上で，$\overline\Theta$ は次数 $\delta_{n,d}$ の有限\'{e}tale射となる。
+一般のPoisson対象の逆像は，構成近傍内の互いに全 $\OO$ 保存Abel同値で結ばれない
+$\delta_{n,d}$ 個の対象からなる。
+$\Theta$ は開埋込みでなく，非空Zariski開へ縮めても開埋込みにはならない。
+有理切断も存在せず，一般被覆のdeck変換は自明である。
+次数1では一般の逆像を根号拡大によって選ぶこともできない。
+\end{theorem}
+\begin{proof}
+定理\ref{thm:degree-two-shadow-degree-four}，\ref{thm:degree-one-shadow-degree-five}と
+系\ref{cor:degree-two-four-sheet-consequences}，\ref{cor:degree-one-five-sheet-consequences}による。
+モノドロミーと体論的帰結は第\ref{sec:shadow-monodromy}節，
+特に系\ref{cor:shadow-symmetric-field-consequences}で証明する。
+\end{proof}
+
+証明では，まず第\ref{sec:shadow-top-inverse}節で二係数の中心式と
+全下位係数の三角復元を計算する。
+次に第\ref{sec:degree-two-shadow-degree}節で，中心関係式そのものを座標とするtorsorを作り，
+有限族のCasimir係数の余分な分枝を全同値群oidで除く。
+一般binary quarticの安定化群と正規形を使って全係数へ移し，
+同じ座標群による商のCartesian図式から次数4を得る。
+可換点の形式同型や零切断上の恒等性はこの一般次数と両立する。
+次数1では第\ref{sec:degree-one-shadow-degree}節で，
+源のWeierstrass型ambientと終域の $y$ 二次平行移動による正規化を区別する。
+最高活性二係数の五価性に，正の中央重みによる全lowerの三角復元と
+同じ全座標群による商を組み合わせて，$\delta_{n,1}=5$ を得る。
+最高活性係数 $\alpha=A_4(D)$ は全同値商上の有理関数であり，
+全関数体拡大を与える原始元となる。
+第\ref{sec:shadow-monodromy}節では，四次逆方程式の種数1の切断と，
+五次逆方程式の六つの単純有限分岐から対称群モノドロミーを得る。
+次数2の符号二次体では，normalizerの符号による捩れも追う。
+
+\subsection{有限正規化と零切断に向かう分枝}
+一般次数が1でないことと，可換点での形式同型の関係を，有限正規化によって記述する。
+$S=M^{\mathrm{cl}}_{n,d}\hookrightarrow N_{n,d}$ を粗零切断とする。
+\begin{theorem}[有限正規化の境界と次数による違い]
+\label{thm:main-finite-normalization}
+$N=N_{n,d}$ の $L=K(M^{\mathrm{nc}}_{n,d})$ における正規化を $\nu:Z\to N$ とする。
+$Z$ は正規整なaffineスキームで，$\nu$ は有限全射であり，
+$\overline\Theta$ は開埋込み $j:M^{\mathrm{nc}}_{n,d}\hookrightarrow Z$ を通して因子化する。
+$B=(Z\setminus j(M^{\mathrm{nc}}_{n,d}))_{\mathrm{red}}$ と置くと，
+$N\setminus\nu(B)$ は比較射が有限となる最大の基底開であり，$S\subset\nu(B)$ である。
+\begin{enumerate}
+\item 次数1では，$S$ 全体を含む明示的な主開 $V_1$ 上で $Z\to N$ は次数5の有限\'{e}tale射である。
+  $Z\times_N S$ は五つの $S$ のコピーに分かれ，実際の構成近傍に属するのはその一つだけである。
+  $S$ に沿う有限正規化の形式完成も五分裂し，構成近傍の完成は一枚に一致する。
+\item 次数2では，$S$ の任意の幾何学的点 $s$ に対し，
+  $B\cap\nu^{-1}(s)$ に $\Omega^1_{Z/N}$ の茎が非零となる点がある。
+  従って，零切断のどの点を含む開上でも，有限正規化全体は\'{e}taleにならない。
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+命題\ref{prop:finite-normalization-open}，\ref{prop:normalization-boundary-locus}，
+\ref{prop:boundary-over-zero}，定理\ref{thm:degree-one-finite-normalization-zero}，
+系\ref{cor:degree-one-five-sheets-zero}，\ref{cor:degree-one-formal-five-splitting}，
+命題\ref{prop:degree-two-normalization-zero-boundary}による。
+\end{proof}
+
+次数1では内在的逆五次式の係数 $I,J$ と原始元 $\alpha$ を零方向へ正則に延長し，
+$\operatorname{Disc}f(0,0)\ne0$ を使う。
+次数2では $u=2\operatorname{tr}(T^2)$，$v=\frac43\operatorname{tr}(T^3)$ が零方向を含む正則不変量となり，
+$\Delta=u^3-27v^2$ は活性直線への四次式の制限が重根を持つ条件を表す。
+その素因子は零切断全体へ特殊化し，符号二次体の奇数位数から有限正規化の分岐を強制する。
+有限正規化の追加点を，新しい非可換対象として構成したとは主張しない。
+また形式分裂はZariski開上での切断の存在を意味しない。
+
+\subsection{先行研究と本稿の範囲}
+Lowenのalgebroidによる全Abel変形の比較\cite[Theorems 3.14, 3.26]{Lowen2008}と、
+Yekutieliのtwisted quantization\cite[Corollaries 7.5, 11.2]{Yekutieli2015}を用いる。
+後者のPoisson変形では、可換積自体も変化する。
+De Deken--Lowen\cite[Theorem 4.5, Proposition 4.6]{DDL2011}は
+豊富列の持上げとsection $\mathbb Z$-代数による全Artin変形の表示を与える。
+これらの比較原理そのものは既知の結果である。
+
+非可換ファイバーでのHochschild比較には
+Lowen--Van den Bergh\cite[Theorem~4.1.3, Theorem~6.1, Corollary~6.8]{LowenVdBHochschild}を使い，
+実際の有限窓の持上げと一次変形類の整合性には
+Lowen\cite[Theorems~3.22, 4.18, Remark~4.20]{LowenCharacteristic2008}を用いる。
+後者は持ち上がる対象上のpartial dg deformationの定理であり，
+任意のAbel変形で全ての導来対象が持ち上がるとは仮定しない。
+Pl\"ucker二次障害の階数とproperな方向解消を合わせて非可換点の全Artin普遍性へ進む部分は，
+第\ref{sec:noncommutative-abel-versality}節で証明する。
+
+古典対角の有限性には\cite[定理9.2]{PoissonDP}を入力とし，
+その根拠であるLuna\cite[I, \S4, Corollaire, p.~90]{Luna1973}の
+還元群のaffine作用に関する定理を確認する。
+非可換対角への移行には，対称化した中心元と全同値の閉条件を別に証明する。
+Keel--Moriによる粗空間とstabilizer preservingな\'{e}tale降下は既知の一般定理
+\cite[Tags 0DUT, 0DUS, 0DUE]{StacksProject}である。
+
+三変数のJacobian Poisson括弧そのものは既知である
+（例えば\cite[Introduction, 式(3)]{Pichereau2006}）。
+本稿で別に証明するのは，低次数交換子と同じ中心元を用いた全方向の式，
+非被約基底上の全 $\mathcal O$ 保存同値に関する降下，および実際の\'{e}tale比較である。
+相対錐，粗空間の平坦locusとGrassmann錐の解消は
+\cite[定理7.3, 9.6, 10.3, 命題10.4]{PoissonDP}の結果を入力とし，
+\'{e}tale比較と平坦基底変更を通じて本モジュライへ移す。
+これらのPoisson側の幾何を本稿で新たに証明した結果とは扱わない。
+
+
+Lowen--Van den BerghのAbel変形とinjective線型圏の比較
+\cite[Theorem~8.17, Appendix~B]{LowenVdBDeformation}を用い、
+$HH^1(X)=0$ から全Abel同値の微小剛性を得る。
+compact性の持上げにはDe Deken--Lowen
+\cite[Propositions~5.8--5.9]{DDL2011}を用いる。
+一般的なdeformed schemeのcompact生成は
+Lowen--Van den Bergh\cite[Proposition~5.1]{LowenVdBCompact2013}も扱うが、
+本稿では重み付き中心商の有限Ore被覆を構成し、任意基底変更、飽和性、
+proper性と基底変更を検証し、compact持上げの論法を対角dg加群へ適用してsmooth性を得る。
+ambientの無捩れな双対性はShoikhetの鎖formality
+\cite[Theorem~2.2.7]{Shoikhet2003}を冪零係数上で有限twistすることで得る。
+unimodularityとVan den Bergh双対性の関係自体は
+Dolgushev\cite[Theorem~3]{DolgushevModular2009}の既知の原理である。
+相対Serre公式には別途、smooth proper圏の対角bimoduleの剛性を用いる。
+
+本稿固有の入力は、\cite[定理7.3, 定理8.8]{PoissonDP}の
+任意基底変換と両立する相対Jacobi錐と全族の商表示であり、
+式\eqref{eq:main-formal-ring}はそれらを既知の変形比較へ適用した帰結である。
+曲面でのPoisson変形の接空間次元10・9と高次障害空間の消滅は既知\cite[Theorem 3.9]{HongXu2011}であり、
+この数値を新発見とは扱わない。
+一般次元の本稿の帰結と復元定理について、優先権の包括的確認は未了である。
+
+具体的な非可換del Pezzo曲面の構成として、Etingof--Ginzburgは三変数の
+Calabi--Yau代数とその中心商を研究し、filteredな族の半普遍性を示した
+\cite[Theorems 3.4.4--3.4.5]{EG2010}。
+Rainsは楕円代数のfiltered変形と中心拡張を詳しく扱う\cite{Rains2022}。
+これらは本稿の重み $(1,2,3)$、$(1,1,2)$ の活性な三変数を具体的に代数化するための先行例であるが、
+任意の $n-1$ 個の中心Casimir変数に依存する全族の平坦性や、
+全 $\OO$ 保存同値による分類が自動的に従うわけではない。
+
+Abdelgadir--Okawa--Uedaの三次曲面のコンパクトモジュライ\cite{AOU2024}は、
+例外集合に付随するquiverの関係式を標識したGIT問題である。
+本稿では構造対象一つを残して豊富列の選択を忘れるため、同値関係が異なる。
+Okawa--Uedaの球面helixからのAS正則代数の構成\cite{OkawaUeda2020}も、
+将来の全 $\mathbb Z$-代数型の表示を考える際の基礎となる。
+さらにOkawa--Ueda\cite[Definitions~1.1, 6.1, Theorem~6.4]{OkawaUeda2025}は，
+del Pezzo型のmarked Artin--Schelter曲面を定義し，
+そのquiver potentialのモジュライと，種数1曲線・次数3の二線束・次数1の線束の組の
+モジュライとの双有理対応を証明している。
+同論文のmarkingはvery strong helixを含み，次元は曲面である。
+本稿の $\OO$ だけを標識する全Abel同値，任意 $n\ge2$ の相対族，
+および指定したPoisson shadow射の次数5・4との比較には，
+helixの選択を忘れる射と二つの幾何的構成の対応を別に検証する必要がある。
+これらの先行研究を、一般次元の全ncモジュライの代数性・成分数の既知の解答とは扱わない。
+
+単純分岐から互換を得て連結被覆のモノドロミーを決める原理は古典的であり，
+四枚の単純分岐被覆については\cite[Introduction]{AllcockHall2008}にも明記されている。
+同論文のHurwitz空間自体のモノドロミーの定理と，本稿の比較射のモノドロミーは別の問題である。
+第\ref{sec:shadow-monodromy}節では，指定した逆五次式・逆四次式の分岐を厳密に計算し，
+全lower係数と全同値の商を経た後もそれぞれ $\mathfrak S_5,\mathfrak S_4$ を得る。
+符号二次体の全商への降下では，次数2の正規化群による捩れを追う。
+Zariski主定理による有限正規化への開埋込みとNagata基底上の有限性は
+\cite[Tags 02LR, 03GR]{StacksProject}を用い，
+形式分裂には完備Hensel対上の有限\'{e}tale代数の持上げ
+\cite[Tags 0ALJ, 09ZL]{StacksProject}を用いる。
+これらの一般原理は既知である。
+本稿固有の計算は，逆五次式の全零切断での正則性と単根性，
+および次数2の接線判別因子と符号二次体を使う欠落分岐点の検出である。
+この具体的な比較射，モノドロミーと境界に関する包括的な優先権調査は未了である。
+
+多項式環のVeronese自己同型の持上げと根のスカラー核には
+Aitzhanova--Makar-Limanov--Umirbaev\cite[Corollaries~4--5]{AMU2025}の結果がある。
+本稿では相対中央多項式環から非可換代数を二つの局所化で復元し，
+固定低次数の中心条件を全方向有限族の稠密開上で確認する。
+同型関手の有限表示・対角化可能群の不変環・微分によるunramified性の判定も標準的な手法であり，
+全方向族への適用とその範囲を本稿の主張として区別する。
+
+以下では、全Abel Artin変形、許容表示のモジュライ問題、
+Serre・豊富性条件を満たす部分問題を定義上区別し、可換点のArtin完成での一致を証明する。
+全非可換モジュライの有限型atlasや成分数は、形式局所環の計算だけからは従わない。
+
+\subsection{形式族と同値関係についての結果}
+第\ref{sec:ncdp-anticanonical-reconstruction}節では、相対Serre双対、
+反標準列の豊富性、section復元を明示して、全 $\OO$ 保存同値を
+反標準軌道環の同型として認識する。
+第\ref{sec:ncdp-veronese-recovery}節では、二つ以上の中心一次変数と普遍中心条件の下で、
+任意の $r$ に対するVeronese同型の持上げが $\mu_r$-torsorとなることを示す。
+次数1・2の非零rank2模型には共に $n-1$ 個の中心一次変数があるため、
+$r=n-1$ の反標準環に適用するための次元上の障害はない。
+ただしその中心条件は可換点を含むArtin族には成立しない。
+
+第\ref{sec:equivariant-quantization}節では、標準形に対する一つの量子化を固定し、
+monicな中心商の分裂によって任意の冪零係数と基底変更に対する平坦性を証明する。
+正規形の座標変換に関する同変性と、次数スカラー作用の整合的な恒等化から、
+Poissonモジュライの零切断の形式完備化上に構造対象付きAbel圏の族が得られる。
+定理\ref{thm:concrete-quantization-all-artin}は、この具体的量子化自体が
+各可換点の全Abel Artin変形の同型類に自然な全単射を与えることを示す。
+初commutatorによる接写像の同型と、同じ完備局所環の自己写像に対する
+逆写像補題を組み合わせるため、次数2の特異なPl\"ucker錐にも適用できる。
+従って全Artin変形は通常の次数付き中心超曲面で表示でき、
+第\ref{subsec:nilpotent-weighted-as}節の相対augmentation Ext条件も満たす。
+第\ref{sec:artin-ample-perfect}節は有限Ore被覆から
+section saturation、有向ACM、正周期の豊富性とsmooth proper性を証明する。
+第\ref{sec:relative-serre-artin}節で相対Serre公式を証明し、
+全Artin変形が定義\ref{def:nc-dp-stack}を満たすことを示す。
+また命題\ref{prop:artin-full-graded-recognition}はArtin近傍で全 $\OO$ 保存同値を
+通常の次数付き環同型を次数スカラーで割ったものとして認識する。
+この局所結論は普遍中心条件を使わず、可換点でも成立する。
+一方、大域モジュライの代数性と成分数には有限型族と一般nc点の解析が残る。
+
+第\ref{sec:finite-auxiliary-quantization}節では，特殊なPoisson方向について有限型の平坦Abel族を構成する。
+補助次数が真に下がるJacobian括弧では，グラフ量子化とCasimir持上げが各入力に対して有限和になる。
+別に，分離型potentialの関係式に対する唯一の重なりを解消し，
+次数1では $h^6$ まで，次数2ではWeyl対称化の $h^2$ 補正で書ける厳密な中心元を与える
+（定理\ref{thm:explicit-finite-pbw-casimir}）。
+これは形式級数の打切りではなく，任意の係数環・任意の有限 $h$ で成立する公式である。
+potentialの対角複体とその自己双対性によりambientは相対CYであり，
+定理\ref{thm:finite-parameter-universal-center}は $h\ne0$ における普遍中心を計算する。
+従って二つ以上の中心一次変数を用いるVeronese持上げの代数的仮定が，有限非零パラメータで実現する。
+
+この構成にはEtingof--Ginzburgの低次数potential変形
+\cite[Proposition~7.3.1(ii), Corollary~7.4.1(ii)]{EG2010}と共通するfiltered量子化の機構がある。
+対角複体はGinzburg\cite[Proposition~5.1.9, Theorem~5.3.1]{Ginzburg2007}の構成に基づき，
+ここでは中央多項式係数と任意基底変更を直接扱う。
+これらの一般原理や量子化の存在を新規性として主張しない。
+全次元への適用，明示式と普遍中心の整理についても包括的な優先権調査は未完了である。
+第\ref{sec:finite-tails}節では，分離型ambientの相対CY同型と
+中央正則元のchange of ringsから，$r=n-1$ として
+\[
+ R\Gamma_{B_+}(B)\simeq B^\vee(r)[-n-1]
+\]
+を任意のnoetherian係数基底上で証明する。
+その結果，飽和性，有向ACM，$\chi$，全シフトの豊富性，compact生成と相対proper性を得る。
+局所化bimoduleの双対を計算することにより，perfect圏の相対Serre関手は
+$(-r)[n]$ となる。これは体上のAS--Gorenstein双対性
+\cite[Theorem~4.2, Corollary~4.3]{YZ1997}と整合するが，
+非正則係数基底への主張は本文で直接証明する。
+有限個の次数の余核を用い，正周期の豊富性を滑らかな可換点の開近傍まで拡張する。
+perfect圏のsmoothnessとcoherent圏の有限ホモロジー次元は，
+第\ref{sec:finite-smoothness}節で別の対角の議論により得る。
+
+第\ref{sec:elliptic-degree-two-finite}節は，負の補助次数では扱えなかった
+次数2の一般楕円型最高次項を扱う。
+Belmans--Raedschelders\cite[Example~3.11]{BelmansRaedschelders2020}に記された
+三次type-A代数の正則領域を使い，$h=0$ を含む有限型開集合でambientを構成する。
+固定topでのlower potentialのPBW性と中心元の存在は
+Etingof--Ginzburg\cite[Proposition~7.3.1(ii), Theorem~3.3.2(ii)]{EG2010}の既知の結果である。
+本稿では普遍係数環での平坦性，低次係数に依存しない有限個の分母，
+任意基底変更で正則な中心商を証明して，全次元へ適用する。
+最高次中心元にはDe Laet\cite[\S5.2, Theorem~5.3]{DeLaet2017}の公式を用い，
+自由代数内の恒等式と可換極限を別に検算する。
+一般の量子化やSklyanin中心元の存在自体は新規性の主張ではない。
+第\ref{sec:elliptic-relative}節では，二重対角線に退化するpoint curveを解消し，
+最高次中心商を滑らかな相対種数1曲線のtwisted homogeneous coordinate ringと同定する。
+Keeler\cite[Theorems~7.13--7.14]{Keeler2003}の相対Noether性を任意のnoetherian基底変更後に適用し，
+中心拡大とfiltered持上げから，全lower係数・全次元の強Noether性を得る。
+相対CYと有限augmentation解消を合わせ，飽和性，ACM，proper性，Serre公式と
+有限compact生成元を一般楕円型族へ拡張する。
+既知の $\sigma$-ampleness原理そのものは新規結果ではなく，
+ここでの有限開近傍・可換極限・普遍係数との比較が本稿の構成である。
+さらに曲線の積上の評価イデアルと相対Fujita消滅を使い，
+$B^{\mathrm{op}}\otimes B$ のNoether性を独立に証明する。
+
+第\ref{sec:elliptic-degree-one-finite}節では，重み $(1,2,3)$ の
+Weierstrass型potentialを，有限忠実平坦被覆と重みを保つ変数変換によって
+Stephensonの楕円代数へ移す。
+同氏のTheorem~1.1\cite{Stephenson1997}による11個の例外点を避ける条件は，
+本稿の係数で $(1+\alpha h^4)(5+\alpha h^4)\ne0$ と具体化できる。
+正則代数の分類自体は先行結果である。
+本稿では，この有限開条件から普遍係数上の相対CY性と全lower項のPBW性を得て，
+活性次数9以下・23未知数の中心方程式を解く。
+定理\ref{thm:degree-one-finite-central-family}は，分母が最高次係数だけに依存する
+普遍的に正則な中心商を与え，系\ref{cor:degree-one-elliptic-general-dimension}により
+任意の $n\ge2$ へ拡張する。
+さらに，有限被覆上でpoint curveを解消し，無限遠の切断 $P$ による
+次数1線束 $\mathcal O(P)$ の相対THCRと最高次中心商を同定する。
+定理\ref{thm:degree-one-relative-thcr}と
+系\ref{cor:degree-one-product-noetherian}により，
+次数1でも任意noetherian基底変更後の強Noether性と積Noether性を得る。
+定理\ref{thm:degree-one-relative-tails}は相対tailsと長さ $n+5$ のcompact生成窓を与える。
+
+\subsection{有限型開集合上の非可換del Pezzo族}
+第\ref{sec:finite-smoothness}節の定理\ref{thm:finite-family-smooth-open}は，
+両次数の分離型族と一般楕円型族のそれぞれについて，
+滑らかな可換模型を与える点 $s$ の有限型Zariski開近傍 $V$ を構成し，
+\[
+ \operatorname{Perf}(\QGr B_V)\quad\text{が相対smooth properである}
+\]
+ことを示す。任意の許されるnoetherian基底変更にも両立する。
+証明では，二重次数付き対角の自由解消を $q>2n$ で切り，
+相対Serre双対により対角からこの有限複体へのHomを係数上perfectにする。
+可換ファイバーの $X\times X$ の有限ホモロジー次元と $HH^1(X)=0$ によって
+対角への写像の右逆を有限開近傍へ持ち上げ，対角をperfect対象の直和因子として得る。
+一般のproper dg代数に対する未確認の開性定理は使わない。
+反標準豊富性の開集合と交わらせると，
+系\ref{cor:finite-family-ncdp-open}により実際の
+$\mathfrak M^{\OO,\mathrm{hyp}}_{n,d}$ の族となり，
+幾何学的ファイバーのcoherent圏のホモロジー次元は $n$ となる。
+開集合は有限な局所化による存在証明であり，具体的な判別式はまだ計算していない。
+命題\ref{prop:one-parameter-atlas-obstruction}は，これらの共通パラメータ $h$ による中心商族の
+Poisson Kodaira--Spencer像が高々1次元であり，可換点でsmooth atlasにはならないことを示す。
+全ncモジュライのatlasには独立なPoisson方向の同時中心商族が必要であり，
+これらの構成の包括的な優先権確認も残る。
+
+\subsection{全方向の有限中心商とその全Artin普遍性}
+第\ref{sec:simultaneous-poisson}節では，次数1の $n$ 個の線型方向，
+次数2のPl\"ucker錐の全座標を直接関係式へ入れる。
+次数1では，Weierstrass最高次代数のAS条件に楕円判別式は不要であることを示し，
+方向 $D$ に対する $(1+A_4(D))(5+A_4(D))\ne0$ を明示する。
+次数2ではMori--Ueyama\cite[Theorem~3.4]{MoriUeyama2019}の三次CY判定から，
+四次式の対称四重線型化と交代形式 $P$ による作用素
+$T_{U,P}(ab)=\widetilde U(P^\flat a,P^\flat b,-,-)$ を用いた
+$g_2(U,P)=\det(1+4T_{U,P})\ne0$ という十分条件を得る。
+$g_2(U,0)=1$ であり，最高次四次式に重根があっても適用できる。
+これにより，両次数で可換係数の零切断全体を含む有限主開集合上の
+普遍的に次数別平坦なambient族を得る
+（定理\ref{thm:simultaneous-degree-one-ambient}，\ref{thm:simultaneous-poisson-ambient}）。
+この同じambient族に，第\ref{sec:relative-center-lift}節は中央多項式係数上の
+規格化形式中心元を構成する。Etingof--Ginzburgの形式中心持上げ
+\cite[Proposition~8.1.1(i)]{EG2010}を踏まえ，相対formalityのgauge同型によって
+中心元を元の代数へ戻す。中央差のKoszul分解から絶対CY性へ移り，
+Dolgushev\cite[Theorem~3, Proposition~1]{DolgushevModular2009}の絶対定理を適用する。
+不変体積の重み零成分と相対多項式Poincar\'eホモトピーを使うため，
+中央変数の分母や活性最高次式の楕円判別式は必要ない。
+有限中心方程式の余核を使えば，零切断全体を含む有限主開へ代数化できる。
+
+方向間の貼合せは両次数で異なる。
+次数2では $\Gr(2,n+1)$ 上の $\operatorname{Sym}^4K(m)$ の $H^1$ が
+全 $m\ge0$ で消滅する。
+Borel--Weil--Bott\cite[Theorem~2.3]{GuoLuSharpe2017}とproperな方向解消から，
+全四次係数の零切断を含む錐上へ中心を降下する。
+退化ファイバーで中心が増える場合も，普遍係数環上の核を先に扱うことで含められる。
+次数1では $\mathbb P^{n-1}$ 上の $\operatorname{Sym}^6K(m)$ の消滅は
+$m\ge5$ で用い，それ以前の障害を
+式\eqref{eq:degree-one-fourth-center-jet}の普遍的な4次中心jetによって越える。
+従って定理\ref{thm:simultaneous-degree-two-central-family}と
+\ref{thm:simultaneous-degree-one-central-family}は，全 $n\ge2$ で
+有限かつ任意基底変更後も正則な中心超曲面族を与える。
+追加の主開条件は存在を証明したもので，その最小行列式は未計算である。
+
+定理\ref{thm:simultaneous-central-all-artin}では，この同じ有限型族を
+可換係数の横断sliceへ制限すると，全framed Abel Artin変形を表すことを示す。
+De Deken--Lowen\cite[Proposition~4.4]{DDL2011}でArtin基底上のAbel平坦性を得て，
+初交換子による全接空間の同型と，式\eqref{eq:main-formal-ring}の
+全完備局所環の比較から証明する。
+有限基底上の圏論的性質は，この形式比較とは独立に次のように証明する。
+
+\subsection{全方向族のNoether性と相対幾何}
+第\ref{sec:degree-two-gorenstein-curve}節では，
+全二元四次式のpoint curveを解消し，$\mathbb P^1$ の有限平坦二重被覆を得る。
+可約曲線と非被約な二重 $\mathbb P^1$ も含み，後者のnilradicalは
+$\mathcal O_{\mathbb P^1}(-2)$ である。
+第\ref{sec:degree-one-integral-curve}節では，三次根による尺度変更を取り除き，
+階数2の有限被覆上で節点・尖点を含む整なGorenstein種数1曲線を得る。
+これらの曲線のコホモロジーと成分ごとの次数を使い，
+Keeler\cite[Theorems~1.3, 7.14; Erratum~Theorem~E2.5]{Keeler2003}の
+既知のample filter・Noether性・相対Fujita消滅を適用する。
+THCRのtensor積を多重斉次切断環として扱う研究には
+Keeler\cite{KeelerMultiple2003}の先行研究がある。
+同文献は書誌とabstractを確認した段階で，本文の定理番号と一般基底への仮定は未確認である。
+従ってここではその定理を入力とせず，確認済みの相対Fujita消滅から積の議論を直接記述する。
+最高次中心商のTHCR同定，二重切断環，中央拡大とPBW持上げにより，
+全topを許す方向chartで強・積Noether性を得る。
+
+方向解消は頂点で平坦でないため，そのまま忠実平坦降下には使えない。
+第\ref{sec:noether-descent}節では，任意の可換Noether環 $R$ と
+方向イデアル $J=(a_1,\ldots,a_s)$ に対する忠実平坦射
+\[
+ R\longrightarrow\widehat R_J\times\prod_iR[a_i^{-1}]
+\]
+を用いる。完成側では，次数別有限性とKrull交叉により，
+可換な零方向商からNoether性が持ち上がる。
+頂点外では方向chartの相対曲線を使う。
+定理\ref{thm:simultaneous-strong-product-noether}は，
+全可換係数の零切断を含む一つの有限主開上で，
+任意Noether基底変更後の $A,B,A^{\mathrm{op}}\otimes A,B^{\mathrm{op}}\otimes B$ の
+左右Noether性を与える。体ファイバーだけのNoether性に基づく結論ではない。
+
+第\ref{sec:simultaneous-relative-geometry}節では，有限な次数零Hom複体を用いて
+全ファイバーのprojective性から相対有限対角解消を構成する。
+最低次数の双対化線束と左右作用を調べ，同じambientの無捩れな相対CY同型を得る。
+従って相対tailsは飽和性・ACM・$\chi$・豊富性・Serre公式
+$(-(n-1))[n]$ と長さ $n+5$（次数1），$n+3$（次数2）のcompact生成窓を持つ。
+定理\ref{thm:simultaneous-smooth-ncdp-open}により，
+滑らかな全可換模型の零切断を含む有限型開近傍で，
+この同じ全方向族が実際のsmooth properなnc del Pezzo族となる。
+第\ref{sec:finite-full-equivalences}節と第\ref{sec:simultaneous-low-center}節は，
+この有限開上の全 $\mathcal O$ 保存同値を認識する。
+零切断近傍の全同値atlasと全モジュライ内の開性は後続の節で証明する。
+構成近傍の外側までの被覆はなお残る。
+同時中心・退化曲線・頂点での降下・相対幾何のこの組合せについて，
+包括的な優先権確認は未了である。
+

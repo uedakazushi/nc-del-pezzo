@@ -1,4 +1,4 @@
-% !TeX root = ../nc-del-pezzo.tex
+% !TeX root = ../poisson-shadows.tex
 \section{巡回固定曲線と一般Poissonファイバーの残余圏の分離}
 \label{sec:kuznetsov-cyclic-fibres}
 
@@ -6,7 +6,7 @@
 前節の同変周期比較により得られる楕円曲線の不変量を，
 巡回作用の標識を忘れた古典曲面の不変量として認識する。
 その後，最高活性二係数の有限被覆における非降下を使い，
-命題\ref{prop:surface-ku-generic-dichotomy}の二者択一を決定する。
+命題\paperref{NCDPKuznetsov}{II-prop:surface-ku-generic-dichotomy}の二者択一を決定する。
 巡回対称性を持つ曲面は古典モジュライの特殊部分に属するため，
 そこで定義する $j$ を古典全モジュライの有理関数とは扱わない。
 また，この特殊部分が全Poisson比較の有限\'{e}tale locusと交わることも仮定しない。
@@ -259,14 +259,14 @@ $h=1$ の二係数空間 $S_d$ には非空稠密開 $S_d^\circ$ があり，次
 \begin{proof}
 まず $h$ も変数とする整な係数空間を用いる。
 前二命題の一般性条件を満たす滑らかな可換点 $s_0=(\alpha_0,\beta_0,0)$ を取る。
-定理\ref{thm:simultaneous-smooth-ncdp-open}と
-系\ref{cor:surface-ku-geometric-open}により，$s_0$ の開近傍で実際の非可換族と幾何化が得られる。
-定理\ref{thm:surface-ku-etale-companion}をこの族へ引き戻し，
+定理\paperref{NCDPModuli}{I-thm:simultaneous-smooth-ncdp-open}と
+系\paperref{NCDPKuznetsov}{II-cor:surface-ku-geometric-open}により，$s_0$ の開近傍で実際の非可換族と幾何化が得られる。
+定理\paperref{NCDPKuznetsov}{II-thm:surface-ku-etale-companion}をこの族へ引き戻し，
 $s_0$ の\'{e}tale近傍 $T$ 上に古典曲面族 $Y_T$ と相対Morita同値を取る。
 
 \emph{形式作用の代数化。}
 古典del Pezzo族の自己同型層 $\mathcal A=\operatorname{Aut}_T(Y_T)$ は有限である
-（\cite[定理9.2]{PoissonDP}，および定理\ref{thm:zero-neighborhood-finite-diagonal}の証明の古典部分）。
+（\cite[定理9.2]{PoissonDP}，および定理\paperref{NCDPModuli}{I-thm:zero-neighborhood-finite-diagonal}の証明の古典部分）。
 $H^0(Y_t,T_{Y_t})=0$ よりunramifiedでもある。
 $G=\mu_{m_d}$ の作用を与えるhomomorphismの空間は，
 $\mathcal A^{|G|}$ 内に有限個の群則方程式を課した閉部分スキーム
@@ -311,7 +311,7 @@ $h\ne0$ では，次数1で $x=hx'$ と置くと
 \[
  (\alpha,\beta,h)\longmapsto(\alpha h^4,\beta h^6,1)
 \]
-となる。これは式\eqref{eq:degree-one-shadow-h-scaling}の厳密な同型であり，
+となる。これは式\papereqref{NCDPModuli}{I-eq:degree-one-shadow-h-scaling}の厳密な同型であり，
 $u,y,z$ と中心元の規格化を保つ。
 次数2では $\eta^2=h$ の有限\'{e}tale基底変更後に
 $x=\eta x'$，$y=\eta y'$ と置くと
@@ -360,7 +360,7 @@ $\C(I,J)$，$\C(A,B)$ に属さない。
 \end{proposition}
 \begin{proof}
 \textbf{次数1。}
-式\eqref{eq:degree-one-integral-point-curve}の $h=1$ の二次式を
+式\papereqref{NCDPModuli}{I-eq:degree-one-integral-point-curve}の $h=1$ の二次式を
 $q$ について判別式に取り，その $-1/12$ 倍を四次式 $R(t)$ とする。
 $k^2=-\alpha$，$\gamma=6\beta-4k^3$ を代入する。
 そのbinary quartic不変式 $I_E,J_E$ は $k$ の偶多項式であり，
@@ -371,7 +371,7 @@ $k^2=-\alpha$，$\gamma=6\beta-4k^3$ を代入する。
 \]
 である。ここで $I_E,J_E$ とshadow係数 $I,J$ を区別する。
 
-式\eqref{eq:degree-one-shadow-top-beta-inverse}により，
+式\papereqref{NCDPModuli}{I-eq:degree-one-shadow-top-beta-inverse}により，
 shadow $(I,J)=(-5,-5)$ の逆像は
 \begin{align*}
  \beta(T)&=\frac{-12T^3-35T^2+30T+75}{30T+75},\\
@@ -413,7 +413,7 @@ $K(1+t^4)+Mt^2$ と書くと
  j_E=\frac{16(M^2+12K^2)^3}{K^2(M^2-4K^2)^2}.
 \]
 この式は $c^2$ だけに依存する。
-式\eqref{eq:binary-shadow-inverse-square}により
+式\papereqref{NCDPModuli}{I-eq:binary-shadow-inverse-square}により
 \[
  c^2=\frac{b(3b^2+bB+15b+18)}{3b+B+3}
 \]
@@ -423,7 +423,7 @@ shadow $B=1,A^2=-125/9$ では，この方程式を満たす $A$ の一方を固
  F_2(b)=9(b+1)(107b^3+771b^2+1716b+1152)=0.
 \]
 各 $b$ から $c$ は，この同じ $A$ を用いて
-式\eqref{eq:binary-shadow-inverse-linear-c}で一意に復元され，
+式\papereqref{NCDPModuli}{I-eq:binary-shadow-inverse-linear-c}で一意に復元され，
 必要な分母は全て単元である。
 この平方因子のない四次式に対し
 \[
@@ -478,8 +478,8 @@ $\mathcal Q_1,\ldots,\mathcal Q_{\delta_d}$ とすると，
 \begin{proof}
 まず前命題の $h=1$ 二係数族 $S_d$ と，そのshadowの二係数空間 $T_d$ を使う。
 最高活性部分の有理写像 $\psi_d:S_d\dashrightarrow T_d$ は，
-命題\ref{prop:degree-one-shadow-top-degree-five}，
-\ref{prop:binary-shadow-generic-degree-four}により，それぞれ次数5，4である。
+命題\paperref{NCDPModuli}{I-prop:degree-one-shadow-top-degree-five}，
+\paperref{NCDPModuli}{I-prop:binary-shadow-generic-degree-four}により，それぞれ次数5，4である。
 次数1では $y^2$ 項を除いたPoisson正規形を用いる。
 命題\ref{prop:ku-point-j-nondescending}は
 \[
@@ -517,7 +517,7 @@ $W=(X\times_NX)\setminus\Delta_X$ は整である。
 $\mathcal E$ は真の閉部分であり，$W$ の一般点を含まない。
 ここで，この二点が全Poisson比較の最大有限locusに属する必要はない。
 
-最後に命題\ref{prop:surface-ku-generic-dichotomy}の証明と同じく，
+最後に命題\paperref{NCDPKuznetsov}{II-prop:surface-ku-generic-dichotomy}の証明と同じく，
 全 $\delta_d$ 枝が $X$ に入り，$f$ が次数 $\delta_d$ の有限\'{e}tale射となる
 非空開 $V\subset N_{2,d}$ を取る。
 $\mathcal E|_V$ の像は有限射による真の閉部分なので，これをさらに除く。

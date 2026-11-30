@@ -1,4 +1,4 @@
-% !TeX root = ../nc-del-pezzo.tex
+% !TeX root = ../kuznetsov-components.tex
 \section{構造対象の相対直交圏と曲面の古典的復元}
 \label{sec:kuznetsov-relative}
 
@@ -65,7 +65,7 @@ $(\mathcal Q,\OO)\in\mathfrak U_{n,d}(T)$ に対し，
 \end{enumerate}
 \end{theorem}
 \begin{proof}
-定義\ref{def:nc-dp-stack}の有向ACM条件を $i=j=0$ に適用すると
+定義\paperref{NCDPModuli}{I-def:nc-dp-stack}の有向ACM条件を $i=j=0$ に適用すると
 $R\Hom(\OO,\OO)=R$ である。従って
 $j:\Perf(R)\to\mathcal C_T$，$M\mapsto M\otimes_R\OO$ は完全忠実である。
 相対proper性により
@@ -77,23 +77,23 @@ $j:\Perf(R)\to\mathcal C_T$，$M\mapsto M\otimes_R\OO$ は完全忠実である�
 評価写像のconeに $R\Hom(\OO,-)$ を施すと零になるので，
 式\eqref{eq:relative-structure-projector}は $\mathcal K_T^{\OO}$ に値を取り，
 その制限は恒等である。評価三角は式\eqref{eq:relative-structure-sod}を与える。
-ambientのsmooth proper性は定理\ref{thm:simultaneous-smooth-ncdp-open}による。
+ambientのsmooth proper性は定理\paperref{NCDPModuli}{I-thm:simultaneous-smooth-ncdp-open}による。
 smooth properな線形圏の半直交成分は許容かつsmooth properである
 \cite[補題4.15(4)]{Perry2019HPD}。
 なおconeはenhancementで取るので，三角圏におけるconeの非一意性を
 関手の定義に持ち込まない。
 
-補題\ref{lem:simultaneous-finite-window}の生成元
+補題\paperref{NCDPModuli}{I-lem:simultaneous-finite-window}の生成元
 $E=\bigoplus_{j=0}^{l-1}\OO(j)$ に $P_T$ を施すと，
 $P_T(E)$ は直交圏を生成する。実際，任意の直交圏の対象は
 $E$ からの有限coneと直和因子による表示に $P_T$ を施して得られる。
-$P_T(\OO)=0$ であり，定理\ref{thm:simultaneous-relative-tails}のHom公式から
+$P_T(\OO)=0$ であり，定理\paperref{NCDPModuli}{I-thm:simultaneous-relative-tails}のHom公式から
 $R\Hom(\OO,\OO(j))=(B_R)_j$ ($j\ge0$) となるので，
 $P_T(E)$ は式\eqref{eq:relative-structure-generator}である。
 Morita同値とsmooth proper性から $\Lambda_T^{\OO}$ の主張が従う。
 
 通常の許された基底変更では，有限窓のHom複体はperfectで，
-定理\ref{thm:simultaneous-relative-tails}により導来基底変更と可換する。
+定理\paperref{NCDPModuli}{I-thm:simultaneous-relative-tails}により導来基底変更と可換する。
 生成元 $E_{R'}$ は変更後にも生成元であるから，
 $R\End(E)\otimes_R^LR'\simeq R\End(E_{R'})$ は
 ambient自体のtensor基底変更を同定する。
@@ -108,7 +108,7 @@ ambient自体のtensor基底変更を同定する。
 一般の導来係数環上にAbel圏 $\mathcal Q_{R'}$ を定義した，という主張ではない。
 
 最後に完全Grothendieck圏同値は全余極限を保ち，複体への項別適用は
-非輪状複体を保つ。このため定義\ref{def:nc-dp-stack}の標準dg enhancementに
+非輪状複体を保つ。このため定義\paperref{NCDPModuli}{I-def:nc-dp-stack}の標準dg enhancementに
 同値を誘導し，compact対象も保つ。
 $F(\OO)\simeq\OO'$ の標識は評価写像を同一視し，
 $F P_T\simeq P'_T F$ を与える。
@@ -239,14 +239,14 @@ $\delta_d$ 個の相異なる非可換対象をファイバーに持ち，次の
 降下した射とPoisson構造の忘却射の一致は結論しない。
 \end{proposition}
 \begin{proof}
-命題\ref{prop:normalization-boundary-locus}の有限locusへ制限し，
+命題\paperref{NCDPModuli}{I-prop:normalization-boundary-locus}の有限locusへ制限し，
 必要なら有限正規化からの閉像をさらに除くことで，
 全逆像が $M^{\mathrm{nc,geom}}_{2,d}$ に入る非空開 $V$ を取る。
 一般安定化群が自明な開にも制限できる。
 $V$ は正規整で，$f:X=M^{\mathrm{nc}}_{2,d}\times_N V\to V$ は
 次数 $\delta_d$ の有限\'{e}tale被覆となる。
 
-系\ref{cor:shadow-symmetric-field-consequences}によるモノドロミーは
+系\paperref{NCDPModuli}{I-cor:shadow-symmetric-field-consequences}によるモノドロミーは
 $\mathfrak S_{\delta_d}$ である。
 この置換作用は順序付き相異なる二点の集合に推移的だから，
 \[
@@ -284,9 +284,9 @@ $E$ の有限像は $V$ の真の閉部分集合である。
 中心関係の対称化が与える $\operatorname{sh}$ とこの復元は，
 可換点での一次微分については同じPoisson方向を消す。
 しかし，一次微分の一致だけでは高次の一致は従わない。
-第\ref{sec:kuznetsov-shadow-obstruction}節では
+別稿\cite[巡回族の二次差]{NCDPShadows}では
 $\overline\rho_{\mathrm{Ku}}\ne\overline{\operatorname{sh}}$ を示す。
 また $\Theta$ の一般ファイバーの五つまたは四つの残余圏が
-全て相互に非同値であることは，第\ref{sec:kuznetsov-cyclic-fibres}節で別に証明する。
+全て相互に非同値であることは，別稿\cite[一般Poissonファイバーの残余圏]{NCDPShadows}で別に証明する。
 この二つの結論を，一次微分の計算だけから導いているのではない。
 \end{remark}

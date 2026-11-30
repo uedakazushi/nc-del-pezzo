@@ -1,0 +1,111 @@
+% !TeX root = ../poisson-shadows.tex
+% 2026-11-30 / v0.38
+\section{Introduction}
+\label{intro:shadows}
+
+次数1・2の非可換del Pezzo多様体から，二つの古典模型が得られる。
+一つは通常Kuznetsov成分を古典化して得るcompanionであり，
+他方は非可換反標準環の中心関係を完全対称化して得るshadowである。
+可換零切断とその一次近傍で両者は一致するが，この一致は高次へは延びない。
+本稿はその差を計算し，同時に両模型を固定する形式変形を調べる。
+
+\subsection{二つの古典模型と二次差}
+
+基礎体は $\C$，$n\ge2$，$d=1,2$ とする。
+モジュライ稿\cite{NCDPModuli}の構造対象付きAbel変形とPoisson比較を用い，
+残余圏稿\cite{NCDPKuznetsov}の形式companionを $\widehat\rho_{\mathrm{Ku}}$ と書く。
+shadowの完成を $\widehat{\mathrm{sh}}$ とする。
+曲面では通常Kuは $\OO^\perp$ であり，高次元では全例外blockの右直交を使う。
+古典点 $X$ で二つの射の差の二次部分は
+\[
+ \delta_{2,X}\in H^1(X,T_X)\otimes
+         \operatorname{Sym}^2H^0(X,\wedge^2T_X)^*
+\]
+により記述される。方向がPl\"ucker錐を満たす場合は，その錐上の二次式として読む。
+基底・特殊ファイバー標識・Poisson方向の尺度を固定して比較し，
+任意の座標変更を高次まで同一視しない。
+
+\begin{theorem}[二次差と一般Poissonファイバー]
+\label{intro:shadows-quadratic}
+全 $n\ge2$ の明示的な多重巡回族では，活性三変数の方程式を $f$ として，
+二次差は活性HessianのJacobian類の $1/8$ に等しく，非零である。
+曲面では全係数・全方向に対し次の公式が成り立つ。
+\begin{align*}
+ d=1:\quad F&=z^2/2+y^3/3+A_4y+B_6,&
+ \delta_2(D,D)&=\frac{[2yD^2B_6-2A_4D^2A_4-(DA_4)^2]}8,\\
+ d=2:\quad F&=z^2/2+f_4,&
+ \delta_2(P,P)&=\frac{[q^t\operatorname{adj}(\operatorname{Hess}f_4)q]}8,
+\end{align*}
+ここで $q=(p_{12},-p_{02},p_{01})$ である。
+従ってcompanionとshadowは一般には異なる。
+曲面の一般Poissonファイバーをなす五枚・四枚の残余圏は全て相互に非同値である。
+\end{theorem}
+
+多重巡回族は第\ref{sec:ku-multicyclic-discrepancy}節，
+全係数公式は定理\ref{thm:ku-surface-hessian-formula}，
+一般ファイバーの非同値は第\ref{sec:kuznetsov-cyclic-fibres}節で証明する。
+一般ファイバーの枚数5・4と対称群モノドロミーは\cite{NCDPModuli}の入力である。
+周期の比較には相対Hodge filtration，Gauss--Manin接続と特殊ファイバーの枠を保持する。
+単独の楕円切断の $j$ 不変量を，残余圏全体の不変量として無条件に使うことはしない。
+
+\subsection{同時固定環と高次障害}
+
+同時固定とは，companionとshadowの双方を特殊ファイバーの標識を含めて固定することである。
+この条件によるArtin環の長さは，Poisson比較の次数や粗ファイバーの長さとは異なる。
+
+\begin{theorem}[Fermat点と一般曲面の同時固定環]
+\label{intro:shadows-fixed}
+Fermat点の同時固定環は全 $n\ge2$ について
+\[
+ d=1:\quad\C[[D_1,\ldots,D_n]]/(D_1^2,\ldots,D_n^2),\qquad
+ d=2:\quad\C[[p_{ij}]]/(I_{\mathrm{Pl}},p_{ij}^2)
+\]
+である。次数1の長さは $2^n$。
+次数2の全多重次数Hilbert関数は二項係数の有限和で与えられ，
+$n=2,3,4,5,6$ の長さは $8,35,161,716,3151$ である。
+次数2で $n\ge5$ の環はlevelではない。
+一方，一般の古典曲面では同時固定環は極大イデアルの平方を零とする環であり，
+長さは次数1で3，次数2で4である。
+\end{theorem}
+
+証明は第\ref{sec:ku-fermat-plucker-all}節，
+第\ref{sec:ku-plucker-hilbert}節と全係数Hessian公式の帰結に置く。
+Fermatの表示は二次jetだけでなく全高次項を含む。
+その証明では有限群指標，グラフ単項式の消滅とNakayamaの補題を合わせる。
+
+次数1では二次差に非零な零方向を持つ滑らかな曲面も存在する。
+短い例の二次イデアルは $(ab,b^2)$ であるが，
+実四次障害が非零となり，厳密固定環は
+\[
+                      \C[[a,b]]/(ab,b^2,a^4)
+\]
+となる。長さは5であり，非定数の形式同時固定曲線は存在しない。
+この零方向を含む全二次零曲面の実粗モジュライは，一つの通常節点を持つ整アフィン曲線である。
+その正規化は種数9曲線から13点を除いたものとなる。
+四次障害の零部分は節点を避ける有限有効Cartier因子であり，
+三つの $\mu_4$ 対称点でも実計算から非消滅が従う。
+零因子の残る支持と位数は決定していない。
+
+\subsection{証明の構成と既知の入力}
+
+二次公式の証明を三つに分ける。
+第一に，有限巡回群で同変化した残余圏の周期から明示族の値を求める。
+第二に，普遍Jacobian加群の反射性と一般節点DVR上の弱del Pezzo模型から，
+差の多項式延長を証明する。
+第三に，Ku固定の有限代数における実軌道積と有理数上の核計算から，
+次数1に残る共変式の係数を決める。
+多項式延長の証明と係数較正は独立な入力であり，
+較正に求める一般Hessian公式をあらかじめ代入しない。
+
+有限代数の基礎とPoisson方向の係数6は貼合せ稿\cite{NCDPGluing}を用いる。
+Auroux--Katzarkov--Orlovの点配置模型と強例外列，
+Rainsの古典companionと貼合せ\cite[Theorem~4.30]{RainsBirational2019}は既知の構成である。
+本稿の高次比較はそれらを指定した全Artin変形と中心対称化へ結び付ける。
+曲面のカテゴリーTorelliには残余圏稿で指定する一次文献を入力し，
+全次元の大域Torelliは仮定しない。
+
+四次の非消滅では，有限体上の全鎖検査・核の独立検算と，
+良い還元および横方向補正による標数0への移行を区別する。
+剰余体で三次項が零であることを，未補正ray上での標数0の消滅とみなさない。
+証明書，尺度と再現手順は本文の各計算命題と研究一式に記す。
+包括的な新規性確認は未完了であり，個々の有限計算を全原稿の検証の代わりにはしない。

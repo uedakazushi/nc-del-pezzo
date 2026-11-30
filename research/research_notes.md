@@ -1,6 +1,6 @@
 # 研究ノート：次数1・2のnc del Pezzo n-fold
 
-2026-12-01（JST） / v0.52。証明本文は [四稿の依存表](paper_dependencies.md) が指定する担当原稿、一次資料の位置は [文献と依存](literature.md)。この文書は現在有効な知識と障害を整理する。以下の定理ラベルは維持し、モジュライをI、通常KuをII、貼合せをIII、shadowの高次比較をIVの正本で参照する。
+2026-12-01（JST） / v0.53。証明本文は [四稿の依存表](paper_dependencies.md) が指定する担当原稿、一次資料の位置は [文献と依存](literature.md)。この文書は現在有効な知識と障害を整理する。以下の定理ラベルは維持し、モジュライをI、通常KuをII、貼合せをIII、shadowの高次比較をIVの正本で参照する。
 
 ## 1. 形式局所環と数値
 
@@ -782,7 +782,7 @@ heart認識の核心は、Grothendieck圏を全射的に生成する反標準軌
 
 **三次行列の全成分idealは決定した。** `thm:ku-cubic-first-fitting-critical` によりFitt₈(B₃)=I_Z、Fitt₇(B₃)⊆I_Z²となる。実関係複体Aの微分を(0,(a,b))、(a,b)=I_Zと書き、補助境界δの単位blockを消去すると、最小9×2行列にbI−aMという二行が残る。臨界点のMは正規化上の二枝の値または長さ二jetの作用であり非scalarなので、このblockの全成分は(a,b)を生成する。逆包含では非被約なR/(a,b)へ基底変更し、全A⁰が閉じた元となることと、実Serre評価の重なり恒等式を使う。二変数のprimitiveな二次関係の重なりの像は交代関係の二列だけで張られるため、単位消去後の全成分が(a,b)で零になる。点wiseのBetti数だけから行列を推測した結果ではない。
 
-`cor:ku-cubic-relative-first-fitting` は、smooth有限型古典atlasの普遍曲面上で同じ相対対角Koszul行列を使い、任意の局所Noether基底上の点族へ移す。引戻したB₃複体に負cohomologyが出ても、そのH⁰は二項表示のcokernelの通常引戻しなので、Fitting idealは任意基底変更と両立する。特に三次の非局所自由スキームはV(I_Z²)を含み、局所長は節点で少なくとも3、尖点で少なくとも6、全長は少なくとも36となる（`cor:ku-cubic-critical-fitting-length`）。下記の節点正規形により節点の長さはさらに奇数2r−1と分かるが、整数rと尖点の全ideal、および全長36の達成は未決定である。局所Ext・実cone・単位消去と局所型分類は本文証明と独立AI点検による結果であり、形式証明器や新しい実orbit計算による確認ではない。包括的新規性は未確認である。
+`cor:ku-cubic-relative-first-fitting` は、smooth有限型古典atlasの普遍曲面上で同じ相対対角Koszul行列を使い、任意の局所Noether基底上の点族へ移す。引戻したB₃複体に負cohomologyが出ても、そのH⁰は二項表示のcokernelの通常引戻しなので、Fitting idealは任意基底変更と両立する。特に三次の非局所自由スキームはV(I_Z²)を含み、局所長は節点で少なくとも3、尖点で少なくとも6、全長は少なくとも36となる（`cor:ku-cubic-critical-fitting-length`）。実二回転のgraphと第三行の計算により、節点の長さは3または5、尖点は6〜10に限られ、全長は36〜60となる（下記の局所分類）。各点でどの候補が現れるか、および全長36の達成は未決定である。局所Ext・実cone・導手代数・単位消去と局所型分類は本文証明と独立AI点検による結果であり、残るη成分を数値的に計算した結果や形式証明器による検証ではない。包括的新規性は未確認である。
 
 ### DVR特殊化と三次torsionの付値
 
@@ -790,7 +790,9 @@ heart認識の核心は、Grothendieck圏を全射的に生成する反標準軌
 
 残るblockb₀I−a₀Mについて、I_Z=(a₀,b₀)の先頭係数を(α,β)=(π^(−r)a₀,π^(−r)b₀) modπとする。det(βI−αM_special)≠0なら二次minorの付値が2rとなり、両Smith指数がrに一致する（`cor:ku-cubic-balanced-smith-criterion`）。この十分条件から外れる射影係数方向は節点で二つ、尖点で一つである。除外方向での不一致という逆や、尖点の通常の接方向との同一視は主張しない。
 
-固定Xの節点では、下記の形式座標s,tと未決定整数r≥2に対してFitt₇=(st,s^r,t^r)となる。u=v_γ(s)、v=v_γ(t)と置けば、全ての一般非臨界弧で `a_γ=min(u,v)`、`a_γ+b_γ=min(u+v,ru,rv)` である（`cor:ku-cubic-node-all-smith-indices`）。u<vならb_γ=min(v,(r−1)u)、v<uならb_γ=min(u,(r−1)v)、u=vならa_γ=b_γ=uとなる。座標軸上では指数の比は1:(r−1)である。恒等的に零となる座標の付値は∞とし、形式座標はDVRの完備化で評価する。この公式はrの値を計算したことを意味しない。
+固定Xの節点では、下記の形式座標s,tと整数r∈{2,3}に対してFitt₇=(st,s^r,t^r)となる。u=v_γ(s)、v=v_γ(t)と置けば、全ての一般非臨界弧で `a_γ=min(u,v)`、`a_γ+b_γ=min(u+v,ru,rv)` である（`cor:ku-cubic-node-all-smith-indices`）。u<vならb_γ=min(v,(r−1)u)、v<uならb_γ=min(u,(r−1)v)、u=vならa_γ=b_γ=uとなる。座標軸上では指数の比は1:(r−1)である。恒等的に零となる座標の付値は∞とし、形式座標はDVRの完備化で評価する。この公式はrの二候補のどちらが現れるかを決めたものではない。
+
+固定Xの尖点では、実表示の生成元a₀,b₀をa₀/yが単元、I_Z=(a₀,b₀)=(x²,y)となるように取り、c≡κx mod I_Z、κ≠0とする。五候補の番号をd∈{0,1,2,3,4}、A=v(a₀)、B=v(b₀)とすると、B≤Aならa_γ=b_γ=B。A<Bならτ=b₀/a₀をDVR上で取り、`a_γ=A`、`b_γ−a_γ=min{A,v(τ²−c),v(τ^d)}` となる（`cor:ku-cubic-cusp-all-smith-indices`）。τ⁰=1、v(0)=∞とする。尖点のa₀³∈Fitt₇と節点のr≤3から、固定Xの全臨界DVR弧で `a_γ≤b_γ≤2a_γ` を得る（`cor:ku-cubic-all-critical-smith-bound`）。この上界と第二指数の具体式は、曲面自体が動く族には主張しない。
 
 **残余退化との正確な対応。** Y=Bl_(I_Z)X上で三次層のstrict transformの非自由スキームをΔ=V(𝔡)とする。固定Xの弧はYへ一意に持ち上がり、接触次数c=v_γ(I_Z)に対して `a_γ=c`、`b_γ=c+v_γ̃(𝔡)` となる（`cor:ku-cubic-residual-arc`）。従って二指数一致は持上げの特殊点がΔの外にあることと同値である。固定Xについて、Fitt₇=I_Z²、Δが空、全臨界DVR弧の二指数一致、三次非自由スキームの全長36は互いに同値となる（`prop:ku-cubic-equivalent-balanced-conditions`）。いずれかが実際に成立するとはまだ証明していない。blow-upとtorsion除去の任意の非平坦基底変更との可換性は、この固定X上の主張に含めない。
 
@@ -814,13 +816,31 @@ heart認識の核心は、Grothendieck圏を全射的に生成する反標準軌
 
 同じλは全m≥1についてH⁰𝐁_mのtorsionとi≠0のH^i𝐁_mを消す。これらの最大消去指数c_mが非有界なら、任意のSerre可換比較関手Fの存在も排除されるが、この非有界性は未証明である。抽象加群だけならtorsion除去P→R⁷と自由因子へのπ^b倍の包含を合成してπ^b id_Pを得られるため、三次の下界だけで任意θを排除できない。また、充填の存在からFやθの存在は従わない。非幾何的特殊残余圏を持つ許容充填の存在・不存在は未決である。
 
-次の検査は第四・第五の実軌道でtorsionの像と消去指数を求めること、またはgeneric比較を有限窓の双加群で表してSerre比較の極を測ることである。これらの実orbit計算は未実施である。genericの例外対象を単にcoherent格子へ延長しても、特殊化の例外性・半直交性・fullnessは保証されない。Langton型の方法には候補heart上の安定性、Quotのproper性、boundedness、Ext²消滅が別に必要となる。[Behrend–Noohi, *Moduli of non-commutative polarized schemes*](https://doi.org/10.1007/s00208-017-1624-1), §4.4.1の有限切断モジュライは追加のGIT安定性、§4.5では次数一生成を仮定し、§4.5.3では無限次数問題との同一視・有限性の課題が残る。重み付き反標準環の任意充填へその分離性を直接適用しない。
+次の検査は、下記の第四次数の伝播をさらに第五次数へ延ばし、最大消去指数の増大を判定すること、またはgeneric比較を有限窓の双加群で表してSerre比較の極を測ることである。genericの例外対象を単にcoherent格子へ延長しても、特殊化の例外性・半直交性・fullnessは保証されない。Langton型の方法には候補heart上の安定性、Quotのproper性、boundedness、Ext²消滅が別に必要となる。[Behrend–Noohi, *Moduli of non-commutative polarized schemes*](https://doi.org/10.1007/s00208-017-1624-1), §4.4.1の有限切断モジュライは追加のGIT安定性、§4.5では次数一生成を仮定し、§4.5.3では無限次数問題との同一視・有限性の課題が残る。重み付き反標準環の任意充填へその分離性を直接適用しない。
+
+### 第四軌道の伝播と高次障害の候補
+
+**証明・独立AI点検済みの第四次数。** 正本は [付値境界](../papers/sections/kuznetsov_gluing_valuative.tex) の `lem:ku-fourth-two-index-recursion`、`lem:ku-fourth-rank-three-auxiliary`、`prop:ku-fourth-amplitude-critical-lower-bound`、`cor:ku-fourth-dvr-torsion-propagation`。`A_r=RHom_K(N,T^rN)`、`H_(m,r)=RHom_C(S^m jS_K^rN,e)[2(m+r)]` と置くと、実Serre coneは
+
+\[
+H_{m,r}\longrightarrow H_{m-1,r+1}\longrightarrow\mathbf B_m\otimes^{\mathbf L}A_r[1],
+\qquad
+H_{m-1,1}\longrightarrow\mathbf B_m\otimes W\xrightarrow{\mu_{m,1}}\mathbf B_{m+1}
+\]
+
+を与え、第二の中間射は実際の軌道積である。H_(1,2)は階数3の束で、𝐁₄の全ファイバーの振幅は[−1,0]となる。臨界点ではh⁻¹𝐁₄≥6、h⁰𝐁₄=11+h⁻¹𝐁₄≥17である。固定XのDVR臨界弧では𝐁₄=M₄[0]、free rankは11。T_i=(M_i)_torsとすると、実積はT₃⊗W_R↪T₄を与え、T₄のSmith因子数は少なくとも6、`length T₄≥2(a+b)+2`、`c₄≥c₃=b` となる。核となるH⁰H_(2,1)のtorsion-free性と、二次関係が与える追加の二つの核元を使う。最大指数の厳密増大c₄>bは結論しない。
+
+**第五次数の候補：独立監査前、本文未採用。** 臨界点ではS_K³N≃N[5]である。Q=σ²eの右射影三角 `jj!Q→Q→Se⊗𝐁₂` にperiodとSerre双対を施すと、`H_(2,2)≃Cone(W→𝐁₂⊗W∨)` という表示が候補となる。最後の射が実μ₁₁のcurryであることを、射影評価とtraceの自然性で確認する必要がある。節点・尖点の二次積には次数一のannihilatorがないため、この確認後にはH_(2,2)が次数零の6次元空間となる見込みである。再帰が与えるH⁻¹H_(3,1)=H⁻¹𝐁₃⊗R₂からH⁻¹𝐁₄⊗Wへの射を、実μ_(3,1)とR₂↪W²の合成として同定する点も未監査である。これらが通れば、𝐁₅の振幅[−1,0]と `h⁻¹𝐁₅≥2h⁻¹𝐁₄−2≥10`、h⁰𝐁₅≥26を得る。追加核元の候補は節点でv³⊗uvとu³⊗vu、尖点でuv²⊗u²とuv²⊗(uv−vu)+v³⊗u²である。第五の積のintegral extensionと最大消去指数は未計算であり、この候補を確定要約に使わない。
+
+**tensor反復だけでは最大指数は増えない。** DVR上でC_a=[R→^(π^a)R]を次数[−1,0]に置く。C_a^(⊗ᴸm)は列(π^a,…,π^a)のKoszul複体であり、可逆な基底変換で列を(π^a,0,…,0)へ移せる。従って `H^(−j)(C_a^(⊗ᴸm))=(R/(π^a))^(binom(m−1,j))`、0≤j≤m−1である。torsion因子数・総長・振幅は増えても最大指数は常にaである。三次torsionを反復tensorするだけではc_mの非有界性は得られない。非臨界開上の中央Cartier列を臨界弧へ無条件に延長したり、T³=β*[1]を高次積の形式性と扱ったりしてはならない。
+
+**随伴による追加条件の候補：traceとの同定は要照合。** 実比較F、Fe≃f、FS_C≃S_DFに加え右随伴Gを仮定すると、そのmateからS_CG≃GS_Dを得る。RHom_C(Gf,e)≃Rとなり、unit η_e:e→Gfによる前合成RHom(Gf,e)→RHom(e,e)のSerre双対が、既存のtrace倍率λを定義する射に一致することが期待される。この同定を確認できれば、η_eが分裂するという追加条件からλが単元となり、臨界torsionと矛盾する。両随伴の存在だけでunitの分裂を結論せず、未知の充填にFやSerre比較が存在するとも仮定しない。
 
 ### 三次層の局所型と未計算の成分
 
 正本は [三次軌道の節](../papers/sections/kuznetsov_gluing_cubic.tex)。臨界点でI=I_(Z,p)とすると、局所型 `R⁶⊕I²` と `R⁵⊕I⊕I` はともに階数7、最小生成元9個・関係2個を持ち、両模型の `Fitt₇=I², Fitt₈=I` は一致する。一方、Iは完全交叉idealであり、ℓ=length(R/I)と置くと、二重双対との商の長さは前者で3ℓ、後者で2ℓである。従って両Fitting idealからは局所型が決まらない。節点では、これらを含む次の完全な二型分類を得た。尖点の全加群分類は未決定である。
 
-**節点の全局所型とBertini対称性。** `thm:ku-cubic-node-two-index-normal-form` と `prop:ku-cubic-node-bertini-symmetry` により、完成局所環R=C[[s,t]]に正則座標を選ぶと、ある有限整数r≥2について
+**節点の全局所型とBertini対称性。** `thm:ku-cubic-node-two-index-normal-form` と `prop:ku-cubic-node-bertini-symmetry` により、完成局所環R=C[[s,t]]に正則座標を選ぶと、ある整数r∈{2,3}について
 
 \[
  \operatorname{Fitt}_7(B_3)R=(st,s^r,t^r),\qquad
@@ -834,7 +854,7 @@ heart認識の核心は、Grothendieck圏を全射的に生成する反標準軌
 | R⁶⊕(st,s^r,t^r) | 2r−1 |
 | R⁵⊕(s,t^(r−1))⊕(s^(r−1),t) | 2r−2 |
 
-可視blockの異なる固有値を形式的に持ち上げてdiag(s,t)とし、残る行を(u_i(t),v_i(s))へ簡約すると、全minorは(st,s^r,t^q)となる。行空間を二つの可視行で割った部分加群は両枝へ全射し、その最初の係数空間V⊂C²の次元が一か二かで上の二型へ分かれる。Bertini対合は導手二点を交換し、実Yoneda作用のM_pに対してBM_p=−M_pBとなるため二つの初期係数方向も交換する。Fitting idealの自然性を合わせてr=qを得る。正確な形式固有軸と反標準曲線の枝を全次数で同一視する必要はない。r=2はFitt₇=m²と同値で、このとき上の二型はR⁶⊕m²とR⁵⊕m⊕mになる。整数rと型の選択はまだ計算していない。
+可視blockの異なる固有値を形式的に持ち上げてdiag(s,t)とし、残る行を(u_i(t),v_i(s))へ簡約すると、全minorは(st,s^r,t^q)となる。行空間を二つの可視行で割った部分加群は両枝へ全射し、その最初の係数空間V⊂C²の次元が一か二かで上の二型へ分かれる。Bertini対合は導手二点を交換し、実Yoneda作用のM_pに対してBM_p=−M_pBとなるため二つの初期係数方向も交換する。Fitting idealの自然性を合わせてr=qを得る。正確な形式固有軸と反標準曲線の枝を全次数で同一視する必要はない。r=2はFitt₇=m²と同値で、このとき上の二型はR⁶⊕m²とR⁵⊕m⊕mになる。実二回転の相対graph表示 `lem:ku-cubic-second-relative-bertini-graph` はA₂≃RHom(I_p,k_βp)⊗ω|_βp、Bertini固定曲線y=0の近傍でd₂=yℓを与える。δの単位消去後には可視二行に加えて第三行−ayℓが残る。ℓの初期値はBertini固有で、交換されるMの二固有線上の両方で非零なので、各固有軸に三次のminorが現れる。従って `(st,s³,t³)⊆Fitt₇`、r∈{2,3}となる（`thm:ku-cubic-node-exponent-two-or-three`）。実際のrと二型の選択はなお未計算であり、四候補の全ての実現を主張しない。
 
 **第一blow-upと残余退化。** `thm:ku-cubic-critical-blowup` により、固定X上でY=Bl_I X、I O_Y=O_Y(−E)と置くと、三次層のstrict transformF^♯は階数七のtorsion-free層で
 
@@ -846,22 +866,42 @@ heart認識の核心は、Grothendieck圏を全射的に生成する反標準軌
 
 となる。Yは正規Cohen–Macaulayで、節点上は滑らか、尖点上は高々一つのA₁特異点を持つ。Δ=V(𝔡)は有限スキームであり、被約例外fiberC_p≃P¹との交叉はdet(tI−sM_p)の零スキームに含まれ、長さ高々二となる。尖点のCartier因子Eは被約fiberと異なる。この交叉長の評価をΔ全体の長さの上界と取り違えない。
 
-節点のs-chart t=sτでは𝔡=(τ,s^(r−2))、t-chart s=tσでは𝔡=(σ,t^(r−2))となる（`prop:ku-cubic-node-two-chains`）。従って残余退化は各長さr−2の二つのcurvilinearスキームで、総長2r−4は元の非自由スキームの長さ2r−1から最小値三を引いたものに等しい。r=2なら空である。各枝上でさらにr−2回の点blow-upを施せば可逆化できる。一般にはBl_𝔡 Yでstrict transformが局所自由となり、三次層のNash transformはBl_(Fitt₇(B₃))Xである（`prop:ku-cubic-residual-flattening`）。これらは次数三の層の局所自由化であり、graded積の延長・Morita同値・許容Abel充填は与えない。
+節点のs-chart t=sτでは𝔡=(τ,s^(r−2))、t-chart s=tσでは𝔡=(σ,t^(r−2))となる（`prop:ku-cubic-node-two-chains`）。従って残余退化は各長さr−2の二つのcurvilinearスキームで、総長2r−4は元の非自由スキームの長さ2r−1から最小値三を引いたものに等しい。r∈{2,3}なので、残余は空または二つの被約点の和である。r=3なら各枝上でさらに一回の点blow-upを施せば可逆化できる。一般にはBl_𝔡 Yでstrict transformが局所自由となり、三次層のNash transformはBl_(Fitt₇(B₃))Xである（`prop:ku-cubic-residual-flattening`）。これらは次数三の層の局所自由化であり、graded積の延長・Morita同値・許容Abel充填は与えない。
 
 **第二Fitting等式の有限一次判定。** `prop:ku-cubic-second-fitting-linear-criterion` は、実行列DのI/mIにおける一次係数だけでFitt₇=I²を判定する。可視blockのdetが消える射影係数方向でD_linの階数が二になることが必要十分であり、節点は二方向、尖点は一方向だけを検査すればよい。これは尖点の通常の接方向の検査とは異なる。I²/mI²はa²,ab,b²の三次元空間なので、minorがその全体を張ることとNakayamaで同値となる。節点では追加行の(β_i t,γ_i s)の両係数群が非零であること、尖点で可視blockを[[b,a],[0,b]]としたときは追加行の第一成分のa係数が一つでも非零であることが判定になる。
 
-**尖点の可視blockの厳密なcyclic表示。** 完成局所環でMの剰余は非零の冪零Jordan行列である。M₀=M−tr(M)I/2、b′=b−a tr(M)/2と置けば、Cayley–HamiltonによりM₀²=cI、`c=tr(M)²/4−det(M)∈m` となる。剰余体上のcyclic vectorを持ち上げるとv,M₀vがR上の基底なので、可視blockは正確に
+**尖点の実導手代数とcyclic係数。** `lem:ku-cubic-cusp-critical-conductor` と `prop:ku-cubic-cusp-spectral-parameter` を用いる。Bertini同変座標でf=y²−x³、I=(x²,y)、Rbar=R/I=C[ε]/ε²とする。Rbar上の普遍memberは差座標u,vでg=v²−u²(u+3ε)。実mutation層NωはuS、`S=Rbar[[u]][z]/(z²−u−3ε)`、v=uzに同定され、そのendomorphism代数はSとなる。対角での係数代数は
 
 \[
- \begin{pmatrix}b'&-ac\\-a&b'\end{pmatrix},\qquad
- (a,b')=I,\qquad b'^2-ca^2\in\operatorname{Fitt}_7(B_3)
+Q=S/uS=\overline R[z]/(z^2-3\epsilon)\simeq\mathbf C[z]/(z^4).
 \]
 
-とできる。これは剰余体上だけのJordan表示より強いが、実境界写像の移動に沿う関数cを曲面の局所座標と同定したものではない。cが一次パラメータであることや特定のWeierstrass座標に等しいことは未証明であり、残るη成分もこの表示からは決まらない。
+これは非被約基底の「正規化」を仮定したものではない。大域Homの導手への評価とExt¹の局所化がRbar上でも同型であり、実Yoneda作用はQの乗法となる。したがってM₀=M−tr(M)I/2についてM₀²=cI、`c=tr(M)²/4−det(M)≡3x mod I` と規格化できる。cは正則パラメータである。chain homotopyはM mod Iを変えず、生成元変更はc mod Iを単元平方倍だけ変える。全R上のcの級数やspectral二重被覆を正準に決定したわけではない。
+
+**実三行の向きと尖点の五候補。** `lem:ku-cubic-cusp-actual-three-rows` は、s₀=a_tと関係複体の双対を固定曲線へ制限することで、可視blockのaがy側であることを証明する。Tj!F≃j*(F⊗L)による実合成から、d₂の行とδの単位成分の接座標を合わせると、ℓはker M_pで非零となる。cyclicな双対基底ℓ,ℓM₀によって三行を
+
+\[
+\begin{pmatrix}b&-a\\-ac&b\\-ay&0\end{pmatrix},\qquad
+ a/y\in R^\times,\quad (a,b)=I,\quad c\equiv\kappa x\pmod I,\quad\kappa\ne0
+\]
+
+と取れる。β同変基底ではaは反不変、bは不変でb∈m²となる。aとbを入れ替えて可視式をy²−x⁵と扱ってはならない。正しい重み初期形は定数係数を除いてx⁴−xy²である。
+
+`thm:ku-cubic-cusp-five-fitting-ideals` で `K=(b²−ca²,a²y,aby)⊂J=Fitt₇⊂I²` と置く。C[[x]]上の三生成表示の行列式がb(x,0)^5となるためlength R/K=10。第一blow-upのa-chart b=aτで、Kの残余商は `Qmax=O_Y/(y,τ²−c)≃C[τ]/τ⁴` となる。引戻してa²で割る写像φ:I²/K→Qmaxは長さ4の同型である。追加行(u_i,v_i)からの実minor F_i=au_i+bv_i、G_i=bu_i+acv_iはφ(G_i)=τφ(F_i)を満たし、追加行同士のminorもこのQmax ideal内に入る。従ってφ(J/K)は単なるR部分加群ではなくQmax idealであり、blow-upから失われ得る長さを実二列表示によって回収できる。
+
+| d | J=Fitt₇(B₃) | 局所長 |
+|---:|---|---:|
+| 0 | I² | 6 |
+| 1 | K+(ab,b²) | 7 |
+| 2 | K+(b²,cab) | 8 |
+| 3 | K+(cab) | 9 |
+| 4 | K | 10 |
+
+残余Δは唯一のA₁特異点に支持し、`𝔡=(y,τ²−c,τ^d)`、Δ≃Spec C[τ]/τ^d、length R/J=6+dである。d=0は空。尖点の三次層そのものの全加群分類と、実際のdの値は未決定である。節点のr=3の個数をkとすれば、`cor:ku-cubic-global-length-sixty` は全長 `36+2k+Σ_cusp d_p≤60` を与える。これはnode/cuspの非平坦特殊化による推論ではない。
 
 **二列一次行列に使える一般補題。** C[s,t]の一次斉次式からなるn×2行列A(s,t)がP¹の全点で階数二なら、その二次minorはSym²C²の三次元空間全体を張る。実際、minorの張る空間Vはbasepoint-freeで、dim V=1は二次式の零点により不可能である。dim V=2ならPlücker像はGrassmannian内の射影直線全体となる。その二点のdecomposableな二ベクトルw₀,w₁は全てのw₀+λw₁がdecomposableなのでw₀∧w₁=0となり、対応する二平面は固定直線を共有する。直線上の全平面もこれを含むため、列空間の部分束O_P¹(−1)²には非零の定数切断O_P¹→O_P¹(−1)²が入り、H⁰=0に矛盾する。従ってdim V=3である。この補題とNakayamaは、二生成完全交叉Iに属する任意の二列行列について、Bl_I上で共通因子を除いた行列が例外P¹の全点で階数二ならI₂(D)=I²とする一般的な判定にも使える。
 
-**第一Fitting idealを固定しても第二は決まらない。** 以下の3×2行列に六つの零行を加えたcokernelは、階数七、最小九生成二関係、特殊cohomology次元(2,9)を持つ。二次minorが高さ二のidealを生成するため、Hilbert–Burch列により階数一のtorsion-free idealとR⁶の和となる。いずれも実B₃を計算したものではない。
+**第一Fitting idealと可視二行だけでは第二は決まらない。** 以下の模型は実二回転が与える第三行の条件を課していない。実B₃のr≤3、尖点長≤10、全長≤60とは区別する。以下の3×2行列に六つの零行を加えたcokernelは、階数七、最小九生成二関係、特殊cohomology次元(2,9)を持つ。二次minorが高さ二のidealを生成するため、Hilbert–Burch列により階数一のtorsion-free idealとR⁶の和となる。いずれも実B₃を計算したものではない。
 
 - 節点型R=C[[x,y]]、I=(x,y)では
 
@@ -893,7 +933,11 @@ heart認識の核心は、Grothendieck圏を全射的に生成する反標準軌
 
 のcokernelはideal (x^(r+s),x^s y^r,y^(r+s))であり、A⁶を加えると同じBetti数を持つ。一般直線弧x=π,y=cπ (c≠0)のSmith指数は(r,s)である。この族はBetti数だけでは二指数を制御できないという障害として残す。任意のr,sで新たに証明した実B₃のFitt₈=I_Zや非scalarな可視blockの条件まで満たすとは主張しない。
 
-未計算の核心は、Serre三角から得る実鎖写像E′→B₂⊗Wのうち、(A₂)⁰→(B₂⊗W)⁰の成分である。第一Fitting等式の証明ではその補正がI_Zに入ることまで制御した。次はI_Z/mI_Zにおける係数から有限一次判定を行い、節点のr=2またはr>2を決める。r>2なら例外方向に沿う次の係数からrを求め、行空間の初期値Vから二型を区別する。尖点ではcyclic blockのcと残るη行を併せて第二ideal・残余Δの厚みを計算する。点wiseのBetti数と可視blockのみから全最小9×2行列を指定しない。
+**実第三行を保つ抽象候補でも選択は残る。** 節点でa=(t−s)/2、b=(s+t)/2、M=diag(1,−1)、β(s,t)=(t,s)とし、可視diag(s,t)にh=(t−s)²(1,1)を加える。追加行を順に無し、(t²,−s²)、(t,s)、(t,0)と(0,s)とすれば、r=3の第一型・第二型、r=2の第一型・第二型を得る。全てBertini同変にできるので、既知の三行と対合だけでは四候補を区別できない。
+
+尖点でもa=y,b=x²,c=3xと上の実三行の形を置き、追加行を順に(a,0)、(b,0)、(0,b)、(cb,0)、無しとすれば、d=0,1,2,3,4の各idealを持つ抽象表示を得る。九行まで零行で埋める。これらのminorと商の長さ6,7,8,9,10は有理数上のGroebner計算でも照合した。これは実ηの計算や五候補の幾何的実現を示すものではない。
+
+未計算の核心は、Serre三角から得る実鎖写像E′→B₂⊗Wのうち、(A₂)⁰→(B₂⊗W)⁰の成分である。節点ではI_Z/mI_Z上の一方の固有方向の有限一次判定によりr=2か3かを決め、行空間の初期値から二型を区別する。尖点では追加minorをQmax=C[τ]/τ⁴へ送り、その生成ideal(τ^d)を計算すればdを決定できる。全形式級数や任意次数のjetを求める必要はない。点wiseのBetti数と可視blockのみから全最小9×2行列を指定しない。
 
 ### (−1)曲線と最初の貼合せHomによる検出の限界
 
@@ -1419,7 +1463,7 @@ smooth properな有限窓dg代数Cでは、`HH=RHom_(C^e)(C,C)` が係数perfect
 
 ## 19. 優先する未解決点
 
-0. **臨界弧・三次の厚み・比較射の極。** 三次のFitt₈=I_Zと第一Smith指数、節点のFitt₇=(st,s^r,t^r)と二つの全局所加群型、第一blow-up後の有限な残余退化Δを得た。次は実Serre coneの(A₂)⁰→B₂⊗W成分をI_Z/mI_Zで計算し、Fitt₇=I_Z²の有限一次判定を行う。節点の整数rと型の選択、尖点のcyclic係数cおよび全残余idealを決める。良い古典還元を持つcritical弧の許容Abel充填については、比較関手を仮定したtraceの付値障害と、比較関手自体を持たない未知の充填を区別する。第四・第五軌道のtorsion指数や具体的なflat候補のSerre条件は次の検査となる。全幾何化Abel開での極因子D_g・D_shの支持・位数も具体化する。極因子上の幾何的Abel点、三次負Extで排除される臨界点、未知の非幾何的残余境界を区別し、全Mの被覆・代数性・成分数は未解決とする。
+0. **臨界弧・三次の有限候補・比較射の極。** 三次のFitt₈=I_Z、第一Smith指数、節点のr∈{2,3}と四つの加群候補、尖点の導手代数Q=C[z]/z⁴・cの一次性・五つのFitt₇ idealを得た。第一blow-up後のΔは節点で空または二被約点、尖点で長さd≤4のcurvilinear schemeとなり、全非自由長は36〜60、固定Xの全臨界弧ではa≤b≤2aである。次は実Serre coneの(A₂)⁰→B₂⊗W成分を有限範囲で計算し、節点のrと型、尖点でQmax上に生成するideal(τ^d)を選別する。第四軌道では三次torsionの二コピーの実積による単射と追加二因子を得たが、最大指数の厳密増大は未証明である。第五次数の候補の射の同定を独立監査し、tensor反復では得られない指数増大を調べる。良い古典還元を持つcritical弧の任意Abel充填は未解決で、比較関手・Serre可換性を追加したtrace障害と区別する。全幾何化Abel開での極因子D_g・D_shの支持・位数も具体化する。極因子上の幾何的Abel点、三次負Extで排除される臨界点、未知の非幾何的残余境界を区別し、全Mの被覆・代数性・成分数は未解決とする。
 
 1. **種数9曲線上の四次零集合。** 大域整性・明示的正規化・種数9/40・二次階数低下の不存在は解決した。次に13点境界を除いた正規化上で同変格子を保ち、四次障害の二次像全体による商への像を計算する。長さ5を外れ得る同型類は有限だが、その個数と所在は未決定。trace零の5軌道とr=0の2軌道は実計算の着手点である。点模型の8×8 MFは内部シフト(2)でN_pと同定済み。残るのはPoisson尺度と実dg合成・orbit積の照合である。全点四次非消滅や零点での高次固定曲線の不存在は未証明。
 

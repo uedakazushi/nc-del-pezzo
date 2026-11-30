@@ -1,4 +1,4 @@
-% 2026-12-01 / v0.52
+% 2026-12-01 / v0.53
 \input{shared/preamble}
 \externaldocument[I-]{../build/nc-del-pezzo}[nc-del-pezzo.pdf]
 \externaldocument[II-]{../build/kuznetsov-components}[kuznetsov-components.pdf]
@@ -21,14 +21,19 @@ $\mathcal K=\OO_X^\perp$ を持つ，構造対象付きの非可換曲面を研�
 perfect比較核，非平坦な導来基底変更，heartの有効降下を保つ。
 二次積は長さ12の臨界スキーム $Z$ を復元し，三次の負Extが臨界点のAbel実現を排除する。
 相対三次層では $\operatorname{Fitt}_8(B_3)=I_Z$，
-$\operatorname{Fitt}_7(B_3)\subseteq I_Z^2$ となり，非局所自由スキームの長さは少なくとも36である。
+$\operatorname{Fitt}_7(B_3)\subseteq I_Z^2$ となる。
 このFittingの等式・包含は，曲面も動く族と任意の局所Noether基底変更へ拡張される。
-節点の完成局所環 $R=\C[[s,t]]$ では，ある整数 $r\ge2$ により
+節点の完成局所環 $R=\C[[s,t]]$ では，ある整数 $r\in\{2,3\}$ により
 $\operatorname{Fitt}_7=(st,s^r,t^r)$ となり，三次層は
 $R^6\oplus(st,s^r,t^r)$ または
 $R^5\oplus(s,t^{r-1})\oplus(s^{r-1},t)$ の二型に限られる。
-指数の対称性はBertini対合から従う。
+指数の対称性はBertini対合，上界は実二回転複体のgraph表示から従う。
+尖点では非被約な臨界環上の導手代数を計算し，第二Fitting idealを五候補へ分類する。
+その局所長は $6+d$，$0\le d\le4$ である。
 臨界idealをblow-upすると，残る非局所自由性は有限スキーム $\Delta$ に集まり，
+節点上では空または二つの被約点，尖点上では $A_1$ 特異点に支持する
+$\operatorname{Spec}\C[\tau]/(\tau^d)$ となる。
+従って非局所自由スキームの全長は36以上60以下であり，
 三次層のNash変換は $\operatorname{Bl}_{\operatorname{Fitt}_7}X$ となる。
 
 一般の貼合せ対象に対しては，自己Extが $(1,2,0)$ であるとき，
@@ -54,7 +59,11 @@ companionは任意の局所Noether基底変更に両立する相対アフィン�
 良い古典還元を持つDVR族では，臨界特殊化の三次軌道を二つのtorsion指数で記述する。
 第一指数は点断面と相対臨界idealとの接触次数に等しく，固定曲面上では
 第二指数との差が持上げた弧と $\Delta$ との接触次数に等しい。
+固定曲面上の全臨界弧では，二指数は $a\le b\le2a$ を満たす。
 第二Fitting idealの等号，$\Delta$ の消滅，全臨界弧での二指数一致，総長36は同値である。
+第四軌道は臨界ファイバーで $h^{-1}\ge6$ を持つ。
+固定曲面上のDVR弧では，実軌道積が三次torsionの二コピーを第四torsionへ単射で送り，
+その長さは少なくとも $2(a+b)+2$ となる。
 同じ一般Abel対象の充填が存在する場合，その特殊残余圏は非幾何的でなければならない。
 さらに比較関手とSerre可換同型があるなら，trace倍率の付値は第二指数以上となる。
 従ってgenericな標準trace比較を延長する関手は存在しない。
@@ -72,7 +81,8 @@ companionは任意の局所Noether基底変更に両立する相対アフィン�
 
 全ての非可換族の残余圏が局所幾何化されること，全モジュライの被覆・成分数，
 相対Bertini核の大域的なcoherenceは未解決である。
-節点の整数 $r$ と二型の選択，尖点の残余退化，第二Fitting idealの等号，
+節点の $r=2,3$ と二型の選択，尖点の五候補の選択と加群型，第二Fitting idealの等号，
+高次軌道の最大torsion指数の増大，
 非幾何的Abel充填の存在と極因子の具体式も残る。
 既知入力と本稿の帰結を区別し，全自己同値群と有限点認識の包括的新規性は未確認とする。
 \end{abstract}

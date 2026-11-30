@@ -1,6 +1,6 @@
 % !TeX root = ../surface-gluing.tex
 % 2026-12-01 / v0.52
-\section{三次軌道の完全計算と相対反標準層}
+\section{三次軌道と臨界層の局所構造}
 \label{sec:ku-gluing-cubic}
 
 第\ref{sec:ku-gluing-boundary}節の二つのSerre三角を使い，
@@ -8,7 +8,8 @@
 新たな点は，補助三角の境界写像を実際のYoneda積として同定し，
 その次数零部分の単射性を証明することである。
 これにより二次関係の重なりからの単射は同型となる。
-証明は反標準heartの存在や残余Serre関手の周期公式を用いない。
+全cohomologyの直接計算は反標準heartの存在や残余Serre関手の周期公式を用いない。
+後半の局所的な厚みの上界には，実際の回転核のBertini比較を用いる。
 
 記法は前節と同じとする。すなわち
 \[
@@ -321,7 +322,7 @@ $h^{-1}\mathbf B_3(p)=2$ である。
 
 二次積の退化idealだけでなく，三次層の最小表示の全成分が生成する
 idealも臨界スキームを回収する。第二小行列式のidealについては，
-以下では包含を証明するにとどめる。
+まず臨界idealの二乗への包含を示し，後の局所計算で節点・尖点の有限な候補へ絞る。
 
 \begin{lemma}[二変数の一つの二次関係の重なり]
 \label{lem:ku-cubic-primitive-quadratic-overlap}
@@ -804,6 +805,176 @@ $t$ の高次項の $(q-1)$ 乗は $2(q-1)\ge q$ により零である。
 $r>q$ も同様に排除されるので $r=q$ となる。
 \end{proof}
 
+二回転の実際の相対核を用いると，第三coneに残る一行を具体化できる。
+この行により，節点の未知整数を二つの値へ制限する。
+
+\begin{lemma}[二回転複体の相対グラフ表示]
+\label{lem:ku-cubic-second-relative-bertini-graph}
+$p$ を $X$ の動く点，$q=\beta p$ とする。
+補題\ref{lem:ku-rotation-bertini-parity}のperfect核の比較を固定すると，
+相対的に
+\[
+ A^{(2)}=\operatorname{RHom}_{\mathcal K}(I_p,T^2I_p)
+   \simeq\operatorname{RHom}_X(I_p,k_q)\otimes\omega_X|_q
+\]
+となる。この同型は固定した $X$ の任意のNoether係数基底変更と両立する。
+臨界点の完成局所環で，Bertini同変な座標 $x,y$ を
+$\beta(x,y)=(x,-y)$ と選び，係数線を自明化すると，
+実複体の表示は
+\begin{equation}\label{eq:ku-cubic-second-fixed-divisor-row}
+                 A^{(2)}=[\,R^2\xrightarrow{(2y,0)}R\,]
+\end{equation}
+と取れる。次数は零と一である。基底の順序と符号は変更してよい。
+\end{lemma}
+\begin{proof}
+$T^3\simeq\beta^*[1]$ と
+$T^{-1}=j^!(-\otimes\omega_X)|_{\mathcal K}$ から
+\[
+ T^2I_p\simeq T^{-1}I_q[1]
+       \simeq j^!(I_q\otimes\omega_X)[1]
+\]
+を得る。点idealの三角形を $\omega_X$ で捻って $j^!$ を施すと，
+$j^!\omega_X=0$ により右辺は
+$j^!k_q\otimes\omega_X|_q$ に同型である。
+随伴を用いれば表示したRHomの同型を得る。
+全て普遍点ideal，Bertiniのグラフ，随伴のperfect核の合成からなるため，
+点ごとの同型を貼った議論ではない。
+
+Bertini固定曲線は臨界点の近傍で滑らかである。
+これは滑らかな二重被覆の分岐表示から従う。
+標数零の対合作用を平均化して形式座標を選べば
+$\beta(x,y)=(x,-y)$ とできる。
+第一因子の座標を $X_1,Y_1$ とし，点idealを
+$(X_1-x,Y_1-y)$ と書く。そのKoszul解消の関係は
+$(-(Y_1-y),X_1-x)$ である。
+$k_q$，すなわち $X_1=x,Y_1=-y$ へ制限すると $(2y,0)$ となる。
+\end{proof}
+
+\begin{theorem}[節点の二つの可能な厚み]
+\label{thm:ku-cubic-node-exponent-two-or-three}
+$p$ を反標準pencilの節点，$R=\widehat{\OO}_{X,p}$ とする。
+定理\ref{thm:ku-cubic-node-two-index-normal-form}と
+命題\ref{prop:ku-cubic-node-bertini-symmetry}の整数 $r$ は
+\[
+                              r\in\{2,3\}
+\]
+である。従って実三次層について
+\[
+ \operatorname{Fitt}_7(B_3)_pR=(s,t)^2
+       \quad\text{または}\quad (st,s^3,t^3)
+\]
+となり，第二Fittingスキームの節点での長さは三または五である。
+第一blow-up上の節点に属する残余スキームは，空か，二つの被約点の和である。
+\end{theorem}
+\begin{proof}
+第一Fitting定理\ref{thm:ku-cubic-first-fitting-critical}の実cone消去を用いる。
+$A=[R e_0\oplus R e_1\to R^2]$ の微分を
+$d_A(e_0)=0$，$d_A(e_1)=(a,b)$ とし，境界の単位blockを
+$\delta^0(v)=(v,Mv)$ と規格化する。
+このとき消去前の $E'$ の微分は，符号を除いて
+\[
+ \begin{array}{c|cc}
+   &W\otimes A^0&(A^{(2)})^0\\\hline
+ W\otimes A^1&1_W\otimes d_A&\delta^0\\
+ (A^{(2)})^1&0&d_2
+ \end{array}
+\]
+である。$\delta^0$ の第一成分を消去した後，$W\otimes e_1$ から残る
+三行は正確に
+\begin{equation}\label{eq:ku-cubic-visible-three-rows}
+                  \begin{pmatrix}b1_W-aM\\-a\,d_2\end{pmatrix}
+\end{equation}
+となる。$d_2$ は同じ単位基底変更を施した行ベクトルである。
+$W\otimes e_0$ からこれら三行への成分は零であるため，
+次の二つの単位消去の後も式\eqref{eq:ku-cubic-visible-three-rows}は残る。
+特にこの第三行は，未知の $\eta$ 成分に依存しない。
+
+前補題から $d_2=y\ell$ と書け，$\ell\bmod\mathfrak m_p$ は非零の線型形式である。
+ここで $y=0$ はBertini固定曲線である。
+$A^{(2)}$ の最小微分の一次部分は，内在的なBockstein写像
+\[
+ H^0A^{(2)}_p\longrightarrow
+ H^1A^{(2)}_p\otimes\mathfrak m_p/\mathfrak m_p^2
+\]
+であり，Bertini作用に同変である。
+右辺の $H^1A^{(2)}_p$ は一次元，$y$ の指標は負である。
+従って $\overline\ell$ は $H^0A^{(2)}_p$ 上のBertini固有線型形式である。
+この議論は，前補題の核同型そのものの同変な選択を要求しない。
+
+命題\ref{prop:ku-cubic-node-bertini-symmetry}で用いた
+$H^1A_p$ の固有基底を選ぶ。
+$\delta^0$ の第一成分は，その一次元指標を除いて
+$H^0A^{(2)}_p\simeq W$ を同変に同定する。
+従って $W$ 上でも $\overline\ell$ はBertini固有線型形式となる。
+同じ命題により，$W$ 上のBertini作用 $B$ と $M_p$ は
+\[
+                         BM_p=-M_pB
+\]
+を満たし，$M_p$ の固有値は $\lambda,-\lambda$，$\lambda\ne0$ である。
+ゆえに $B$ は二つの固有線を交換する。
+もし $\overline\ell$ が一方の固有線で零なら，そのkernelは
+$B$ 不変の直線なので，他方でも零となって矛盾する。
+従って $\overline\ell$ は両固有線で非零である。
+
+$M$ を形式的に対角化し，持ち上げた固有値を $\lambda_1,\lambda_2$ として
+\[
+                    s=b-a\lambda_1,\qquad t=b-a\lambda_2
+\]
+と置く。二行は $\operatorname{diag}(s,t)$ となり，第三行は
+\[
+                         -a y\,(\rho_1,\rho_2)
+\]
+と書ける。上の非零性により $\rho_1,\rho_2$ はともに単元である。
+また
+\[
+                         a=\frac{t-s}{\lambda_1-\lambda_2}
+\]
+なので，$a$ は両形式軸に位数一で制限される。
+Bertiniは $s,t$ の初期方向を交換する一方，$y=0$ の接線は不変である。
+従って $y$ の一次部分は $s$ と $t$ の両方の係数が非零であり，
+$y$ も両形式軸に位数一で制限される。
+
+最初の二行と第三行のminorは
+\[
+                   st,\qquad -s a y\rho_2,\qquad t a y\rho_1
+\]
+である。第二のminorを $(t)$ で割った商へ移すと $s^3$ の単元倍，
+第三のminorを $(s)$ で割った商へ移すと $t^3$ の単元倍となる。
+いずれの誤差も既存の $(st)$ に入るため，
+\begin{equation}\label{eq:ku-cubic-node-cubic-minor-bound}
+                (st,s^3,t^3)\subseteq\operatorname{Fitt}_7(B_3)_pR
+\end{equation}
+である。既存の正規形 $(st,s^r,t^r)$ と $r\ge2$ を合わせると
+$r\in\{2,3\}$ となる。
+残余スキームの記述は命題\ref{prop:ku-cubic-node-two-chains}の
+$(\tau,s^{r-2})$ と $(\sigma,t^{r-2})$ に代入すればよい。
+\end{proof}
+
+\begin{corollary}[節点の全局所型の四候補]
+\label{cor:ku-cubic-node-four-types}
+節点での実三次層の完成は次の四候補のいずれかである：
+\[
+ \begin{array}{c|c|c}
+ r&\widehat B_3&\operatorname{length}(\widehat B_3^{**}/\widehat B_3)\\\hline
+ 2&R^6\oplus(s,t)^2&3\\
+ 2&R^5\oplus(s,t)\oplus(s,t)&2\\
+ 3&R^6\oplus(st,s^3,t^3)&5\\
+ 3&R^5\oplus(s,t^2)\oplus(s^2,t)&4
+ \end{array}
+\]
+ここで各候補が実際に現れることは主張しない。
+全ての特異反標準曲線が節点型の $X$ では，第二Fittingスキームの全長は
+\[
+                              36+2k,\qquad 0\le k\le12
+\]
+となる。ただし $k$ は $r=3$ となる節点の個数であり，その値は未計算である。
+\end{corollary}
+\begin{proof}
+定理\ref{thm:ku-cubic-node-two-index-normal-form}の二型と前定理を組み合わせる。
+全節点型なら補題\ref{lem:ku-boundary-critical-length}により節点は十二個である。
+各節点の第二Fitting長が三または五なので全長の式を得る。
+\end{proof}
+
 \begin{proposition}[第二Fitting等式の有限一次判定]
 \label{prop:ku-cubic-second-fitting-linear-criterion}
 $p$ を節点または尖点，$R=\widehat{\OO}_{X,p}$，$I=I_{Z,p}R=(a,b)$ とする。
@@ -837,6 +1008,17 @@ $\left(\begin{smallmatrix}b&a\\0&b\end{smallmatrix}\right)$ とできる。
 全て $\alpha_i=0$ なら，任意のminorの $a^2$ 係数は零である。
 従って必要十分条件は $[a:b]=[1:0]$ での階数二である。
 \end{proof}
+
+\begin{remark}[追加の一行で決まる範囲と残る一次成分]
+節点で $r=2$ か否かは，依然として
+命題\ref{prop:ku-cubic-second-fitting-linear-criterion}の
+$\eta$ の一次係数を必要とする。
+Bertini対称性により二つの例外方向の判定は互いに対応するので，
+一方の方向で階数二となるかを検査すれば十分である。
+一次係数がその方向で階数を上げなければ，前定理から自動的に $r=3$ となる。
+従って節点の第二Fitting idealを決めるために三次以上の係数を計算する必要はない。
+加群の二型の選択は，行空間の最初の係数対の次元が一か二かで別に判定する。
+\end{remark}
 
 \subsection{臨界idealのblow-upと三次層の残余退化}
 \label{subsec:ku-cubic-critical-blowup}
@@ -940,13 +1122,357 @@ $\operatorname{depth}N\ge1$ である。
 残る一列の全成分idealが $\mathfrak d$ となる。
 \end{proof}
 
+\subsubsection{尖点の実導手代数と五つの第二Fitting ideal}
+
+この節では滑らかな複素次数一del Pezzo曲面 $X$ を固定し，反標準pencilの
+尖点 $p$ における完成局所環を $R$ とする。
+$I=I_{Z,p}R$，$J=\operatorname{Fitt}_7(B_3)_pR$ と書く。
+以下では抽象的なJordan行列を任意に延長せず，実際の普遍点idealと
+Serre評価から，非被約な臨界環上の行列と第三行の向きを計算する。
+
+\begin{lemma}[臨界環上の実導手代数]
+\label{lem:ku-cubic-cusp-critical-conductor}
+Bertini同変な形式座標を選び，pencilの局所式を
+\[
+ f=y^2-x^3,\qquad \beta(x,y)=(x,-y),\qquad I=(x^2,y)
+\]
+とできる。$\overline R=R/I=\C[\epsilon]/(\epsilon^2)$，$\epsilon=\bar x$ と置く。
+臨界環 $\overline R$ 上へ引き戻した普遍点のmutation層の，対角近傍における表示は
+係数線を自明化して
+\[
+ \mathcal N\otimes\omega_X=(u,v)/(g),\qquad
+ g=v^2-u^2(u+3\epsilon)
+\]
+となる。ここで $u,v$ は二つの因子の座標差である。
+\[
+ \mathcal S=\overline R[[u]][z]/(z^2-u-3\epsilon),\qquad v=uz
+\]
+と置くと，上の層は $u\mathcal S$ に同型であり，そのendomorphism代数は
+$\mathcal S$ である。対角での商は
+\begin{equation}\label{eq:ku-cubic-cusp-conductor-algebra}
+ Q=\mathcal S/u\mathcal S
+   =\overline R[z]/(z^2-3\epsilon)\simeq\C[z]/(z^4).
+\end{equation}
+この同型で $\overline R\to Q$ は $\epsilon\mapsto z^2/3$ であり，$Q$ は $\overline R$ 上自由階数二である。
+\end{lemma}
+\begin{proof}
+Bertini固定曲線に沿う不変座標 $x$ と反不変座標 $y$ を取る。
+pencilは不変であり，尖点では $y$ に関する二次係数が単元である。
+従って $f=f(x,0)+y^2h(x,y^2)$，$h$ は単元と書ける。
+形式平方根を用いて $y\sqrt h$ を新しい $y$ とし，次に
+$-f(x,0)$ の三乗根を新しい $x$ とすれば，表示した式となる。
+これらの変更は対合と両立する。
+
+普遍mutation列の局所表示は式\eqref{eq:ku-boundary-universal-relation-matrix}による。
+$\overline R$ 上では $y=0,x=\epsilon,\epsilon^2=0$ なので
+\[
+ f(x+u,v)-f(x,0)=v^2-u^3-3\epsilon u^2
+\]
+となる。環 $\overline R[[u,v]]/(g)$ から $\mathcal S$ への射は，
+$\overline R[[u]]$ 上の基底 $1,v$ を $1,uz$ へ送るので単射である。
+その像は $\overline R[[u]]+uz\overline R[[u]]$ で，ideal $(u,v)$ は正確に $u\mathcal S$ となる。
+$u$ は $\mathcal S$ 上非零因子である。
+
+この部分環上の $\mathcal S$ のendomorphismは $u$ と $uz$ に可換する。
+$u$ が非零因子なので $z$ にも可換し，従って $\mathcal S$ の元の乗法である。
+また $\mathcal S$ の元とその $z$ 倍が共に部分環へ入る条件は，その二つの
+$\overline R[[u]]$ 係数が $u$ で割り切れることに等しい。
+従って導手は $u\mathcal S$ であり，式\eqref{eq:ku-cubic-cusp-conductor-algebra}を得る。
+ここで $\mathcal S$ を非被約基底上の正規化と呼ぶ必要はない。
+\end{proof}
+
+\begin{proposition}[実境界行列の分岐係数の一次項]
+\label{prop:ku-cubic-cusp-spectral-parameter}
+実境界写像の単位成分を消去し，$\delta^0(v)=(v,Mv)$ と書く。
+適切な第二基底を選ぶと
+\[
+ M_0=M-\tfrac12\operatorname{tr}(M)1_W,\qquad
+ M_0^2=c1_W,\qquad
+ c=\tfrac14\operatorname{tr}(M)^2-\det(M)
+\]
+について
+\begin{equation}\label{eq:ku-cubic-cusp-spectral-first-jet}
+                       c\equiv3x\pmod{(x^2,y)}
+\end{equation}
+となる。従って $c$ は $R$ の正則パラメータである。
+第二基底の規格化を固定しなければ右辺は非零定数倍の $x$ となる。
+
+この主張は $c$ の全形式級数を内在的に決定するものではない。
+固定した基底でのchain homotopyは $M\bmod I$ を変えず，
+臨界環上の生成元の変更はtrace-freeな $c\bmod I$ を単元の平方倍だけ変える。
+内在的に得られるのは $\overline R$ 上の二次代数 $Q$ である。
+\end{proposition}
+\begin{proof}
+補題\ref{lem:ku-cubic-second-relative-bertini-graph}より
+$A^{(2)}\simeq\operatorname{RHom}(I_p,k_{\beta p})\otimes\omega_X|_{\beta p}$
+は実相対核から得られる。この複体の微分は $(2y,0)$ 型なので，
+$\overline R$ 上では零である。関係複体 $\mathbf A$ の微分も $I$ 上で零となる。
+従って $H^0A^{(2)}$，$H^1A$，$W$ はこの基底上自由階数二である。
+
+$s_0=a_t$，$t(p)\ne0$ を選び，$t$ により係数線を局所的に自明化する。
+このとき $s_0$ は局所的な商 $(u,v)\to u\mathcal S$ である。
+点idealのKoszul関係から，その層への任意の局所写像は
+\[
+       u\longmapsto u\varphi,\qquad v\longmapsto uz\varphi,
+                       \qquad\varphi\in\mathcal S
+\]
+と書ける。実際，$u$ は非零因子なので $-vA+uB=0$ から $B=zA$ が従う。
+大域的な $\operatorname{Hom}(I_p,N_p)$ は $\overline R$ 上自由階数二であり，
+上の $\varphi$ を $Q$ へ制限する写像は，閉ファイバーでは
+式\eqref{eq:ku-boundary-normalization-sections}の導手への評価同型である。
+従ってNakayamaの補題により $\overline R$ 上でも同型である。
+よって第二の基底 $s_1$ を，その比の $Q$ における像が $z$ となるように選べる。
+
+補題\ref{lem:ku-cubic-boundary-nonscalar}のSerre双対による計算は，
+この非被約基底にも適用できる。
+ここで必要な局所化が同型であることを明示する。
+mutation列と $\operatorname{RHom}(I_p,\omega_X)=0$ から
+\[
+ \operatorname{Ext}^1(I_p,N_p\omega_X)
+        \simeq\operatorname{Ext}^1(I_p,I_p)
+\]
+は自由階数二である。一方，局所Koszul解消による標的は
+\[
+ (N_p\omega_X)/(u,v)(N_p\omega_X)\simeq Q
+\]
+であり，これも自由階数二である。
+局所大域Ext列の右端の $H^2\mathcal Hom$ は曲線上の支持により零だから，
+局所化写像は全射であり，従って同型である。
+実Yoneda合成の成分 $V_{s_1}V_{s_0}^{-1}$ は，この同定の双対の下で
+$Q$ への $z$ の乗法となる。
+そのtraceは零，平方は $3\epsilon$ 倍であるから，表示した $c$ の合同式を得る。
+
+chain homotopyによる $\delta^0$ の変更は
+$(1\otimes d_A)h+h'd_2$ 型である。
+両微分の成分が $I$ に入るため，$M\bmod I$ は変わらない。
+$Q$ の別の基底 $1,z'$ を取れば $z'=\alpha+\gamma z$，$\gamma\in\overline R^\times$ であり，
+traceを引いた生成元は $\gamma z$ である。
+従って判別係数は $\gamma^2$ 倍となる。
+第一基底も変える場合には，単元 $\alpha+\gamma z$ による割算を含むが，
+再び $Q=\overline R\oplus\overline Rz$ 内の同じ形の基底変更となる。
+\end{proof}
+
+\begin{lemma}[二つの勾配成分と第三行の向き]
+\label{lem:ku-cubic-cusp-actual-three-rows}
+実最小行列 $D:R^2\to R^9$ の基底を選ぶと，その三行を
+\begin{equation}\label{eq:ku-cubic-cusp-actual-three-rows}
+ \begin{pmatrix}
+ b&-a\\ -ac&b\\ -ay&0
+ \end{pmatrix},\qquad
+ a=y\cdot R^\times,\qquad (a,b)=I=(x^2,y),\qquad
+ c\equiv\kappa x\pmod I,\quad\kappa\ne0
+\end{equation}
+と取れる。ここで $y=0$ はBertini固定曲線であり，$b$ はtraceを除いた成分である。
+この表示の $a$ は $y$ 側であり，$x^2$ 側ではない。
+\end{lemma}
+\begin{proof}
+まず $a$ の向きを確認する。相対Serre双対と $T^3\simeq\beta^*[1]$ から
+\[
+  \operatorname{RHom}(I_{\beta p},N_p)\simeq\mathbf A^\vee[-1]
+\]
+を得る。固定曲線 $S=(y=0)$ 上では $p=\beta p$ であり，
+$\mathbf A$ の微分は $e_1\mapsto(-3x^2,0)$ である。
+従って右辺の次数零cohomologyは，$\mathbf A^1$ の第二成分の双対で生成される
+自由階数一の $\C[[x]]$ 加群となる。
+実写像 $s_0=a_t$ は尖点でも非零なので，この生成元の単元倍である。
+$\mathbf A^1$ の双対基底の第一元を $s_0$ の持上げとして取れば，対応する勾配成分は
+$a=y\cdot R^\times$ となる。
+第二成分 $b_0$ は $(a,b_0)=I$ を満たし，traceを除いた
+$b=b_0-a\operatorname{tr}(M)/2$ についても $(a,b)=I$ である。
+さらに，Bertini作用を平均化して，$s_0$ と $Q$ のtrace-free生成元 $z$ に対応する
+互いに逆符号の固有基底を持ち上げ，最小複体と境界写像の代表も同変に取る。
+$a$ の一次項は $y$ の非零倍なので $a$ は反不変，$b_0$ は不変となる。
+$W$ の同変な基底での作用を $B$ とすれば
+$\beta(M)=-BMB^{-1}$ なので $\operatorname{tr}(M)$ は反不変であり，$b$ は不変である。
+従って $b(x,y)\in\C[[x,y^2]]$ で，$b(x,0)=x^2\cdot\C[[x]]^\times$ である。
+特に $b\in\mathfrak m_p^2$ となる。
+
+式\eqref{eq:ku-cubic-visible-three-rows}より，実coneの三行は
+\[
+               \begin{pmatrix}b1_W-aM_0\\-ay\ell\end{pmatrix}
+\]
+となる。$\bar\ell$ が $\ker M_p$ 上で非零であることを実際の合成から示す。
+補題\ref{lem:ku-cubic-second-relative-bertini-graph}の点ideal解消では
+$d_2=(2y,0)$ なので，この行は $\operatorname{Hom}(I_p,k_p)$ の $x$ 成分を読む。
+一方，$s_0$ による $H^0A^{(2)}_p\simeq W$ の同定は，この座標を交換しない。
+これを点ごとの次元からではなく，射の合成で確認する。
+
+任意の $F\in D^b(X)$ について，右射影三角を $L$ で捻って左射影すると
+\[
+                         Tj^!F\simeq j^*(F\otimes L)
+\]
+となる。また式\eqref{eq:ku-boundary-poisson-relation}は
+$T^{-1}s_0=j^!(I_p\omega_X\xrightarrow{t}I_p)$ を与える。
+$a_0:I_p\to j^!k_p\otimes\omega_X|_p$ の随伴元を
+$\widetilde a_0:I_p\to k_p\otimes\omega_X|_p$ とすると，
+\[
+          (Ta_0)\circ s_0=T(a_0\circ T^{-1}s_0)
+\]
+は，上の自然比較により
+$j^*(t(p)\,\widetilde a_0\otimes L|_p)$ になる。
+これは点idealの境界
+$\operatorname{Hom}(I_p,k_p)\to\operatorname{Ext}^1(I_p,I_p)$ の単元倍である。
+従って $\ell$ はこの同じ接座標の $x$ 成分を読む。
+
+さらに $\operatorname{Hom}(N_p,k_p)\to\operatorname{Ext}^1(N_p,I_p)$ の境界は同型である。
+実際，$\operatorname{Hom}(N_p,\OO_X)=0$ なので単射であり，両空間の次元は二である。
+$s_0$ との合成は，この境界を点idealの境界へ移す。
+閉尖点では，$N_p\omega_X$ の局所生成元 $u,v$ に対する比の作用は
+$u\mapsto v$，$v\mapsto0$ である。
+従って商写像 $N_p\to k_p$ への前合成は
+\[
+               (A,B)\longmapsto(B,0)
+\]
+となり，$M_p$ のkernelは接ベクトル $\partial_x$ の直線である。
+ゆえに $\bar\ell|_{\ker M_p}\ne0$ である。
+
+この非零性により，二つの行 $\ell,\ell M_0$ は $R$ 上の双対基底をなす。
+その基底へ移すと，Cayley--Hamiltonの式 $M_0^2=c1_W$ により
+\[
+                  M_0=\begin{pmatrix}0&1\\c&0\end{pmatrix},
+                    \qquad\ell=(1,0)
+\]
+となる。これで式\eqref{eq:ku-cubic-cusp-actual-three-rows}を得る。
+最後の $c$ の合同式は前命題による。
+\end{proof}
+
+\begin{theorem}[尖点の五つの第二Fitting ideal]
+\label{thm:ku-cubic-cusp-five-fitting-ideals}
+前補題の記法を用い，
+\[
+                     K=(b^2-ca^2,a^2y,aby)\subseteq R
+\]
+と置く。$K\subseteq J\subseteq I^2$ であり，$\ell(R/K)=10$ である。
+第一blow-up $Y=\operatorname{Bl}_I\operatorname{Spec}R$ における
+残余退化スキーム $\Delta$ は，$Y$ の唯一の $A_1$ 特異点に支持し，
+ある一意な整数 $d\in\{0,1,2,3,4\}$ について
+\begin{equation}\label{eq:ku-cubic-cusp-residual-length}
+ \Delta\simeq\operatorname{Spec}\C[z]/(z^d),\qquad
+                         \ell(R/J)=6+d
+\end{equation}
+となる。$d=0$ は空スキームを意味する。
+実際のidealは，選んだ実表示に関して次の五つのいずれかに等しい：
+\begin{equation}\label{eq:ku-cubic-cusp-five-ideals}
+ \begin{array}{c|l|c}
+ d&J&\ell(R/J)\\\hline
+ 0&I^2&6\\
+ 1&K+(ab,b^2)&7\\
+ 2&K+(b^2,cab)&8\\
+ 3&K+(cab)&9\\
+ 4&K&10
+ \end{array}
+\end{equation}
+$a$-chart $b=a\tau$ 上での残余idealは正確に
+\begin{equation}\label{eq:ku-cubic-cusp-residual-ideal}
+                   \mathfrak d=(y,\tau^2-c,\tau^d)
+\end{equation}
+である。これは各候補の実現や，実際の $d$ を決定したという主張ではない。
+\end{theorem}
+\begin{proof}
+可視三行のminorは，符号を除いて $b^2-ca^2,a^2y,aby$ である。
+従って $K\subseteq J$ であり，$J\subseteq I^2$ は第一Fitting定理による。
+$a/y$ が単元なので
+\[
+                 K=(b^2-ca^2,y^3,by^2).
+\]
+$S=\C[[x]]$ と置き，$b=b_0+b_1y+b_2y^2\pmod{y^3}$ と書く。
+$b_0$ は $x$ の位数二を持つ。
+$R/(y^3)$ の $S$ 基底 $1,y,y^2$ で，$K$ は次の三つの関係で表される：
+\[
+ (b_0^2,2b_0b_1,h_2),\qquad
+ (0,b_0^2,0),\qquad(0,0,b_0),
+\]
+ここで $h_2$ は $b^2-ca^2$ の $y^2$ 係数である。
+第一の関係の $y$ 倍は第二の関係と第三の倍数の和であり，
+第二の $y$ 倍も第三の倍数なので，これでidealの全ての関係を含む。
+表示の行列式は $b_0^5$ であるから，$\ell(R/K)=5\operatorname{ord}_x(b_0)=10$ となる。
+
+第一blow-upの $a$-chartで $b=a\tau$ と書く。
+可視blockを $a$ で割った後の行列には単位成分 $-1$ があり，
+$K$ を $a^2$ で割った残余idealは
+\[
+                           (\tau^2-c,y)
+\]
+である。その商環は
+\begin{align*}
+ Q_{\max}
+  &=\C[[x,y,\tau]]/(b-a\tau,y,\tau^2-c)\\
+  &=\C[[x,\tau]]/(b(x,0),\tau^2-c(x,0))
+    \simeq\C[\tau]/(\tau^4).
+\end{align*}
+最後は $b(x,0)=x^2\cdot S^\times$ と
+$c(x,0)\equiv\kappa x\pmod{x^2}$ による。
+この点が $Y$ の $A_1$ 特異点であることも確認する。
+前補題の同変な基底の選択により，$b$ の一次項は零である。
+したがってchartの式 $b-a\tau$ の二次初期形は
+$\lambda x^2+y(\mu x+\nu y)-\rho y\tau$，$\lambda\rho\ne0$ で，
+原点が唯一の $A_1$ 特異点となる。
+他の例外方向では可視blockの行列式が単元であり，$\Delta$ の台はここだけである。
+
+長さの等式を単なるblow-upから推測せず，実minorを使って回収する。
+引き戻して $a^2$ で割り，上の商へ送ると $R$ 線型写像
+\[
+                    \phi:I^2/K\longrightarrow Q_{\max}
+\]
+を得る。$a^2,ab,b^2,cab$ の像はそれぞれ $1,\tau,\tau^2,\tau^3$ である。
+従って全射であり，両辺の長さは $10-6=4$ なので同型である。
+
+残る行を $(u_i,v_i)$ と書く。その全成分は $I=(a,b)$ に入る。
+第三行 $(-ay,0)$ とこれらの行のminorは $ayI=a^2I\cdot R^\times\subseteq K$ に入る。
+可視二行とのminorを
+\[
+                  F_i=au_i+bv_i,\qquad G_i=bu_i+acv_i
+\]
+と書くと，$Q_{\max}$ 上では
+\[
+                     \phi(G_i)=\tau\phi(F_i)
+\]
+となる。さらに二つの追加行のminorの像は
+\[
+        \phi(F_i)\,(v_j/a)-\phi(F_j)\,(v_i/a)
+\]
+である。ここで $v_i/a$ は $R$ 内の除算ではない。
+$v_i=aU_i+bV_i$ と表示したとき，$a$-chart上の $U_i+\tau V_i$ を意味する。
+従って各 $v_i/a$ は $R$ 係数の $1,\tau$ の線型結合である。
+$\tau^2=c\in R$ なので，$\phi(J/K)$ は $\phi(F_i)$ と
+$\tau\phi(F_i)$ が張る $R$ 部分加群であると同時に，$Q_{\max}$ のidealである。
+ここが一般のidealのblow-upからは得られない，実二列表示の制約である。
+よって
+\[
+       \OO_\Delta=Q_{\max}/\phi(J/K),\qquad
+       I^2/J\simeq Q_{\max}/\phi(J/K)
+\]
+となる。$\C[\tau]/(\tau^4)$ のidealは $(\tau^d)$，$0\le d\le4$ に尽きるので，
+式\eqref{eq:ku-cubic-cusp-residual-length}を得る。
+最後に $(\tau^d)$ の $R$ 生成元を，順に
+$1,\tau$；$\tau,\tau^2$；$\tau^2,\tau^3$；$\tau^3$；零と取って
+$\phi$ で戻せば，式\eqref{eq:ku-cubic-cusp-five-ideals}となる。
+\end{proof}
+
+\begin{corollary}[三次非自由スキームの有限な全長]
+\label{cor:ku-cubic-global-length-sixty}
+節点のうち指数 $r=3$ となる点の個数を $k$ とし，各尖点の前定理の整数を
+$d_p\in\{0,1,2,3,4\}$ と書くと，
+\[
+ \operatorname{length}\bigl(\OO_X/\operatorname{Fitt}_7(B_3)\bigr)
+                   =36+2k+\sum_{p\ \mathrm{cusp}}d_p\le60.
+\]
+下限三十六の等号は既存のbalanced四条件と同値である。
+\end{corollary}
+\begin{proof}
+節点の長さは定理\ref{thm:ku-cubic-node-exponent-two-or-three}により三または五，
+尖点の長さは前定理により六から十である。
+$n_{\mathrm{node}}+2n_{\mathrm{cusp}}=12$ を使って足し合わせればよい。
+\end{proof}
+
+
 \subsubsection{節点における二つの無限近点列}
 
 \begin{proposition}[節点の第一blow-up後の局所型]
 \label{prop:ku-cubic-node-two-chains}
 節点 $p$ で，定理\ref{thm:ku-cubic-node-two-index-normal-form}と
 命題\ref{prop:ku-cubic-node-bertini-symmetry}の座標を取る。
-ある整数 $r\ge2$ に対して
+ある整数 $r\in\{2,3\}$ に対して
 \begin{equation}\label{eq:ku-cubic-node-monomial-fitting}
                 J\widehat\OO_{X,p}=(st,s^r,t^r)
 \end{equation}
@@ -1029,9 +1555,15 @@ Oneto--Zatiniの定理3.1 \cite{OnetoZatini1991}である。
 \end{proof}
 
 \begin{remark}[何が未決定か]
-節点の共通整数 $r$ と二つの加群型の選択，尖点上の残余スキーム $\Delta$ の全局所idealと厚みは，
-実Serre coneの未計算成分をなお必要とする。
-可視二行だけでは $\Delta$ が空とは決まらない。
+節点の整数 $r\in\{2,3\}$ と二つの加群型の選択，尖点の整数
+$d\in\{0,1,2,3,4\}$ の実際の値と三次層自身の加群型は，
+実Serre coneの残る $\eta$ 成分の計算を必要とする。
+尖点の五候補と長さ $6+d$，残余スキームのcurvilinear性は実際の導手代数と三行から得た。
+節点から尖点への非平坦特殊化によってFitting idealを移したものではない。
+全局所環上のspectral二重被覆をBertini被覆と正準に同定したとも主張しない。
+
+実三次層では可視第三行が厚みを制限する一方，可視二行だけでは
+$\Delta$ の空性や厚みの上界は決まらない。
 例えば
 \[
  D_N=\begin{pmatrix}x&0\\0&y\\y^N&x^N\end{pmatrix},\qquad N\ge2,

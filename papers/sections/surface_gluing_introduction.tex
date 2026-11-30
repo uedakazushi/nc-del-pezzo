@@ -1,5 +1,5 @@
 % !TeX root = ../surface-gluing.tex
-% 2026-12-01 / v0.52
+% 2026-12-01 / v0.53
 \section{Introduction}
 \label{intro:gluing}
 
@@ -90,7 +90,7 @@ $V=H^0(X,L)$ とすると完全列
 \begin{theorem}[節点の三次層の完全な局所型]
 \label{intro:gluing-cubic-node-types}
 $p\in Z$ が節点なら，$R=\widehat{\OO}_{X,p}=\C[[s,t]]$ となる形式座標と
-整数 $r\ge2$ が存在して
+整数 $r\in\{2,3\}$ が存在して
 \[
  \operatorname{Fitt}_7(B_3)_pR=(st,s^r,t^r)
 \]
@@ -104,16 +104,41 @@ $p\in Z$ が節点なら，$R=\widehat{\OO}_{X,p}=\C[[s,t]]$ となる形式座�
 \end{theorem}
 
 証明は定理\ref{thm:ku-cubic-node-two-index-normal-form}と
-命題\ref{prop:ku-cubic-node-bertini-symmetry}に置く。
+命題\ref{prop:ku-cubic-node-bertini-symmetry}と
+定理\ref{thm:ku-cubic-node-exponent-two-or-three}に置く。
 可視blockの二つの固有値によって残りの行を二つの一変数部分へ分け，
 Bertini対合による初期方向の交換から二指数の対称性を得る。
-整数 $r$ の値と実際に現れる二型の選択は未決定である。
+実二回転のgraph表示から残る第三行が各軸で位数二となり，$r\le3$ を与える。
+$r=2$ と $r=3$ の選択，および実際に現れる二型の選択は未決定である。
 一方，節点・尖点の双方で $\operatorname{Fitt}_7(B_3)_p=I_{Z,p}^2$ の成否は，
 実最小行列の成分を $I_{Z,p}/\mathfrak m_pI_{Z,p}$ で取った一次係数だけで判定できる。
 可視blockの行列式が消える係数方向，すなわち節点で二方向，尖点で一方向において，
 全行列の階数が二かを調べればよい
 （命題\ref{prop:ku-cubic-second-fitting-linear-criterion}）。
 この係数方向を，尖点の通常の接方向とは同一視しない。
+
+\begin{theorem}[尖点の有限分類と三次退化の全長]
+\label{intro:gluing-cubic-cusp-types}
+尖点での第二Fitting idealは
+定理\ref{thm:ku-cubic-cusp-five-fitting-ideals}の五候補に限られ，
+その局所長は $6+d$，$d\in\{0,1,2,3,4\}$ である。
+臨界idealのblow-up上の残余スキームは，その唯一の $A_1$ 特異点に支持する
+$\operatorname{Spec}\C[\tau]/(\tau^d)$ となる。
+節点のうち $r=3$ となる点の個数を $k$ とすると
+\[
+  \operatorname{length}(\OO_X/\operatorname{Fitt}_7(B_3))
+       =36+2k+\sum_{p\ \mathrm{cusp}}d_p,\qquad
+  36\le\operatorname{length}(\OO_X/\operatorname{Fitt}_7(B_3))\le60.
+\]
+\end{theorem}
+
+尖点では，実mutationを $R/I_Z=\C[\epsilon]/(\epsilon^2)$ 上で調べると，
+対角の導手代数は $\C[z]/(z^4)$，$\epsilon=z^2/3$ となる。
+この計算が可視行列の一次係数を決め，二回転の第三行との合成が厚みを制限する。
+さらに残る二列表示のminorがこの長さ四の環のidealを生成するため，
+blow-up上の残余だけでなく元の第二Fitting idealも回収できる。
+一般のidealにこの回収を仮定しているのではない。
+各候補の実現と，実際の整数 $d_p$ の決定は残る。
 
 \begin{theorem}[非臨界点の軌道環と生成]
 \label{intro:gluing-section-ring}
@@ -663,12 +688,13 @@ $\pi:Y=\operatorname{Bl}_I X\to X$，$I\OO_Y=\OO_Y(-E)$ と置く。
 \]
 である。$\Delta=V(\mathfrak d)$ は有限スキームで，
 各節点上で高々二点，各尖点上で高々一点に支持する。
-節点では長さ $r-2$ の二つのcurvilinearスキームとなり，$r=2$ なら空である。
+節点では空または二つの被約点，尖点では長さ $d\le4$ のcurvilinearスキームとなる。
 一般非臨界な臨界DVR弧の一意な持上げ $\widetilde\gamma$ に対して
 \[
                   b-a=v_{\widetilde\gamma}(\mathfrak d)
 \]
-となる。従って二指数の一致は，持上げの特殊点が $\Delta$ の外にあることと同値である。
+となり，常に $a\le b\le2a$ を満たす。
+従って二指数の一致は，持上げの特殊点が $\Delta$ の外にあることと同値である。
 $\operatorname{Bl}_{\mathfrak d}Y$ 上では三次層のstrict transformが局所自由階数七となり，
 三次層のNash変換 $\operatorname{Bl}_J X$ を支配する。
 \end{theorem}
@@ -676,11 +702,21 @@ $\operatorname{Bl}_{\mathfrak d}Y$ 上では三次層のstrict transformが局�
 証明は定理\ref{thm:ku-cubic-critical-blowup}，
 系\ref{cor:ku-cubic-residual-arc}，
 命題\ref{prop:ku-cubic-node-two-chains}と
-命題\ref{prop:ku-cubic-residual-flattening}による。
+命題\ref{prop:ku-cubic-residual-flattening}，
+定理\ref{thm:ku-cubic-cusp-five-fitting-ideals}と
+系\ref{cor:ku-cubic-all-critical-smith-bound}による。
 この結果と有限一次判定を合わせると，$J=I^2$，$\Delta=\varnothing$，
 全臨界DVR弧での $a=b$，非局所自由スキームの全長が36であることは同値になる
 （命題\ref{prop:ku-cubic-equivalent-balanced-conditions}）。
 これらの成立自体は未決定であり，三次層の局所自由化からAbel充填を結論しない。
+
+第四軌道については，実Serre coneの二添字再帰から
+$H^{-1}\mathbf B_4(p)$ が臨界点で少なくとも六次元となることを示す。
+固定曲面上の臨界DVR弧では $\mathbf B_{4,R}=(R^{11}\oplus T_4)[0]$ となり，
+実軌道積が $T_3^{\oplus2}\hookrightarrow T_4$ を与える。
+従って $\operatorname{length}T_4\ge2(a+b)+2$ である
+（系\ref{cor:ku-fourth-dvr-torsion-propagation}）。
+これはtorsionの個数・長さの増大であり，最大消去指数の厳密増大は未証明である。
 
 定理\ref{thm:ku-valuative-critical-geometric-exclusion}によれば，
 同じ一般対象の許容Abel充填が存在するなら，その特殊残余圏は非幾何的である。
@@ -695,7 +731,7 @@ genericでは指定同値となり，構造対象を保ち，Serre関手と可�
 特にgenericで標準のtrace保存Serre比較に一致する延長は存在しない。
 この比較関手と自然同型の存在は未知の充填の存在からは従わないため，
 任意の非幾何的充填を排除する主張ではない。
-節点の整数 $r$ と局所型の選択，尖点の残余ideal，
+節点の $r=2,3$ と局所型の選択，尖点の五つのidealからの選択と加群型，
 全正次数に共通するtrace障害の強さ，および充填の存在そのものが残る問題である。
 
 \subsection{先行研究と他稿からの入力}
@@ -804,8 +840,13 @@ To\"en--Vaqui\'eの既知の入力である。
 Fitting idealのblow-upによるstrict transformの局所自由化は
 \cite[Tag 0ESN]{StacksProject}，Nash変換のdeterminantによる記述は
 Oneto--Zatini\cite[Theorem~3.1]{OnetoZatini1991}の既知の一般論である。
-本稿では実三次層の可視blockから残余退化を有限な例外方向へ絞り，
-節点の二局所型，Bertini対称性，弧の第二指数との関係を導く。
+本稿では実三次層の可視blockと二回転の第三行を使い，
+節点の四局所型候補と尖点の五つの第二Fitting ideal，弧の二指数の上界を導く。
+三回転とBertiniの公式自体は既知の
+\cite[Lemma~3.17]{ElaginSchneiderShinder2025}，
+\cite[Proposition~4.1]{LinRampazzoZhang2026}を用いる。
+非被約な臨界環上の実Yoneda作用と残余idealの回収，
+第四軌道への実積によるtorsionの伝播が，本稿で追加して証明する部分である。
 Serre traceの障害にはperfect複体の双対と評価対を用い，
 追加の比較関手が存在する場合に限った結論とする。
 Behrend--Noohi\cite[\S4.4.1, \S4.5]{BehrendNoohi2018}の安定graded代数の

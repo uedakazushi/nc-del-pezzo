@@ -1,7 +1,7 @@
 % !TeX root = ../surface-gluing.tex
-% 2026-12-01 / v0.52
+% 2026-12-01 / v0.53
 
-\section{臨界点へ向かう付値弧と三次軌道のtorsion}
+\section{臨界点へ向かう付値弧と軌道のtorsion}
 \label{sec:ku-cubic-valuative-boundary}
 
 本節では，滑らかな古典companionがDVR上に存在する場合の境界を扱う。
@@ -10,6 +10,8 @@
 さらに幾何化locusの開性を用いると，同じgeneric対象の許容Abel充填が
 存在する場合，その特殊残余圏は幾何的ではあり得ないことを示せる。
 固定曲面上ではblow-up後の有限退化スキームが第二指数を測る。
+第四軌道には少なくとも六つのtorsion因子が現れ，
+三次torsionの二つのコピーが実軌道積によって単射で伝播する。
 さらに，比較関手とSerre可換同型を仮定すると，そのtrace倍率に付値障害がある。
 全許容Abelモジュライのproper性や，その充填の存在は仮定しない。
 
@@ -199,6 +201,7 @@ $c=0$ は特殊点が $\Delta$ の外にあることに等しい。
 \label{cor:ku-cubic-node-all-smith-indices}
 定理\ref{thm:ku-cubic-node-two-index-normal-form}と
 命題\ref{prop:ku-cubic-node-bertini-symmetry}の座標と共通整数 $r$ を用いる。
+定理\ref{thm:ku-cubic-node-exponent-two-or-three}により $r\in\{2,3\}$ である。
 節点へ向かう一般非臨界なDVR弧について $m=v_\gamma(s)$，$n=v_\gamma(t)$ と置く。
 零となる座標の付値は $+\infty$ と解釈する。
 二指数は
@@ -210,12 +213,68 @@ $c=0$ は特殊点が $\Delta$ の外にあることに等しい。
 $n<m$ なら $b_\gamma=\min\{m,(r-1)n\}$，
 $m=n$ なら $a_\gamma=b_\gamma=m$ である。
 とくに二つの形式座標軸に沿う弧では，二指数の比はともに $1:(r-1)$ である。
+全ての節点弧で
+\[
+                         a_\gamma\le b_\gamma\le2a_\gamma
+\]
+となる。$r=2$ では全ての弧で二指数が一致し，$r=3$ の二座標軸では比が $1:2$ となる。
 \end{corollary}
 \begin{proof}
 Fitting idealへの接触次数の公式に
 $\operatorname{Fitt}_8=(s,t)$ と
 $\operatorname{Fitt}_7=(st,s^r,t^r)$ を代入する。
 完備局所座標は弧を完備化して評価でき，DVRの付値は変わらない。
+\end{proof}
+
+\begin{corollary}[尖点へ向かう全付値弧の二指数]
+\label{cor:ku-cubic-cusp-all-smith-indices}
+固定した $X$ の尖点において，定理\ref{thm:ku-cubic-cusp-five-fitting-ideals}の
+局所生成元を $a_0,b_0$ と書き換える。
+従って $a_0/y$ は単元，$(a_0,b_0)=I_Z=(x^2,y)$ であり，
+$c\equiv\kappa x\pmod{I_Z}$，$\kappa\ne0$，$d\in\{0,1,2,3,4\}$ である。
+一般非臨界な弧について $A=v_\gamma(a_0)$，$B=v_\gamma(b_0)$ と置くと，
+$B\le A$ の場合には
+\[
+                            a_\gamma=b_\gamma=B.
+\]
+$A<B$ の場合は $\tau=\gamma^*b_0/\gamma^*a_0\in R$ と置けて，
+\[
+ a_\gamma=A,\qquad
+ b_\gamma-a_\gamma
+   =\min\{A,\ v_R(\tau^2-\gamma^*c),\ v_R(\tau^d)\}.
+\]
+ここで $\tau^0=1$，$v_R(0)=+\infty$ と約束する。
+$d>0$ かつ $B<+\infty$ なら最後の項は $d(B-A)$ である。
+\end{corollary}
+\begin{proof}
+$B\le A$ なら可視minor $b_0^2-ca_0^2$ の付値は正確に $2B$ である。
+実際，$c$ は尖点で零となるので第二項の付値は $2B$ より大きい。
+$J\subseteq I_Z^2$ と第一指数の公式から二指数はともに $B$ となる。
+
+$A<B$ なら弧は第一blow-upの $a_0$-chartへ持ち上がり，
+その特殊点は唯一の残余退化の候補点にある。
+定理\ref{thm:ku-cubic-cusp-five-fitting-ideals}の実minorの計算により，
+このchartの残余idealは正確に
+\[
+                           (y,\tau^2-c,\tau^d)
+\]
+である。$v_\gamma(y)=A$ と系\ref{cor:ku-cubic-residual-arc}を用いれば，
+表示した第二指数の公式を得る。
+\end{proof}
+
+\begin{corollary}[固定曲面の全臨界弧に共通する指数上界]
+\label{cor:ku-cubic-all-critical-smith-bound}
+固定した滑らかな複素次数一曲面 $X$ の，
+一般点が非臨界で特殊点が臨界である全DVR弧について
+\[
+                            a_\gamma\le b_\gamma\le2a_\gamma
+\]
+である。この主張には，曲面自体が動くDVR族を含めない。
+\end{corollary}
+\begin{proof}
+節点の場合は系\ref{cor:ku-cubic-node-all-smith-indices}による。
+尖点の場合は前系の二つの場合分けから従う。
+後者の上界は $a_0^3\in J$ によっても直接確認できる。
 \end{proof}
 
 \begin{proposition}[完全な二指数一致と最小の厚み]
@@ -247,6 +306,246 @@ $v_{\widetilde\gamma}(\mathfrak d)>0$ だから二指数は一致しない。
 $\operatorname{length}(\OO_X/I^2)=3\operatorname{length}(\OO_X/I)=36$ である。
 従って商の長さが三十六に等しいことは $I^2/J=0$ と同値である。
 \end{proof}
+
+\subsection{第四軌道の振幅とtorsionの伝播}
+
+本小節では $X$ を固定した滑らかな複素次数一del Pezzo曲面とする。
+$\mathcal C_p=\langle\mathcal K_X,e\rangle$ は実際の点貼合せであり，
+$S=S_{\mathcal C_p}$，$N=T I_p$，$T=S_{\mathcal K}^{-1}[2]$ と置く。
+相対的な一次元係数線は局所的に自明化する。
+複体間のtensor積と双対は導来の意味で取る。
+以下の構成は，許容Abel充填やその比較関手を仮定しない。
+記法を
+\[
+ A_r=\operatorname{RHom}_{\mathcal K}(N,T^rN),\qquad
+ \mathbf B_m=\operatorname{RHom}_{\mathcal C}(S^me,e)[2m],\qquad
+ W=\mathbf B_1,
+\]
+\[
+ H_{m,r}=\operatorname{RHom}_{\mathcal C}
+       (S^m jS_{\mathcal K}^rN,e)[2(m+r)]
+\]
+とする。局所的に $A_0=\OO\oplus W[-1]$，$H_{0,r}=A_r$ であり，
+ここで $\OO$ は現在の係数基底の構造層を表す。
+$A_1,A_2$ は既存の三次計算の関係複体である。
+
+\begin{lemma}[実Serre coneの二添字再帰]
+\label{lem:ku-fourth-two-index-recursion}
+次の三角は実際のSerre評価から自然に得られる：
+\begin{align}
+ H_{m,r}&\longrightarrow H_{m-1,r+1}
+       \longrightarrow \mathbf B_m\otimes A_r[1]
+       \longrightarrow H_{m,r}[1] \qquad(m\ge1),
+       \label{eq:ku-fourth-auxiliary-recursion}\\
+ H_{m-1,1}&\longrightarrow \mathbf B_m\otimes W
+       \xrightarrow{\mu_{m,1}} \mathbf B_{m+1}
+       \longrightarrow H_{m-1,1}[1] \qquad(m\ge1).
+       \label{eq:ku-fourth-orbit-recursion}
+\end{align}
+第二式の中間射は実際の反標準軌道積である。
+\end{lemma}
+\begin{proof}
+$X_r=S_{\mathcal K}^rN$ と置く。命題\ref{prop:ku-point-serre-cone}の実Serre cone
+\[
+ Se\otimes\operatorname{RHom}(X_r,N)^\vee[-1]
+       \longrightarrow jS_{\mathcal K}X_r
+       \longrightarrow SjX_r
+\]
+に $S^{m-1}$ と $\operatorname{RHom}(-,e)[2(m+r)]$ を施す。
+$\operatorname{RHom}(X_r,N)=A_r[-2r]$ および
+$\operatorname{RHom}(Se,e)=W[-2]$ により第一式となる。
+第二式は式\eqref{eq:ku-boundary-second-object-triangle}の二次対象三角
+\[
+ Se\otimes W^\vee\longrightarrow jS_{\mathcal K}N
+       \longrightarrow S^2e[-1]
+\]
+に $S^{m-1}$ と $\operatorname{RHom}(-,e)[2m]$ を施し，三角を回して得る。
+境界射の各成分が次数一射のSerre像であることから，
+中間射は $\mu_{m,1}$ そのものである。
+\end{proof}
+
+\begin{lemma}[第三補助複体は階数三の束]
+\label{lem:ku-fourth-rank-three-auxiliary}
+全 $X$ 上で $H_{1,2}$ は次数零の階数三ベクトル束である。
+特に各点で他の次数のcohomologyは零となる。
+\end{lemma}
+\begin{proof}
+各幾何点で調べる。$q=\beta(p)$ とする。
+補題\ref{lem:ku-rotation-bertini-parity}の実enhanced同型 $T^3\simeq\beta^*[1]$ により
+\[
+ A_3\simeq\operatorname{RHom}(I_p,I_q)[1].
+\]
+$q\ne p$ なら $A_3\simeq\C[0]$ である。
+実際，異なる二つの点ideal間のHomとExt$^2$は零であり，
+Riemann--RochによるEuler標数は $-1$ である。
+また補題\ref{lem:ku-cubic-second-rotation}の二回転の点層表示により $A_2\simeq\C[0]$ である。
+従って三角
+\[
+ H_{1,2}\longrightarrow A_3
+      \xrightarrow{d}W\otimes A_2[1]\longrightarrow H_{1,2}[1]
+\]
+から，$H_{1,2}$ は次数零に集中して次元三を持つ。
+
+次に $q=p$ とする。この場合は基点も含む。
+$S_{\mathcal K}^3N\simeq N[5]$ を一つ選び，
+$E=\operatorname{RHom}_{\mathcal K}(N,N)$ と置くと
+\[
+ A_3\simeq E[1],\qquad A_2[1]\simeq E^\vee,
+ \qquad H^0E=\C,\quad H^1E=W.
+\]
+境界 $d:E[1]\to W\otimes E^\vee$ を実際の合成として確認する。
+Serre coneのcoevaluationの定義により，これは
+\[
+ E[1]\otimes E\xrightarrow{\mathrm{composition}[1]}E[1]
+       \longrightarrow W
+\]
+のcurryである。最後の射は自己Homの単位成分を除く実coneから来る。
+これは自己Ext代数を形式的な代数に取り替える主張ではなく，
+実Serre評価のcohomologyにおける記述である。
+period同型の選択は両因子を可逆な線型変換で変えるだけである。
+単位との合成を使うと，$d$ のcohomologyは
+\[
+ H^{-1}(d):\C\longrightarrow W\otimes W^\vee,
+       \quad 1\longmapsto\operatorname{id}_W,
+ \qquad
+ H^0(d):W\xrightarrow{\sim}W\otimes\C
+\]
+となる。全体のconeの符号は階数に影響しない。
+従って
+\[
+ H^0H_{1,2}\simeq (W\otimes W^\vee)/\C\operatorname{id}_W,
+ \qquad H^iH_{1,2}=0\quad(i\ne0).
+\]
+全 $X$ 上の $H_{1,2}$ は相対smooth properな実貼合せから得たperfect複体である。
+全ファイバーが次数零，次元三なので，階数三の束となる。
+\end{proof}
+
+\begin{proposition}[第四軌道の振幅と臨界点の負cohomology]
+\label{prop:ku-fourth-amplitude-critical-lower-bound}
+全ての点で $\mathbf B_4$ のcohomologyは次数 $-1,0$ に限られる。
+臨界点 $p\in Z$ では
+\[
+ h^{-1}\mathbf B_4(p)\ge6,\qquad
+ h^0\mathbf B_4(p)=11+h^{-1}\mathbf B_4(p)\ge17.
+\]
+さらに $H^{-1}\mathbf B_3(p)\otimes W\to H^{-1}\mathbf B_4(p)$ は，
+実軌道積により与えられる単射である。
+\end{proposition}
+\begin{proof}
+前補題と $A_1$ の振幅 $[0,1]$，$\mathbf B_2$ の次数零集中から，
+式\eqref{eq:ku-fourth-auxiliary-recursion}の $m=2,r=1$ により
+$H_{2,1}$ の振幅は $[0,1]$ である。
+式\eqref{eq:ku-fourth-orbit-recursion}と $\mathbf B_3$ の振幅 $[-1,0]$ から
+$\mathbf B_4$ の振幅を得る。同じ長完全列には
+\[
+ 0\longrightarrow H^{-1}\mathbf B_3\otimes W
+   \longrightarrow H^{-1}\mathbf B_4
+   \longrightarrow
+     \ker(H^0H_{2,1}\to H^0\mathbf B_3\otimes W)
+   \longrightarrow0
+\]
+が含まれる。左端は臨界点で次元四である。
+
+第一の三角は $\mathbf B_2\otimes H^0A_1\hookrightarrow H^0H_{2,1}$ を与える。
+$H^0A_1=R_2=\ker(W^{\otimes2}\to \mathbf B_2)$ と同定する。
+この部分空間から $H^0\mathbf B_3\otimes W$ への合成は
+\[
+ \mathbf B_2\otimes R_2\xrightarrow{1\otimes\mathrm{incl}}
+ \mathbf B_2\otimes W^{\otimes2}
+ \xrightarrow{\mu_{2,1}\otimes1}H^0\mathbf B_3\otimes W.
+\]
+実際，補題\ref{lem:ku-boundary-cubic-overlap}の三次重なり射の証明と同じSerre自然性の四角に
+$S$ を施し，二次軌道の射で後合成すればこの等式となる。
+従って高次積の形式性や任意のcohomology模型の選択は用いない。
+
+この写像の核が少なくとも二次元であることを明示する。
+節点では $R_2=\langle uv,vu\rangle$ であり，三次の実積の核は
+\[
+ \ker(\mu_{2,1})=\langle\overline{u^2}\otimes v,
+                              \overline{v^2}\otimes u\rangle.
+\]
+従って $\overline{v^2}\otimes uv$ と
+$\overline{u^2}\otimes vu$ が独立な二つの核元である。
+尖点では $R_2=\langle u^2,uv-vu\rangle$ であり，
+\[
+ \ker(\mu_{2,1})=
+ \langle\overline{uv}\otimes u,
+       \overline{uv}\otimes v-\overline{v^2}\otimes u\rangle.
+\]
+このとき独立な二つの核元は
+\[
+ \overline{uv}\otimes u^2,\qquad
+ \overline{uv}\otimes(uv-vu)+\overline{v^2}\otimes u^2
+\]
+である。従って $h^{-1}\mathbf B_4\ge4+2=6$ となる。
+相対perfect性と非臨界ファイバーでのHilbert式から
+$\chi(\mathbf B_4)=1+4\cdot5/2=11$ であり，次数零の式を得る。
+\end{proof}
+
+\begin{corollary}[DVR上の第四torsionと三次からの単射]
+\label{cor:ku-fourth-dvr-torsion-propagation}
+$R$ を $\C$ 上のDVR，$\gamma:\operatorname{Spec}R\to X$ を
+一般点が非臨界，特殊点が臨界である弧とする。
+実点貼合せの第四軌道は次数零の有限加群 $M_4$ であり，
+\[
+ M_4\simeq R^{11}\oplus T_4,\qquad
+ \dim_k(T_4/\pi T_4)\ge6.
+\]
+三次軌道を $M_3=R^7\oplus T_3$ と書けば，実軌道積は
+\[
+                 T_3\otimes_R W_R\lhook\joinrel\longrightarrow T_4
+\]
+を誘導する。従って非標準的に $T_3^{\oplus2}\hookrightarrow T_4$ であり，
+$c_i$ を $T_i$ の最大 $\pi$ 指数と書けば
+\[
+ \operatorname{length}_R T_4\ge2\operatorname{length}_R T_3+2=2(a+b)+2,
+ \qquad c_4\ge c_3=b.
+\]
+特に $\operatorname{length}_R T_4\ge6$ である。
+\end{corollary}
+\begin{proof}
+前命題により閉ファイバーの振幅は $[-1,0]$ であり，
+一般ファイバーは階数十一の次数零複体である。
+局所自由表示から単元微分を消せば二項複体となり，
+その微分は一般点で単射なのでDVR上でも単射である。
+従って $\mathbf B_{4,R}=M_4[0]$ となる。
+Smith標準形と導来基底変更によりtorsion因子の個数は
+$h^{-1}\mathbf B_4(k)$ に等しく，少なくとも六である。
+
+単射の証明には，$G=H^0H_{2,1,R}$ がtorsion-freeであることを使う。
+第一の三角の長完全列から
+\[
+ 0\longrightarrow \mathbf B_{2,R}\otimes H^0A_{1,R}
+ \longrightarrow G
+ \longrightarrow
+ \ker(H_{1,2,R}\to \mathbf B_{2,R}\otimes H^1A_{1,R})
+ \longrightarrow0.
+\]
+$H^0A_{1,R}$ は自由加群間の微分の核なのでtorsion-freeであり，
+右端も自由な $H_{1,2,R}$ の部分加群なのでtorsion-freeである。
+従って $G$ はtorsion-free，DVR上では有限自由である。
+第二の三角の長完全列と $H^{-1}\mathbf B_{4,R}=0$ は
+\[
+             0\longrightarrow G\longrightarrow M_3\otimes_R W_R
+                 \longrightarrow M_4
+\]
+を与える。$G$ の像が $T_3\otimes W_R$ と交われば，
+その原像は一般点で零となるため $G$ のtorsion元となる。
+従って交わりは零であり，所要の単射を得る。
+$T_3\otimes W_R$ は四元で生成され，$T_4$ の最小生成元数は少なくとも六なので，
+その商の最小生成元数は少なくとも二である。
+従って長さは少なくとも二だけ余分に増え，表示した下界を得る。
+\end{proof}
+
+\begin{remark}[指数増大および充填問題との区別]
+これはtorsionの因子数と長さの増大を与えるが，
+最大指数 $c_4>b$ は結論しない。
+二つのコピーの単射だけでは最大Smith指数は増えない。
+第四・第五の実coneの残る成分を決めず，
+全正次数の $c_m$ の非有界性を主張することもできない。
+本結果は点貼合せの実軌道の主張であり，
+未知の許容Abel充填へ比較関手やSerre可換同型を付与するものではない。
+\end{remark}
 
 \subsection{許容Abel充填の幾何的特殊ファイバーの排除}
 

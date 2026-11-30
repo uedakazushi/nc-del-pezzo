@@ -1,5 +1,5 @@
 % !TeX root = ../surface-gluing.tex
-% 2026-12-01 / v0.52
+% 2026-12-01 / v0.53
 \section{動く古典族と大域的な貼合せの課題}
 
 定理\ref{thm:ku-moving-section-reconstruction}と
@@ -136,16 +136,18 @@ $\operatorname{Fitt}_8(B_3)=I_Z$ と決まった。
 系\ref{cor:ku-cubic-relative-first-fitting}により，この等式は
 曲面も動く族と任意の局所Noether基底変更・断面への引戻しに両立する。
 第二のidealは $\operatorname{Fitt}_7(B_3)\subseteq I_Z^2$ であり，
-固定複素曲面上の非局所自由スキームの長さは少なくとも36である。
+固定複素曲面上の非局所自由スキームの長さは36以上60以下である。
 節点では定理\ref{thm:ku-cubic-node-two-index-normal-form}と
 命題\ref{prop:ku-cubic-node-bertini-symmetry}により，
 完成局所環 $R=\C[[s,t]]$ 上で
 \[
- \operatorname{Fitt}_7(B_3)=(st,s^r,t^r),\qquad r\ge2,
+ \operatorname{Fitt}_7(B_3)=(st,s^r,t^r),\qquad r\in\{2,3\},
 \]
 となり，層は $R^6\oplus(st,s^r,t^r)$ または
 $R^5\oplus(s,t^{r-1})\oplus(s^{r-1},t)$ の二型に尽きる。
-未決定なのは整数 $r$ の値と実際の型の選択であり，
+三行目の実Serre成分が $r\le3$ を与える
+（定理\ref{thm:ku-cubic-node-exponent-two-or-three}）。
+未決定なのは $r=2$ と $r=3$ の選択，および実際の加群型の選択であり，
 同じFitting idealを持つ二型も二重双対の欠損長によって区別される。
 尖点を含めた第二Fitting等式は，
 命題\ref{prop:ku-cubic-second-fitting-linear-criterion}により，
@@ -159,8 +161,12 @@ $a=v(\operatorname{Fitt}_8B_3)$，$a+b=v(\operatorname{Fitt}_7B_3)$ と記述す
 $\mathfrak d=\operatorname{Fitt}_7(B_3)\OO_Y(2E)$ が有限スキーム $\Delta$ を定め，
 二指数の差は持ち上げた弧による接触 $b-a=v_{\widetilde\gamma}(\mathfrak d)$ に等しい
 （定理\ref{thm:ku-cubic-critical-blowup}，系\ref{cor:ku-cubic-residual-arc}）。
-節点上では長さ $r-2$ の二つの等長なcurvilinearスキームであり，
-尖点上では高々一点に支持するが，その全局所idealと厚みは未決定である。
+節点上では空または二つの被約点であり，
+尖点上では $A_1$ 特異点に支持する $\operatorname{Spec}\C[\tau]/(\tau^d)$，
+$0\le d\le4$ となる。
+定理\ref{thm:ku-cubic-cusp-five-fitting-ideals}は尖点の第二Fitting idealを五候補へ分類し，
+その長さを $6+d$ とする。どの候補が実現するかと，尖点の全加群型は未決定である。
+系\ref{cor:ku-cubic-all-critical-smith-bound}により固定曲面上の全臨界弧で $a\le b\le2a$ となる。
 $\operatorname{Bl}_{\mathfrak d}Y$ は三次層を局所自由化し，
 そのNash変換 $\operatorname{Bl}_{\operatorname{Fitt}_7(B_3)}X$ を支配する。
 これは層に対する局所自由化であり，graded積の延長やAbelheartを構成するものではない。
@@ -171,8 +177,13 @@ $\operatorname{Fitt}_7B_3=I_Z^2$，$\Delta$ が空であること，
 これらの成否はなお未決定である。
 具体的な着手点は，Serre coneの残る鎖写像の一次係数を有限判定に必要な方向で計算し，
 まず最小の厚みが実現するかを決めることである。
-等式が成立しない節点では一変数残余項の消滅次数から $r$ を求め，
-行空間の先頭部分から二局所型を識別する。尖点では残余idealの全局所式を調べる。
+等式が成立しない節点では既に $r=3$ と分かるので，
+行空間の先頭部分から二局所型を識別する。
+尖点では長さ四の導手商へ残る実minorを移し，その生成ideal $(\tau^d)$ を決める。
+第四軌道では $T_3^{\oplus2}\hookrightarrow T_4$ と
+$\operatorname{length}T_4\ge2(a+b)+2$ を得たが，
+最大torsion指数の厳密増大や非有界性は未証明である。
+次は第四の未決定成分と第五の補助三角を調べ，長さの増大と指数の増大を区別する。
 既知の最小表示の大きさや第一Fitting idealだけではこの計算を代用できない。
 blow-up上の有限退化と，非臨界Abel開に現れる比較射の極因子は別の境界である。
 有限代数からのshadowの二次・四次抽出とその零因子は\cite{NCDPShadows}を参照する。

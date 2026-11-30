@@ -1,6 +1,6 @@
 # 再現手順と検証範囲
 
-2026-12-01（JST） / v0.52
+2026-12-01（JST） / v0.53
 
 ## 組版
 
@@ -252,15 +252,17 @@ python3 computations/verify_kuznetsov_orbit_shadow.py --r 7 --configuration lega
 
 ### 本版で実施した確認
 
-III `kuznetsov_gluing_cubic.tex` に、節点の完全局所型の二分類、Bertini対称性によるFitt₇=(st,s^r,t^r)、第二idealの有限一次判定、臨界blow-up上の有限残余ΔとNash局所自由化を統合した。`kuznetsov_gluing_valuative.tex` にはb−a=残余idealへの接触、節点の全弧公式、J=I_Z²・Δ空・全弧a=b・全長36の同値と、追加の比較関手・Serre可換同型を仮定するtrace付値障害を収めた。
+III `kuznetsov_gluing_cubic.tex` に、実二回転のBertini graph表示と三次coneの第三行を統合した。節点は `r∈{2,3}` と四つの加群候補、尖点は第二Fitting idealの五候補 `J_d`、`0≤d≤4` に限られる。尖点の残余ΔはA₁特異点に支持する `C[τ]/(τ^d)`、元のidealのcolengthは6+d。全非自由スキームの長さは `36+2k+Σd_p`、従って36以上60以下となる。各候補の実現や、実際のη係数による候補の選択は未計算である。
 
-**独立の証明点検。** 節点の行空間の先頭部分V⊂C²による全module型、Bertiniによる導手二点交換と一次微分の同変性、商環での冪零指数比較、有限一次判定を、執筆者以外の複数AI担当とrootが点検した。blow-upでは尖点のA₁ chart、CM深さによるtorsion-free性、残余idealと二つの等長な無限近点列、Grassmann graphの普遍性を確認した。trace障害ではperfect双対の次数、λ idの自由加群経由の因子化、同じλによる全正次数の消去、比較標識の単元による変更を独立点検した。これは限定したAI点検であり、上流全証明の再監査、人間の査読、形式証明ではない。
+`kuznetsov_gluing_valuative.tex` には、固定Xの尖点の全弧公式、全臨界弧の `a≤b≤2a`、実Serre三角の二添字再帰を収めた。第四軌道は臨界ファイバーで振幅[−1,0]、h⁻¹≥6。固定XのDVR上では自由階数11で、実積が `T₃⊗W↪T₄` を与え、`length T₄≥2(a+b)+2` となる。最大torsion指数の厳密増大・非有界性や、任意の許容Abel充填の不存在は証明していない。
 
-**一次資料。** Stacks 0806・080E・0ESN、Oneto–ZatiniのDefinition 1.1・Proposition 1.6・Theorem 3.1、Behrend–Noohi §4.4.1・§4.5を一次本文で確認した。Fitting blow-up・Nashの一般論は既知であり、実三次層の具体的な残余構造への適用と区別する。安定graded代数のmoduliを、未確認の安定性・次数1生成の仮定を省いて許容Abel充填へ適用しない。包括的新規性は未確定である。
+**独立の証明点検。** 執筆者以外のAI担当とrootが、二回転の実核比較、第三行が二回の単位消去後も残ること、一次BocksteinのBertini同変性、節点の両軸での位数二を点検した。尖点では非被約臨界環上の `Q=C[z]/(z⁴)`、s₀による勾配成分の順序、実Serre合成による第三行の向き、長さ10のminor ideal K、`I²/K≃Q_max`、追加minorの像がQ_maxのidealになることを照合した。第四軌道では再帰のshift、reduced compositionのcurry、臨界の二つの独立核元、DVRの核のtorsion-free性、最小生成元数による長さ下界を独立点検した。これは限定したAI点検であり、上流全証明の再監査、人間の査読、形式証明ではない。
 
-**有限計算。** 本版の新結果は一般証明による。実orbitの未計算行列、節点のrと型、尖点Δは新たに計算していない。大規模QQ消去と既存数学checker一式も再実行していない。保持する抽象9×2局所模型の厳密計算は、節点型ideal (xy,x³,y³)・colength 5、尖点型ideal (y⁴,x²y²,x³)・colength 10であり、可視blockとFitt₈だけでは第二idealを決定できないことを示す補助例である。これらは実B₃の出力ではない。
+**一次資料。** Elagin–Schneider–Shinder, arXiv:2512.05064v1, Lemma 3.17 と Lin–Rampazzo–Zhang, arXiv:2609.10344v1, Proposition 4.1 を一次本文で再確認した。三回転とBertiniの公式は既知の入力であり、実局所行列・非被約導手商・第四torsionへの適用と区別する。Fitting blow-up・Nashの一般論、安定graded代数のmoduliの仮定についての確認範囲は [文献ノート](../research/literature.md) に保持する。包括的新規性は未確定である。
 
-**原稿検査。** 四稿・112節ソース・1,662ラベル・247ローカルMarkdownリンクについて、所属・root・参照・引用と文献キーの検査が成功した。`git diff --check` も成功した。組版と表示点検の実行範囲は下記に記す。
+**有限計算。** `python3 computations/verify_gluing_critical_normal_forms.py` を実行し、SymPyのQQ上のGröbner計算で、節点の四つの抽象模型の全minor idealと初期行空間の次元、尖点の五模型の全minor idealとcolength6,7,8,9,10、非被約導手商と最大残余商の長さ4を確認した。このコードは一般証明の正規形の代数的検算であり、曲面から実ηを生成したorbit計算ではない。再生成可能な出力は保存しない。大規模QQ消去と既存数学checker一式は今回再実行していない。
+
+**原稿検査。** 本版の参照・組版・PDF表示の確認は、以下の組版状態に記す。生成と証明点検、有限計算、組版、GitHub mainへの保存は別々に扱う。
 
 ### 既存結果に対する点検の保持範囲
 
@@ -365,7 +367,7 @@ orbitの有限体計算を標数零の二次乗法係数の出力へ読み替え
 
 orbit checkerは `verify_kuznetsov_gluing_normal_form.py`、点配置の `verify_surface_kuznetsov.py` などの既存helpersをimportする。配置の一般位置、普遍行列式・slice階数・tail jetの関連証明書もこの実行で再検算される。shadow抽出CLIは、三つのN×(N+1)行列をキー `matrices`、z²列の0始まり番号を `z2_column` とするJSONを受け取り、z²係数1/2の核の三つの係数列を返す。一般の入力行列を自動で生成する機能とは区別する。
 
-**組版の確認状態（2026-12-01、v0.52）：** 現行四稿のLuaLaTeX・latexmk組版は成功した。I・II・III・IVはそれぞれ231・44・244・145頁（計664頁）で、各PDFと同名のSyncTeXを生成した。四稿とも最終ログで未解決参照・未解決引用、重複ラベル、Overfull、欠落文字、fatal errorはない。非致命的なフォント・LuaTeX-ja等の通知は下記に区別する。PDFと組版中間物はGitで追跡しない。
+**組版の確認状態：** v0.53の再組版・表示点検は未完了。直近で確認したv0.52（2026-12-01）では、 現行四稿のLuaLaTeX・latexmk組版は成功した。I・II・III・IVはそれぞれ231・44・244・145頁（計664頁）で、各PDFと同名のSyncTeXを生成した。四稿とも最終ログで未解決参照・未解決引用、重複ラベル、Overfull、欠落文字、fatal errorはない。非致命的なフォント・LuaTeX-ja等の通知は下記に区別する。PDFと組版中間物はGitで追跡しない。
 
 変更箇所とその周辺の計46頁をPNGへ描画し、rootと担当AIが各画像を実際に表示して目視した。対象はIの1・229–231頁、IIの1・42–44頁、IIIの1–2・7–9・14–18・68–75・227–234・237–244頁、IVの1・143–145頁である。概要・導入、節点の全局所型とBertini対称性、有限一次判定、blow-upとNash変換、DVR指数とtrace障害、課題・文献について、欠字・はみ出し・数式の破綻・読解を妨げる分断は見つからなかった。これは全664頁の画像通読ではない。
 

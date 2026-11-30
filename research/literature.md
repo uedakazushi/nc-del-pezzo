@@ -1,6 +1,6 @@
 # 文献・依存関係・新規性の範囲
 
-2026-12-01（JST） / v0.52。完全な書誌は [references.bib](../references.bib)。以下は使用する一次資料の具体的な箇所、現行論文での適用とその限界を示す。外部論文のPDFは収録しない。
+2026-12-01（JST） / v0.53。完全な書誌は [references.bib](../references.bib)。以下は使用する一次資料の具体的な箇所、現行論文での適用とその限界を示す。外部論文のPDFは収録しない。
 
 ## 1. 他研究からの数学的入力
 
@@ -275,13 +275,13 @@ Bondal–Orlov, *Reconstruction of a variety from the derived category and group
 
 ### Euler格子とrotationによる点開部分の比較
 
-対象は固定した滑らかな複素次数一del Pezzo曲面X、`K=O_X^perp`、`T=S_K^(-1)[2]`、`N_p=T(I_p)` である。次の既知入力を2026-11-30に一次本文で確認した。
+対象は固定した滑らかな複素次数一del Pezzo曲面X、`K=O_X^perp`、`T=S_K^(-1)[2]`、`N_p=T(I_p)` である。次の既知入力を一次本文で確認した。Kuznetsov–PerryとDolgachevの確認日は2026-11-30、Bertini公式の二文献の再確認日は2026-12-01である。
 
 | 一次資料と参照箇所 | 使用内容と限定 |
 |---|---|
-| Elagin–Schneider–Shinder, *Atomic decompositions for derived categories of G-surfaces*, [arXiv:2512.05064v1](https://arxiv.org/abs/2512.05064v1)、Lemma 3.17、p.19、`ElaginSchneiderShinder2025` | d1の `S_K³≃β*[5]`、d2の `S_K²≃γ*[3]` を直接述べる。Bertini/Geiserの関手恒等式の主引用とする。次数一の証明はsmooth stack P(1,1,2)上の二重被覆を明記している |
+| Elagin–Schneider–Shinder, *Atomic decompositions for derived categories of G-surfaces*, [arXiv:2512.05064v1](https://arxiv.org/abs/2512.05064v1)、Lemma 3.17、p.19、`ElaginSchneiderShinder2025` | 2026-12-01に命題と証明の一次本文を再確認。d1の `S_K³≃β*[5]`、d2の `S_K²≃γ*[3]` を直接述べる。Bertini/Geiserの関手恒等式の主引用とする。次数一の証明はsmooth stack P(1,1,2)上の二重被覆を明記している |
 | Kuznetsov–Perry, *Serre functors and dimensions of residual categories*, [arXiv:2109.02026v2](https://arxiv.org/abs/2109.02026v2)、§1.6、p.8；§5.1、p.28；Corollary 5.3、pp.29–30、`KuznetsovPerry2021Residual` | 全圏・関手をenhancedとする規約を確認した。weighted-projective stack内の完全交叉のflat二重被覆について、分岐半次数を含む次数和が重みの和以下という仮定の下で残余Serre関手を計算する。d1ではM=P(1,1,2)、分岐半次数3、ind(M)=4、ind(X)=1、残余R_M=0を代入する。固定Xで得るenhanced同型をperfect核として係数拡大する |
-| Lin–Rampazzo–Zhang, [arXiv:2609.10344v1](https://arxiv.org/abs/2609.10344v1)、Proposition 4.1と直後のcoherenceの議論、pp.14–15、`LinRampazzoZhang2026` | 同じ恒等式を再確認した。HH⁰=C、HH<0=0の下で、二乗比較のscalar差を平方根で補正して同変同値を得る。線型化の一意性や、Xも動く任意の族での無選択の大域化は述べない |
+| Lin–Rampazzo–Zhang, [arXiv:2609.10344v1](https://arxiv.org/abs/2609.10344v1)、Proposition 4.1と直後のcoherenceの議論、pp.14–15、`LinRampazzoZhang2026` | 2026-12-01に命題と証明の一次本文で同じ恒等式を再確認した。HH⁰=C、HH<0=0の下で、二乗比較のscalar差を平方根で補正して同変同値を得る。線型化の一意性や、Xも動く任意の族での無選択の大域化は述べない |
 | Dolgachev, [著者オンライン稿 CAG.21.pdf](https://sites.lsa.umich.edu/idolga/wp-content/uploads/sites/1334/2024/08/CAG.21.pdf)、Corollary 8.1.17とgeometric marking、p.392；§8.2.2・Lemma 8.2.6、pp.398–399；Corollaries 8.2.15–8.2.16、p.403；§8.8.2、p.457、`DolgachevCAGOnline` | Pic(X)=I^(1,8)、反標準直交のE₈格子、O(E₈)=W(E₈)、BertiniのE₈上の作用−1が古典的入力。頁番号はこのオンライン稿に固定する。非対称な残余Euler格子の全等長群を引用だけで結論しない |
 
 [kuznetsov_gluing_numerical_actions.tex](../papers/sections/kuznetsov_gluing_numerical_actions.tex) の `prop:ku-numerical-euler-lattice` と `thm:ku-numerical-euler-isometries` は、整数K₀の階数・第一Chern類・Euler標数による表示とRiemann–Rochから、残余Euler格子を `E₈⊕Z²`、階数二のEuler行列を `H=[[-1,0],[-1,-1]]` と計算する。交代部分のradicalがE₈であるため両因子は内在的に保存され、全整数Euler等長群は `W(E₈)×C₆` となる。`thm:ku-numerical-point-orbit` は実rotationの行列 `M=[[0,-1],[1,1]]` から、全enhanced自己同値による点数値類の軌道が正確に六個であり、rotationによる数値的正規化がmod 6で一意であることを示す。これは古典Picard格子とRRを用いた本稿の直接計算であり、W(E₈)の全ての元の実自己同値による実現や、全自己同値群の分類ではない。
@@ -374,7 +374,7 @@ S. A. Kuleshov and D. O. Orlov, *Exceptional sheaves on del Pezzo surfaces*, **R
 
 標準的なtorsor・gerbe・dg降下・twisted determinant理論、複体moduliの変形理論、BrochardのZ-torsor消滅を新規の一般定理とは扱わない。本稿で追加するのは回転商の対角の有限性、与えられた大域対象への普遍torsorの引戻し、および許容Abel自己Extへの適用である。独立AI点検は、従来のcocycle・determinant・指数の議論に加え、higher Extを許すsmooth性、無限rotation商のquasi-compactかつseparatedな対角、非qc基底の扱い、二-gon上の圏と対象の実降下を対象とした。形式証明器・人間による包括的査読・この適用の優先権確認は未実施である。
 
-### 点貼合せの臨界スキームと三次軌道
+### 点貼合せの臨界スキームと三次・第四軌道
 
 [kuznetsov_gluing_boundary.tex](../papers/sections/kuznetsov_gluing_boundary.tex) の `thm:ku-boundary-quadratic-critical-scheme` は、二次積の余核の第一Fitting idealを臨界ideal `I_Z` と同定する本稿の直接証明である。普遍mutationの係数線を保持し、余核を `I_Z⊗L³⊗(det V)⁻¹` と計算することで、節点の長さ一と尖点の長さ二をschemeとして回復する。臨界スキームの長さ12はWeierstrass判別式の次数と局所臨界idealから得る。二次軌道束のChern類 `c₁(B₂)=6L, c₂(B₂)=67` もこの完全列から従う。
 
@@ -382,7 +382,15 @@ S. A. Kuleshov and D. O. Orlov, *Exceptional sheaves on del Pezzo surfaces*, **R
 
 全臨界点をAbel問題から排除する `thm:ku-boundary-critical-exclusion` と、(−1)曲線からの最初の貼合せHomが全点で一定である `prop:ku-boundary-exceptional-curve` も本稿で証明している。後者はそのHomの跳びによる境界検出の限界を示す。これらをRainsの既存の境界定理からの引用とは扱わない。複数のAI担当が本文を独立に点検したが、形式証明器による検証・包括的新規性の確認は未了である。
 
-三次Fittingの新しい同定では、境界のreverse Yoneda合成をSerre双対で局所Extへ送り、正規化の導手上の長さ二の値／jetの非scalar作用を使う。補助perfect複体A²の最小化と二つの単元消去で可視ブロックbI−aMを残し、非被約R/I_Z上の実evaluation恒等式によって残りの成分もI_Zに入ることを示す。Betti数から局所行列を推測する論証ではない。相対版 `cor:ku-cubic-relative-first-fitting` では普遍曲面の相対対角Koszul解消を再計算し、H⁰の余核表示と [07ZA(3)](https://stacks.math.columbia.edu/tag/07ZA) のFitting基底変更を使う。従って動くsmooth companionのDVR第一指数も相対臨界idealへの接触次数に一致する。節点では第二idealを共通整数r≥2を持つ(st,s^r,t^r)へ分類し、rの値・二つのmodule型の選択と尖点の残余idealが未決である。総長の等号と全弧での二指数一致は、J=I_Z²・残余Δの消滅と同値だが、いずれも成立は未決である。Smith標準形・Fittingの一般原理自体を本研究の新規結果とは扱わない。
+三次Fittingの同定では、境界のreverse Yoneda合成をSerre双対で局所Extへ送り、正規化の導手上の長さ二の値／jetの非scalar作用を使う。補助perfect複体A²の最小化と二つの単元消去で可視ブロックbI−aMを残し、非被約R/I_Z上の実evaluation恒等式によって残りの成分もI_Zに入ることを示す。Betti数から局所行列を推測する論証ではない。相対版 `cor:ku-cubic-relative-first-fitting` では普遍曲面の相対対角Koszul解消を再計算し、H⁰の余核表示と [07ZA(3)](https://stacks.math.columbia.edu/tag/07ZA) のFitting基底変更を使う。従って動くsmooth companionのDVR第一指数も相対臨界idealへの接触次数に一致する。Smith標準形・Fittingの一般原理自体を本研究の新規結果とは扱わない。
+
+**節点の有限候補。** `thm:ku-cubic-node-two-index-normal-form` の二つのcompleted module型と、Bertini同変性による共通指数に加え、`thm:ku-cubic-node-exponent-two-or-three` は `Fitt₇=(st,s^r,t^r)` の **rを2または3へ限定する**。既知のT³公式を使って二回転をBertini graph上の実点層へ同定し、普遍点idealのKoszul微分と実coneの第三行から三次minorを得る。節点の第二Fittingスキームの長さは3または5、第一blow-up上の残余Δは空または二つの被約点となる。T³公式そのものと、この実graph・微分・minorの計算を区別する。rの二候補と二つのmodule型のうち、実際にどれが現れるかは未決定である。
+
+**尖点の臨界Artin代数と五候補。** `lem:ku-cubic-cusp-critical-conductor` は `A=C[ε]/(ε²)` 上の実普遍mutationから `Q=A[z]/(z²−3ε)≃C[z]/(z⁴)` を計算する。実Serre評価がQ上のzの乗法となるため、`prop:ku-cubic-cusp-spectral-parameter` は規格化後に `c≡3x mod(x²,y)` を与え、cは正則パラメータとなる。全形式級数の正準な決定やspectral被覆とBertini被覆の無選択な同定は含まない。`lem:ku-cubic-cusp-actual-three-rows` は実合成により `a=y·unit` と第三行の向きを確認する。`K=(b²−ca²,a²y,aby)` と置くと、`thm:ku-cubic-cusp-five-fitting-ideals` の五候補は、d=0,1,2,3,4の順に `I²`、`K+(ab,b²)`、`K+(b²,cab)`、`K+(cab)`、`K` である。残る二列表示のminorがQのidealをなすことを直接証明する点が、一般のblow-upの縮約からの推測と異なる。Δは第一blow-upのA₁点上で `Spec C[τ]/(τ^d)`、長さは高々4、元の第二Fittingスキームの長さは6+dとなる。実際のdと三次層自身の尖点加群型は未決定である。
+
+これらから `cor:ku-cubic-global-length-sixty` は全長を `36+2k+Σ_p d_p≤60` とする。kはr=3の節点数、和は尖点について取る。長さ36の等号と全弧での二指数一致は、J=I_Z²・Δ空という既存のbalanced四条件と同値であり、その実際の成立は未決定である。固定したXでは `cor:ku-cubic-cusp-all-smith-indices` の残余idealへの接触公式と節点公式を合わせ、`cor:ku-cubic-all-critical-smith-bound` により全臨界弧で `a≤b≤2a` を得る。曲面自体も動くDVRへ第二指数の上界を拡張したとは主張しない。
+
+**第四軌道のtorsion伝播。** [付値軌道の節](../papers/sections/kuznetsov_gluing_valuative.tex) の `lem:ku-fourth-two-index-recursion` は既存の実Serre coneを二添字で反復する。既知T³公式と自己Extの単位を用い、境界の実reduced compositionが次数−1ではcoevaluation、次数0では同型であることから、`lem:ku-fourth-rank-three-auxiliary` は補助複体H₁,₂を階数3の束とする。`prop:ku-fourth-amplitude-critical-lower-bound` はB₄の振幅[−1,0]と臨界点でh⁻¹≥6を与える。`cor:ku-fourth-dvr-torsion-propagation` は固定XのDVR弧でB₄の自由階数11、少なくとも六つのtorsion因子、実積による `T₃⊗W_R↪T₄` と `length T₄≥2(a+b)+2` を証明する。これは本稿の実三角・単位・二次関係の核を用いた直接証明であり、周期公式や次元表だけからの引用ではない。本文と主要射の独立AI点検は済んだが、形式証明・人間の査読・包括的新規性確認ではない。最大指数は `c₄≥b` までで、厳密増大・全次数非有界性・任意Abel充填の不存在は未証明である。
 
 ### 三次層のNash変換と充填問題の文献上の範囲
 
@@ -391,10 +399,10 @@ S. A. Kuleshov and D. O. Orlov, *Exceptional sheaves on del Pezzo surfaces*, **R
 | 一次資料・参照箇所 | 使用内容と限定 |
 |---|---|
 | Oneto–Zatini, *Remarks on Nash blowing-up*, Rend. Sem. Mat. Univ. Politec. Torino **49** (1991), no.1, 71–82；[一次PDF](https://seminariomatematico.polito.it/rendiconti/cartaceo/49-1/71.pdf)、Definition 1.1 p.73、Proposition 1.6 p.74、Theorem 3.1 pp.76–77 | coherent moduleのGrassmann graph、Fitting blow-upとの比較、determinant fractional idealによるNash変換。本文では整な双有理Noether変更に限定して普遍性を直接証明する。一般のFitting blow-upとNash変換を無条件に同一視しない。実B₃は長さ一の9×2表示を持つため、その2-minor ideal Jのblow-upがNash変換となる |
-| [Stacks 0ESN](https://stacks.math.columbia.edu/tag/0ESN), Lemma 31.36.3；[0806](https://stacks.math.columbia.edu/tag/0806), Lemma 31.33.5；[080E](https://stacks.math.columbia.edu/tag/080E), Lemma 31.34.2 | 階数rの有限表示層のFitt_r blow-up上でstrict transformが局所自由となる一般原理、blow-upの普遍性、strict transformとbase changeの正しい関係。第一blow-up上のΔが有限であること・その二次固有式・節点の二つの等長curvilinear構造は実可視blockから別に証明する。任意非平坦基底変更との単純な可換性やAbel heartの生成は入力に含まれない |
+| [Stacks 0ESN](https://stacks.math.columbia.edu/tag/0ESN), Lemma 31.36.3；[0806](https://stacks.math.columbia.edu/tag/0806), Lemma 31.33.5；[080E](https://stacks.math.columbia.edu/tag/080E), Lemma 31.34.2 | 階数rの有限表示層のFitt_r blow-up上でstrict transformが局所自由となる一般原理、blow-upの普遍性、strict transformとbase changeの正しい関係。第一blow-up上のΔの有限性・二次固有式、節点で空または二つの被約点となること、尖点でcurvilinearかつ長さ≤4となることは、実可視block・第三行・残るminorから別に証明する。任意非平坦基底変更との単純な可換性やAbel heartの生成は入力に含まれない |
 | Behrend–Noohi, *Moduli of non-commutative polarized schemes*, Math. Ann. **371** (2018), 1375–1408, DOI [10.1007/s00208-017-1624-1](https://doi.org/10.1007/s00208-017-1624-1)；[出版本文](https://link.springer.com/article/10.1007/s00208-017-1624-1)、§4.4.1・§4.5.1–4.5.3 | 安定な有限次数graded代数の分離DMモジュライとquasi-projective粗空間。§4.5では次数1生成を仮定し、無限次数の安定locusの開性・有限切断での一様記述は別の課題を含む。本研究のO標識Abel充填にはこの安定性・生成仮定を確認しておらず、proper性・充填存在・一意性の定理として適用しない |
 
-節点の全module分類は、既知のHensel分解、局所自由被覆、二変数Koszul／Hilbert–Burch型表示の具体的な応用である。Bertini作用による共通整数rへの制約と、臨界blow-up上の残余接触によるSmith第二指数の記述を本文に証明したが、その包括的新規性は未確認である。I/𝔪Iの有限一次判定は節点二方向・尖点一方向へ残る実cone計算を絞る。
+節点の全module分類は、既知のHensel分解、局所自由被覆、二変数Koszul／Hilbert–Burch型表示の具体的な応用である。Bertini作用による共通指数、実graphと第三行によるr∈{2,3}、尖点の五候補と残余長さ、残余接触によるSmith第二指数の記述は本文の直接証明である。その包括的新規性は未確認である。I/𝔪Iの有限一次判定は節点のr=2か3か、尖点のd=0かどうかを判定するための実cone計算を有限方向へ絞る。正確なr・dと加群型の選択、第五以降の実積・torsion指数の決定を次の問題として残す。
 
 `prop:ku-critical-serre-trace-order` は、比較dg関手Fと実Serre可換同型θを仮定する条件付き障害である。相対例外対象のtrace座標とperfect双対からλ idの自由orbit経由の因子化を証明し、v(λ)≥bを得る。これはSerre双対・DVR加群論の一般原理を使う本稿の直接証明であり、任意充填に比較関手が存在するという先行定理を仮定していない。全正次数のtorsion最大指数が非有界ならFを排除できるが、その非有界性は未証明である。
 
@@ -740,6 +748,8 @@ Hilbert–Burchは [Eisenbud–Sidman, Lectures on the Geometry of Syzygies, The
 ## 6. 公表前に残る研究・文献上の課題
 
 通常Kuの全次元復元については上記の近接するTorelli・変形研究との比較を先に行う。その他の優先する比較・調査は次の六点である。
+
+臨界軌道の局所問題では、節点のr=2か3かと加群型、尖点の五候補のdと三次層の加群型、第四の正確なSmith指数と第五以降の実積が残る。cの非零一次項、有限候補の上界、第四torsionの伝播は本文で証明した。これらを既知のBertini周期公式・Nash変換・DVR加群論と区別して比較し、包括的新規性を確認する。任意Abel充填の存在・不存在、全次数の最大torsion指数の非有界性は未解決である。
 
 1. **動く古典族のAbel実現と先行研究比較。** 固定した複素次数1曲面では、U₀上の任意Noether基底のsection復元と最大Abel開を得た。全残余核の分類は動く次数一曲面族へ進み、古典Isom・局所定数整数・基底線束と全2射を保持する。O標識付き局所点模型は普遍点付き古典曲面stackとなり、実相対核によるétale局所幾何化を持つ次数一残余圏の古典companionは大域降下する。曲面と点が同時に動く非臨界族の実section復元・許容Abel降下・最大locusも証明した。縮約chartを加えた制御された開Vでは二次負Extにより非点対象を排除し、Abel locusをν(U₀)へ同定した。一般の大域perfect対象にはgcd・自己Eulerによるgerbeの制約を得た。局所幾何化済み許容Abel族ではsimple unobstructed対象の普遍rotation商によってaが消え、ε=−1からbも消えるため、全locally Noetherian基底で大域比較核が存在する。一次・二次軌道による点数値型は証明済みで、反標準交代写像が非零の部分では点idealの偶数shiftまで認識した。零pencilは二次評価射とgraded cuspによっても認識し、局所幾何化済みfull Abel部分を普遍非臨界開へ同定した。次は全nc範囲での局所模型の存在と境界・被覆、相対Bertini比較、一般の圏の形式の実障害類を調べる。KO分類、Bertini公式、Toën–Vaquiéの一般基礎環の対象モジュライ、偏極スキームの降下は既知入力である。各ファイバーのHH¹消滅だけで相対flat性やétale性を仮定せず、自己同型群の特殊化を保持する。Elagin–Shinderの告知に対応する全群定理の正確な内容・仮定・証明を取得し、優先権と寄与を確定する。Rainsの指定heartと本稿section heartの違いも保つ。
 2. **全方向中心構成の比較と明示化。** 同じambient上の全方向中心と有限中心商、同じ族のArtin完成を既存の形式中心持上げ・filtered楕円代数・全Abel変形理論と比較する。追加の主開条件の明示、中心元の選択の違い、既知の公式との関係を調べる。

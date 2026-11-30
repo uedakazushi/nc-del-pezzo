@@ -637,7 +637,7 @@ rank証明では12×6の実tensor行列の二つの6次minorから共通因子C�
 
 heart認識の核心は、Grothendieck圏を全射的に生成する反標準軌道P_m=H^(-m)Oから標準aisleを回収する補題である。heart対象をP_mの直和で順次覆い、次数≤0の左無限解消の有限brutal下切断とfiltered homotopy colimitを使う。一般のD≤0対象も実際の次数≤0複体を選んで同じ操作で回収する。反標準軌道を保つMorita同値とその逆はInd圏のaisleを保ち、従ってt-exactとなる。非正則基底の全coherent対象をperfectと見なす必要はない。標準cohomology切断の逆向きの射をcolimitに使わない。
 
-Čech積上のMorita同値をheartへ制限し、Mattis–Weiß Proposition A.2の導来普遍性でその標準導来延長と元の同値を自然変換・全coherence込みで同定する。これによりAbel族とperfect核がUへ有効降下する。U上でKuはK_Uへ同定され、基点完成はframed Ku固定Abel変形の同型類を表す。定義したAbel実現のheartは `σ=S_C^(-1)[2]` とeから一意なので、全てのAbel実現開を貼り合わせた最大開U_X^Abが定まる。実Abel族を得た後に既存の反標準有限表示補題を適用すると、`R^can=⊕H⁰RHom(e,σ^m e)` は次数別局所自由・アフィン局所で右Noetherかつ有限表示となり、QGrからAbel族を復元する。最大開は反標準pencilの全臨界点を避ける。一方、その補集合では指定したblowdown構造からRainsのNoether heartとe保存同値、全正次数ACM、各ファイバー環の強Noether性を得た。これらのheartの反標準豊富性と相対Abel降下はなお必要であり、最大開が補集合全体に一致するかは未決定である。
+Čech積上のMorita同値をheartへ制限し、Mattis–Weiß Proposition A.2の導来普遍性でその標準導来延長と元の同値を自然変換・全coherence込みで同定する。これによりAbel族とperfect核がUへ有効降下する。U上でKuはK_Uへ同定され、基点完成はframed Ku固定Abel変形の同型類を表す。定義したAbel実現のheartは `σ=S_C^(-1)[2]` とeから一意なので、全てのAbel実現開を貼り合わせた最大開U_X^Abが定まる。実Abel族を得た後に既存の反標準有限表示補題を適用すると、`R^can=⊕H⁰RHom(e,σ^m e)` は次数別局所自由・アフィン局所で右Noetherかつ有限表示となり、QGrからAbel族を復元する。最大開は反標準pencilの全臨界点を避ける。一方、その補集合では指定したblowdown構造からRainsのNoether heartとe保存同値、全正次数ACM、各ファイバー環の強Noether性を得た。指定Rains heartの反標準豊富性は一般には失敗するが、各固定複素点p∈U₀(C)では右section環から別の豊富なheartを復元できる（下記 `thm:ku-noncritical-section-reconstruction`）。相対Noether性、任意Noether基底変更後の諸条件、相対核とheartの降下は未完成であり、最大Abel実現開が補集合全体に一致するかは未決定である。
 
 ### 全点の通常Morita変形と点開部分の同値
 
@@ -735,11 +735,21 @@ Cartier三角のconeは反標準曲線Q上の可逆層のpushforwardである。
 
 `thm:ku-root-nonample-rains-heart` は実際の非豊富なheartを与える。滑らかな平面三次曲線E上の八点からsmooth dP1を取り、最後の二中心に対し `α=e₇−e₈`、`q=O_E(x₇−x₈)` を非torsionに選ぶ。二中心は同じτ軌道にあり、Rains §11.3のcoherentな球面層を線束twistで移送すると、`Li*M=0`、`θM=M`、`c₁M=α`、元の標識で `χ(O,M)=−1` となる。Qはnef錐の境界にある。非零な拡張 `0→M→F→O→0` を全ての `gⁿ:θⁿO→O` で引き戻しても非零なので、ample pairのeventual Hom-surjectivityが失敗する。対応する点pは、類 `−K_X−α` の古典的(−1)曲線とEの交点である。
 
-二中心を一致させたtwist後の標識では根層M₀のχは零だが、そのMorita同値は元のOを保たない。σ周期性だけを七対象生成と組み合わせて根を排除する議論は成り立たず、このMにはRHom(O,M)の非零な次数1成分がある。また、この指定heartが非豊富であることは、同じC_pが別のheartでAbel実現しないという結論ではない。(−1)曲線からの最初の貼合せHomが一定である先の補題とも両立する。
+二中心を一致させたtwist後の標識では根層M₀のχは零だが、そのMorita同値は元のOを保たない。σ周期性だけを七対象生成と組み合わせて根を排除する議論は成り立たず、このMにはRHom(O,M)の非零な次数1成分がある。また、この指定heartの非豊富性は、下記で構成する同じC_pの豊富なsection heartと両立する。根対象Mが新heartでも元のheartと同じcohomological次数にあるとは限らない。(−1)曲線からの最初の貼合せHomが一定である先の補題とも両立する。
 
 root非共鳴条件 `O_E(α)∉⟨q⟩` は、上の行列式公式によりQ-disjointな根対象を排除する。全formal (−2)-curveをこの条件へ帰着させる一般の有効性・restrictionの議論は、具体例と区別して確認する必要がある。滑らかなEでは有限個のroot periodのうちtorsionなものの位数を全て超える素数ℓを選ぶと、位数ℓの非自明qはこの非共鳴条件を満たす。この観察はqの非torsion性とは異なり、それだけでU_X^Abへの所属を与えるものではない。可算個の共鳴条件を一つのZariski閉境界へ読み替えない。
 
-最優先の未完了部分は、canonicalな `qgr B(p)` から別のheartを構成し、実際の構造対象付き導来同値を得た上で相対族へ降下することである。pointwiseなqgr再構成は現時点では未証明として扱う。七対象生成、一様有限表示、全正次数ACM、各fiber環の強Noether性は確定入力だが、U₀上の相対Noether性、比較核の基底変更、heartの有効降下を自動的には与えない。`U_X^Ab=X\Z`、全Abel境界の分類、blowdown選択を越えた相対heartと全nc companionの降下は未証明である。
+### 非臨界複素点の右section復元と残る相対条件
+
+[右section環からの導来復元](../papers/sections/kuznetsov_gluing_section_reconstruction.tex)、`thm:ku-noncritical-section-reconstruction` は、各固定複素点 `p∈U₀(C)` に対して `C_p≃Dᵇ(qgr_r R)` を実際のenhanced section関手で与える。ここで `R=B(p)^op`、`qgr_r` は右加群のtails圏である。従来のBの積 `ab=σ^m(b)∘a` に対し、右section積は `a⋆b=σ^n(a)∘b`（deg a=m、deg b=n）なので、反対環を省略しない。eはO、σは(1)へ移る。`qgr_r R` はNoetherなheart、豊富対 `(O,(1))`、homological dimension 2を持つ。主張は複素点上であり、任意拡大体や一般基底に対する定理へ暗黙に拡張しない。
+
+入力は全正次数ACM、中央な正則元gとTHCR商、各fiber環の強Noether性、七対象のclassical生成である。商曲線は整Gorenstein種数1で節点・尖点を許す。Yekutieli (1992), Proposition 6.13・Theorem 7.3の両向きσ-amplenessとbalanced dualizing complex、Yekutieli–Zhang (1999), Theorems 5.1(1)・4.5の正規元による持上げ・χ条件、同 (1997), Theorem 4.2の局所有限性・有限cohomological dimensionから、qgrでの高次消滅を得る。次数一生成や滑らかな曲線を仮定しない。有限global dimension・gの次数3または4を要するYekutieli (1992), Theorem 7.18はこの議論の入力ではない。書誌・一次資料の位置は [文献整理](literature.md) を参照する。
+
+証明上の要点は負軌道のExt²に作用する写像そのものの確認である。正のdg軌道を切断して右環Rへ移し、`Γ(M)_n=RHom(e,σⁿM)`、`F=πΓ` を構成する。商曲線への導来制限・随伴から `Rω_R j_*P≃Res Rω_(R/(g))P` を随伴単位と両立して同定し、Cartier三角で `Ext²(e,σ⁻¹e)` のtraceが零にならないことを示す。Serre双対と七対象生成により充満忠実となる。本質的全射は、像の生成元から各対象へのRHomが有限次元であり、元の圏のsmooth対角によりperfect加群となることから得る。対象側の有限global dimensionを先に仮定する循環を避けている。証明全文は論文に置き、ここでは依存と注意点だけを保持する。
+
+原稿の主要論証と一次資料の適用条件を別担当のAIが点検した。既存入力全体を今回全面的に再検証したという意味ではなく、形式証明器による検証・包括的新規性の確定も行っていない。この復元のための新たな数値計算や既存数値検算の再実行は行っていない。指定Rains heartの非豊富性はこの別heartを排除せず、根対象の元のcohomological次数を新heartへそのまま移さない。
+
+最優先の未完了部分は、この復元の相対化である。固定環の任意Noether係数拡大に対する強Noether性と、U₀上の相対有限表示は既知だが、動く族の相対Noether性、任意Noether基底変更後の復元・heartの諸条件、相対Morita核とその基底変更、heartの有効降下は未完成である。従ってモジュライMの全条件や `U_X^Ab=U₀` はまだ主張しない。全Abel境界の分類、blowdown選択を越えた相対heartと全nc companionの降下も未解決である。
 
 ### 全次元の通常Ku・rotation・古典companion
 
@@ -832,7 +842,7 @@ N=5,6の値は全関係行列の有理数上の行消去で求め、[verify_kuzn
 
 **三重積核の古典Torelliを使う新しい帰結。** d1、n=3の多重巡回族では、étale近傍上の実古典companionとshadowの相対Isomは有限unramifiedである。上の無標識二次不一致から、このIsom空間の閉像は基底曲線全体ではない。従って非空開の全複素点で両古典三様体は非同型となり、固定commitの `nft:thm:triple-kernel` が与える古典次数1三様体の復元を適用すると、元のnc三様体の通常Kuとshadowの通常Kuは無標識でもMorita非同値となる（本稿 `cor:ku-threefold-unmarked-shadow-discrepancy`）。同値に巡回群・特殊ファイバー・例外blockとの貼合せの保存を要求しない。ここでは両辺が実比較核によって古典Kuに同定された後に複素閉点上のTorelliを使い、未知圏の所属認識や任意Artin基底上のTorelliを仮定しない。
 
-曲面の一般全係数二次差・両次数の極消滅・s=0と、両次数全nのFermat厳密環は確定した。短いd1零方向は四次で阻害され、長さ5は二次零incidenceの節点と両代数分枝の原点近傍へ相対化できた。基点近傍の実Ku固定Abel族、動く古典族の相対点開部分・Abel縮約の降下、全点の通常Morita変形、点開部分保存同値の認識を得た。点貼合せ族の二次積は長さ12の臨界スキームZを復元し、三次は臨界点で正確にh⁻¹=2・h⁰=9となる。相対三次層はtorsion-freeで、その非局所自由スキームはZより真に厚い。非臨界点では全正次数ACM、三次による全次数集中判定、各fiber環の左右強Noether性、七対象のcompact・classical・strong生成、生成≤3・関係≤8の任意基底変更に両立する有限表示を得た。指定Rains heartが非豊富となる実例も構成したため、現在はcanonicalなqgrの別heartと構造対象付き導来比較、相対降下による `U_X^Ab=X\Z` の判定を優先する。異なる点chartの同一視、種数9正規化上の四次零集合、内在的点模型による一般計算を並行する。古典companionのstack降下、高次元一般係数の二次公式・全次元Torelliは別問題として残る。
+曲面の一般全係数二次差・両次数の極消滅・s=0と、両次数全nのFermat厳密環は確定した。短いd1零方向は四次で阻害され、長さ5は二次零incidenceの節点と両代数分枝の原点近傍へ相対化できた。基点近傍の実Ku固定Abel族、動く古典族の相対点開部分・Abel縮約の降下、全点の通常Morita変形、点開部分保存同値の認識を得た。点貼合せ族の二次積は長さ12の臨界スキームZを復元し、三次は臨界点で正確にh⁻¹=2・h⁰=9となる。相対三次層はtorsion-freeで、その非局所自由スキームはZより真に厚い。非臨界点では全正次数ACM、三次による全次数集中判定、各fiber環の左右強Noether性、七対象のcompact・classical・strong生成、生成≤3・関係≤8の任意基底変更に両立する有限表示を得た。指定Rains heartが非豊富となる実例と両立して、固定複素点p∈U₀(C)では `C_p≃Dᵇ(qgr_r(B(p)^op))` と別のNoetherな豊富heart・homological dimension 2を得た。現在は相対Noether性・任意Noether基底変更・相対Morita核・heartの降下を確認し、`U_X^Ab=U₀` の判定を優先する。異なる点chartの同一視、種数9正規化上の四次零集合、内在的点模型による一般計算を並行する。古典companionのstack降下、高次元一般係数の二次公式・全次元Torelliは別問題として残る。
 
 ## 5. Veronese持上げの有効範囲
 
@@ -1185,7 +1195,7 @@ smooth properな有限窓dg代数Cでは、`HH=RHom_(C^e)(C,C)` が係数perfect
 
 ## 19. 優先する未解決点
 
-0. **canonical qgrのheart・最大Abel実現開・相対降下。** `p₀∈U_X^Ab⊆X\Z⊊X` は証明済みであり、次は等号 `U_X^Ab=X\Z` の成否を調べる。全正次数ACM、各fiber環の左右強Noether性、七対象のcompact・classical・strong生成、U₀上の生成次数三・関係次数八の有限表示を確定入力とする。指定Rains heartの豊富性は実例で失敗するため、canonicalな `qgr B(p)` とC_pを比較して別のheartを構成する。pointwise導来再構成は現時点で未証明であり、その後も相対Noether性・比較核の任意基底変更・Abel族の降下が残る。rootの制限行列式と具体的有効層のχ符号は確定したが、数値共鳴一般から有効性・Abel非実現を推論しない。二次積のscheme復元と三次のFitting厚みも既知入力であり、三次層の局所型には `(A₂)⁰` からの未決定な鎖写像が残る。点開保存同値は認識済みだが、任意のMorita同値による異なる点chartの交叉と全nc companionのstack降下は残る。
+0. **右section復元の相対化・最大Abel実現開・降下。** `p₀∈U_X^Ab⊆U₀⊊X` は証明済みであり、次は等号 `U_X^Ab=U₀` の成否を調べる。各固定複素点 `p∈U₀(C)` の構造対象付き同値 `C_p≃Dᵇ(qgr_r(B(p)^op))` とNoetherな豊富heartは `thm:ku-noncritical-section-reconstruction` に証明を置く。全正次数ACM、各fiber環の左右強Noether性、七対象生成、生成次数三・関係次数八の相対有限表示を入力とする。残るのはU₀上の相対Noether性、任意Noether基底変更後の復元とheartの条件、相対Morita核とその基底変更、heartの有効降下であり、モジュライMの全条件は未確認である。指定Rains heartの非豊富性は別のsection heartと両立する。rootの制限行列式と具体的有効層のχ符号は確定したが、数値共鳴一般から有効性・Abel非実現を推論しない。二次積のscheme復元と三次のFitting厚みも既知入力であり、三次層の局所型には `(A₂)⁰` からの未決定な鎖写像が残る。点開保存同値は認識済みだが、任意のMorita同値による異なる点chartの交叉と全nc companionのstack降下は残る。
 
 1. **種数9曲線上の四次零集合。** 大域整性・明示的正規化・種数9/40・二次階数低下の不存在は解決した。次に13点境界を除いた正規化上で同変格子を保ち、四次障害の二次像全体による商への像を計算する。長さ5を外れ得る同型類は有限だが、その個数と所在は未決定。trace零の5軌道とr=0の2軌道は実計算の着手点である。点模型の8×8 MFは内部シフト(2)でN_pと同定済み。残るのはPoisson尺度と実dg合成・orbit積の照合である。全点四次非消滅や零点での高次固定曲線の不存在は未証明。
 

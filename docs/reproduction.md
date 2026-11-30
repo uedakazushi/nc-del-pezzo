@@ -118,7 +118,7 @@ python3 computations/verify_kuznetsov_mu4_blowdown.py computations/certificates/
 python3 computations/verify_kuznetsov_mu4_fourth.py
 ```
 
-全orbit・全鎖写像・NC生成元の二次正規化を再生成する場合は次を使う。`--no-chain-check` は付けない。今回の実行では約25分を要した。
+全orbit・全鎖写像・NC生成元の二次正規化を再生成する場合は次を使う。`--no-chain-check` は付けない。既存証明書の生成時には約25分を要した。
 
 ```bash
 mkdir -p build
@@ -129,7 +129,7 @@ python3 computations/verify_kuznetsov_orbit_higher.py \
 python3 computations/verify_kuznetsov_mu4_fourth.py build/ku_mu4_degree_one_fourth_p269_quadratic.json
 ```
 
-今回、関係次数6までの全鎖写像、構造cornerの次元2,4,7,11,16,22、二段の56×26正規化行列の階数23と六交換子のh³までの一致、重み6の22×23対称化行列の全五段核を再生成した。jetの逆元3465回は全て単元、定数分母の剰余は1,…,6であった。保存する証明書から実行時間だけを除き、数学的な入力・核・検証データを保持する。
+既存証明書の生成時に、関係次数6までの全鎖写像、構造cornerの次元2,4,7,11,16,22、二段の56×26正規化行列の階数23と六交換子のh³までの一致、重み6の22×23対称化行列の全五段核を再生成した。jetの逆元3465回は全て単元、定数分母の剰余は1,…,6であった。保存する証明書から実行時間だけを除き、数学的な入力・核・検証データを保持する。
 
 `verify_kuznetsov_mu4_fourth.py` は標準ライブラリと幾何checkerの独立有限体クラスだけを使い、orbit producerの演算・消去をimportしない。幾何入力との全係数一致、五段の核、順序付き指数gauge、三次残差、完全二次像の商、単元minorを検算し、`−Λ(G₄)=(166,45,134)≠0 mod269`、拡大minor229、三成分の素体降下を確認する。三次残差c=0、負指標V係数0は整合式−8c²を満たす。保存核の検算は全orbitの再生成と区別する。
 
@@ -226,6 +226,16 @@ python3 computations/verify_kuznetsov_orbit_shadow.py --r 7 --configuration lega
 
 ## 検証の状態
 
+### 本版で実施した確認
+
+v0.38では四稿への分割、原稿間の依存と参照の点検、非臨界複素点のsection復元の執筆・限定した独立AI点検、一次文献の該当箇所の確認、静的検査とLuaLaTeX組版を実施した。既存の数学checker、大規模orbit計算、QQ関係行列消去は再実行していない。以下の既存証明・厳密計算に関する記載は、その入力と確認範囲を保持するものであり、本版で全てを再監査したという意味ではない。
+
+**非臨界複素点のsection復元。** 第III稿の `kuznetsov_gluing_section_reconstruction.tex` に、右section環 `R=B(p)^op` と実際の関手 `C_p → D^b(qgr_r R)` を記載した。既存の全正次数消滅、中央曲線商、左右強Noether性、七対象生成を入力とし、両側χ・有限cohomology、非負dg orbitのrectification、Cartier三角とsectionのunitによる実traceの非消滅、Serre pairingによる完全忠実性、smoothなsourceと豊富性による本質的全射性を別担当が独立に点検した。新定理の証明は本文にあり、この点検は上流の全証明の再検証や形式証明器による検証ではない。一次入力はYekutieli (1992) Proposition 6.13・Theorem 7.3、Yekutieli–Zhang (1999) Theorems 5.1(1)・4.5、同 (1997) Theorem 4.2。詳細は [文献と依存](../research/literature.md) に置く。
+
+結論は各 `p∈U₀(C)` での構造対象付き導来同値、Noetherなample heartとhomological dimension 2である。全 `U₀` の相対Noether性、相対section関手のperfect性・任意Noether基底変更、heartの降下、最大Abel実現開族 `U_X^Ab=U₀` は未証明である。人間の通読・形式証明・包括的新規性確認は未実施である。
+
+### 既存結果に対する点検の保持範囲
+
 **二次積による臨界スキームの復元。** `kuznetsov_gluing_boundary.tex` の局所Ext・Poisson pairingに加え、普遍mutationの係数線、二次積の相対関係写像、Jacobian行列との同定を複数のAI担当が独立に点検した。余核 `I_Z⊗L³⊗(det V)⁻¹` と `Fitt₁(coker μ₁₁^sym)=I_Z` により、節点・尖点の局所長一・二を含む臨界スキームそのものを復元する。二次軌道束の `c₁=6L, c₂=67`、判別式によるlength Z=12、(-1)曲線からのHomの全域的な非跳躍も確認した。
 
 **三次軌道の全cohomologyと相対層。** `kuznetsov_gluing_cubic.tex` の二回転の点層表示、Serre coevaluation、全シフト、逆順の実Yoneda合成、補助三角の境界写像の単射性を複数のAI担当が独立に導出・点検した。pとBertini像が異なる場合の点idealの境界、像が同じ場合のSerre双対と非零Poisson切断による同型を照合し、滑らかな二捩れ点も含めて検証した。非臨界点では `B₃(p)=C⁷[0]`、臨界点では `h⁻¹=2, h⁰=9`、他の次数は零と確定した。相対複体自体は階数七のtorsion-free層で、臨界点での最小解消 `0→R²→R⁹→B₃,p→0`、ファイバーの負ExtがTor₁であること、`Fitt₇(B₃)⊆m_p²⊊I_Z` も独立に点検した。反標準heartや残余Serre周期をこの三次計算の入力にしていない。
@@ -238,7 +248,7 @@ python3 computations/verify_kuznetsov_orbit_shadow.py --r 7 --configuration lega
 
 **根対象と指定heartの非豊富性。** `kuznetsov_gluing_root_hearts.tex` ではRains Theorem 11.31の生成元比較から `det Li* M=O_E(c₁M) q^(χ−rk)` を導き、点の移動の符号とrootのEuler条件を確認した。Rainsの同一軌道上の二点blowupによる球面層、coherent heart間の線束Morita、rank零のChern類不変性を一次本文で確認した。元の構造対象に戻したχ=−1、全gⁿ引戻しで非零な拡張類、古典(-1)曲線上の点の同定を複数担当が独立に点検した。別heartのAbel実現の不存在は主張していない。
 
-以上は本文の構造的証明と一次資料への適用の点検であり、数値実験や形式証明器による検証ではない。今回、新しい大規模orbit計算は行っていない。全次数集中、各ファイバーの強Noether性、相対有限表示と七対象のstrong生成は証明済みである。一方、別heartによるsection復元、全 `X\|Z|` 上の相対Noether性・Abel降下と `U_X^Ab=X\Z` は未証明である。Rainsの指定heartの反標準豊富性には実例による障害がある。
+以上の構造的証明と一次資料への適用の点検を保持する。全次数集中、各ファイバーの強Noether性、相対有限表示と七対象のstrong生成には本文に証明がある。各非臨界複素点では本版のsection復元により別の豊富heartを構成した。一方、全 `X\|Z|` 上の相対Noether性・Abel降下と `U_X^Ab=X\Z` は未証明である。Rainsの指定heartの非豊富性は、新しいheartの存在と両立する。
 
 **全点の変形・点開部分保存同値の点検。** `kuznetsov_gluing_deformations.tex` と `kuznetsov_gluing_point_equivalences.tex` の証明を執筆し、別担当が独立に点検した。三角対角からのHH完全三角、全点でのHH⁰/HH²、例外対象の持上げ、残余比較核の剛性、全通常Artin変形の実復元を確認した。相対点開からの古典同型、基点のcross-Homによる線束回収、全導来圏への拡張、relative Projの向き、相対HH⁰による充満忠実性も点検した。Kuznetsov Theorem 7.7/Remark 7.8、Bondal–Orlov Theorem 3.1、Stacks Tags 0C6J・01QJのrelative Projとsection復元を一次本文で確認した。形式証明器・人間の通読・包括的新規性確認は未実施である。既存の大規模orbit計算は再実行していない。
 
@@ -275,7 +285,7 @@ python3 computations/verify_kuznetsov_orbit_shadow.py --r 7 --configuration lega
 
 曲面の現行結果として、反標準一次部分B₁≅T_PZ_p・全次数の有限乗法複体、幾何学的Poisson方向の係数6、生成元の二次補正、正規形生成元からのshadow回収と二次座標補正、d1共変式の補助族s=−7/8の滑らかな零方向を本文へ統合している。実際の二次差はs=0であり、補助族と混同しない。これらの証明は内部で独立に点検した。相対解消と体上の絶対大域次元、Aᵉ双対とR双対、右加群積とword順序の違いを確認した。AKOの三頂点・tail、Lowen–Van den Berghの自然比較、Kellerの逆双対化・逆Serre・tensor構成は一次資料で照合した。
 
-以下の既存曲面計算とrotation checkerの成功確認を保持する。新しく再実行した項目は上の段落に示す。下表の既存checkerはPython 3標準ライブラリだけを使用する。
+以下の既存曲面計算とrotation checkerの成功確認を保持する。本版では既存の数学checkerは再実行していない。保持する確認範囲は上の段落に示す。下表の既存checkerはPython 3標準ライブラリだけを使用する。
 
 | 計算 | 実行・確認した内容 |
 |---|---|
@@ -291,7 +301,9 @@ orbitの有限体計算を標数零の二次乗法係数の出力へ読み替え
 
 orbit checkerは `verify_kuznetsov_gluing_normal_form.py`、点配置の `verify_surface_kuznetsov.py` などの既存helpersをimportする。配置の一般位置、普遍行列式・slice階数・tail jetの関連証明書もこの実行で再検算される。shadow抽出CLIは、三つのN×(N+1)行列をキー `matrices`、z²列の0始まり番号を `z2_column` とするJSONを受け取り、z²係数1/2の核の三つの係数列を返す。一般の入力行列を自動で生成する機能とは区別する。
 
-**組版の確認状態（2026-11-30、v0.37）：** LuaLaTeX・latexmkによる全体組版が通過し、490頁のPDFとSyncTeXを同じbuild出力先へ生成した。全83ソースの1,163ラベル、1,705参照、404引用・89文献キー、82 inputに欠落・重複はなく、主要Markdownの101個のローカルリンクにも参照切れはない。最終ログのTeXエラー、未解決参照・引用、overfull・underfull、欠落文字は零である。既存の非致命的な和文倍率・フォント・旧式記法の警告は残る。表紙・概要・目次・序論と有限表示・compact生成・根対象の掲載頁（1・3・4・25–26・356–368頁、計18頁）をPNGで視覚点検した。全490頁の目視確認や数学的再監査を行ったという意味ではない。PDF・組版の中間生成物はGitで追跡しない。
+**組版の確認状態（2026-11-30、v0.38）：** 四稿全てのLuaLaTeX・latexmk組版が終了コード0で完了した。PDFはI 231頁、II 38頁、III 87頁、IV 142頁で、各稿と同名のSyncTeXを同じbuild出力先へ生成した。`scripts/check_papers.py` は四稿・91節ソース・1,184ラベル・127ローカルMarkdownリンクを検査し、inputの所属・root・参照・引用・文献キーの欠落や重複はない。論文間参照はI→II、I・II→III、I・II・III→IVの依存に従う。分割前の82節に含まれる証明の数は保持されている。最終ログのTeXエラー、未解決参照・引用、overfull・underfull、欠落文字は零である。既存の非致命的な和文倍率・フォント・旧式記法の警告は残る。PDF・組版の中間生成物はGitで追跡しない。
+
+画像による表示確認は、分割後の初回標本24頁と、最終更新後の追加16頁で行った。最終追加分はIの230頁、IIの5・37頁、IIIの1・4・5・69–74・86–87頁、IVの75・79頁であり、新しいsection復元の節の全6頁、導入定理、参考文献、更新された論文間参照を含む。計40回のページ点検には重複頁があり、全498頁の目視や数学的再監査を意味しない。PDFのテキスト抽出にも未解決参照の記号・置換文字はない。
 
 VS Code UI・SyncTeXクリック・形式証明器・人間の通読・外部査読・包括的新規性調査は今回実施していない。
 

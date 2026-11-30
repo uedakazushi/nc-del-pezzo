@@ -1,6 +1,6 @@
 # 文献・依存関係・新規性の範囲
 
-2026-11-30（JST） / v0.37。完全な書誌は [references.bib](../references.bib)。以下は使用する一次資料の具体的な箇所、現行論文での適用とその限界を示す。外部論文のPDFは収録しない。
+2026-11-30（JST） / v0.38。完全な書誌は [references.bib](../references.bib)。以下は使用する一次資料の具体的な箇所、現行論文での適用とその限界を示す。外部論文のPDFは収録しない。
 
 ## 1. 他研究からの数学的入力
 
@@ -299,7 +299,25 @@ Keeler, *Ample filters of invertible sheaves* の [訂正を含む一次本文](
 
 `thm:ku-root-nonample-rains-heart` は、smooth dP1を与える八点の最後の二中心に対して非torsionの `q=O_E(x₇−x₈)` を取る。上記の実球面層を元のheartへ戻すと、`θM=M`、`Li*M=0`、`c₁M=e₇−e₈`、`χ(O,M)=−1` となる。対応するpは類 `−K_X−e₇+e₈` の古典的(−1)曲線上にある。非零拡張を全gⁿで引き戻す自然性から、その指定heartのample pair条件が失敗すると直接証明する。Qがnef錐の境界にあるという事実だけで非豊富性を結論していない。
 
-この例は全正次数ACM・強Noether性・七対象生成と両立し、別のheartでのC_pのAbel非実現を意味しない。一般の数値root共鳴から有効性・全Abel境界を結論せず、root非共鳴案はQ-disjointな根を排除する条件としてのみ使う。canonicalなqgr B(p)の別heartと実貼合せ圏の導来再構成は現時点で未証明であり、U₀上の相対Noether性・Abel降下・全nc companionの大域降下も残る。Rainsの根層とtwistは既知の成果であり、本稿の標識付き行列式・具体的pの同定・ample条件への適用の包括的新規性は未確認である。
+この例は全正次数ACM・強Noether性・七対象生成と両立し、別のheartでのC_pのAbel非実現を意味しない。一般の数値root共鳴から有効性・全Abel境界を結論せず、root非共鳴案はQ-disjointな根を排除する条件としてのみ使う。次項のsection復元定理は、この例を含む各非臨界複素点に別の豊富なheartを与える。元の球面対象が新しいheartで同じcohomological degreeに属するとは限らず、その具体的な次数も本定理では同定しない。U₀上の相対Noether性・基底変更・heart降下と全nc companionの大域降下は残る。Rainsの根層とtwistは既知の成果であり、本稿の標識付き行列式・具体的pの同定・ample条件への適用の包括的新規性は未確認である。
+
+### 固定複素点における右section環からの導来復元
+
+[kuznetsov_gluing_section_reconstruction.tex](../papers/sections/kuznetsov_gluing_section_reconstruction.tex) の `thm:ku-noncritical-section-reconstruction` は、滑らかな複素次数一del Pezzo曲面Xと固定複素点 `p∈U₀=X\|Z|` に対し、構造対象・次数シフトを保つ `C_p≃D^b(qgr_r R)` を証明する。ここで `R=B(p)^op` であり、右加群の圏を用いる。反対環を省略して右 `qgr B(p)` の同値と記してはいけない。既存の全正次数消滅・中央divisor・左右Noether性・七対象のclassical生成を入力とし、指定Rains heartの反標準豊富性は入力としない。
+
+以下の一次本文の仮定と結論を2026-11-30に確認した。これらは新節の `lem:ku-section-chi` で使う既知の入力であり、次数一生成や有限大域次元をRに追加仮定するものではない。
+
+| 一次資料・確認箇所 | section復元における役割と限定 |
+|---|---|
+| A. Yekutieli, *Dualizing Complexes over Noncommutative Graded Algebras*, J. Algebra 153 (1992), 41–84、[著者掲載出版版](https://www.math.bgu.ac.il/~amyekut/publications/dual-com/dual-com.pdf)、§6・Proposition 6.13・Theorem 7.3（`Yekutieli1992Balanced`） | 被約連結な正次元projective scheme、代数閉体、両方向のtwisted amplenessという仮定を確認した。整な種数一曲線Q上の次数一の線束は両方向にtwisted ampleなので、商THCR `C=R/(g)` はbalanced dualizing complexを持つ。Qの滑らかさ・環の次数一生成は要求しない。有限大域次元等を仮定する同論文のelliptic algebraの定理をRへ輸入しない |
+| A. Yekutieli–J. J. Zhang, *Rings with Auslander Dualizing Complexes*, J. Algebra 213 (1999), 1–51、[著者掲載出版版](https://www.math.bgu.ac.il/~amyekut/publications/aus-gor/journal.pdf)、Theorem 5.1(1)・Theorem 4.5（`YekutieliZhang1999Auslander`） | 左右Noetherな連結次数付き環と正次数normal元について、商環のbalanced dualizing complexを元の環へ持ち上げる。本稿では中央正則元gに適用する。Theorem 4.5によりRの両側のχ条件と有限local cohomological dimensionを得る。任意の相対Noether基底上の定理として使わない |
+| A. Yekutieli–J. J. Zhang, *Serre Duality for Noncommutative Projective Schemes*, Proc. AMS 125 (1997), 697–707、DOI 10.1090/S0002-9939-97-03782-9、[著者掲載出版版](https://www.math.bgu.ac.il/~amyekut/publications/nc-serre/paper.pdf)、Theorem 4.2(1),(3)と直前のprojective/local cohomologyの比較（`YZ1997`） | 有限生成加群の局所cohomologyの局所有限性・右有界性、χとprojective cohomological dimensionの有限性を用いる。これにより `Ext^a(O,N(n))` の有限次元性と全a>0で共通の最終的消滅を得る。標的のAS–Gorenstein性や無捩れSerre式を先に仮定せず、Serre式は導来同値の後に移送する |
+
+本文では、正次数dg軌道の切断による実際のsection関手を構成し、曲線商に対する随伴と局所化unitの自然性から `Ext²(e,e(−1))` のtrace写像を同定する。sourceとtargetのExtの次元比較だけで完全忠実性を結論しない。負twistの比較にはsourceのSerre pairingを用い、essential surjectivityにはsourceのsmoothな対角、有限次元total Hom、標的のample pairによるbounded coherent対象の検出を用いる。標的のsmoothnessや有限homological dimensionを先に仮定する循環は避け、後からheartのhomological dimension二を導く。
+
+この新節には証明を記載し、上記一次入力の適用範囲、曲線商のdg作用、局所化unitとtraceの自然性、負twistの比較、essential surjectivityを別のAI担当が限定して独立点検した。Rains模型と既存の七対象生成等の全先行入力を一から再検証したものではなく、形式証明器による検証・人間による包括的監査は未了である。既知のbalanced dualizing complex・χ・Serre対応と、本稿の点貼合せ圏への具体的な適用を区別する。この適用を含む新規性・優先権は別途確認する。
+
+結論は各複素点におけるmarked導来同値と、体上でNoether・反標準豊富かつhomological dimension二のheartの存在である。各fiber環の強Noether性と相対有限表示だけでは、U₀上の代数族の相対Noether性、相対section関手のperfect性と基底変更、heartの有効降下はまだ従わない。モジュライの定義が要求する任意の許されるNoether基底変更後の条件、および最大Abel実現開族 `U_X^Ab=U₀` は未完として残す。
 
 ### 逆被覆の分岐とモノドロミー
 
@@ -522,7 +540,7 @@ Hilbert–Burchは [Eisenbud–Sidman, Lectures on the Geometry of Syzygies, The
 
 通常Kuの全次元復元については上記の近接するTorelli・変形研究との比較を先に行う。その他の優先する比較・調査は次の六点である。
 
-1. **canonical heart・相対Abel実現と既存模型の比較。** 全次数集中locus `X\|Z|`、各fiber環の強Noether性、七対象のcompact・classical・strong生成、生成≤3・関係≤8の相対有限表示を入力に、canonicalなqgr Bの別heartと実貼合せ圏の導来比較、相対Noether性とAbel降下を進める。指定Rains heartが非豊富となる実例を踏まえ、そのheartとの一律なAbel同値は目標にしない。Rains Lemma 16.12の次数二生成は位数2のtranslationで規約・追加仮定の照合を要する。三次の境界・二次積による臨界スキーム復元・七対象生成・有限表示・根対象の標識比較について包括的新規性も確認する。曲面の一般Hessian公式、極消滅、s=0を入力とする高次障害では、偶Poisson座標の直線上の四次差と補正方向を許す高次持上げを区別する。高次元一般係数、相対比較核のstack降下、AKOのdistinct点の例外列と弱del Pezzoの実orbit、全nの多重巡回二次差・Fermat環・nc-cubic Torelliからの不一致も既存研究と比較する。
+1. **相対section復元・Abel実現と既存模型の比較。** 固定複素点 `p∈U₀` の `C_p≃D^b(qgr_r B(p)^op)` と豊富heartの存在は本文で証明した。次は各fiber環の強Noether性、生成≤3・関係≤8の相対有限表示を入力に、U₀上の相対Noether性、相対section関手のperfect性・基底変更、heartの有効降下を証明し、最大Abel実現開族 `U_X^Ab=U₀` を判定する。指定Rains heartが非豊富となる実例を踏まえ、復元heartとの一律な一致は仮定しない。Rains Lemma 16.12の次数二生成は位数2のtranslationで規約・追加仮定の照合を要する。三次の境界・二次積による臨界スキーム復元・七対象生成・有限表示・根対象の標識比較・今回の点ごとのsection復元について包括的新規性も確認する。曲面の一般Hessian公式、極消滅、s=0を入力とする高次障害では、偶Poisson座標の直線上の四次差と補正方向を許す高次持上げを区別する。高次元一般係数、相対比較核のstack降下、AKOのdistinct点の例外列と弱del Pezzoの実orbit、全nの多重巡回二次差・Fermat環・nc-cubic Torelliからの不一致も既存研究と比較する。
 2. **全方向中心構成の比較と明示化。** 同じambient上の全方向中心と有限中心商、同じ族のArtin完成を既存の形式中心持上げ・filtered楕円代数・全Abel変形理論と比較する。追加の主開条件の明示、中心元の選択の違い、既知の公式との関係を調べる。
 3. **全方向有限族と既存理論の比較。** 全topの退化曲線、強・積Noether性の零方向への降下、同じ族の相対tails・Serre・smooth proper開近傍を、既存のTHCR・filtered変形・圏の変形理論と比較する。Keelerのmultiple divisors論文の本文と正確な仮定を確認し、体上・相対基底上の適用範囲を整理する。同じ有限族の全Artin普遍性と、全O同値による有限型atlasを区別する。
 4. **滑らかな開集合の明示。** 得られた有限部分対角解消とHom複体から、具体的な係数の非消滅条件を計算する。開近傍の存在証明と、その判別式の明示は異なる状態である。

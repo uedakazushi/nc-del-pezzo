@@ -1,0 +1,393 @@
+% !TeX root = ../surface-gluing.tex
+% 2026-11-30 / v0.38
+
+\section{非臨界点における右section環からの導来復元}
+\label{sec:ku-gluing-section-reconstruction}
+
+$X$ を滑らかな複素次数一del Pezzo曲面とし，
+$p\in U_0(\C)$，$U_0=X\setminus|Z|$ を固定する。
+$\mathscr C=\mathscr C_p$，$e=e_p$，$\sigma=S_{\mathscr C}^{-1}[2]$ と書く。
+本節では一つの幾何学的ファイバーについて，
+反標準section環から構造対象付きの導来圏と豊富なheartを復元する。
+入力は，定理\ref{thm:ku-noncritical-positive-orbits}の全正次数消滅，
+命題\ref{prop:ku-noncritical-central-curve}の中央divisor，
+命題\ref{prop:ku-noncritical-strong-noether}のNoether性，および
+定理\ref{thm:ku-noncritical-seven-generator}のclassical生成である。
+Rainsの指定heartにおける反標準豊富性は仮定しない。
+
+\subsection{右加群の規約と二つのsection関手}
+
+第\ref{sec:ku-gluing-noncritical}節の環 $B(p)$ は
+$a\in B_m$，$b\in B_n$ に対して $ab=\sigma^m(b)\circ a$ と定義されている。
+右加群によるsection復元では，その反対環
+\begin{equation}\label{eq:ku-section-right-ring}
+ R=B(p)^{\mathrm{op}},\qquad
+ a\star b=\sigma^n(a)\circ b
+\end{equation}
+を用いる。これは右section環の規約である。
+従って，以下の $\operatorname{gr}_rR$，$\operatorname{qgr}_rR$ は
+右加群の圏を表す。左 $B(p)$ 加群を使えば同じ圏となる。
+左右Noether性，生成・関係次数，次数別の次元は反対環で変わらないが，
+この違いを省略して右 $B(p)$ 加群の復元と呼んではいけない。
+
+$\mathcal O(n)=\pi R(n)$ と置く。
+中央正則元 $g\in R_1$ とその商を
+\[
+                       C=R/(g)
+\]
+と書く。反対環に移したtwisted homogeneous coordinate ringのSerre対応により
+$\operatorname{qgr}_rC\simeq\coh Q$ である。
+ここで $Q$ は既存の反標準divisorで，
+$p=p_0$ の場合は整なmemberを一つ選ぶ。
+次数シフトは $Q$ 上の完全自己同値 $\sigma_Q$ に対応し，
+$\mathcal L_n=\sigma_Q^n\OO_Q$ は次数 $n$ の可逆層である。
+この記法は商環の積と両立するように定め，
+根対象の節で用いた点のtranslationの向きとは区別する。
+
+Rains模型のdivisor包含を $i:Q\hookrightarrow Y$，
+環の商が定めるexact functorを
+$j_*:\coh Q\to\operatorname{qgr}_rR$ と書く。
+双方において構造対象の導来制限は $\OO_Q$ であり，
+\begin{equation}\label{eq:ku-section-two-divisor-triangles}
+ \sigma^{-1}e\xrightarrow{g}e\longrightarrow i_*\OO_Q\longrightarrow,
+ \qquad
+ 0\longrightarrow\mathcal O(-1)\xrightarrow{g}\mathcal O
+       \longrightarrow j_*\OO_Q\longrightarrow0
+\end{equation}
+を持つ。第一の三角は既存のCartier三角，第二の完全列は $g$ の正則性による。
+
+\begin{lemma}[商環からの有限cohomology]
+\label{lem:ku-section-chi}
+$R$ と $R^{\mathrm{op}}$ は $\chi$ 条件を満たし，
+$\operatorname{qgr}_rR$ の構造対象に関するcohomological dimensionは有限である。
+任意の $N\in\operatorname{qgr}_rR$ について
+$\operatorname{Ext}^a(\mathcal O,N)$ は有限次元であり，
+\[
+ \operatorname{Ext}^a(\mathcal O,N(n))=0
+                       \qquad(a>0,\ n\gg0)
+\]
+となる。全ての $a>0$ に対して共通の $n$ の下限を取れる。
+また $\bigl(\mathcal O,(1)\bigr)$ はample pairである。
+\end{lemma}
+
+\begin{proof}
+$Q$ は被約連結な固有曲線で，$\mathcal L_1$ の次数は一である。
+自己同型は次数を保つから，$\mathcal L_1$ は両方向にtwisted ampleである。
+従って，次数一生成や $Q$ の滑らかさを要求しない
+Yekutieli\cite[\S6，Proposition~6.13，Theorem~7.3]{Yekutieli1992Balanced}
+により $C$ はbalanced dualizing complexを持つ。
+$R$ は左右Noetherな連結次数付き環であり，$g$ は正次数のnormal元なので，
+Yekutieli--Zhang\cite[Theorem~5.1(1)]{YekutieliZhang1999Auslander}
+により $R$ もbalanced dualizing complexを持つ。
+同論文のTheorem~4.5が両側の $\chi$ と有限local cohomological dimensionを与える。
+また\cite[Theorem~4.2(1),(3)]{YZ1997}の局所有限性・右有界性と
+projective cohomologyのlocal cohomologyによる表示から，
+表示した有限性と消滅が従う。
+有限cohomological dimensionにより，正次数についての下限を有限個の次数で共通化できる。
+
+有限生成次数付き加群の十分高いtailを代表として取り直し，
+その有限自由表示を用いると，その像は任意に十分負のtwistだけを用いた
+$\mathcal O$ の有限直和からの商となる。
+epimorphismのkernelに対して上の $H^1$ の最終的消滅を用いると，
+ample pairのeventual Hom-surjectivityも従う。
+これは $\operatorname{qgr}_rR$ のheartについての主張であり，
+Rainsの元のheartに移してはいない。
+\end{proof}
+
+\begin{lemma}[構造対象の全twistのcohomology]
+\label{lem:ku-section-target-orbits}
+$n\ge0$ に対して
+\[
+ \operatorname{Ext}^a(\mathcal O,\mathcal O(n))
+   =\begin{cases}R_n,&a=0,\\0,&a\ne0,
+     \end{cases}
+\]
+である。$n<0$ ではcohomologyは次数二だけにあり，
+\[
+ \dim\operatorname{Ext}^2(\mathcal O,\mathcal O(n))
+       =\dim R_{-n-1}=1+\frac{n(n+1)}2.
+\]
+特にdivisor完全列の境界写像は同型
+\begin{equation}\label{eq:ku-section-target-trace}
+ H^1(Q,\OO_Q)\xrightarrow{\ \sim\ }
+       \operatorname{Ext}^2(\mathcal O,\mathcal O(-1))
+\end{equation}
+を与える。
+\end{lemma}
+
+\begin{proof}
+前補題と $\chi_1$ によるsectionの飽和性から，$n\gg0$ では
+$R_n\to H^0(\mathcal O(n))$ が同型で，正のcohomologyは零である。
+完全列
+\[
+ 0\longrightarrow\mathcal O(n-1)\longrightarrow\mathcal O(n)
+     \longrightarrow j_*\mathcal L_n\longrightarrow0
+\]
+を用いる。$\mathbf L j^*\mathcal O=\OO_Q$ なので，
+$\operatorname{RHom}(\mathcal O,j_*P)=R\Gamma(Q,P)$ である。
+$n>0$ では $H^1(Q,\mathcal L_n)=0$ で，
+$R_n\to H^0(Q,\mathcal L_n)=C_n$ は商環の全射である。
+従って $n$ から $n-1$ への帰納により，非負の全twistで
+$H^0=R_n$ と正次数消滅を得る。
+
+$n=0$ では $H^0(\mathcal O)\to H^0(Q,\OO_Q)$ が単位の同型であり，
+$H^1(Q,\OO_Q)=\C$ なので，$\mathcal O(-1)$ のcohomologyは次数二にのみ存在する。
+これが式\eqref{eq:ku-section-target-trace}である。
+$n<0$ では $H^0(Q,\mathcal L_n)=0$，$h^1(Q,\mathcal L_n)=-n$ である。
+さらに下向きに帰納すると $H^0=H^1=0$，$H^a=0$（$a>2$）を得て，
+\[
+ 0\longrightarrow H^1(Q,\mathcal L_n)
+ \longrightarrow H^2(\mathcal O(n-1))
+ \longrightarrow H^2(\mathcal O(n))\longrightarrow0
+\]
+が残る。次元を加えれば表示した公式となる。
+\end{proof}
+
+\subsection{実際の導来section関手とtraceの比較}
+
+次の構成では，cohomologyの次元が一致するだけで完全忠実性を結論しない。
+負のtwistに現れる次数二の射を，実際のsection関手が非零に移すことを確かめる。
+
+\begin{proposition}[有限生成な導来sectionとそのtrace]
+\label{prop:ku-section-derived-functor}
+構造対象と自己同値を保つenhanced exact functor
+\begin{equation}\label{eq:ku-section-derived-functor}
+ F_p:\mathscr C_p\longrightarrow D^b(\operatorname{qgr}_rR),
+ \qquad F_p(e)=\mathcal O,\qquad F_p\sigma\simeq(1)F_p
+\end{equation}
+が存在する。この関手が誘導する写像
+\begin{equation}\label{eq:ku-section-actual-trace}
+ \operatorname{Ext}^2_{\mathscr C}(e,\sigma^{-1}e)
+       \longrightarrow\operatorname{Ext}^2_{\operatorname{qgr}_rR}
+                              (\mathcal O,\mathcal O(-1))
+\end{equation}
+は同型である。
+\end{proposition}
+
+\begin{proof}
+enhancementと自己同値のcoherentな反復を用い，非負のdg orbit代数
+\[
+ \mathcal R=\bigoplus_{n\ge0}\operatorname{RHom}(e,\sigma^ne)
+\]
+を右section積で作る。全正次数消滅と例外性により，
+そのcohomologyはcohomological degree零だけにある。
+従ってdg代数の標準切断によるzigzag
+\[
+                         \mathcal R\longleftarrow
+                     \tau^{\le0}\mathcal R\longrightarrow R
+\]
+はいずれもquasi-isomorphismである。
+dg orbitの構成を $A_\infty$ 模型で行う場合にも，同じzigzagをstrictification後に用いればよい。
+これらは内部次数を保ち，中央divisorの作用もderived bimoduleとして保持する。
+
+$M\in\mathscr C$ に対して
+\begin{equation}\label{eq:ku-section-gamma-definition}
+ \Gamma(M)=\bigoplus_{n\ge0}\operatorname{RHom}(e,\sigma^nM)
+                         \quad\text{in }D(\operatorname{Gr}_rR)
+\end{equation}
+を得る。右作用は，$u:e\to\sigma^nM$ と $a:e\to\sigma^me$ に対して
+$u\cdot a=\sigma^m(u)\circ a$ である。
+この構成はexactである。
+
+$e_i=\sigma^i e$ と置く。Serre双対と正次数消滅により
+\begin{equation}\label{eq:ku-section-source-orbits}
+ \operatorname{Ext}^a(e,e_i)=
+ \begin{cases}
+ R_i,&i\ge0, a=0,\\
+ R_{-i-1}^{\vee},&i<0, a=2,\\
+ 0,&\text{その他}
+ \end{cases}
+\end{equation}
+である。
+従って $H^0\Gamma(e_i)$ は $R(i)$ の非負内部次数への切断と一致し，
+$H^2\Gamma(e_i)$ は有限個の内部次数にのみ支えを持つ有限次元加群である。
+他のcohomologyは零である。
+$R$ がNoetherであることから，これらは有限生成である。
+boundedかつcohomologyが有限生成であるという性質はfinite coneと直和因子で保たれる。
+七軌道対象のclassical生成を用いると，任意の $M\in\mathscr C$ に対して
+$\Gamma(M)\in D^b_{\mathrm{fg}}(\operatorname{Gr}_rR)$ となる。
+そこでexact quotient $\pi$ を適用し，$F_p=\pi\Gamma$ と定める。
+有限次元加群はquotientで消えるから，$F_p(e_i)=\mathcal O(i)$ である。
+内部次数零の有限な差もquotientで消えるため，$F_p\sigma\simeq(1)F_p$ となる。
+
+traceの比較を行う。
+$\omega_R:\operatorname{QGr}_rR\to\operatorname{Gr}_rR$ を $\pi$ の右随伴とし，
+内部次数の非負部分を取るexactな切断を $(-)_{\ge0}$ と書く。
+quotientの導来unitから，自然変換
+\begin{equation}\label{eq:ku-section-unit}
+ \eta_M:\Gamma(M)\longrightarrow
+                   \bigl(R\omega_R F_p(M)\bigr)_{\ge0}
+\end{equation}
+を得る。ここで $\ge0$ は内部次数の切断であり，cohomologicalなtruncationではない。
+右辺の内部次数 $n$ は
+$\operatorname{RHom}(\mathcal O,F_p(M)(n))$ である。
+
+補題\ref{lem:ku-section-target-orbits}により，$M=e$ では双方が $R$ に同定される。
+unitは単位元を保つので，$\eta_e$ はquasi-isomorphismである。
+次に $P\in D^b(\coh Q)$ を取り，$M=i_*P$ とする。
+divisorの随伴と $\mathbf L i^*e=\OO_Q$ により
+\[
+ \Gamma(i_*P)\simeq
+ \operatorname{Res}_{C/R}
+       \bigoplus_{n\ge0}R\Gamma(Q,\sigma_Q^nP).
+\]
+この同型は曲線商 $C$ を通る加群作用と両立し，
+曲線のderived Serre対応から $F_p(i_*P)=j_*P$ を得る。
+この作用の両立性は，単に $g$ の作用がnull-homotopicであることから推測していない。
+制限関手はsourceのdg orbit代数から曲線のdg orbit代数への写像を与える。
+双方にcohomological切断 $\tau^{\le0}$ を適用すると，
+$H^0$ への写像がquasi-isomorphismとなる可換図式
+\[
+ \begin{matrix}
+ \tau^{\le0}\mathcal R&\longrightarrow&
+ \tau^{\le0}\displaystyle\bigoplus_{n\ge0}
+                   R\Gamma(Q,\mathcal L_n)\\
+ \big\downarrow&&\big\downarrow\\
+ R&\longrightarrow&C
+ \end{matrix}
+\]
+を得る。下辺は既存のsectionの商写像である。
+曲線のdg orbit自体には内部次数零の $H^1(Q,\OO_Q)$ があるが，
+ここではその非正cohomological切断を使っている。
+曲線上のsection加群をこの図式に沿ってrestrictし，
+左右の縦のquasi-isomorphismでrectifyすることで，上の加群同型を得る。
+標的の随伴は加群作用まで含めて確認できる。
+$C=R/(g)$ は二項の平坦解消を持つから，
+$(-)\otimes_R^{\mathbf L}C$ はtorsion cohomologyを持つ複体を同じ種類の複体へ移し，
+derived quotient上の $\mathbf L j^*$ を与える。
+その右随伴はexactな $j_*$ である。
+任意の次数付き複体 $V$ に対する随伴の合成
+\[
+ \begin{split}
+ \operatorname{RHom}(V,R\omega_Rj_*P)
+ &\simeq\operatorname{RHom}(\pi_RV,j_*P)\\
+ &\simeq\operatorname{RHom}
+       \bigl(\pi_C(V\otimes_R^{\mathbf L}C),P\bigr)\\
+ &\simeq\operatorname{RHom}(V,\operatorname{Res}_{C/R}R\omega_CP)
+ \end{split}
+\]
+は $R\omega_Rj_*P\simeq\operatorname{Res}_{C/R}R\omega_CP$ を与え，
+localizationのunitとも両立する。
+特に $\mathbf L j^*\mathcal O(-n)=\mathcal L_{-n}$ なので
+\[
+ \bigl(R\omega_Rj_*P\bigr)_{\ge0}
+ \simeq\operatorname{Res}_{C/R}
+       \bigoplus_{n\ge0}R\Gamma(Q,\sigma_Q^nP).
+\]
+これらは同じ制限・sectionの随伴から得られる同型である。
+従って式\eqref{eq:ku-section-unit}は曲線側のderived sectionとquotientのunitになり，
+$\eta_{i_*P}$ はquasi-isomorphismである。
+この点では対象の同型だけでなく，restrictionとsectionのunitも保っている。
+
+式\eqref{eq:ku-section-two-divisor-triangles}の最初の三角に
+$\Gamma$ と $(R\omega_R F_p(-))_{\ge0}$ を適用する。
+自然変換 $\eta$ は三角の射を与え，$e$ と $i_*\OO_Q$ 上では既に同型である。
+従って $\eta_{\sigma^{-1}e}$ もquasi-isomorphismである。
+その内部次数零の $H^2$ を取ると，式\eqref{eq:ku-section-actual-trace}を得る。
+実際，$\Gamma(e)=R$ であり，$\Gamma$ による射 $e\to M[a]$ の像と
+$\pi\dashv R\omega_R$ の随伴は可換するので，この写像は $F_p$ が誘導する実際のHom写像である。
+これにより，単なる次元比較とは独立にtraceの非消滅が確認された。
+\end{proof}
+
+\begin{theorem}[全非臨界ファイバーの構造対象付きsection復元]
+\label{thm:ku-noncritical-section-reconstruction}
+任意の $p\in U_0(\C)$ に対し，前命題の関手は同値
+\begin{equation}\label{eq:ku-section-reconstruction-equivalence}
+ \mathscr C_p\xrightarrow{\ \sim\ }
+ D^b\bigl(\operatorname{qgr}_r(B(p)^{\mathrm{op}})\bigr)
+\end{equation}
+である。この同値は $e_p$ を構造対象へ，$\sigma_p$ を次数シフト $(1)$ へ送る。
+移送したheartはNoetherであり，$\bigl(e_p,\sigma_p\bigr)$ はそこでample pairとなる。
+そのhomological dimensionは二であり，Serre関手は $(-1)[2]$ である。
+特に各非臨界複素点の貼合せには，
+構造対象付き非可換del Pezzo曲面の体上の条件を満たすAbelheartがある。
+モジュライ問題に要求される任意のNoether基底変更後の相対条件は，
+この点ごとの結論とは別に扱う。
+\end{theorem}
+
+\begin{proof}
+まず完全忠実性を証明する。
+$n\ge0$ の $\operatorname{Hom}(e,e_n)$ 上では，
+$F_p$ は定義により $R_n$ のsection写像であり，
+補題\ref{lem:ku-section-target-orbits}によって同型である。
+$n<0$ に対して，sourceのSerre双対は完全pairing
+\[
+ \operatorname{Ext}^2(e,e_n)\otimes
+ \operatorname{Hom}(e_n,e_{-1})
+       \longrightarrow\operatorname{Ext}^2(e,e_{-1})\simeq\C
+\]
+を与える。
+第二因子は非負のtwist間のHomであり，既に同型に移る。
+最後のtrace写像も前命題で同型と分かっている。
+従って第一因子の非零元が $F_p$ で零になることはない。
+sourceとtargetの次元は式\eqref{eq:ku-section-source-orbits}と
+補題\ref{lem:ku-section-target-orbits}で一致するから，その写像も同型である。
+他のcohomological degreeでは双方零である。
+$F_p$ と $\sigma$ の両立性により，全ての軌道対象の対について導来Hom写像が同型となる。
+七軌道対象はclassical generatorなので，finite coneと直和因子を用いて
+$F_p$ の完全忠実性が従う。
+
+次にessential surjectivityを示す。
+$G=\bigoplus_{r=0}^6e_r$，$A=\operatorname{RHom}_{\mathscr C}(G,G)$ と置く。
+$\mathscr C$ はsmooth properなので，$A$ はproperなdg代数で対角双加群がperfectである。
+$N\in D^b(\operatorname{qgr}_rR)$ に対し
+\[
+                       V=\operatorname{RHom}(F_pG,N)
+\]
+は右 $A$-加群である。
+補題\ref{lem:ku-section-chi}を $N$ の有限個のcohomology対象に適用すると，
+$V$ は有限次元total cohomologyを持つ。
+smoothな対角の有限cell表示とtensorすることで，
+このようなproper $A$-加群はperfectであることが分かる。
+従って $V$ はある $M\in\mathscr C\simeq\Perf A$ に対応し，
+evaluation射 $F_pM\to N$ が存在する。
+そのconeを $K$ とすれば $\operatorname{RHom}(F_pG,K)=0$ である。
+全ての $e_i$ は $G$ からclassicalに生成されるため，
+\[
+                        \operatorname{RHom}(\mathcal O(i),K)=0
+                                           \quad(i\in\mathbb Z)
+\]
+となる。
+$K$ はbounded coherentなので，ある $n_0$ が存在し，全ての $n\ge n_0$ と
+その全cohomology対象 $H^aK$ に対して
+$\operatorname{Ext}^{b}(\mathcal O(-n),H^aK)=0$（$b>0$）である。
+cohomology spectral sequenceはこの範囲で退化し，
+\[
+ \operatorname{Hom}(\mathcal O(-n),H^aK)
+            \simeq H^a\operatorname{RHom}(\mathcal O(-n),K)=0
+\]
+を得る。この消滅は全ての $n\ge n_0$ に対して成り立つので，
+ample pairの生成条件により各 $H^aK$ は零であり，$K=0$ となる。
+従って $F_p$ はessentially surjectiveである。
+この議論は，標的があらかじめ有限大域次元であることを仮定していない。
+
+$\operatorname{qgr}_rR$ はNoetherなheartであり，ample pairは既に前補題で証明した。
+Serre関手は同値により $\sigma^{-1}[2]=(-1)[2]$ に移る。
+次数シフトはこのheartに関して完全なので，$M,N$ がheart対象なら
+\[
+ \operatorname{Ext}^a(M,N)^\vee
+       \simeq\operatorname{Ext}^{2-a}(N,M(-1))=0\qquad(a>2)
+\]
+である。
+一方，式\eqref{eq:ku-section-target-trace}の非零性からhomological dimensionはちょうど二となる。
+smooth proper性，例外的な構造対象，反標準Hilbert関数，全正次数のACM消滅も同値で移る。
+これらと反標準豊富性が，この幾何学的点で必要な非可換del Pezzo条件を与える。
+\end{proof}
+
+\begin{remark}[heartの相違と相対化の範囲]
+\label{rem:ku-section-relative-scope}
+定理\ref{thm:ku-root-nonample-rains-heart}の点でも，前定理は別の豊富なheartを構成する。
+元のRains heartにおける $\theta$-固定球面対象と $\chi(e,M)=-1$ は，
+新しいheartでその対象が同じcohomological degreeに属することを意味しない。
+元のheartのepimorphismを新しいheartのepimorphismとして使うこともできない。
+従って既存の非豊富性の実例と矛盾しない。
+豊富な構造対象付きheartが存在するときの一意性は，
+反標準軌道によるaisleの認識と整合する。
+
+本節は固定した体上の環 $R=B(p)^{\mathrm{op}}$ についての定理である。
+各点の強Noether性と相対有限表示を合わせるだけでは，
+$U_0$ 全体の代数族の相対Noether性はまだ従わない。
+相対section関手のperfect性・基底変更，族のheartの有効降下，
+および最大Abel実現\emph{開族} $U_X^{\mathrm{Ab}}$ と $U_0$ の一致は別に証明する必要がある。
+本節の結論は，全非臨界複素点のファイバーでの実際のmarked導来同値とAbelheartの存在である。
+\end{remark}

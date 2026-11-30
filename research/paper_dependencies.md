@@ -10,7 +10,7 @@
 | --- | --- | --- | --- |
 | I | [nc-del-pezzo.tex](../papers/nc-del-pezzo.tex) | 全O保存Abel同値による有限型モジュライとPoisson比較 | 形式変形、全方向有限族、Noether性、認識、DM開、次数5・4、モノドロミー、有限正規化。全モジュライの被覆・代数性・成分数は未決定 |
 | II | [kuznetsov-components.tex](../papers/kuznetsov-components.tex) | 通常Kuznetsov成分からの古典companionの復元 | Iの全Artin表示と有限型族を入力とする。全次元のrotationと実比較核、曲面のtilting復元、étale局所幾何化。古典stack・比較核の大域降下は別問題 |
-| III | [surface-gluing.tex](../papers/surface-gluing.tex) | 固定残余圏との貼合せを古典点幾何から記述し、Abel実現範囲を判定する | IのAbel族・同値認識、IIの曲面復元と相対Kuを入力とする。全点の三角族、低次軌道、反標準環、点付き変形を扱う。実現・生成・Noether性・heartの豊富性を区別する |
+| III | [surface-gluing.tex](../papers/surface-gluing.tex) | 固定残余圏との貼合せを古典点幾何から記述し、Abel実現範囲を判定する | IのAbel族・同値認識、IIの曲面復元と相対Kuを入力とする。全点の三角族、低次軌道、反標準環、点付き変形と、固定複素点 `p∈U₀` での右section環からの導来復元・豊富heartを扱う。U₀上の相対Noether性・基底変更・heart降下は未完 |
 | IV | [poisson-shadows.tex](../papers/poisson-shadows.tex) | 古典companionとPoisson shadowの差を計算し、同時固定変形を判定する | Iの比較射・被覆、IIのcompanion、IIIの有限行列模型・Poisson尺度・軌道複体を入力とする。全曲面二次式、Fermat環、四次障害、二次零曲線。一般四次の多項式延長と残る零因子は未決定 |
 
 四稿は公表準備中の研究草稿である。分割・参照検査・組版と、数学的証明監査・包括的新規性確認・人間による確認・公表は別の状態として記録する。
@@ -27,21 +27,26 @@
 | III | II：`thm:surface-ku-hochschild`、`lem:surface-ku-artin-tilting`、`thm:surface-ku-formal` | 曲面の残余圏のHochschild群と全通常Artin変形の古典復元。全点貼合せのMorita変形に使用する |
 | III | II：`lem:weighted-window-rotation-general`、`prop:usual-block-full-descent`、`thm:usual-ku-etale-companion` | MFのシフト規約、相対残余圏と実Morita核。曲面のKuはOの右直交であるが、高次元では通常例外blockを用いる |
 | III | I：`def:nc-dp-stack`、`thm:finite-anticanonical-isom`、`prop:full-moduli-affine-diagonal`、`lem:arbitrary-anticanonical-finite-presentation` | Abel実現の定義、既に存在する豊富heartの認識と族の降下。任意のsmooth proper三角圏にheartが存在することを与える入力ではない |
+| III（内部） | `thm:ku-noncritical-positive-orbits`、`prop:ku-noncritical-central-curve`、`prop:ku-noncritical-strong-noether`、`thm:ku-noncritical-seven-generator` | 全正次数消滅、中央divisor、左右Noether性、七対象のclassical生成を、新節の `thm:ku-noncritical-section-reconstruction` へ入力する。商THCRのbalanced dualizing complexと中心拡大・χの文献入力は [literature.md](literature.md) に記す |
 | IV | II：`thm:surface-ku-formal`、`prop:surface-ku-parity`、`thm:usual-ku-formal-companion`、`thm:usual-ku-etale-companion` | companion、二次差、偶性、全次元の形式・étale局所復元。一般高次元Torelliは仮定しない |
 | IV | III：`thm:ku-gluing-formal-universality`、`prop:ku-gluing-poisson-six`、`prop:ku-orbit-koszul`、`prop:ku-orbit-finite-products` | Ku固定Abel変形の有限行列模型、幾何Poisson方向の係数6、有限perfect軌道複体と積。点貼合せの全非臨界点のAbel実現は二次差の証明に使わない |
 | IV | I：`thm:poisson-shadow-etale`、`shadow_top_inverse.tex`、`degree_one_shadow_degree.tex`、`shadow_monodromy.tex` | shadowの比較、最高活性逆式、全lowerと全同値商を経た次数・モノドロミー。標識付き同時固定環の長さと混同しない |
 
 外部研究の固定commit・定理・仮定、および一次文献の確認箇所は [literature.md](literature.md) を正本とする。他repoの本文や証明を複製しない。
 
+[kuznetsov_gluing_section_reconstruction.tex](../papers/sections/kuznetsov_gluing_section_reconstruction.tex) の `thm:ku-noncritical-section-reconstruction` は、滑らかな複素次数一del Pezzo曲面と固定複素点 `p∈U₀=X\|Z|` について、`R=B(p)^op` と右加群の規約を用い、構造対象と次数シフトを保つ `C_p≃D^b(qgr_r R)` を証明する。本文には実際のdg section関手、局所化unitを通じたtraceの同定、完全忠実性・essential surjectivityの証明がある。これらの比較と既知入力の適用範囲について限定した独立AI点検を行った。全先行補題を再証明したことや形式検証を意味しない。得られるheartは体上でNoetherかつ反標準豊富、homological dimension二であり、指定Rains heartの豊富性を仮定しない。
+
+この定理の対象は各複素点である。相対Noether性、相対section関手のperfect性と基底変更、heartの有効降下は未完であり、任意の許されるNoether基底変更を含むモジュライ条件や、最大Abel実現開族 `U_X^Ab=U₀` を結論しない。
+
 ## 3. 分割ソースの所属
 
-次の名前はすべて `papers/sections/` 内の `.tex` ファイルを指す。nested inputは親と同じ稿に置き、二つの稿へ同じ証明を読み込まない。新しい研究結果を追加するときも、主題と証明の依存先から所属を決める。
+次の名前はすべて `papers/sections/` 内の数学本文の `.tex` ファイルを指す。各稿にはこれらに加えて固有のIntroductionと未解決課題の節がある。nested inputは親と同じ稿に置き、二つの稿へ同じ証明を読み込まない。新しい研究結果を追加するときも、主題と証明の依存先から所属を決める。
 
-**I（39ソース）。** `kuznetsov_` で始まらない全分割ソースを受け持つ。定義から `poisson_shadow_comparison` までの構成と、`shadow_top_inverse`、`degree_two_shadow_degree`、`degree_one_shadow_degree`、`shadow_monodromy`、`finite_normalization_boundary` を含む。`quantization_universality` は `quantization` からのnested inputである。
+**I（39ソース）。** 分割前からある `kuznetsov_` で始まらない数学本文を受け持つ。定義から `poisson_shadow_comparison` までの構成と、`shadow_top_inverse`、`degree_two_shadow_degree`、`degree_one_shadow_degree`、`shadow_monodromy`、`finite_normalization_boundary` を含む。`quantization_universality` は `quantization` からのnested inputである。
 
 **II（4ソース）。** `kuznetsov_surface`、`kuznetsov_rotation_deformations`、`kuznetsov_relative`、`kuznetsov_standard_relative`。
 
-**III（16ソース）。** `kuznetsov_gluing_normal_form`、`kuznetsov_gluing_poisson_scale`、`kuznetsov_intrinsic_point_gluing`、`kuznetsov_point_calibration`、`kuznetsov_gluing_abel_blowdown`、`kuznetsov_gluing_relative`、`kuznetsov_gluing_nc_chart`、`kuznetsov_gluing_boundary`、`kuznetsov_gluing_cubic`、`kuznetsov_gluing_noncritical`、`kuznetsov_gluing_presentation`、`kuznetsov_gluing_generation`、`kuznetsov_gluing_root_hearts`、`kuznetsov_gluing_deformations`、`kuznetsov_gluing_point_equivalences`、`kuznetsov_orbit_compute`。`kuznetsov_point_calibration` は `kuznetsov_intrinsic_point_gluing` から読む。
+**III（17ソース）。** `kuznetsov_gluing_normal_form`、`kuznetsov_gluing_poisson_scale`、`kuznetsov_intrinsic_point_gluing`、`kuznetsov_point_calibration`、`kuznetsov_gluing_abel_blowdown`、`kuznetsov_gluing_relative`、`kuznetsov_gluing_nc_chart`、`kuznetsov_gluing_boundary`、`kuznetsov_gluing_cubic`、`kuznetsov_gluing_noncritical`、`kuznetsov_gluing_presentation`、`kuznetsov_gluing_generation`、`kuznetsov_gluing_root_hearts`、`kuznetsov_gluing_section_reconstruction`、`kuznetsov_gluing_deformations`、`kuznetsov_gluing_point_equivalences`、`kuznetsov_orbit_compute`。`kuznetsov_point_calibration` は `kuznetsov_intrinsic_point_gluing` から読む。
 
 **IV（23ソース）。** `kuznetsov_shadow_obstruction`、`kuznetsov_multicyclic`、`kuznetsov_fermat_plucker`、`kuznetsov_plucker_hilbert`、`kuznetsov_cyclic_fibres`、`kuznetsov_intrinsic_period`、`kuznetsov_hessian_rigidity`、`kuznetsov_nodal_extension`、`kuznetsov_hessian_counterexample`、`kuznetsov_degree_one_candidate_geometry`、`kuznetsov_degree_one_nodal_extension`、`kuznetsov_poisson_symmetry_obstruction`、`kuznetsov_shadow_extraction`、`kuznetsov_orbit_reduction`、`kuznetsov_shadow_polynomial_extension`、`kuznetsov_null_higher`、`kuznetsov_short_blowdown`、`kuznetsov_short_fourth`、`kuznetsov_mu4_blowdown`、`kuznetsov_mu4_fourth`、`kuznetsov_null_incidence`、`kuznetsov_null_global`、`kuznetsov_null_curve`。
 
@@ -54,6 +59,6 @@
 - **Hessian公式の二つの入力。** 多項式共変式の分類と有理較正は、延長が存在すれば係数が `s=0` になることを示す。一般判別式上の弱del Pezzo格子・Jacobian像の飽和性は別に多項式延長を示す。この二経路を合流させて `thm:ku-surface-hessian-formula` を得る。較正計算へ一般Hessian公式を入力しない。
 - **抽出と反復縮約。** `kuznetsov_shadow_extraction` の冒頭にある反復縮約への参照は適用先の案内である。抽出命題は既に与えられた乗法表からの線型代数として証明し、一般の単元消去・反復縮約はIIIの軌道複体から証明する。この二つを有理較正で使うので、ファイル間の相互参照は証明の循環を意味しない。
 - **有限計算と普遍定理。** QQの核・Jacobian証明書、有限体の全鎖検査、良い還元からの持上げ、全係数への延長は別の推論である。証明書の独立検算だけを普遍定理の検証と呼ばない。
-- **豊富性と生成。** IIIの有限生成・compact生成・各ファイバーの強Noether性・全正次数集中を、指定heartの反標準豊富性、`qgr`による導来復元、全パラメータの相対Noether性へ無条件に置き換えない。これらは各定理の仮定と検証状態に従う。
+- **豊富性と生成。** IIIの固定複素点での `qgr_r B(p)^op` による導来復元は、新節で実際のsection関手とそのtraceを比較して証明する。七対象生成とHilbert関数の一致だけからの推論ではない。元のRains heartの非豊富性はこの新しいheartを妨げず、`θM=M` と `χ(e,M)=−1` から全heartでのAbel非実現を結論しない。また、各ファイバーの強Noether性と相対有限表示だけを全パラメータの相対Noether性・基底変更・heart降下へ置き換えない。
 
 参照の機械検査は、この分担と実際のinput・labelの整合を確認する。参照グラフに辺がないことだけで、証明の正しさや一次文献の仮定充足を保証しない。

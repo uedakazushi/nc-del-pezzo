@@ -94,6 +94,27 @@ $\mathscr C_p$ のclassicalかつstrong generatorとなる。
 元の構造対象に関するEuler標数を追って非豊富性を示す。
 線束によるMorita変換で構造対象を変える操作を，元の標識のままの消滅とは混同しない。
 
+\begin{theorem}[非臨界点でのsection復元]
+\label{intro:gluing-reconstruction}
+$p\in U_0(\C)$ とし，右section環を $R_p=B(p)^{\mathrm{op}}$ と置く。
+構造対象と反標準自己同値を保つ同値
+\[
+ \mathscr C_p\simeq D^b(\operatorname{qgr}_rR_p),\qquad
+ e_p\longmapsto\mathcal O,\qquad \sigma_p\longmapsto(1)
+\]
+が存在する。移送したheartはNoetherで，$(e_p,\sigma_p)$ はample pairをなし，
+homological dimensionは二，Serre関手は $(-1)[2]$ である。
+\end{theorem}
+
+第\ref{sec:ku-gluing-section-reconstruction}節で実際の導来section関手を構成する。
+中心元による曲線商から $\chi$ 条件と有限cohomologyを得て，
+Cartier三角とsectionのunitを比較し，負twistのtraceが非零に移ることを確かめる。
+この比較と七対象生成から完全忠実性を，smoothなsourceと豊富性から本質的全射性を導く。
+軌道Extの次元の一致だけを同値の根拠にしていない。
+Rainsの指定heartの非豊富性は，この別のheartの存在と両立する。
+ただし結論は固定複素点上であり，相対Noether性，任意Noether基底変更およびheartの降下を伴う
+開族としての $U_X^{\mathrm{Ab}}=U_0$ は未証明である。
+
 \subsection{変形と同値の認識}
 
 第\ref{sec:ku-gluing-deformations}節では，全ての $p\in X$ に対して
@@ -131,6 +152,11 @@ smoothな三角貼合せはOrlov\cite[Proposition~3.8, Theorem~3.25]{OrlovGluing
 
 本稿で加えるのは，全Artin変形を扱う有限行列表示，構造対象を保つ点模型，
 相対族と実核，低次数積による臨界スキームの検出，および点付き変形と同値の認識である。
+非臨界点でのsection復元には，twisted曲線環のbalanced dualizing complex
+\cite[Theorem~7.3]{Yekutieli1992Balanced}，
+normal元によるその持上げと $\chi$ の判定
+\cite[Theorems~5.1(1), 4.5]{YekutieliZhang1999Auslander}，
+projective cohomologyの有限性・消滅\cite[Theorem~4.2]{YZ1997}を用いる。
 豊富列によるheartの認識にはBondal--Orlov
 \cite[Appendix]{BondalOrlov2001}の原理と，
 heart制限からの導来延長\cite[Proposition~A.2]{MattisWeiss2024}を用いる。

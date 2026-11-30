@@ -1,6 +1,6 @@
 # 文献・依存関係・新規性の範囲
 
-2026-11-30（JST） / v0.44。完全な書誌は [references.bib](../references.bib)。以下は使用する一次資料の具体的な箇所、現行論文での適用とその限界を示す。外部論文のPDFは収録しない。
+2026-11-30（JST） / v0.45。完全な書誌は [references.bib](../references.bib)。以下は使用する一次資料の具体的な箇所、現行論文での適用とその限界を示す。外部論文のPDFは収録しない。
 
 ## 1. 他研究からの数学的入力
 
@@ -240,7 +240,7 @@ Toën–Vaquié, *Moduli of objects in dg-categories*, Ann. Sci. ENS **40** (200
 | Bondal–Orlov, *Reconstruction of a variety from the derived category and groups of autoequivalences*, Compos. Math. **125** (2001), 327–344, DOI [10.1023/A:1002470302976](https://doi.org/10.1023/A:1002470302976)。[著者稿](https://homepage.mi-ras.ru/~orlov/papers/rec.pdf) Appendix Definition A.1 / Proposition A.3, pp.14–15 | 豊富列からheartと導来自己同値を認識する先行原理。今回の相対補題はGrothendieck圏の全射的生成系とbrutal切断からaisleを直接回復する。非正則基底上の全coherent対象をperfectとする仮定は置かない。2026-11-30確認 |
 | Mattis–Weiß, *The derived ∞-category of Cartier Modules*, [arXiv:2410.17102v2](https://arxiv.org/pdf/2410.17102v2), 17 February 2026、Appendix Proposition A.2, pp.32–33、Remark A.7 | Grothendieck圏からの余極限を保つt-exact導来関手と、heart上の余極限を保つ完全関手の圏の同値。標的t構造のright completeness、left separatedness、filtered-colimit compatibilityを確認して使用。これによりF=D(F^heart)を自然変換・合成・係数作用のcoherenceを含めて認識し、実Abel族とperfect核をČech降下する。著者稿と最新v2の該当本文を2026-11-30確認 |
 
-`kuznetsov_gluing_nc_chart.tex` の具体的な前進は、既存の実companion chartの固定古典ファイバーからS→Xを作り、点族のKS同型でétaleと示して、基点を含むZariski開上の実Abel族へ降ろすことにある。形式同型だけからheartや核の代数化を推論しない。既知のgluing・豊富列・導来普遍性と、この具体的な比較を区別する。最大Abel実現開は、下記の直接証明により全臨界点を避ける。さらに固定した滑らかな複素次数一曲面Xでは、相対section復元により `U_X^Ab=U₀=X\|Z|` と決定する。rotationとshiftによるpoint chartの交差は下記で決定する。固定した複素Xの全自己同値によるchart同一視は例外生成系の認識で得られ、固定圏の相対全自己同値核は上記Toën–Vaquiéの一般論と標準核によりΓ×BG_mへ記述する。X自身も動く次数一曲面族の全核と、実際にétale局所幾何化された残余圏の古典companionの降下は下記の別の証明で扱う。動くXでのAbel存在・section復元、全nc範囲の局所幾何化・被覆、比較核の大域的存在、包括的新規性の確認は残る。
+`kuznetsov_gluing_nc_chart.tex` の具体的な前進は、既存の実companion chartの固定古典ファイバーからS→Xを作り、点族のKS同型でétaleと示して、基点を含むZariski開上の実Abel族へ降ろすことにある。形式同型だけからheartや核の代数化を推論しない。既知のgluing・豊富列・導来普遍性と、この具体的な比較を区別する。最大Abel実現開は、下記の直接証明により全臨界点を避ける。さらに固定した滑らかな複素次数一曲面Xでは、相対section復元により `U_X^Ab=U₀=X\|Z|` と決定する。rotationとshiftによるpoint chartの交差は下記で決定する。固定した複素Xの全自己同値によるchart同一視は例外生成系の認識で得られ、固定圏の相対全自己同値核は上記Toën–Vaquiéの一般論と標準核によりΓ×BG_mへ記述する。X自身も動く次数一曲面族の全核と、実際にétale局所幾何化された残余圏の古典companionの降下は下記の別の証明で扱う。動くXの非臨界点族についても下記の実section復元と許容Abel降下で存在を証明し、比較核の大域化は整数torsor・G_m-gerbeによる必要十分条件を得る。全nc範囲の局所幾何化・被覆、障害類の具体的な消滅、包括的新規性の確認は残る。
 
 ### 全点の貼合せ変形と点開部分保存同値
 
@@ -289,9 +289,23 @@ S. A. Kuleshov and D. O. Orlov, *Exceptional sheaves on del Pezzo surfaces*, **R
 
 `thm:ku-moving-full-equivalences` の相対化では、同値による点開の像とrotationされた標準点開が、ともに基底上properな曲面であることを使う。両開の交叉の補集合のproper像を除くと、二つの開がschemeとして等しくなる基底の開部分を得る。この集合論的proper像の判定は任意基底変更と両立し、非被約基底も含む。既存の `thm:ku-point-open-equivalence-recognition` により、各整数mの標準核の像は相対核空間で開となる。有限型複素普遍空間の閉点でcross-X補題を適用して全核を覆い、任意基底へ引き戻す。結論は古典Isom・局所定数整数・基底線束とその全自然同型を保持する。各ファイバーのHH¹消滅だけから相対flat性を仮定したり、形式同型類の比較だけから実核を同定したりしない。相対Bertini恒等式の無選択な大域線型化も、この証明の入力ではない。
 
-`thm:ku-moving-point-gluing-groupoid` は全核のnormal formと三角貼合せを用い、O上の実同型を標識した点模型間の同値を、点を送る古典同型の離散群oidへ認識する。`cor:ku-moving-pointed-gluing-stack` はétale局所でこの模型を持つ問題だけを古典モジュライstack `D_{2,1}` 上の普遍点付き曲面へ同定する。固定Xのresidual gerbe `BAut(X)` への制限は `[X/Aut(X)]`、指定した `Spec C→D_{2,1}` への2-fiberはXである。全nc圏の被覆や、動く曲面族での全Abel実現は含まない。
+`thm:ku-moving-point-gluing-groupoid` は全核のnormal formと三角貼合せを用い、O上の実同型を標識した点模型間の同値を、点を送る古典同型の離散群oidへ認識する。`cor:ku-moving-pointed-gluing-stack` はétale局所でこの模型を持つ問題だけを古典モジュライstack `D_{2,1}` 上の普遍点付き曲面へ同定する。固定Xのresidual gerbe `BAut(X)` への制限は `[X/Aut(X)]`、指定した `Spec C→D_{2,1}` への2-fiberはXである。この点模型stackの同定自体はAbel存在を入力としない。下記の独立したsection復元によって、その全許容Abel実現locusを普遍非臨界開へ同定する。全nc圏の被覆は主張しない。
 
 `thm:ku-degree-one-companion-descent` では、実相対核によるétale局所幾何化から得る遷移核を、その一意な古典Isom成分へ送る。核のcoherenceが実曲面射のcocycleを与え、canonical束の自然性で反標準の偏極も貼り合う。既知の有効降下は [Stacks Tag 0D40](https://stacks.math.columbia.edu/tag/0D40), Lemma 99.14.3の偏極properスキームのfppf stack性を用い、2026-11-30に一次本文を確認した。IIの局所幾何化を入力として次数一の `U^{geom}_{2,1}→D_{2,1}` を得ることはIIIの後続の帰結であり、IIの証明へ逆向きに用いない。整数・線束の遷移データの自明化は結論せず、大域的な比較Morita核の存在と区別する。一般モジュライ理論・降下は既知入力であり、本稿での具体的適用と全核認識の包括的新規性・優先権は未確定である。
+
+### 比較Morita核の大域化障害
+
+[比較核の障害](../papers/sections/kuznetsov_gluing_kernel_obstruction.tex) の `thm:ku-global-kernel-obstruction` は、既に存在する圏族Aと、降下した古典companion Xの同一視を入力とする。`thm:ku-moving-full-equivalences` の実合成則から、X上で恒等を誘導する自己同値stackはmonoidally `Z×BG_m` となる。局所比較核の遷移 `T_X^(m_ij)⊗H_ij` は整数torsorとG_m-gerbeを与え、その類 `a∈H¹_et(S,Z)` と `b∈H²_et(S,G_m)` がともに零であることが、指定したcompanion同一視を誘導する大域perfect Morita核の存在と同値である。線束H_ijの三重同型と四重交叉の結合則を保持し、固定被覆のスカラーČech二次cochainだけで全H²を表すとは仮定しない。
+
+| 一次資料と確認箇所 | 本稿での役割と限界 |
+|---|---|
+| Toën, *Derived Azumaya algebras and generators for twisted derived categories*, Invent. Math. 189 (2012), no.3, 581–652；[著者2011年12月稿](https://www.math.univ-toulouse.fr/~btoen/dgazumaya.pdf)、Theorem 2.4（p.20）、Corollary 2.12と証明（p.26）、Proposition 3.6（p.31）、Theorem 3.7・Corollary 3.8（p.32）、Theorem 0.1・§4.1；`ToenDerivedAzumaya2012` | 2026-11-30に本文を一次確認。locally presentable dg圏のfpqc降下、`Z×BG_m` のdelooping、dg代数表示とcompact local generatorの区別を用いる。generatorの局所存在から大域存在を得る定理はqcqs基底を仮定する。本文の判定は既存Aの核の降下であり、全cohomology類のnc del Pezzo族としての実現定理ではない。誌名・巻頁は[著者出版一覧](https://www.math-beb.fr/publications/)でも確認した |
+| SGA 4, tome 3, Exposé IX, Proposition 3.6(ii)・Remark 3.7；[再組版本文](https://pi.math.cornell.edu/~dkmiller/bin/sga4-3.pdf)、PDF index26、再組版p.20、原版欄外pp.29–30；`SGA4III` | 2026-11-30に本文と該当頁画像を確認。既約かつgeometrically unibranchな基底のH¹_et(Z)消滅を、normal locally Noetherian基底の各連結成分へ適用する。再組版表紙の巻表示には誤記があるためExposé番号を基準にし、tome 3・LNM 305・1973年・DOIは[出版社](https://link.springer.com/book/10.1007/BFb0070714)で確認した |
+| [Stacks Tag 03AJ](https://stacks.math.columbia.edu/tag/03AJ), Lemma 21.4.3 | 2026-11-30に一次本文を確認。任意siteのアーベルsheafに対するH¹とtorsorの分類。H²とbanded gerbeの全分類が同Tagに記載されているとは扱わない |
+
+`cor:ku-normal-kernel-obstruction` では整数側が消え、gerbeの中立性だけが残る。一方 `ex:ku-integer-obstruction-nodal` は二つの有理曲線が二点で交わる基底上に非自明な整数torsorを直接構成する。この例は障害群が一般には零でないことを示し、その整数類を持つnc del Pezzo族の存在までは主張しない。通常のAzumaya類のtorsion性と、derived Azumaya・compact perfect generatorの存在も区別する。本稿の整数はTの冪であり、shift [1]の整数と無条件に同一視しない。
+
+標準的なtorsor・gerbe・dg降下理論を新規の一般定理とは扱わない。今回の独立AI点検は実合成則、cocycleの添字、gauge変換、gerbe中立化からのperfect核の降下、normal基底の生成点による証明、二-gon例とscopeを対象とした。形式証明器・人間による包括的査読・この適用の優先権確認は未実施である。
 
 ### 点貼合せの臨界スキームと三次軌道
 
@@ -401,15 +415,27 @@ Keeler, *Ample filters of invertible sheaves* の [訂正を含む一次本文](
 
 [kuznetsov_gluing_relative_section.tex](../papers/sections/kuznetsov_gluing_relative_section.tex) の `thm:ku-relative-section-reconstruction` は、七対象の相対生成と実section関手から `Ind(C_A)≃D(QGr_r R_A)` およびcompact部分の同値を構成する。曲線商との随伴単位を比較して負一次軌道のtraceを同定し、sourceのSerre pairingによるsplit injectionから全負軌道の実Hom写像を同型と示す。Cartier三角ではHodge線を保持する。任意Noether基底変更は、軌道RHomのperfect性と基底変更、導来tensorによるtorsion商の比較から証明する。一般Aでcompact圏と `D^b(qgr_r R_A)` を同一視せず、後者の同定は幾何学的体ファイバーに限る。
 
-`cor:ku-relative-admissible-abel` はMの全条件を確認する。既存の反標準aisle認識とMattis–Weiß Proposition A.2によるcoherentな導来延長を用いてheartと実perfect Morita核を降下し、臨界点の負Ext障害と合わせて `thm:ku-maximal-abel-noncritical` の `U_X^Ab=U₀` を得る。全Artin実現の冪零filtrationだけから開族を代数化したものではない。固定した複素Xの全残余自己同値によるpoint chartの同一視は、上記のKO分類とtilting代数の別証明で決定した。固定圏の相対全自己同値groupoidはHH¹剛性と標準核のcoherenceにより記述し、X自身も動く次数一曲面族の全核にはproper点開の一致locusと有限型普遍空間の別証明を用いる。実étale局所幾何化を持つ次数一残余圏の古典companionも降下する。動くXでのAbel存在・section復元、全nc範囲の局所模型・被覆、大域比較核の存在は引き続き留保する。
+`cor:ku-relative-admissible-abel` はMの全条件を確認する。既存の反標準aisle認識とMattis–Weiß Proposition A.2によるcoherentな導来延長を用いてheartと実perfect Morita核を降下し、臨界点の負Ext障害と合わせて `thm:ku-maximal-abel-noncritical` の `U_X^Ab=U₀` を得る。全Artin実現の冪零filtrationだけから開族を代数化したものではない。固定した複素Xの全残余自己同値によるpoint chartの同一視は、上記のKO分類とtilting代数の別証明で決定した。固定圏の相対全自己同値groupoidはHH¹剛性と標準核のcoherenceにより記述し、X自身も動く次数一曲面族の全核にはproper点開の一致locusと有限型普遍空間の別証明を用いる。実étale局所幾何化を持つ次数一残余圏の古典companionも降下する。曲面も動く非臨界点族への実section復元は次項の追加証明で得る。全nc範囲の局所模型・被覆は未決定であり、一般の大域比較核には上記の二つの障害の消滅が必要十分である。
 
 相対二節には証明を記載し、局所コホモロジー比較、有限次元性とunbounded局所化の順序、実unitとtrace、負Hom、非平坦基底変更、Mの条件とheart降下の主要論証を複数のAI担当が独立に点検した。新たな数値再実行や形式証明器による検証ではなく、既存入力全体の再証明・人間の通読・包括的新規性の確認も意味しない。中央商・Serre対応・compact生成・Morita理論の一般原理は既知であり、本点族への相対適用と最大Abel開の決定の優先権は別途調査する。
+
+### 曲面も動く非臨界点族のAbel実現
+
+[動く族の幾何](../papers/sections/kuznetsov_gluing_moving_abel_geometry.tex) と [実section復元](../papers/sections/kuznetsov_gluing_moving_abel.tex) は、smooth properな次数一del Pezzo族X/Sと非臨界点断面を任意locally Noetherian複素基底で扱う。IIのsmoothな古典chartと実companion核から、基点断面全体を含む実Abel atlasを作る。基点以外では正規化点族の係数線を保持して実restriction・cotwist・Hodge線・graph核・乗法付きTHCR商を構成する。中央性の等式はsmooth有限型普遍基底で先に証明してから非被約基底へ引き戻し、Keelerの任意Noether基底の定理と有限内部次数の中央元持上げを使う。
+
+全幾何体上の七生成については、任意の代数閉K/C上の新しい曲面に同じ代数的証明を適用する。Orlov, *Derived categories of coherent sheaves and triangulated categories of singularities*, [一次本文](https://math.nyu.edu/~tschinke/.manin/submitted/orlov.pdf) のTheorem 2.5（pp.11–12）、Proposition 2.17・Corollary 2.18（pp.17–18）、§3.1（p.18）、Theorem 3.10（p.22）を2026-11-30に確認した。Gorenstein graded環とMFは任意体上で定義され、MFの `(6)=[2]` とIIの実評価三角から `T⁶=[2]`、`S_K⁶=[10]` が得られる。一つの複素曲面の係数拡大に限定した議論ではなく、全剰余体によるunbounded対象の検出へ使う。
+
+`thm:ku-moving-relative-cohomology` は、既存の一般係数におけるpro-Tor比較、g-localization、内部次数ごとの安定化へ新しい実中央商を入力する。`thm:ku-moving-section-reconstruction` は標的軌道Homのperfect性・導来基底変更を先に示し、作用付きlocalization unitと曲線のderived section unitを同定してtraceを比較する。同じHodge線を両側に保持し、負HomはSerre pairingによるsplit左逆で認識する。有限窓による実Morita核と任意の非平坦な普通基底変更とのcoherenceが得られ、graded section加群自体のperfect性は主張しない。
+
+`cor:ku-moving-admissible-abel` がIの全相対条件とheart・核の降下を確認し、`thm:ku-moving-maximal-abel-stack` はO標識付き局所点模型内の全許容Abel実現を普遍非臨界開へ同定する。臨界排除は第三軌道複体の**導来ファイバー**の負cohomologyを使う。非正則基底ではcompact圏とD^b(coh)を混同せず、aisleの認識を相対Ind圏内で行う。全nc圏が点模型に属するという被覆や、任意の既存Abel heartの開性を主張するものではない。
+
+今回の独立AI点検は、新二ソースの全本文とその既存入力への接続を対象とした。基点chartの実核と線束補正、全幾何体のMF周期、有限cdからunbounded生成への順序、unitとHodge線、負Hom、非平坦導来基底変更、Mの全条件、Abel降下と最大locusを点検した。一般理論の新規性は主張せず、Rainsの指定heartとsection heartを区別する。数値計算の再実行・形式証明器・人間による全証明査読・包括的な優先権確認は今回の点検に含めない。組版・参照検査の実測は[再現手順](../docs/reproduction.md)に分ける。
 
 ### heartの開性を使う際に残る仮定
 
 Abramovich–Polishchuk, *Sheaves of t-structures and valuative criteria for stable complexes*, [arXiv:math/0309435v2](https://arxiv.org/pdf/math/0309435)、Theorem 2.6.1とProposition 3.3.2（PDF p.25）を確認した。固定Xのt構造からX×S上のconstant heartを作り、その既存heartへの対象の所属の開性を示す。
 
-Polishchuk, *Constant families of t-structures on derived categories of coherent sheaves*, [arXiv:math/0606013v2](https://arxiv.org/pdf/math/0606013)、Proposition 2.3.7（PDF p.13）は、flatなX→Sと、既にD(X)上にあるNoetherianかつS-localなt構造を仮定する。Theorem 3.3.6（PDF pp.19–20）は固定XからX×Sへのconstant familyを構成する。いずれも、変動するsmooth properな非可換圏の一ファイバーのheartを代数的開近傍へ延長する一般定理としては使えない。Toën–Vaquiéの対象・核モジュライも比較先の圏族を先に要する。全Artin実現からZariski開のAbel族へ進むには、相対sectionの証明または追加の代数化入力が必要である。固定したXの非臨界点族では上記の相対section証明によりこの段階を完了したが、既存のheart開性定理の仮定を外した一般的な代数化定理を得たとは主張しない。
+Polishchuk, *Constant families of t-structures on derived categories of coherent sheaves*, [arXiv:math/0606013v2](https://arxiv.org/pdf/math/0606013)、Proposition 2.3.7（PDF p.13）は、flatなX→Sと、既にD(X)上にあるNoetherianかつS-localなt構造を仮定する。Theorem 3.3.6（PDF pp.19–20）は固定XからX×Sへのconstant familyを構成する。いずれも、変動するsmooth properな非可換圏の一ファイバーのheartを代数的開近傍へ延長する一般定理としては使えない。Toën–Vaquiéの対象・核モジュライも比較先の圏族を先に要する。全Artin実現からZariski開のAbel族へ進むには、相対sectionの証明または追加の代数化入力が必要である。固定したXの非臨界点族と、曲面自身も動く局所点模型では、上記の実section証明と基点の実Abel atlasによりこの段階を完了した。既存のheart開性定理の仮定を外した一般的な代数化定理を得たとは主張しない。
 
 ### 逆被覆の分岐とモノドロミー
 
@@ -632,7 +658,7 @@ Hilbert–Burchは [Eisenbud–Sidman, Lectures on the Geometry of Syzygies, The
 
 通常Kuの全次元復元については上記の近接するTorelli・変形研究との比較を先に行う。その他の優先する比較・調査は次の六点である。
 
-1. **動く古典族のAbel実現と先行研究比較。** 固定した複素次数1曲面では、U₀上の任意Noether基底のsection復元と最大Abel開を得た。全残余核の分類は動く次数一曲面族へ進み、古典Isom・局所定数整数・基底線束と全2射を保持する。O標識付き局所点模型は普遍点付き古典曲面stackとなり、実相対核によるétale局所幾何化を持つ次数一残余圏の古典companionは大域降下する。次はX自身も動く族のAbel存在・section復元、相対Bertini比較、全nc範囲での局所模型の存在・被覆と比較核の大域化障害を調べる。KO分類、Bertini公式、Toën–Vaquiéの一般基礎環の対象モジュライ、偏極スキームの降下は既知入力である。各ファイバーのHH¹消滅だけで相対flat性やétale性を仮定せず、自己同型群の特殊化を保持する。Elagin–Shinderの告知に対応する全群定理の正確な内容・仮定・証明を取得し、優先権と寄与を確定する。Rainsの指定heartと本稿section heartの違いも保つ。
+1. **動く古典族のAbel実現と先行研究比較。** 固定した複素次数1曲面では、U₀上の任意Noether基底のsection復元と最大Abel開を得た。全残余核の分類は動く次数一曲面族へ進み、古典Isom・局所定数整数・基底線束と全2射を保持する。O標識付き局所点模型は普遍点付き古典曲面stackとなり、実相対核によるétale局所幾何化を持つ次数一残余圏の古典companionは大域降下する。曲面と点が同時に動く非臨界族の実section復元・許容Abel降下・最大locusも証明した。次は全nc範囲での局所模型の存在・被覆、相対Bertini比較、比較核の整数torsor・G_m-gerbeの具体的な非零例や消滅条件を調べる。KO分類、Bertini公式、Toën–Vaquiéの一般基礎環の対象モジュライ、偏極スキームの降下は既知入力である。各ファイバーのHH¹消滅だけで相対flat性やétale性を仮定せず、自己同型群の特殊化を保持する。Elagin–Shinderの告知に対応する全群定理の正確な内容・仮定・証明を取得し、優先権と寄与を確定する。Rainsの指定heartと本稿section heartの違いも保つ。
 2. **全方向中心構成の比較と明示化。** 同じambient上の全方向中心と有限中心商、同じ族のArtin完成を既存の形式中心持上げ・filtered楕円代数・全Abel変形理論と比較する。追加の主開条件の明示、中心元の選択の違い、既知の公式との関係を調べる。
 3. **全方向有限族と既存理論の比較。** 全topの退化曲線、強・積Noether性の零方向への降下、同じ族の相対tails・Serre・smooth proper開近傍を、既存のTHCR・filtered変形・圏の変形理論と比較する。Keelerのmultiple divisors論文の本文と正確な仮定を確認し、体上・相対基底上の適用範囲を整理する。同じ有限族の全Artin普遍性と、全O同値による有限型atlasを区別する。
 4. **滑らかな開集合の明示。** 得られた有限部分対角解消とHom複体から、具体的な係数の非消滅条件を計算する。開近傍の存在証明と、その判別式の明示は異なる状態である。

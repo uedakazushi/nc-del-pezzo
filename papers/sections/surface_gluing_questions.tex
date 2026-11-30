@@ -1,9 +1,11 @@
 % !TeX root = ../surface-gluing.tex
-% 2026-11-30 / v0.44
+% 2026-11-30 / v0.45
 \section{動く古典族と大域的な貼合せの課題}
 
-定理\ref{thm:ku-maximal-abel-noncritical}により，固定した滑らかな次数一曲面では
-最大Abel実現開が $U_X^{\mathrm{Ab}}=U_0=X\setminus|Z|$ と決まった。
+定理\ref{thm:ku-moving-section-reconstruction}と
+定理\ref{thm:ku-moving-maximal-abel-stack}により，曲面も動く次数一の局所点模型では，
+最大Abel実現部分が普遍相対非臨界開となる。
+固定した複素曲面での式は $U_X^{\mathrm{Ab}}=U_0=X\setminus|Z|$ である。
 任意のNoether基底に対する相対 $\chi$ と有限cohomological dimension，
 実section同値，perfect Morita核，任意の導来基底変更とheartの有効降下を含む結論である。
 固定点・全通常Artin変形・環の普遍Noether性はそれぞれの証明を保持し，
@@ -38,15 +40,27 @@ Rainsの指定heartの非豊富性は，この内在的な別heartによるAbel�
 古典companionをstackの射として大域降下した
 （系\ref{cor:ku-moving-pointed-gluing-stack}，定理\ref{thm:ku-degree-one-companion-descent}）。
 
-次の構造課題は，曲面も動く非臨界点族に相対section復元を拡張することである。
-相対中央曲線商の実restriction，普遍Noether性，相対$\chi$，標的Homのperfect性と
-実unitによる比較を，古典族の係数も含めて確認する必要がある。
-これにより，普遍点付き曲面内の全許容Abel実現部分の決定を目指す。
-点模型のMorita分類だけからheartの存在を推論しない。
+動く非臨界族の相対section復元には，基点断面近傍の実Abel chartと，
+基点を除いた領域の正規化Abel線束・実restrictionを使う。
+中央性は滑らかな有限型普遍基底上で証明した後に引き戻し，
+一般の非被約基底に閉点の等式をそのまま適用しない。
+普遍Noether性，相対$\chi$，全幾何点での七生成，標的Homのperfect性と
+実unitのtrace比較が，元の三角族を復元する。
 
-別の課題は，古典companionの降下後に残る比較核の遷移
-$\mathsf T^{m_{ij}}\otimes H_{ij}$ を自明化する条件の決定である。
-曲面の有効降下と，大域的なMorita比較核の存在は区別する。
+古典companionの降下後に残る比較核については，
+定理\ref{thm:ku-global-kernel-obstruction}が
+$H^1_{\text{ét}}(S,\mathbb Z)$ と
+$H^2_{\text{ét}}(S,\mathbb G_m)$ の二つの障害を与える。
+両方の消滅が大域比較核の存在と同値であり，正規基底では整数側が消える。
+この存在判定を，任意の障害対の非可換del Pezzo族による実現とは区別する。
+
+次の構造課題は，実際の非可換族から得る貼合せ対象が，
+どの条件で上の点開部分に属するかを認識することである。
+古典的な残余圏を持つことだけでは，点idealと同じ数値類・自己Extを持つ
+非点対象を排除できない。
+有限個の反標準軌道とその積，または許容豊富性が，
+この非点対象を検出するかを調べる必要がある。
+また，この許容Abel問題で実際に現れる二つの大域障害の範囲も未決定である。
 parity核そのものの相対比較には，基底線束と$\mu_2$のcoherenceを別途確認する。
 全ncモジュライ上の局所幾何化，その被覆・成分数はなお未解決である。
 局所点模型のstackや幾何的開上のcompanion射は，この全体を被覆するという主張を含まない。

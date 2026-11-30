@@ -28,7 +28,9 @@ Rainsの指定heartが非豊富となる例でも，この別heartによる復�
 相対 $\chi$ とコホモロジー次元の上界二を証明する。
 実際のsection関手は任意のNoether基底上で元の三角族を復元し，
 perfect Morita核，任意の導来基底変更，内在的な豊富heartの有効降下を与える。
-従って最大Abel実現開は反標準pencilの非臨界開 $U_X^{\mathrm{Ab}}=X\setminus|Z|$ に等しい。
+この復元は古典曲面自体も動く次数一族へ拡張され，
+任意の局所Noether基底上で，非臨界断面から実際の許容Abel族を構成する。
+従って局所点模型の最大Abel実現部分は，普遍点付き曲面の非臨界開に等しい。
 一般の非正則基底ではcompact部分と有界coherent導来圏を区別する。
 全点の通常Artin Morita変形は点付き古典曲面の変形に一致し，
 点開部分を保つ残余同値は曲面同型と基底線束から認識される。
@@ -54,8 +56,11 @@ Abel実現部分は $[U_X^{\mathrm{Ab}}/\operatorname{Aut}(X)]$ となる。
 同値層のflatnessを仮定せず，非被約基底を含む相対分類を得る。
 構造対象を標識した局所点模型のstackは，古典次数一モジュライ上の普遍点付き曲面と同値になる。
 実核による局所幾何化が存在する次数一の開部分では，古典companionはstackへの射として大域降下する。
-比較Morita核の大域化，動く曲面族の全非臨界部分のAbel実現，
-および全非可換モジュライの被覆は残る課題である。
+与えられた局所幾何的な残余圏の大域比較核の存在障害を，
+$H^1_{\text{ét}}(S,\mathbb Z)$ と
+$H^2_{\text{ét}}(S,\mathbb G_m)$ の二つの類として記述する。
+通常の正規基底では整数障害は消えるが，線束gerbeの障害は別に残り得る。
+全非可換族の局所点模型による認識と，全モジュライの被覆・成分分類は残る課題である。
 \end{abstract}
 \tableofcontents
 \input{sections/surface_gluing_introduction}
@@ -79,12 +84,15 @@ Abel実現部分は $[U_X^{\mathrm{Ab}}/\operatorname{Aut}(X)]$ となる。
 \input{sections/kuznetsov_gluing_relative_noether}
 \input{sections/kuznetsov_gluing_relative_cohomology}
 \input{sections/kuznetsov_gluing_relative_section}
+\input{sections/kuznetsov_gluing_moving_abel_geometry}
+\input{sections/kuznetsov_gluing_moving_abel}
 \input{sections/kuznetsov_gluing_point_equivalences}
 \input{sections/kuznetsov_gluing_numerical_actions}
 \input{sections/kuznetsov_gluing_rotation_charts}
 \input{sections/kuznetsov_gluing_full_autoequivalences}
 \input{sections/kuznetsov_gluing_relative_autoequivalences}
 \input{sections/kuznetsov_gluing_moving_equivalences}
+\input{sections/kuznetsov_gluing_kernel_obstruction}
 \input{sections/kuznetsov_gluing_nonpoint_models}
 \input{sections/kuznetsov_orbit_compute}
 \input{sections/surface_gluing_questions}

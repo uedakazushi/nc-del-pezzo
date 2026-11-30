@@ -2,7 +2,7 @@
 
 **大川新之介・植田一石の共同研究。** 研究プロジェクトの共同性を示すもので、論文の著者確定とは区別する。共有用の入口は [research-hub-okawa](https://github.com/uedakazushi/research-hub-okawa)。
 
-**2026-11-30（JST） / v0.44 — 現行研究一式**
+**2026-11-30（JST） / v0.45 — 現行研究一式**
 
 最初に [研究方針](00_research_plan.md) を読む。対象は一般の `n ≥ 2`、次数 `d=1,2`。構造対象 **Oだけを標識**し、射には全てのO保存完全Abel同値を採用する。GitHub mainが正本である。
 
@@ -16,10 +16,10 @@
 | --- | --- | --- |
 | I：モジュライ | [nc-del-pezzo.tex](papers/nc-del-pezzo.tex) | 全O保存Abel変形、有限型DM開、Poisson比較の次数5・4とモノドロミー、正規化境界 |
 | II：残余圏 | [kuznetsov-components.tex](papers/kuznetsov-components.tex) | 通常Kuznetsov成分の全Artin古典復元と、実核を持つétale局所幾何化 |
-| III：貼合せ | [surface-gluing.tex](papers/surface-gluing.tex) | 次数1の点模型、固定Xの最大Abel開、動く曲面族の全Morita核と点付きstack、幾何化開から古典companionのstack降下 |
+| III：貼合せ | [surface-gluing.tex](papers/surface-gluing.tex) | 次数1の点模型、動く非臨界族のAbel実現、全Morita核と点付きstack、古典companionの降下と大域比較核の二障害 |
 | IV：高次比較 | [poisson-shadows.tex](papers/poisson-shadows.tex) | companionとshadowの二次差、同時固定環、四次障害、二次零粗曲線 |
 
-主要な証明依存は **I → II、I・II → III、I・II・III → IV**。後続の応用案内は証明入力と区別する。必要な定理・仮定とソースの所属は [四稿の依存表](research/paper_dependencies.md) を参照する。I・IIの公表準備は、IIIの動く非臨界族のsection復元・比較核の大域化やIVの四次零因子の問題と並行して進める。
+主要な証明依存は **I → II、I・II → III、I・II・III → IV**。後続の応用案内は証明入力と区別する。必要な定理・仮定とソースの所属は [四稿の依存表](research/paper_dependencies.md) を参照する。I・IIの公表準備は、IIIの点模型認識・実際の障害類の分析やIVの四次零因子の問題と並行して進める。
 
 `make pdf` で四稿を依存順に組版する。一稿だけなら `python3 scripts/build_papers.py papers/surface-gluing.tex` のように指定でき、入力となる稿も先に組版する。出力は `build/<主原稿名>.pdf` と同名のSyncTeX。`make check-papers` は証明の単一所属、参照・引用、ローカルリンクを検査する。詳しくは [再現手順](docs/reproduction.md) を参照。
 
@@ -156,7 +156,7 @@ rank 2の二次零incidence上では、四次商障害を有限型の標識付�
 
 **動く非臨界開で、任意Noether基底の相対χと有限コホモロジーを証明した。** `Spec A→U₀` と右section環 `R_A=B_A^op` に対し、torsion関手とsection関手の導来次元はそれぞれ `cd Γ≤3`、`cd ω≤2` である。有限生成graded加群の局所コホモロジーは各内部次数で有限A加群、全cohomological次数に共通の内部次数上界を持つ。これから左右の相対χ、coherent tailsの有限コホモロジーとSerre消滅、相対豊富対、全twistによるunbounded compact生成を導く。[相対局所コホモロジーと豊富性](papers/sections/kuznetsov_gluing_relative_cohomology.tex) は中央曲線商と局所化を使う直接証明であり、体上のdualizing定理を一般基底へ流用していない。
 
-**実際のsection関手は全U₀上で相対導来同値を与え、最大Abel実現開はU₀に一致する。** 任意の可換Noether環Aと `Spec A→U₀` について、`F_A=π_AΓ_A` が `Ind(C_A)≃D(QGr_r R_A)` とcompact部分の同値を誘導し、構造対象・反標準シフトを保つ。有限窓の実際のdg代数比較からperfect Morita核を得て、任意の非平坦な導来基底変更とcoherenceにも両立する。tails heartと核を降下すると、全U₀上にモジュライMの条件を満たすAbel族が得られる。[相対section復元と最大Abel実現開](papers/sections/kuznetsov_gluing_relative_section.tex) の `thm:ku-relative-section-reconstruction`、`cor:ku-relative-admissible-abel`、`thm:ku-maximal-abel-noncritical` に証明を置く。一般の非正則Aでcompact部分と有界coherent導来圏を同一視せず、この一致とhomological dimension 2は幾何学的ファイバーで証明する。対象は固定した滑らかな複素曲面X上の動く点族であり、Xも動く一般基底の相対section復元は残る。古典companionそのものの降下は、実核による局所幾何化を仮定して下記で証明する。
+**実際のsection関手は全U₀上で相対導来同値を与え、最大Abel実現開はU₀に一致する。** 任意の可換Noether環Aと `Spec A→U₀` について、`F_A=π_AΓ_A` が `Ind(C_A)≃D(QGr_r R_A)` とcompact部分の同値を誘導し、構造対象・反標準シフトを保つ。有限窓の実際のdg代数比較からperfect Morita核を得て、任意の非平坦な導来基底変更とcoherenceにも両立する。tails heartと核を降下すると、全U₀上にモジュライMの条件を満たすAbel族が得られる。[相対section復元と最大Abel実現開](papers/sections/kuznetsov_gluing_relative_section.tex) の `thm:ku-relative-section-reconstruction`、`cor:ku-relative-admissible-abel`、`thm:ku-maximal-abel-noncritical` に証明を置く。一般の非正則Aでcompact部分と有界coherent導来圏を同一視せず、この一致とhomological dimension 2は幾何学的ファイバーで証明する。この節では固定した滑らかな複素曲面X上の動く点族を扱い、Xも動く一般基底への拡張は下記の相対定理で与える。古典companionそのものの降下は、実核による局所幾何化を仮定して下記で証明する。
 
 **点貼合せ圏の全通常Morita変形は、任意の点pで点付き古典曲面(X,p)の変形に一致する。** 例外対象eは一意な同型類で持ち上がり、残余圏の全Artin古典復元と相対点開埋込みから全変形を回収する。形式空間は10次元で滑らかであり、`0→T_pX→HH²(C_p)→H¹(T_X)→0`、`HH⁰=C`、他次数は零となる。Abel実現開への所属を仮定しない。未切断の高次群oidではなく、特殊ファイバーを標識した通常Artin同型類関手の定理である。[全点の変形](papers/sections/kuznetsov_gluing_deformations.tex) に証明を置く。
 
@@ -170,13 +170,17 @@ rank 2の二次零incidence上では、四次商障害を有限型の標識付�
 
 **全相対自己同値を、基底線束と2射を保持して認識した。** 固定Xの全相対perfect Morita自己同値は、任意の局所NoetherなC基底S上で、局所定数な(f,m)∈Aut(X)×Zと基底線束Hから `f_*T^m(-)⊗H` と一意に認識される。Pic(S)は線束と同型の群oidであり、群stackは `underline(Aut(X)×Z)×B G_m` となる。通常のスカラー剛性化をC上で先に同定するため、Sの被約性・正則性・有限型性は不要である。O標識付き点貼合せの相対同値群oidはq=fpを満たすfの離散群oidとなり、これらの局所模型をstack化すると `[X/Aut(X)]`、許容Abel部分は `[U₀/Aut(X)]` となる。 [全相対自己同値と点貼合せの商](papers/sections/kuznetsov_gluing_relative_autoequivalences.tex) に証明を置く。一般の剛性原理はToën–Vaquiéの既知の代数性定理への適用であり、明示的な離散群とcoherentな標準核を組み合わせる。導来自己同値stackのétale性や、全NCモジュライの被覆は主張しない。
 
+**曲面自体も動く非臨界族の、実際のAbel実現を構成した。** 任意のNoether C-代数A上の滑らかな次数1族X/Aと非臨界断面pに対し、正規化した点貼合せの右section環から `πΓ:Ind(C_(X,p))≃D(QGr_r R)` を得る。compact部分のperfect Morita核、構造対象・反標準shift、任意の非平坦な通常Noether基底変更との導来比較を保つ。基点近傍はIIの実Abel atlasから作り、残りは正規化Abel線束による実restrictionとHodge線付き中央曲線商を用いる。中央性は滑らかな有限型普遍基底で証明してから一般基底へ引き戻す。局所Noether基底へのheart降下と臨界点の負Ext障害を合わせると、許容Abelな局所点模型のstackは、古典モジュライ上の普遍非臨界開に等しい。[相対幾何と普遍Noether性](papers/sections/kuznetsov_gluing_moving_abel_geometry.tex)、[section復元と最大Abel部分](papers/sections/kuznetsov_gluing_moving_abel.tex) に証明を置く。全非可換圏が点模型であるとは主張しない。
+
 **曲面自体も動く族の全Morita同値を認識した。** 任意の局所NoetherなC基底Sとsmooth properな次数1族X/S,Y/Sに対し、全同値核のstackは `Isom_S(X,Y)×underline Z×B G_m` であり、実際のS同型f、局所定数な整数m、基底線束Hによる `f_*T_X^m⊗H` が全ての核と自然同型を与える。動く族ではfを局所定数とは扱わない。非qc Sも許し、perfect性は基底上局所的な意味とする。Isom空間や核空間のS上の平坦性を仮定せず、任意の非平坦な通常の基底変更と核の合成に両立する。[動く曲面族の全核・点付きstack・companion](papers/sections/kuznetsov_gluing_moving_equivalences.tex) の `thm:ku-moving-full-equivalences` が証明の正本である。
 
 証明では、相対単純対象モジュライ内の二つのproperな点開部分の一致条件を、閉補集合のproper像を除く開部分として構成する。この開は任意の基底変更と両立する。各整数mについて古典Isomを核のrigidificationの開部分へ同定し、有限型Hilbert普遍族上の複素点の分類とJacobson性で全体を覆った後、任意のSへ引き戻す。S自身の閉C点での検出や、HH¹消滅からの平坦性を仮定していない。一般の核モジュライはToën–Vaquiéの既知理論を使い、複素点の二曲面間の認識はKOの例外対象分類と実際の配置代数による。
 
 **局所的なO標識付き点貼合せのstackは、古典モジュライ上の普遍点付き曲面そのものである。** `thm:ku-moving-point-gluing-groupoid` は相対同値群oidを `q=f∘p` を満たす古典同型fの離散群oidへ同定する。整数mは零、線束Hは標識によって自明化される。`cor:ku-moving-pointed-gluing-stack` はétale・fppf局所点模型のstackを普遍曲面 `𝓧→𝓓_(2,1)` と認識する。固定X₀のresidual gerbe `B Aut(X₀)` 上の引戻しは `[X₀/Aut(X₀)]` であり、特定の曲面との同定も保持する `Spec C→𝓓_(2,1)` の2-fiberはX₀自身である。
 
-**次数1の幾何化開では、古典companionがstackへの大域射として降下する。** `thm:ku-degree-one-companion-descent` は、残余圏がétale局所で実際の相対perfect核によりK_Xへ同定されることを仮定する。重なりの全核から一意な古典同型を取り出すと実際のcocycleが得られ、反標準束を伴う有効降下により `ρ_Ku:𝔘^geom_(2,1)→𝓓_(2,1)` が定まる。可換零切断では恒等で、既存の粗射に一致する。一方、大域比較核には遷移 `T^{m_ij}⊗H_ij` と線束の三重交叉上のcoherenceが残り、その自明化は別課題である。全nc族の局所幾何化・被覆・成分数はこの定理に含まれない。
+**次数1の幾何化開では、古典companionがstackへの大域射として降下する。** `thm:ku-degree-one-companion-descent` は、残余圏がétale局所で実際の相対perfect核によりK_Xへ同定されることを仮定する。重なりの全核から一意な古典同型を取り出すと実際のcocycleが得られ、反標準束を伴う有効降下により `ρ_Ku:𝔘^geom_(2,1)→𝓓_(2,1)` が定まる。可換零切断では恒等で、既存の粗射に一致する。一方、大域比較核には遷移 `T^{m_ij}⊗H_ij` と線束の三重交叉上のcoherenceが残り、その自明化条件は次の障害定理で判定する。全nc族の局所幾何化・被覆・成分数はこの定理に含まれない。
+
+**大域比較核の存在は、二つの障害の消滅で判定できる。** 古典companion X/Sを同定した、既に存在する局所幾何的な残余圏Aに対し、`a(A/X)∈H¹_et(S,Z)` と `b(A/X)∈H²_et(S,G_m)` を構成した。大域perfect Morita核 `A≃K_X` の存在はa=b=0と必要十分である。aは整数回転のtorsor、bは三重交叉の結合則を含む線束gerbeである。正規な局所Noether基底ではa=0となるが、非正規二-gonには非自明な整数torsorがある。大域核が存在するとき、その選択全体は一つの核を基準に `H⁰(S,Z)×Pic(S)`、自然自己同型は `Γ(S,O_S^×)` で記述できる。[比較核の障害](papers/sections/kuznetsov_gluing_kernel_obstruction.tex)。任意の抽象的障害対を許容Abel族が実現するという主張や、H²のtorsion性は含まない。
 
 **点idealと同じ数値類・自己Extを持つ非点対象も存在する。** (−1)曲線Eの縮約π:X→Yと縮約点qから、`F_E=Lπ*I_q` を得る。非零torsion O_E(−1)を持つため点idealではないが、単純性とExt次元(1,2,0)は一致する。XとYの普遍点族から部分的に重なる開chartと異なるDVR特殊化を構成し、単純対象モジュライの非分離性を示す。[縮約模型と非分離性](papers/sections/kuznetsov_gluing_nonpoint_models.tex)。この現象は、自己同値による点chartの軌道分類と両立する。
 
@@ -188,7 +192,7 @@ rank 2の二次零incidence上では、四次商障害を有限型の標識付�
 
 有限計算の基礎は [Poisson方向の規格化](papers/sections/kuznetsov_gluing_poisson_scale.tex)、[反標準生成元と有限乗法複体](papers/sections/kuznetsov_orbit_compute.tex)、[shadowの回収](papers/sections/kuznetsov_shadow_extraction.tex) に置く。
 
-曲面の一般Hessian二次公式、両次数全nのFermat同時固定環、次数2の全Hilbert関数、短い零方向とμ4三点の実四次非消滅・厳密長さ5は得た。全二次零incidenceの既約性と一般長さ5、実粗曲線の唯一の節点と13点境界も決定した。全点の通常Morita変形、固定Xの非臨界開全体のsection復元と最大Abel開を基礎に、曲面も動く任意局所Noether基底で全Morita核と2射を認識した。局所点貼合せstackは普遍点付き曲面となり、次数1の幾何化開では古典companionがstackへ降下する。次は動く非臨界族の相対section復元と、大域比較核の整数・線束による遷移データの自明化条件を優先する。一般のsimple対象モジュライには縮約先の別chartが実在するが、自己同値による像は正確に整数chart U_mである。四次零Cartier因子の残る支持・位数と、内在的点模型の実dg合成・orbit積による一般計算法は並行課題とする。古典族が動く相対点族・Abel縮約の自然性は得たが、その一般基底上のsection復元、parity核の大域比較、高次元の一般係数の二次公式、全nc族の局所幾何化と全モジュライの被覆・成分数は未解決である。古典companionの降下と比較Morita核の大域化は区別する。
+曲面の一般Hessian二次公式、両次数全nのFermat同時固定環、次数2の全Hilbert関数、短い零方向とμ4三点の実四次非消滅・厳密長さ5は得た。全二次零incidenceの既約性と一般長さ5、実粗曲線の唯一の節点と13点境界も決定した。全点の通常Morita変形、固定Xの非臨界開全体のsection復元と最大Abel開を基礎に、曲面も動く任意局所Noether基底で全Morita核と2射を認識した。局所点貼合せstackは普遍点付き曲面となり、次数1の幾何化開では古典companionがstackへ降下する。動く非臨界族のsection復元と大域比較核の二障害判定を得たため、次は点模型への所属認識と、実際の許容Abel族に現れる障害類を優先する。一般のsimple対象モジュライには縮約先の別chartが実在するが、自己同値による像は正確に整数chart U_mである。四次零Cartier因子の残る支持・位数と、内在的点模型の実dg合成・orbit積による一般計算法は並行課題とする。古典族が動く相対点族・Abel縮約と、一般基底上のsection復元を得た。parity核の大域比較、高次元の一般係数の二次公式、全nc族の局所幾何化と全モジュライの被覆・成分数は未解決である。古典companionの降下と比較Morita核の大域化は区別する。
 
 証明は [曲面の形式復元](papers/sections/kuznetsov_surface.tex)、[相対構成・étale局所幾何化](papers/sections/kuznetsov_relative.tex)、[二次差・同時固定交わり](papers/sections/kuznetsov_shadow_obstruction.tex)、[一般Poissonファイバーの分離](papers/sections/kuznetsov_cyclic_fibres.tex)、[内在的周期](papers/sections/kuznetsov_intrinsic_period.tex)、[次数2の条件付き剛性](papers/sections/kuznetsov_hessian_rigidity.tex)、[次数1の分類・反例](papers/sections/kuznetsov_hessian_counterexample.tex)、[次数2の節点延長判定](papers/sections/kuznetsov_nodal_extension.tex)、[次数1の節点延長判定](papers/sections/kuznetsov_degree_one_nodal_extension.tex)、[次数1候補の幾何](papers/sections/kuznetsov_degree_one_candidate_geometry.tex)、[有限Poisson対称性の限界](papers/sections/kuznetsov_poisson_symmetry_obstruction.tex)、[Ku固定ファイバーの有限行列正規形](papers/sections/kuznetsov_gluing_normal_form.tex)。各主張の既知入力と追加仮定を本文で明示する。一次資料・論理の独立点検と有理数・多項式の厳密計算を実施した。形式証明器による検証と包括的な新規性確認はしていない。
 
@@ -267,7 +271,7 @@ Veronese環の有限表示は右Noether性とaugmentationの有限syzygyから�
 
 ## 残る核心と確実性
 
-貼合せ稿IIIでは、固定した複素Xの最大Abel実現開 `U_X^Ab=U₀` を保ち、曲面も動く全Morita核を `Isom×underline Z×B G_m` へ認識した。O標識付き局所点模型は古典普遍曲面となり、次数1の幾何化開から古典companionのstack射も得た。次は動く非臨界族の相対section復元と、古典降下後に残る `T^{m_ij}⊗H_ij` の遷移データを自明化できる条件を調べる。相対HH¹消滅だけでflatnessやétale性を仮定しないという注意は引き続き有効である。動く族のparity核・基底線束・μ₂のcoherence、全nc族の局所幾何化と全モジュライの被覆・成分数は未解決である。Elagin–Shinderの小次数del Pezzo部分圏の全自己同値定理の本文は未確認で、新規性・優先権の確認も優先する。
+貼合せ稿IIIでは、曲面も動く非臨界点族の実section復元と、許容Abelな局所点模型のstackが普遍非臨界開に等しいことを証明した。全Morita核は `Isom×underline Z×B G_m`、局所幾何的残余圏の古典companionは大域降下し、比較核の存在はH¹の整数torsorとH²の線束gerbeの二障害で判定できる。次は、実際の非可換族の貼合せ対象が点開に属する条件と、許容Abel族で現れる障害類を調べる。相対HH¹消滅だけでflatnessを仮定せず、全Artin実現だけでheartの代数化を推論しない。動くparity核・基底線束・μ₂のcoherence、全nc族の局所幾何化と全モジュライの被覆・成分数は未解決である。Elagin–Shinderの小次数del Pezzo部分圏の全自己同値定理の本文は未確認で、新規性・優先権の確認も優先する。
 
 最高活性部分の逆係数写像は、h=1の二係数族で次数1が5、次数2が4であり、両次数で全lowerを各top分枝に三角的に一意復元できる。規格化中心そのもののtorsor Tを用い、全方向族W→TのCasimir Jacobianからétale性を得る。全同値群oidの商は像の座標群飽和の商となり、元の中心パラメータの余分な多価性は消える。次数2はbinary quarticのV₄安定化群とnormalizer商S₃、次数1は源のy²-free ambientと終域のdepressed Weierstrass形を比較し、同じ全座標群のCartesian商図式から全モジュライの次数4・5を得た。次数1ではα=A₄(D)が内在的な原始元となり、既存の五次式が全関数体拡大を与える。証明は主原稿の最高活性計算、両次数の一般次数、一般モノドロミーの三節群に置く。
 

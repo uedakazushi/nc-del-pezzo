@@ -1,5 +1,5 @@
 % !TeX root = ../surface-gluing.tex
-% 2026-11-30 / v0.44
+% 2026-11-30 / v0.45
 
 \section{動く次数一曲面族の全Morita同値}
 \label{sec:ku-gluing-moving-equivalences}
@@ -518,7 +518,8 @@ IIの定理\paperref{NCDPKuznetsov}{II-thm:surface-ku-formal}の同値類比較�
 $HH^1=0$ だけから同値核空間が基底上\'{e}taleであるとは結論していない。
 また $HH^2$ の変形・障害情報と導来モジュライの構造は残っている。
 任意の非可換圏族が\'{e}tale局所的にこの幾何学的形を持つことや，
-曲面も動く族の非臨界点貼合せに対する全Abel復元は，本定理だけの帰結ではない。
+曲面も動く族の非臨界点貼合せに対する全Abel復元には，
+第\ref{sec:ku-gluing-moving-abel}節の実restrictionとsection関手の別証明を用いる。
 \end{remark}
 
 \subsection{曲面も動く点貼合せの構造対象付き同値}
@@ -735,10 +736,11 @@ residual gerbe上では曲面の同定を局所的にしか選ばないので，
 任意の非可換del Pezzo族がこの局所模型で被覆されることや，
 これが全非可換モジュライの成分であることは主張しない。
 また，曲面自体が任意の基底上で動く場合の全非臨界点模型に
-許容Abel heartが存在することも，本節のMorita比較からは従わない。
+許容Abel heartの存在には，第\ref{sec:ku-gluing-moving-abel}節の相対復元を用いる。
 固定した複素曲面についてのAbel部分
 $[U_0/\operatorname{Aut}(X_0)]$ は系\ref{cor:ku-fixed-point-gluing-stack}によるが，
-それを任意の動く古典族へ拡張するには別の相対section復元が必要である。
+任意の動く古典族のAbel部分は
+定理\ref{thm:ku-moving-maximal-abel-stack}により普遍相対非臨界開となる。
 \end{remark}
 
 \subsection{幾何化された残余圏の古典companionの降下}
@@ -823,6 +825,8 @@ $\mathfrak U^{\mathrm{geom}}_{2,1}$ の\'{e}tale被覆上で必要な $X_i,P_i$ 
 という形で残る。整数は $m_{jk}+m_{ij}=m_{ik}$ を満たし，
 線束には三重交叉上のtensor比較とそのcoherenceがある。
 これらの遷移データを自明化することと，古典同型のcocycleを有効化することは異なる。
+続く定理\ref{thm:ku-global-kernel-obstruction}で，この自明化を
+整数torsorと線束gerbeの二つのcohomology類の消滅として判定する。
 全非可換モジュライで局所幾何化が存在すること，次数二以上の同じ核分類，
 および全体の被覆・成分数は本定理の結論ではない。
 \end{remark}

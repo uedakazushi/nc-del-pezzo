@@ -1,6 +1,6 @@
 # 再現手順と検証範囲
 
-2026-11-30（JST） / v0.44
+2026-11-30（JST） / v0.45
 
 ## 組版
 
@@ -252,15 +252,23 @@ python3 computations/verify_kuznetsov_orbit_shadow.py --r 7 --configuration lega
 
 ### 本版で実施した確認
 
-第III稿の `kuznetsov_gluing_moving_equivalences.tex` に、曲面自体も動く次数一族の全相対perfect Morita核、O標識付き点貼合せ群oidと普遍点付きstack、幾何化された残余圏の古典companionの大域降下の証明を記載した。任意の局所Noetherな複素基底を扱い、非被約・非有限型・非準コンパクトな場合も許す。perfect性は基底局所であり、通常基底に沿う導来tensorと導来基底上の全モジュライの分類を区別する。
+第III稿の `kuznetsov_gluing_moving_abel_geometry.tex` と `kuznetsov_gluing_moving_abel.tex` に、曲面も動く非臨界点族の実section復元、perfect Morita核、任意の非平坦な通常Noether基底変更、heartの降下と最大Abel部分の証明を記載した。局所点模型の許容Abel stackは古典普遍曲面の相対非臨界開である。一般の全非可換族の点模型への所属認識は未解決として区別する。
 
-**証明の独立点検。** KO＋tilting評価積による二曲面間の複素点分類、proper点開部分の一致開と任意基底変更、有限型Hilbert普遍族、HH単位coneの振幅、混合可逆核の代数性、Isomからrigidificationへの開同型、普遍空間だけでのJacobson検出、実標準核による線束回収・合成coherenceを別担当AIが全文点検し、rootも照合した。相対Isomのflatnessを仮定せず、IIのArtin同型類比較を全群oidの比較とみなしていない。O標識付き点群oid・stackの証明と古典companion降下の証明も執筆者とは別の担当が全文点検した。点付き同型の実等式、residual gerbeと特定対象の2-fiberの区別、古典曲面と比較核の降下の違いを確認した。人間の査読・形式証明器による検証ではない。
+**証明の独立点検。** 執筆者とは別のAI担当とrootが、相対非臨界開、smooth有限型普遍基底、正規化Abel線束と実restriction、cotwistのHodge線、graph核、中央性と積付き曲線商、普遍左右・積Noether性を全文点検した。さらに基点断面全体を覆う実Abel chart、任意代数閉拡大体での七生成、相対cohomology、標的Homの先行するperfect性、実unit・trace、負Homのsplit左逆、unbounded同値・非平坦導来基底変更、許容条件とstack降下を独立点検した。臨界排除のH⁻¹が相対cohomology層でなく導来ファイバーの群であることを明記した。具体的な未解決の隙は点検範囲で見つからなかったが、人間の査読や形式証明器の確認とは異なる。
 
-**一次資料と既存入力。** Toën–Vaquiéの一般可換基礎環の規約（刊行p.394）、smooth properのfinite type性（Corollary 2.13, p.408）、対象moduliの代数性（Theorem 3.6, p.422）、simple rigidificationとG_m-gerbe（Corollary 3.22, p.436）を一次本文で確認した。Stacks Tags 0D01（Hilbert関手）、0D2S（相対ample性の開性）、0D1F（Isom）、02J6（Jacobson性）、0D40（偏極proper族のfppf降下）の該当本文も確認した。KO例外対象分類と既存格子・tilting・点開認識は保持した証明入力であり、今回原典・上流証明を全て再検証したとは扱わない。Elagin–Shinderの正確な全群定理・証明、包括的新規性・優先権は未確認である。
+**大域比較核。** `kuznetsov_gluing_kernel_obstruction.tex` の全証明を執筆者以外の二担当が独立点検した。monoidal splittingからの整数torsorと線束gerbe、a≠0でも定まるb、三重・四重のcoherenceとgauge変更、a=b=0から実核・逆核・随伴射を降下する議論を確認した。正規locally Noetherian基底でのH¹_et(Z)消滅、非正規二-gonの非自明torsor例、抽象障害類の実現と単一大域生成元の区別も点検した。
+
+**一次資料と既存入力。** Toënの著者版 *Derived Azumaya algebras and generators for twisted derived categories* のTheorem 2.4（p.20）、Corollary 2.12と証明（p.26）、Theorem 3.7・Corollary 3.8（p.32）、SGA 4, Exposé IX, Proposition 3.6(ii)・Remark 3.7、Stacks Tag 03AJを確認した。moving Abel証明の入力であるIIの実companion、Rains・Keeler・Orlovおよび固定Xの相対証明は必要箇所を照合したが、上流の全証明を再監査したとは扱わない。Elaginの著者論文一覧と2026-11-12講演告知も再確認したが、告知に対応する全自己同値定理本文は未取得であり、包括的新規性・優先権は未確認である。
 
 今回、新たな数値計算や既存の大規模orbit計算、QQ関係行列消去、数学checker一式は実行していない。形式証明器、人間の通読・査読、全上流証明の再検証も未実施である。組版・静的検査・画像確認の実数は下記で別に扱う。
 
 ### 既存結果に対する点検の保持範囲
+
+第III稿の `kuznetsov_gluing_moving_equivalences.tex` に、曲面自体も動く次数一族の全相対perfect Morita核、O標識付き点貼合せ群oidと普遍点付きstack、幾何化された残余圏の古典companionの大域降下の証明を記載した。任意の局所Noetherな複素基底を扱い、非被約・非有限型・非準コンパクトな場合も許す。perfect性は基底局所であり、通常基底に沿う導来tensorと導来基底上の全モジュライの分類を区別する。
+
+**動く全核の既存点検。** KO＋tilting評価積による二曲面間の複素点分類、proper点開部分の一致開と任意基底変更、有限型Hilbert普遍族、HH単位coneの振幅、混合可逆核の代数性、Isomからrigidificationへの開同型、普遍空間だけでのJacobson検出、実標準核による線束回収・合成coherenceを別担当AIが全文点検し、rootも照合した。相対Isomのflatnessを仮定せず、IIのArtin同型類比較を全群oidの比較とみなしていない。O標識付き点群oid・stackの証明と古典companion降下の証明も執筆者とは別の担当が全文点検した。点付き同型の実等式、residual gerbeと特定対象の2-fiberの区別、古典曲面と比較核の降下の違いを確認した。人間の査読・形式証明器による検証ではない。
+
+**全核認識の一次資料。** Toën–Vaquiéの一般可換基礎環の規約（刊行p.394）、smooth properのfinite type性（Corollary 2.13, p.408）、対象moduliの代数性（Theorem 3.6, p.422）、simple rigidificationとG_m-gerbe（Corollary 3.22, p.436）を一次本文で確認した。Stacks Tags 0D01（Hilbert関手）、0D2S（相対ample性の開性）、0D1F（Isom）、02J6（Jacobson性）、0D40（偏極proper族のfppf降下）の該当本文も確認した。KO例外対象分類と既存格子・tilting・点開認識は保持した証明入力であり、本版で原典・上流証明を全て再検証したとは扱わない。Elagin–Shinderの正確な全群定理・証明、包括的新規性・優先権は未確認である。
 
 **固定曲面の全相対核の点検。** 二随伴射のperfect coneによる可逆開、smooth対角による自己Homの基底変更、HH¹=0と体C上のflatnessによる通常rigidificationのétale性、全複素点の分類、gerbeの中立化を点検済みである。canonical束とevaluationから標準核のAut(X)-equivarianceを得て、随伴unit/counitで整数冪のcoherenceを確認した。O標識付き点群oid・商stack・許容Abel部分の証明も複数担当が独立点検した。TV Corollaries 3.17,3.22,3.24・Lemma 3.25とStacks Tags 0B2G,02GUの一次確認を保持する。相対基底へのflatnessの外挿には用いない。
 
@@ -274,7 +282,7 @@ python3 computations/verify_kuznetsov_orbit_shadow.py --r 7 --configuration lega
 
 **実際のsection同値と任意の導来基底変更。** `kuznetsov_gluing_relative_section.tex` では、全代数閉拡大体上の七生成、全素idealの剰余体によるunbounded複体の検出、perfectな第一変数のHom基底変更を確認した。複素閉点だけの検査や、基底の有限Krull次元は仮定しない。Cartier三角の両側で同じHodge線を保持し、曲線のderived sectionと随伴unitの自然性から、関手が実際に誘導するtrace比較を同定した。負twistのHom比較には、正twistの比較とsourceのSerre pairingから作る左逆、および全素idealでの同階数性を用いる。非平坦な係数変更では導来tensorがtorsion導来部分圏を保つことと反復基底変更のcoherenceを点検し、有限窓のactual dg代数写像からperfect Morita核を得る。graded section複体そのもののR-perfect性は仮定していない。
 
-**モジュライの全条件と最大Abel開。** `cor:ku-relative-admissible-abel` を第I稿の `def:ample-model`・`def:nc-dp-stack` の全条件と照合した。Flatなheartと構造対象、許容豊富列、相対proper性・Serre周期・有向ACM、compact部分とRHomの全基底変更を確認した。幾何学的ファイバーでは有限次元total Homとsmoothな対角から `Dᵇ(qgr)=D(QGr)ᶜ` を得て、Serre関手と非零traceからhomological dimensionがちょうど二となる。一般の非正則基底でこの等式を仮定しない。Tailsの忠実平坦降下、実際のperfect核のcoherentな降下、相対Ind圏内のample aisleによるheartの内在性を点検した。既存の臨界点の負Ext障害と合わせ、固定Xについて `U_X^Ab=U₀=X\|Z|` とU₀全体のAbel族を得る。固定した複素Xの全残余自己同値とchartの同一視は上記の独立した生成系の証明で決定した。固定Xの相対全自己同値groupoidと点模型の商stackは本版の新節で決定した。全nc族上の古典companionと比較核の大域降下は未解決である。
+**モジュライの全条件と最大Abel開。** `cor:ku-relative-admissible-abel` を第I稿の `def:ample-model`・`def:nc-dp-stack` の全条件と照合した。Flatなheartと構造対象、許容豊富列、相対proper性・Serre周期・有向ACM、compact部分とRHomの全基底変更を確認した。幾何学的ファイバーでは有限次元total Homとsmoothな対角から `Dᵇ(qgr)=D(QGr)ᶜ` を得て、Serre関手と非零traceからhomological dimensionがちょうど二となる。一般の非正則基底でこの等式を仮定しない。Tailsの忠実平坦降下、実際のperfect核のcoherentな降下、相対Ind圏内のample aisleによるheartの内在性を点検した。既存の臨界点の負Ext障害と合わせ、固定Xについて `U_X^Ab=U₀=X\|Z|` とU₀全体のAbel族を得る。固定した複素Xの全残余自己同値とchartの同一視は上記の独立した生成系の証明で決定した。固定Xの相対全自己同値groupoidと点模型の商stackは別節で決定した。局所幾何化済み族の古典companionは降下し、比較核の存在は本版の二障害定理で判定する。全nc族の局所幾何化と実障害類の範囲は未解決である。
 
 **相対復元の一次資料。** Keeler (2003) Proposition 7.2・Lemma 7.6の一般Noether基底での豊富列・section復元の仮定を一次本文で確認した。Yekutieli–Zhangのbalanced dualizing complexによるχ・有限次元性は体上の入力であり、一般Noether係数へそのまま移していない。Artin–Zhang Theorem 8.8の正確な一般基底の適用条件は未確認で、相対証明の依存には含めない。Rainsの使用箇所と体の範囲も一次本文に照合したが、その構成全体や第I稿の全上流証明を再検証したものではない。形式証明器、人間の通読・査読、包括的な新規性・優先権の確定は未実施である。
 
@@ -353,9 +361,9 @@ orbitの有限体計算を標数零の二次乗法係数の出力へ読み替え
 
 orbit checkerは `verify_kuznetsov_gluing_normal_form.py`、点配置の `verify_surface_kuznetsov.py` などの既存helpersをimportする。配置の一般位置、普遍行列式・slice階数・tail jetの関連証明書もこの実行で再検算される。shadow抽出CLIは、三つのN×(N+1)行列をキー `matrices`、z²列の0始まり番号を `z2_column` とするJSONを受け取り、z²係数1/2の核の三つの係数列を返す。一般の入力行列を自動で生成する機能とは区別する。
 
-**組版の確認状態（2026-11-30、v0.44）：** 四稿全てのLuaLaTeX・latexmk組版が終了コード0で完了した。PDFはI 231頁、II 38頁、III 160頁、IV 142頁で、各稿と同名のSyncTeXを同じbuild出力先へ生成した。`scripts/check_papers.py` は四稿・102節ソース・1,424ラベル・186ローカルMarkdownリンクを検査し、inputの所属・root・参照・引用・文献キーの欠落や重複はない。証明依存はI→II、I・II→III、I・II・III→IVを保つ。最終四ログのoverfull、未解決参照・引用、ラベル重複、欠落文字は零であり、`git diff --check` も成功した。既存の非致命的な和文倍率・フォント・旧式記法の警告は残る。和文イタリックのFont Infoに含まれる代替通知は未解決参照とは区別する。PDF・組版中間物はGitで追跡しない。
+**組版の確認状態（2026-11-30、v0.45）：** 四稿全てのLuaLaTeX・latexmk組版が終了コード0で完了した。PDFはI 231頁、II 38頁、III 177頁、IV 142頁で、各稿と同名のSyncTeXを同じbuild出力先へ生成した。`scripts/check_papers.py` は四稿・105節ソース・1,471ラベル・203ローカルMarkdownリンクを検査し、inputの所属・root・参照・引用・文献キーの欠落や重複はない。証明依存はI→II、I・II→III、I・II・III→IVを保つ。最終四ログのoverfull、未解決参照・引用、ラベル重複、欠落文字は零であり、`git diff --check` も成功した。既存の非致命的な和文倍率・フォント・旧式記法の警告は残る。和文イタリックのFont Infoに含まれる代替通知は未解決参照とは区別する。PDF・組版中間物はGitで追跡しない。
 
-画像による表示確認は、最終PDFのIII 1–5・8–11・138–150・157–160頁の計26頁で行った。動く曲面の全核・点付きstack・古典companion降下を扱う新第25節の全頁、概要・Introductionの中心定理、目次、残る課題、参考文献を含む。数式と日本語の欠落、はみ出し、重なり、未解決参照は見つからなかった。全核認識の140–145頁、点群oid・stack・companionの146–150頁は別担当がそれぞれ画像を実表示して確認した。これは指定26頁の画像確認であり、四稿全571頁の目視や数学的再監査を意味しない。
+画像による表示確認は、最終PDFのIII 1–5・8–11・115–128・164–167・173–177頁の計32頁で行った。動く非臨界族のAbel実現を扱う第20節と、大域比較核の二障害を扱う第26.8節の全頁、概要・Introductionの中心定理、目次、残る課題、参考文献を含む。新しい二つの証明に対応する115–128・164–167頁は別担当がそれぞれ画像を実表示し、他14頁はrootが表示確認した。頁末の命題見出しを次頁へ移した後、変更された166–167頁をrootが再表示し、残る30確認頁の画素一致も確かめた。数式と日本語の欠落、はみ出し、重なり、未解決参照は見つからなかった。これは指定32頁の画像確認であり、四稿全588頁の目視や数学的再監査を意味しない。
 
 VS Code UI・SyncTeXクリック・形式証明器・人間の通読・外部査読・包括的新規性調査は今回実施していない。
 

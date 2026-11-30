@@ -1,0 +1,213 @@
+% !TeX root = ../surface-gluing.tex
+% 2026-11-30 / v0.45
+
+\subsection{比較Morita核の大域化障害}
+\label{subsec:ku-gluing-kernel-obstruction}
+
+定理\ref{thm:ku-degree-one-companion-descent}が降下するのは古典的な曲面族である。
+ここでは，既に与えられた圏の族について，その古典companionとの
+比較Morita核が大域的に存在するための条件を記述する。
+torsorとgerbeを用いる分類原理は標準的な降下理論である。
+本節で使う特有の入力は，定理\ref{thm:ku-moving-full-equivalences}による
+実際の自己同値核とその合成の記述である。
+
+$S$ をlocally Noetherianな $\C$-scheme，
+$f:X\to S$ を滑らかで固有な次数1 del Pezzo曲面族とし，
+$\mathcal K_X=\langle\OO_X\otimes\Perf(S)\rangle^\perp$ と書く。
+これは $Rf_*F=0$ となる対象の相対直交圏であり，
+非affineな $S$ でも一つの大域対象との直交と取り違えない。
+以下のperfect性は $S$ 上局所的な意味で用いる。
+$\mathcal A$ を，étale局所に実際の相対perfect核によって
+$\mathcal K_X$ とMorita同値になる圏の族とする。
+さらに，$\mathcal A$ の古典companionと $X$ の同一視を固定する。
+局所比較核が別の同一視を誘導する場合は，
+両者の差である古典同型のpushforward核を合成すれば，
+固定した同一視を誘導する局所比較核を選べる。
+この同一視を誘導する比較核のstackを
+\[
+ \mathfrak E_X(\mathcal A,\mathcal K_X)
+\]
+と書く。核の同型を射とし，自然なスカラー自己同型も保持する。
+
+\begin{theorem}[与えられた圏の比較核に対する二つの障害]
+\label{thm:ku-global-kernel-obstruction}
+上の条件の下で，基底変更と両立する二つの標準的な類
+\begin{equation}\label{eq:ku-global-kernel-obstruction-classes}
+ \begin{split}
+ a(\mathcal A/X)&\in H^1_{\text{ét}}(S,\underline{\mathbf Z}),\\
+ b(\mathcal A/X)&\in H^2_{\text{ét}}(S,\mathbf G_m)
+ \end{split}
+\end{equation}
+が定まり，次の二条件は同値である。
+\begin{enumerate}
+\item 固定したcompanionの同一視を誘導する大域的な
+      perfect Morita核 $\mathcal A\simeq\mathcal K_X$ が存在する。
+\item $a(\mathcal A/X)=0$ かつ $b(\mathcal A/X)=0$ である。
+\end{enumerate}
+存在する場合，一つの比較核を選べば，比較核全体の群oidは
+\begin{equation}\label{eq:ku-global-kernel-choices}
+ \underline{\mathbf Z}(S)\times B\mathbf G_m(S)
+\end{equation}
+と同値になる。従ってその同型類は
+$H^0(S,\underline{\mathbf Z})\times\operatorname{Pic}(S)$ で記述され，
+各核の自己同型群は $\Gamma(S,\OO_S^\times)$ である。
+この最後の同値には最初の比較核の選択が必要である。
+\end{theorem}
+
+\begin{proof}
+まず，古典companion上で恒等写像を誘導する自己同値核のstackを
+$\mathfrak G_X$ と書く。
+定理\ref{thm:ku-moving-full-equivalences}の合成との両立により，
+monoidal stackとして
+\begin{equation}\label{eq:ku-global-kernel-split-group}
+ \mathfrak G_X\simeq
+ \underline{\mathbf Z}_S\times B_S\mathbf G_m,
+ \qquad (m,H)\longmapsto T_X^m\otimes H
+\end{equation}
+である。ここで使うのは各ファイバーでの同型類の分類だけではない。
+相対核
+$I_{\Delta_{X/S}}\otimes p_1^*\omega_{X/S}^{-1}[1]$
+による $T_X$ と，その随伴核による負の冪を用いた実際の合成同型を使う。
+従って整数因子と線束因子の間に，未指定の結合則の補正は残らない。
+
+後合成によって $\mathfrak G_X$ は
+$\mathfrak E_X(\mathcal A,\mathcal K_X)$ に作用する。
+局所比較核 $P$ を一つ選べば，
+$Q\mapsto Q\circ P$ は $\mathfrak G_X$ から比較核stackへの同値となる。
+従って比較核stackは $\mathfrak G_X$-torsorである。
+式\eqref{eq:ku-global-kernel-split-group}の二つの射影は，
+それぞれ $\underline{\mathbf Z}$-torsorと
+$\mathbf G_m$-banded gerbeを与える。
+その類を $a(\mathcal A/X)$ と $b(\mathcal A/X)$ と定義する。
+このclassifying stackによる記述については
+\cite[Lemma~21.4.3, Tag~03AJ]{StacksProject}と
+\cite[Corollary~2.12 and its proof]{ToenDerivedAzumaya2012}を参照されたい。
+後者と同じdeloopingの議論を，ここでは
+式\eqref{eq:ku-global-kernel-split-group}に適用している。
+
+この構成を遷移核で明示する。
+étale被覆 $\{U_i\to S\}$ 上で
+$P_i:\mathcal A_{U_i}\xrightarrow{\sim}\mathcal K_{X_{U_i}}$ を選び，
+必要なら被覆を細分する。
+$U_{ij}=U_i\times_SU_j$ 上の遷移核は
+\begin{equation}\label{eq:ku-global-kernel-transition}
+ Q_{ij}=P_jP_i^{-1}\simeq T_X^{m_{ij}}\otimes H_{ij}
+\end{equation}
+と書ける。ここで $m_{ij}$ は局所定数の整数，$H_{ij}$ は線束である。
+合成 $Q_{jk}Q_{ij}\simeq Q_{ik}$ は
+\begin{equation}\label{eq:ku-global-kernel-cocycle}
+ \begin{split}
+ m_{jk}+m_{ij}&=m_{ik},\\
+ \mu_{ijk}:H_{jk}\otimes H_{ij}&\xrightarrow{\sim}H_{ik}
+ \end{split}
+\end{equation}
+を与える。四重交叉では
+\begin{equation}\label{eq:ku-global-kernel-line-associativity}
+ \mu_{ikl}\circ(\operatorname{id}_{H_{kl}}\otimes\mu_{ijk})
+ =\mu_{ijl}\circ(\mu_{jkl}\otimes\operatorname{id}_{H_{ij}})
+\end{equation}
+であり，これは核の合成の結合則から従う。
+線束 $H_{ij}$ とこの同型を用いて $B\mathbf G_m|_{U_i}$ を貼り合わせると，
+上記のgerbeが得られる。
+全ての $H_{ij}$ がこの被覆上で自明になるとは仮定しない。
+また，一つの固定被覆の通常のČech二次cohomologyで
+$H^2_{\text{ét}}(S,\mathbf G_m)$ 全体を計算できるとも仮定しない。
+
+比較核を $P_i'=(T_X^{n_i}\otimes L_i)P_i$ に替えると，
+遷移データは
+\begin{equation}\label{eq:ku-global-kernel-gauge-change}
+ \begin{split}
+ m_{ij}'&=n_j+m_{ij}-n_i,\\
+ H_{ij}'&=L_j\otimes H_{ij}\otimes L_i^{-1}
+ \end{split}
+\end{equation}
+に変わり，$\mu_{ijk}$ も対応する結合同型へ移る。
+従って二つの類は選択に依存せず，構成から基底変更と両立する。
+
+大域比較核があれば，その各 $U_i$ への制限を取って
+全ての遷移を恒等核にできるので，両類は零である。
+逆に $a=0$ なら，整数 $n_i$ を選んで $m_{ij}'=0$ とできる。
+さらに $b=0$ は対応するbanded gerbeの中立性を意味する。
+従って線束 $L_i$ とその比較同型を選び，
+全ての $H_{ij}'$ を自明化するとともに，
+$\mu_{ijk}'$ を標準の乗法同型にできる。
+このとき補正した $P_i'$ は実際の核の降下データを持つ。
+perfect bimoduleとその射のétale降下により大域核 $P$ が得られる。
+逆核とunit，counitも同じデータから降下するので，$P$ はMorita同値核である。
+ここでは $\mathcal A$ 自体は既に与えられており，
+任意の抽象的な圏の降下データの実現定理を仮定する必要はない。
+
+最後に大域核 $P$ を一つ固定すれば，後合成による
+$\mathfrak G_X(S)\xrightarrow{\sim}
+\mathfrak E_X(\mathcal A,\mathcal K_X)(S)$
+が得られる。式\eqref{eq:ku-global-kernel-choices}と自己同型群の主張は
+式\eqref{eq:ku-global-kernel-split-group}から従う。
+\end{proof}
+
+\begin{corollary}[正規基底で残る障害]
+\label{cor:ku-normal-kernel-obstruction}
+$S$ がnormalでlocally Noetherianならば
+$H^1_{\text{ét}}(S,\underline{\mathbf Z})=0$ である。
+従って定理\ref{thm:ku-global-kernel-obstruction}の大域核の存在条件は
+$b(\mathcal A/X)=0$ となる。
+\end{corollary}
+\begin{proof}
+消滅は\cite[Expos\'e~IX, Proposition~3.6(ii)]{SGA4III}の
+geometrically unibranchな既約基底に対する結果を，
+$S$ の開かつ閉な連結成分に適用したものである。
+直接には，各成分の生成点の包含を $j:\eta\to S$ とすると，
+normal性から $\underline{\mathbf Z}_S=j_*\underline{\mathbf Z}_\eta$ である。
+Lerayの低次完全列は
+\[
+ H^1_{\text{ét}}(S,\underline{\mathbf Z})
+ \hookrightarrow H^1_{\text{ét}}(\eta,\underline{\mathbf Z})
+\]
+を与える。右辺は絶対Galois群から離散群 $\mathbf Z$ への
+連続準同型の群であり，その像は有限なので零である。
+\end{proof}
+
+\begin{example}[非正規基底の整数torsor]
+\label{ex:ku-integer-obstruction-nodal}
+一般のlocally Noetherian基底では整数側の消滅は成り立たない。
+例えば $S\subset\mathbf P^2_{\C}$ を
+\[
+                         z(xy-z^2)=0
+\]
+で定める。これは直線と滑らかな二次曲線が
+$p=[1:0:0]$，$q=[0:1:0]$ の二点で横断的に交わる曲線である。
+$U=S\setminus\{p\}$，$V=S\setminus\{q\}$ はともに連結で，
+$U\cap V$ は二つの連結成分を持つ。
+その一方で $0$，他方で $1$ となる局所定数関数 $c$ を取り，
+$U\times\mathbf Z$ と $V\times\mathbf Z$ を平行移動 $n\mapsto n+c$ で貼り合わせる。
+これはZariski局所に自明な $\underline{\mathbf Z}$-torsorである。
+もし大域切断があれば，連結な $U,V$ 上でその表示は整数定数となるため，
+その差が $U\cap V$ の二成分で異なることはできない。
+従ってこのtorsorは非自明で，
+$H^1_{\text{ét}}(S,\underline{\mathbf Z})\ne0$ である。
+これは障害が属する群の消滅を一般には仮定できないことを示す例である。
+この例だけから，この類を持つ特定の非可換del Pezzo族の存在を主張してはいない。
+\end{example}
+
+\begin{remark}[gerbe，Azumaya代数，大域生成元の区別]
+\label{rem:ku-kernel-obstruction-scope}
+定理\ref{thm:ku-global-kernel-obstruction}は既に存在する $\mathcal A$ に対する
+核の存在判定であり，任意の二つのcohomology類が
+本論文の非可換del Pezzo族から実現されるという分類ではない。
+一般のMorita圏の形式を全て構成するには，圏そのものの効果的降下を別に使う。
+また，その形式を一つの大域dg代数で表示するには，
+大域compact生成元の存在を区別しなければならない。
+To\"enの\cite[Theorem~2.4, Proposition~3.6, Theorem~3.7 and Corollary~3.8]
+{ToenDerivedAzumaya2012}はこの区別を扱う。
+特にcompact生成元の局所存在から大域存在を得る同定理は
+quasi-compactかつquasi-separatedな基底を仮定する。
+非quasi-compactな $S$ に対して，本節から単一の大域生成元の存在は導かない。
+
+さらに，$b$ は $H^2_{\text{ét}}(S,\mathbf G_m)$ の類であり，
+無条件にそのtorsion部分へ置き換えてはいけない。
+通常のAzumaya代数から来る類はtorsionであるが，
+derived Azumaya代数とcompact perfect生成元には同じ制限はない
+\cite[Theorem~0.1 and Section~4.1]{ToenDerivedAzumaya2012}。
+本論文の整数因子は $T_X$ の冪を表す。
+これをderived Azumaya理論に現れるcohomological shiftの整数因子と
+そのまま同一視してはいけない。
+\end{remark}

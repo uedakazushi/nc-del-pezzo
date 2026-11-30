@@ -1,6 +1,6 @@
 # 再現手順と検証範囲
 
-2026-11-30（JST） / v0.33
+2026-11-30（JST） / v0.34
 
 ## 組版
 
@@ -224,7 +224,9 @@ python3 computations/verify_kuznetsov_orbit_shadow.py --r 7 --configuration lega
 
 ## 検証の状態
 
-**v0.33で実行・点検した範囲。** `verify_kuznetsov_plucker_hilbert.py` を実行し、N=3,…,7の全関係QQ消去との一致と、五種の二次transvectant共通核の比較が全てPASS。平方零括弧商の表現分解、全多重次数の有限和、三角形socleと非level性の証明を別担当が独立に点検した。固定曲面の点gluingについて、単純対象モジュライへの開埋込み、相対Abel族の左右射影、例外断面上の線束次数とgerbe中立化を独立に点検した。Toën–Vaquié、Altman–Kleiman、Bedratyuk、Hering–Howardの使用箇所と適用範囲を一次資料で確認した。μ4では関係次数6の全orbit・全鎖検査・NC二次正規化を実行し、保存した五段核の独立checkerも複数担当がPASSを確認した。三次残差を許す抽出補題、単元minorによる持上げとGalois共役の証明を独立に点検した。実値と再現手順は「μ4三点の実四次非消滅」を参照する。形式証明器、人間の通読、原稿全体の再監査、包括的新規性確認は未実施。
+**現行の追加証明の確認範囲。** `kuznetsov_gluing_relative.tex` と `kuznetsov_gluing_nc_chart.tex` の証明を執筆し、別担当が独立に点検した。相対基点のdet V=z*L、N^canの正規化、任意平方零idealに対する点開埋込み、非被約基底上のAbel右射影の随伴射、古典Isomに関する自然性を確認した。三角dg族の対角解消、実companion chartからの共通étale近傍、反標準軌道による標準aisleの認識、heart制限と導来延長のcoherence、Abel族とperfect核の有効降下、内在的反標準環の有限表示も独立に点検した。Toën–Vaquié、Altman–Kleiman、Orlov、Bondal–Orlov、Mattis–Weißの一次本文で使用箇所と仮定を確認した。形式証明器、人間の通読、原稿全体の再監査、包括的新規性確認は未実施である。今回、既存の大規模orbit計算とQQ関係行列消去は再実行していない。
+
+**保持する厳密計算と既存の点検。** `verify_kuznetsov_plucker_hilbert.py` を実行し、N=3,…,7の全関係QQ消去との一致と、五種の二次transvectant共通核の比較が全てPASS。平方零括弧商の表現分解、全多重次数の有限和、三角形socleと非level性の証明を別担当が独立に点検した。固定曲面の点gluingについて、単純対象モジュライへの開埋込み、相対Abel族の左右射影、例外断面上の線束次数とgerbe中立化を独立に点検した。Toën–Vaquié、Altman–Kleiman、Bedratyuk、Hering–Howardの使用箇所と適用範囲を一次資料で確認した。μ4では関係次数6の全orbit・全鎖検査・NC二次正規化を実行し、保存した五段核の独立checkerも複数担当がPASSを確認した。三次残差を許す抽出補題、単元minorによる持上げとGalois共役の証明を独立に点検した。実値と再現手順は「μ4三点の実四次非消滅」を参照する。形式証明器、人間の通読、原稿全体の再監査、包括的新規性確認は未実施。
 
 種数9/40・全二次rank2の既存三checkerの成功結果を保持する。行列正規化の高さ2・CM性・錐の正規性、導手、弱三次曲面模型、方向忘却の閉埋込み、有限例外の証明を保持し、その全再実行・原稿全体の再監査は行っていない。
 
@@ -271,11 +273,9 @@ orbitの有限体計算を標数零の二次乗法係数の出力へ読み替え
 
 orbit checkerは `verify_kuznetsov_gluing_normal_form.py`、点配置の `verify_surface_kuznetsov.py` などの既存helpersをimportする。配置の一般位置、普遍行列式・slice階数・tail jetの関連証明書もこの実行で再検算される。shadow抽出CLIは、三つのN×(N+1)行列をキー `matrices`、z²列の0始まり番号を `z2_column` とするJSONを受け取り、z²係数1/2の核の三つの係数列を返す。一般の入力行列を自動で生成する機能とは区別する。
 
-**組版の確認状態：** v0.33のgluing・Hilbert・μ4四次節を含むLuaLaTeX・latexmk全体組版が通過し、436頁のPDFとSyncTeXを同じbuild出力先へ生成した。未解決の参照・引用とoverfull boxは零。全73ソースの993ラベルの重複・参照切れ、文献キー、主要Markdownのローカルリンクを確認した。表紙と追加三節の主要定理・数式・結末の計13頁をPNGで点検した。全436頁の目視確認や数学的再監査を行ったという意味ではない。PDF・組版の中間生成物はGitで追跡しない。
+**組版の確認状態：** v0.34の相対点族・Abel右射影・実nc族の二節を含むLuaLaTeX・latexmk全体組版が通過し、450頁のPDFとSyncTeXを同じbuild出力先へ生成した。全75ソースの1,033ラベル、89文献キー、全input・参照・引用と主要Markdownのローカルリンクを確認し、欠落・重複はない。最終ログのTeXエラー、未解決参照・引用、overfull・underfull、欠落文字は零。既存の非致命的な和文倍率・フォント・旧式記法の警告は残る。表紙、序論の新定理、追加二節の全掲載頁の計14頁をPNGで点検し、数式・改頁・参照表示を確認した。全450頁の目視確認や数学的再監査を行ったという意味ではない。PDF・組版の中間生成物はGitで追跡しない。
 
-68個のTeXソース、914個のlabel、全参照・引用、82件の文献項目を静的に照合し、重複label・文献キー、未解決参照・引用、欠落inputはない。Markdownのローカルリンク71件も全て解決する。最終組版ログのTeXエラー・Overfull・Underfull・欠落文字・未解決参照と引用は0件。既存の非致命的警告6件（和文倍率、addjfontfeature、RSFSのサイズ代替、旧式のrm、分数記法overとサイズ要約）は保持し、組版環境の設定を変更していない。
-
-生成したPDFは3,135,185 bytes、SHA-256 `a4addc73e4c9164f0fa7cd8048978103abac5067b84f584e936a4ba1bc46af01`。413頁全体の画像通読ではない。VS Code UI・SyncTeXクリック・形式証明器・人間の通読・外部査読・包括的新規性調査は今回実施していない。
+VS Code UI・SyncTeXクリック・形式証明器・人間の通読・外部査読・包括的新規性調査は今回実施していない。
 
 既存の同変古典復元、周期・Torelli、Fermat全tensor、一般全枝分離、一般節点延長判定の証明と計算資産は保持する。上流の全構成を今回再検証したとは扱わない。
 

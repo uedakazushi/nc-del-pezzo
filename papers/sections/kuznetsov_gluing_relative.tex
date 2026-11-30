@@ -1,0 +1,395 @@
+% !TeX root = ../nc-del-pezzo.tex
+% 2026-11-30 / v0.34
+
+\section{古典曲面が動く族における点貼合せとAbel縮約}
+\label{sec:ku-gluing-relative}
+
+第\ref{sec:ku-gluing-abel-blowdown}節の構成を，古典曲面も動く族へ拡張する。
+基底は被約でなくてよい。固定曲面では一次元ベクトル空間として省略できた
+基底線束を保持すると，右射影に適した普遍族の正規化が得られる。
+また右射影の比較を導来evaluationの三角から直接証明することで，
+幾何点での一致から非被約基底上の射の一致を推論する必要がなくなる。
+
+\subsection{相対点族と基点での線束}
+
+$T$ を任意の $\C$-スキームとし，
+$f:X\to T$ を滑らかな次数1 del Pezzo曲面の射影的な族とする。
+以下で $L=\omega_{X/T}^{-1}$，$V=f_*L$ と置く。
+各幾何ファイバーでの消滅定理とperfect複体の基底変更により
+\[
+ Rf_*\OO_X=\OO_T,\qquad Rf_*L=V,
+ \qquad \rank V=2
+\]
+であり，これらは任意の基底変更と両立する。
+相対残余圏を
+\[
+ \mathcal K_T=\{F\in\Perf(X)\mid Rf_*F=0\},
+ \qquad j:\mathcal K_T\hookrightarrow\Perf(X)
+\]
+とする。任意の $T'\to T$ について同じ定義を用いる。
+相対左・右射影は
+\begin{equation}\label{eq:ku-relative-projectors}
+ \begin{split}
+ j^*F&=\operatorname{Cone}(f^*Rf_*F\longrightarrow F),\\
+ j^!F&=\operatorname{Cone}
+       (F\longrightarrow f^*Rf_*F\otimes\omega_{X/T}[2])[-1]
+ \end{split}
+\end{equation}
+である。第二の射は $Rf_*\dashv f^!$ の単位であり，
+$f^!(-)=f^*(-)\otimes\omega_{X/T}[2]$ を使っている。
+相対双対性により $Rf_*\omega_{X/T}[2]=\OO_T$ であるから，
+両式は実際に $\mathcal K_T$ への射影を与える。
+これらはperfect性を保ち，任意の基底変更と両立する。
+coneと自然変換はdg増強で取る。
+
+$p_1,p_2:X\times_T X\to X$ を射影とし，$j_2^*$ を $p_2$ に関する左射影とする。
+相対対角 $\Delta$ は余次元二の正則埋込みなので $I_\Delta$ はperfectであり，
+$Rp_{2*}I_\Delta=0$ である。従って
+\begin{equation}\label{eq:ku-relative-universal-point}
+ \mathscr N=j_2^*(I_\Delta\otimes p_1^*L),\qquad
+ \mathscr N^{\mathrm{can}}=\mathscr N\otimes p_2^*L^{-1}
+\end{equation}
+は基底変更と両立する相対perfect族である。
+相対Serre関手に対する補題\ref{lem:ku-point-gluing-rotation}の同じ証明から
+\[
+ \mathsf T_T=j^*(-\otimes L)|_{\mathcal K_T}
+      =S_{\mathcal K_T/T}^{-1}[2]
+\]
+であり，$\mathscr N$ は $I_\Delta$ にこの回転を施した族である。
+また
+\[
+ N_0=j^!\OO_X
+   =\operatorname{Cone}(\OO_X\longrightarrow\omega_{X/T}[2])[-1]
+\]
+と置く。
+
+\begin{proposition}[相対基点と正規化]
+\label{prop:ku-relative-basepoint-normalization}
+evaluation $f^*V\to L$ の共通零スキームは自然な断面 $z:T\to X$ である。
+$L_0=z^*L$ と書くと自然な同型
+\begin{equation}\label{eq:ku-relative-basepoint-lines}
+ \det V\simeq L_0,\qquad
+ \mathscr N|_{X\times_T z(T)}\simeq N_0\otimes f^*(\det V),\qquad
+ \mathscr N^{\mathrm{can}}|_{X\times_T z(T)}\simeq N_0
+\end{equation}
+がある。断面およびこれらの同型は，古典族の同型と任意の基底変更に関して自然である。
+\end{proposition}
+
+\begin{proof}
+各幾何ファイバーで共通零スキームは長さ一の滑らかな基点であり，
+pencilの二切断はそこで正則パラメータ系を与える
+（命題\ref{prop:ku-point-gluing-integral-fibres}）。
+$V,L$ を局所的に自明化した二つの関数は，その零点の近くで
+$X\to\A_T^2$ という\'{e}tale射を定める。
+従って零スキームは $T$ 上\'{e}taleである。
+それはproperでもあり，各幾何ファイバーが一点なので，次数一の有限\'{e}tale射，
+すなわち $T$ と同型である。構成から任意の基底変更と両立する。
+
+evaluationを $z$ に沿って微分すると
+\[
+ V\otimes L_0^{-1}\xrightarrow{\sim}z^*\Omega^1_{X/T}
+\]
+となる。行列式を取り，$z^*\omega_{X/T}=L_0^{-1}$ を用いて
+$\det V=L_0$ を得る。体積形式の選択は必要ない。
+二切断のKoszul列を $L$ で捻ると
+\[
+ 0\longrightarrow f^*(\det V)\otimes\omega_{X/T}
+   \longrightarrow f^*V\longrightarrow I_z\otimes L\longrightarrow0
+\]
+である。左射影は中項を消し，相対traceの正規化の下で
+$j^*\omega_{X/T}[1]=N_0$ となるので第二の同型を得る。
+最後にパラメータ側の $L^{-1}$ をtensorする。
+\end{proof}
+
+\subsection{相対単純対象モジュライの開部分}
+
+$\mathfrak M_{\mathcal K/T}^{\mathrm{simp}}$ を，$X$ の基底変更上のperfect対象のうち，
+$\mathcal K$ に属し，普遍的に負の自己Extが零かつスカラーEndを持つもののstackとする。
+そのスカラーrigidificationを $M_{\mathcal K/T}^{\mathrm{simp}}$ と書く。
+これは $T$ 上局所有限表示の代数空間であり，
+$\mathfrak M_{\mathcal K/T}^{\mathrm{simp}}\to M_{\mathcal K/T}^{\mathrm{simp}}$
+は $\Gm$-gerbeである。
+実際，$T$ のアフィン開上で
+To\"en--Vaqui\'e\cite[Corollaries~3.21--3.22, 3.29]{ToenVaquie2007}
+のsmooth properスキームの対象モジュライを用いる。
+同論文の基礎環は一般の可換環であり，体や被約環に限定されていない。
+$Rf_*F$ はperfectなので，$Rf_*F=0$ という条件は対象モジュライの開条件である。
+この開条件と単純性を課し，基底上で貼り合わせれば上の相対モジュライを得る。
+複体の相対モジュライの代数性は
+\cite[Tag~0DLN, Theorem~99.16.12]{StacksProject}からも得られる。
+
+\begin{theorem}[古典族上の相対点開部分]
+\label{thm:ku-relative-point-open}
+族 $\mathscr N^{\mathrm{can}}$ が定める射
+\[
+ \nu_T:X\longrightarrow M_{\mathcal K/T}^{\mathrm{simp}}
+\]
+は $T$ 上の開埋込みである。対象stackのこの開部分には自然な中立化
+\begin{equation}\label{eq:ku-relative-open-gerbe}
+ \mathfrak M_{\mathcal K/T}^{\mathrm{simp}}
+       \mathbin{\times}_{M_{\mathcal K/T}^{\mathrm{simp}}}X
+       \simeq X\mathbin{\times}_T B_T\Gm
+\end{equation}
+があり，断面 $z$ 上の中立化対象は $N_0$ である。
+特に任意の $U\to T$ 上のこの開部分の対象は，
+一意な $T$-射 $a:U\to X$ と $U$ 上の線束 $H$ により
+$(\mathrm{id}_X\times_T a)^*\mathscr N^{\mathrm{can}}\otimes p_U^*H$
+と表される。線束の同型とスカラー自己同型は保持する。
+\end{theorem}
+
+\begin{proof}
+幾何ファイバーでの命題\ref{prop:ku-intrinsic-point-gluing}により
+\[
+ \Ext^i(N_p,N_p)=0\ (i\ne0,1),\qquad
+ \End(N_p)=k(p),\qquad
+ \Ext^1(N_p,N_p)=T_pX_{f(p)}.
+\]
+普遍族の相対自己Homにおける単位のconeはperfectであり，
+各幾何ファイバーで次数一にだけ次元二のcohomologyを持つ。
+従って階数二のベクトル束の $[-1]$ シフトである。
+これにより，非被約な基底変更後も負のExt消滅とスカラーEndが成立する。
+線束による正規化は自己Homを変えない。
+
+相対対象変形の接複体は自己Homの $[1]$ シフトである
+\cite[Corollaries~3.17, 3.29]{ToenVaquie2007}。
+アフィンな平方零厚化のidealを $J$ とすると，単位のconeの表示から
+相対持上げ障害 $\Ext^2(N,N\otimes J)$ は零であり，
+持上げの差は上のベクトル束を $E$ と書いて $E\otimes J$ のtorsorをなす。
+相対Kodaira--Spencer写像 $T_{X/T}\to E$ は幾何ファイバーごとに同型なので，
+ベクトル束の写像として同型である。
+$X/T$ の滑らかさとこれらの持上げtorsorを比較すると，点の持上げは一意に定まる。
+gerbeは\'{e}tale局所的に中立化して比較できる。
+平方零厚化に沿って単元は持ち上がり，スカラー共役の $\Ext^1$ への作用は自明なので，
+rigidificationによる余分な同一視はなく，一意な点の持上げは降下する。
+従って $\nu_T$ は形式的\'{e}tale，局所有限表示性から\'{e}taleとなる。
+この比較は古典基底への射を固定して行い，基底の被約性は用いない。
+
+任意の幾何ファイバー上で $N_p\simeq N_q$ なら，
+回転の逆を施して $I_p\simeq I_q$ を得る。
+二重双対を取ると $\OO_{X_t}$ の非零スカラー自己同型となるため $p=q$ である。
+従って $\nu_T$ は普遍的単射でもあり，開埋込みである。
+実際の族 $\mathscr N^{\mathrm{can}}$ がこの開部分のgerbeを中立化する。
+基点での主張は命題\ref{prop:ku-relative-basepoint-normalization}による。
+\end{proof}
+
+\subsection{相対blow-upと右射影の直接計算}
+
+$P=\PP_T(V)$ は一次元部分空間を表す規約とし，
+\[
+ 0\longrightarrow\ell\longrightarrow V\otimes\OO_P
+        \longrightarrow Q\longrightarrow0
+\]
+をtautological列とする。相対pencilは
+\[
+ S=\operatorname{Bl}_{z(T)}X,\qquad
+ b:S\to X,\qquad r:S\to P,\qquad g=f\circ b:S\to T
+\]
+で解消される。例外因子を $k:E\hookrightarrow S$ と書く。
+二切断の相対正則列を用いると，$S$ は $X\times_TP$ 内の普遍反標準切断の零因子，
+すなわちpencilのincidenceと一致する。
+この表示，または $\A_T^2$ の零断面のblow-upという\'{e}tale局所表示により，
+$S/T$ は滑らかであり，このblow-upは任意の $T'\to T$ と両立する。
+一般の中心のblow-upに対する無条件の基底変更を使っているのではない。
+$E\simeq P$ は $r$ の滑らかな断面である。
+
+$W=b^*L$，$Q_S=r^*Q$，$\ell_S=r^*\ell$ と書けば，
+引き戻したevaluationから
+\begin{equation}\label{eq:ku-relative-blowup-line}
+ Q_S=W(-E),\qquad W=\OO_S(E)\otimes Q_S
+\end{equation}
+を得る。$r$ は平坦で射影的であり，その幾何ファイバーは全てintegralな
+Gorenstein種数一曲線である。
+平坦性は，$X\times_TP\to P$ が滑らかであり，incidenceを定める切断が
+全幾何ファイバー上で非零のCartier切断であることから従う。
+従って $T$ の被約性や $S$ の絶対的な正則性を必要としない。
+
+\[
+ D=S\mathbin{\times}_P S,\qquad r_1,r_2:D\to S,\qquad
+ i=(b\circ r_1,r_2):D\hookrightarrow X\mathbin{\times}_T S
+\]
+とし，$q:X\times_TS\to S$，$p_X:X\times_TS\to X$ と書く。
+相対Abel層を
+\begin{equation}\label{eq:ku-relative-abel-family}
+ \mathscr A=I_{\Delta_{S/P}}\otimes r_1^*\OO_S(E)
+\end{equation}
+とする。$D$ と $\Delta_{S/P}$ はともに第二の $S$ 上平坦なので，
+$\mathscr A$ は $S$ 上平坦である。
+以後，perfect複体の引戻しは導来引戻しとする。
+
+\begin{theorem}[任意基底上のAbel右射影]
+\label{thm:ku-relative-abel-right}
+$\mathscr N_S=(\mathrm{id}_X\times_T b)^*\mathscr N$ と置く。
+$i_*\mathscr A$ はperfectであり，$X\times_TS$ 上に自然な同型
+\begin{align}
+ j_S^*i_*\mathscr A
+     &\simeq\mathscr N_S\otimes q^*Q_S^{-1},
+        \label{eq:ku-relative-abel-left}\\
+ j_S^!i_*\mathscr A
+     &\simeq\mathscr N_S\otimes q^*W^{-1}
+      \simeq(\mathrm{id}_X\times_Tb)^*\mathscr N^{\mathrm{can}}
+        \label{eq:ku-relative-abel-right}
+\end{align}
+がある。従って左右の射影の差は $q^*\OO_S(-E)$ である。
+これらは古典族の同型，任意の $T'\to T$，さらに任意のパラメータ基底変更
+$U\to S$ と両立する。
+\end{theorem}
+
+\begin{proof}
+$\Gamma_b\subset X\times_TS$ をgraphとし，
+\[
+ G=I_{\Gamma_b}\otimes p_X^*L,\qquad
+ \mathscr A'=i_*I_{\Delta_{S/P}}\otimes p_X^*L
+             =i_*\mathscr A\otimes q^*Q_S
+\]
+と置く。incidenceの方程式からexact列
+\begin{equation}\label{eq:ku-relative-abel-exact}
+ 0\longrightarrow q^*\ell_S\longrightarrow G
+             \longrightarrow\mathscr A'\longrightarrow0
+\end{equation}
+を得る。$\Gamma_b$ は滑らかな射 $q$ の断面なので正則埋込みであり，
+$G$ はperfectである。従って上の列から $\mathscr A'$ と $i_*\mathscr A$ もperfectとなる。
+この議論は全空間の絶対的な正則性に依存しない。
+左射影は第一項を消すため
+\begin{equation}\label{eq:ku-relative-abel-primed-left}
+                       j_S^*\mathscr A'=\mathscr N_S
+\end{equation}
+であり，左射影の式を得る。
+
+graphの列を $Rq_*$ で押し出すと
+\[
+ Rq_*G=[g^*V\longrightarrow W]
+\]
+となる。ここで二項は次数 $0,1$ に置く。
+evaluationは $g^*V\twoheadrightarrow Q_S=W(-E)\hookrightarrow W$ と因子化する。
+式\eqref{eq:ku-relative-abel-exact}の第一項を除くと
+\begin{equation}\label{eq:ku-relative-abel-cohomology}
+ Rq_*\mathscr A'=[Q_S\longrightarrow W]
+       \simeq k_*W_E[-1],\qquad W_E=k^*W
+\end{equation}
+を得る。この二項表示は任意の非被約基底でも成立する。
+
+$\mathscr P'=j_S^!\mathscr A'$ と置く。
+左射影のevaluation三角に $j_S^!$ を施す。
+$j_S^!q^*B=N_{0,S}\otimes q^*B$ と
+式\eqref{eq:ku-relative-abel-cohomology}を用いて三角を回すと
+\begin{equation}\label{eq:ku-relative-restriction-triangle}
+ \mathscr P'\longrightarrow\mathscr N_S
+   \xrightarrow{\psi}
+   k_{X*}(N_{0,E}\otimes q_E^*W_E)
+   \longrightarrow\mathscr P'[1]
+\end{equation}
+となる。ここで $k_X:X\times_TE\hookrightarrow X\times_TS$，
+$q_E:X\times_TE\to E$ である。
+随伴射
+\begin{equation}\label{eq:ku-relative-adjoint-isomorphism}
+ \psi_E:Lk_X^*\mathscr N_S
+          \longrightarrow N_{0,E}\otimes q_E^*W_E
+\end{equation}
+が同型であることを示す。
+命題\ref{prop:ku-relative-basepoint-normalization}から両辺は同型な対象であるが，
+それだけではこの射の可逆性は従わないため，射そのものを検査する。
+
+幾何点 $s\in E$ を取り，$t=g(s)$，$p=z(t)$ とする。
+$s$ が表す反標準曲線を $C\subset X_t$ とすると
+\[
+ \mathscr A'_s=i_*\OO_C\otimes Q_s,
+ \qquad \mathscr P'_s=N_{0,t}\otimes Q_s.
+\]
+第二の式は $\omega_{X_t}\to\OO_{X_t}\to i_*\OO_C$ に右射影を施したものである。
+一方，式\eqref{eq:ku-relative-abel-cohomology}の二項表示から
+\[
+ Ls^*k_*W_E=W_s\oplus Q_s[1]
+\]
+であり，随伴の余単位は第一成分への射である。
+$\det V_t=W_s$ とし，$H_s=Q_s\otimes W_s^{-1}$ と置く。
+式\eqref{eq:ku-relative-restriction-triangle}を $s$ へ引き戻して
+$\mathsf T_t^{-1}$ を施すと
+\[
+ I_p\otimes H_s\longrightarrow I_p
+       \longrightarrow I_p\oplus(I_p\otimes H_s)[1]
+       \longrightarrow(I_p\otimes H_s)[1]
+\]
+という三角を得る。
+前二項は次数零の層なので，cohomology完全列は，第三項への射の第一成分
+$I_p\to I_p$ が全射であることを強制する。
+$\End(I_p)=k(s)$ だからこの成分は非零スカラー倍，従って同型である。
+この成分がまさに $(\psi_E)_s$ の逆回転である。
+よって $\psi_E$ は各幾何ファイバーで同型である。
+そのconeはperfectなので，導来Nakayamaにより $E$ 上でも同型となる。
+この最後の推論は $E$ が非被約でも有効である。
+
+以上より $\psi$ は，$\psi_E$ による同定の下で
+$\mathscr N_S\to k_{X*}Lk_X^*\mathscr N_S$ という制限射である。
+Cartier因子 $E$ の三角と式\eqref{eq:ku-relative-restriction-triangle}を比較して
+\begin{equation}\label{eq:ku-relative-abel-primed-right}
+                   \mathscr P'\simeq\mathscr N_S\otimes q^*\OO_S(-E)
+\end{equation}
+を得る。$Q_S^{-1}$ をtensorし，式\eqref{eq:ku-relative-blowup-line}を使えば
+右射影の式となる。
+
+用いた射はevaluation，随伴の単位・余単位とCartier制限射から定まり，
+同型 $\psi_E$ の逆も自然である。
+全構成がperfect複体の基底変更と両立するため，最後の自然性も従う。
+幾何点上の二射の一致を非被約基底へ延長したり，
+補集合で自明な線束を被約性により分類したりする必要はない。
+\end{proof}
+
+\subsection{相対Picardと古典stackへの降下}
+
+\begin{corollary}[古典モジュライ上のAbel縮約]
+\label{cor:ku-relative-picard-descent}
+$J=\overline{\operatorname{Pic}}^0(S/P)$ を，階数一torsion-free次数零層の
+基底線束による捻りを除いた相対モジュライとする。
+相対Abel同型 $\alpha:S\xrightarrow{\sim}J$ の下で，右射影が定める射は
+\[
+ J\xrightarrow{\alpha^{-1}}S\xrightarrow{b}X
+       \xrightarrow{\nu_T}M_{\mathcal K/T}^{\mathrm{simp}}
+\]
+である。零断面 $E\simeq P$ は $z(T)$ に縮約され，
+その補集合では $X\setminus z(T)$ への同型となる。
+相対Picardのスカラーgerbeを $\mathscr A$ で，標的の点開gerbeを
+$\mathscr N^{\mathrm{can}}$ で中立化すると，右射影は
+\[
+ b\times\mathrm{id}_{B_T\Gm}:
+ S\times_TB_T\Gm\longrightarrow X\times_TB_T\Gm
+\]
+となる。
+
+これらの構成は古典族の全 $\Isom$ に関して自然である。
+従って滑らかな次数1 del Pezzo曲面のstack $\mathcal D$ と
+その普遍曲面 $\mathcal X\to\mathcal D$ 上に降下し，特に相対開埋込み
+\[
+ \mathcal X\hookrightarrow M_{\mathcal K/\mathcal D}^{\mathrm{simp}}
+\]
+を与える。ここで標的は $\mathcal D$ 上の相対代数空間であり，
+射は $\mathcal D$ 上で表現可能な開埋込みである。
+相対基点，pencil，blow-up，普遍族の二つの射影，線束差およびgerbeの同定は，
+任意の非被約スキーム $T\to\mathcal D$ に引き戻せる。
+\end{corollary}
+
+\begin{proof}
+$r:S\to P$ は平坦・有限表示・射影的で，全幾何ファイバーがintegralな種数一曲線である。
+従ってAltman--Kleiman
+\cite[Theorem~8.8, Example~(8.9)(iii), pp.~108--110]{AltmanKleiman1980}
+の相対Abel同型を適用できる。この結果の基底は一般のスキームでよい。
+次数 $-1$ のAbel族を $\OO_S(E)$ で捻ったものが
+式\eqref{eq:ku-relative-abel-family}である。
+右射影の射とgerbe上の同定は定理\ref{thm:ku-relative-abel-right}による。
+
+古典族の同型は相対双対線束，evaluation，対角ideal，随伴とその自然変換を保つ。
+従って点族の正規化を含め，以上の全構成と比較同型は同型の合成にも両立する。
+古典moduliのatlas上でこれらを構成し，この自然なcocycleで降下すればよい。
+全証明は任意の基底で成立するので，atlasやその重なりの被約性に頼らない。
+\end{proof}
+
+\begin{remark}[降下の範囲]
+本節で降下したのは，\emph{既に与えられた古典曲面族}に付随する
+相対残余圏の点開部分とAbel右射影である。
+任意のMorita自己同値がこの点開部分を保つこと，
+一般の非可換族から選んだ古典companionと比較核が大域的に降下すること，
+または点開部分の全域に非可換del PezzoのAbel heartがあることは含まない。
+$\mathscr N^{\mathrm{can}}$ の正規化は基底線束を自然に整理するが，
+対象の $\Gm$-自己同型を消去するものでもない。
+種数一曲線の相対Abel同型と対象モジュライの代数性は上記の既知結果を用いており，
+本節の具体的な比較同型の包括的新規性は未確認である。
+\end{remark}

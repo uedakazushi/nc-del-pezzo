@@ -1,0 +1,468 @@
+% !TeX root = ../nc-del-pezzo.tex
+% 2026-11-30 / v0.34
+
+\section{固定残余圏の代数的貼合せ族と非可換曲面の局所模型}
+\label{sec:ku-gluing-nc-chart}
+
+$X$ を滑らかな次数1 del Pezzo曲面とし，
+$\mathcal K=\OO_X^\perp$，$j:\mathcal K\hookrightarrow\Perf(X)$，
+反標準基点 $p_0\in X$ を固定する。
+命題\ref{prop:ku-intrinsic-point-gluing}のperfect族を
+\[
+ \mathscr N\in\mathcal K_X,
+ \qquad N_p=S_{\mathcal K}^{-1}(I_p)[2],
+ \qquad N_{p_0}\simeq j^!\OO_X
+\]
+と書く。ここで $\mathcal K_T=\mathcal K\otimes_\C\Perf(T)$ であり，
+$\mathcal K_X$ の添字はパラメータとしての二番目の $X$ を表す。
+本節では，まず $X$ 全体にわたる三角dg貼合せを構成し，
+次に既存の非可換del Pezzo族と実際の同値核を持つ共通\'{e}tale近傍を作る。
+後者では，形式同型からの代数化を仮定せず，
+定理\ref{thm:usual-ku-etale-companion}の代数族から貼合せ対象を取り出す。
+perfect bimoduleによる半直交貼合せとそのsmoothnessの一般論は
+Orlov\cite[Proposition~3.8, Theorem~3.25]{OrlovGluing2016}による。
+以下では，今回の片側が $\Perf(T)$ である場合の対角解消も示し，
+基底変更と構造対象の標識を保った具体的な適用を行う。
+
+\subsection{曲面全体にわたるsmooth properな三角族}
+
+\begin{proposition}[点族の相対三角貼合せ]
+\label{prop:ku-gluing-global-dg-family}
+$X$ 上のsmooth properな相対dg圏 $\mathscr C_X$ と，相対例外対象 $e$ があり，
+任意の基底変更 $a:T\to X$ の後に
+\begin{equation}\label{eq:ku-gluing-global-sod}
+ \mathscr C_T
+   =\left\langle\mathcal K_T,\,\Perf(T)\otimes e_T\right\rangle,
+ \qquad e_T^\perp=\mathcal K_T
+\end{equation}
+を満たす。二つの部分圏の間の貼合せは
+\begin{equation}\label{eq:ku-gluing-global-module}
+ \operatorname{RHom}(K,e_T)
+   =\operatorname{RHom}_{\mathcal K_T}(K,a^*\mathscr N),
+ \qquad\operatorname{RHom}(e_T,K)=0
+\end{equation}
+である。特に残余圏とその $\mathcal K_T$ への同定を族全体で固定できる。
+基点ファイバーには，残余圏上で恒等となり，$e_{p_0}$ を $\OO_X$ へ送る
+Morita同値
+\begin{equation}\label{eq:ku-gluing-global-classical-fibre}
+               \mathscr C_{p_0}\simeq\Perf(X)
+\end{equation}
+がある。
+\end{proposition}
+
+\begin{proof}
+$\mathcal K$ のcompact生成元を $G$ とし，
+$B=\operatorname{RHom}_{\mathcal K}(G,G)$ と置く。
+$\mathcal K$ はsmooth properなので，$B$ は体上perfectであり，
+対角 $B$ は $B^{\mathrm{op}}\otimes B$ 上perfectである。
+二つの射影を $p_1,p_2:X\times X\to X$ として
+\[
+ B_X=B\otimes_\C\OO_X,
+ \qquad
+ M=Rp_{2*}R\mathcal Hom(p_1^*G,\mathscr N)
+\]
+と置く。$M$ は $B_X$ 上perfectな右加群であり，
+係数 $\OO_X$ 上もperfectである。
+相対三角dg代数を，行を射の終域とする規約で
+\begin{equation}\label{eq:ku-gluing-triangular-algebra}
+ A=\begin{pmatrix} B_X&0\\ M&\OO_X\end{pmatrix}
+\end{equation}
+と定め，$\mathscr C_X=\Perf(A/X)$ とする。
+必要なdg模型はhomotopically flatなものを取り，
+以下の全ての基底変更とtensor積は導来的に行う。
+
+二つの対角冪等元を $u,v$ と書く。
+右 $A$-加群 $uA,vA$ の間のHomは
+\[
+ \operatorname{RHom}_A(uA,vA)=vAu=M,
+ \qquad\operatorname{RHom}_A(vA,uA)=uAv=0
+\]
+であり，$e=vA$ とすれば $\operatorname{RHom}_A(e,e)=\OO_X$ である。
+両冪等元は $\Perf(A/X)$ を生成するので，
+式\eqref{eq:ku-gluing-global-sod}--\eqref{eq:ku-gluing-global-module}を得る。
+
+固有性は，$B_X,M,\OO_X$ が全て係数上perfectであることから従う。
+滑らかさも対角加群から直接検査できる。
+乗法による $A$-bimoduleの完全三角形は
+\begin{equation}\label{eq:ku-gluing-diagonal-triangle}
+ Av\otimes_{\OO_X}^{\mathbf L}M\otimes_{B_X}^{\mathbf L}uA
+ \longrightarrow
+ \left(Au\otimes_{B_X}^{\mathbf L}uA\right)
+ \oplus\left(Av\otimes_{\OO_X}^{\mathbf L}vA\right)
+ \longrightarrow A
+\end{equation}
+である。最初の矢印は，二つの直和成分の $M$ に互いに逆の符号で入る。
+これは式\eqref{eq:ku-gluing-triangular-algebra}の四つの成分で検査できる。
+$B_X$ の対角がperfectなので，中央の第一項はperfectな $A$-bimoduleである。
+中央の第二項もperfectである。
+最初の項は $M$ のperfectな右 $B_X$-加群としての有限解消からperfectとなる。
+従って $A$ の対角もperfectである。
+この議論は任意の基底変更と可換する。
+
+基点では $N_{p_0}=j^!\OO_X$ なので
+\[
+ M_{p_0}
+  =\operatorname{RHom}_{\mathcal K}(G,j^!\OO_X)
+  =\operatorname{RHom}_X(jG,\OO_X).
+\]
+$\Perf(X)=\langle\mathcal K,\OO_X\rangle$ の三角模型は，
+まさにこの貼合せ加群を持つ。
+$uA$ を $jG$ へ，$vA$ を $\OO_X$ へ送る関手は生成元間の全てのHomを保ち，
+両者が標的を生成するのでMorita同値である。
+これが式\eqref{eq:ku-gluing-global-classical-fibre}を与える。
+\end{proof}
+
+\begin{remark}[対象と圏の標識]
+この構成は，固定した $\mathcal K$ の自己同値群による商を取っていない。
+また $a^*\mathscr N$ を基底線束 $H$ で捻ったとき，
+新しい貼合せは例外対象を $e_T\otimes H$ としたものに対応する。
+従って，例外部分圏を保つことと，例外対象そのものの同型を指定することは区別する。
+後の $\OO$-標識付き比較では，この線束を明示的に自明化する。
+\end{remark}
+
+\subsection{既存の非可換族との共通\'{e}tale近傍}
+
+\begin{theorem}[実際の核を持つKu固定chart]
+\label{thm:ku-gluing-common-etale-chart}
+$p_0\in X$ のZariski開近傍 $U$，滑らかな曲面 $S$ と点 $s_0\in S$，
+および全射\'{e}tale射 $a:S\to U$ で $a(s_0)=p_0$ となるものが存在する。
+さらに，$S$ 上に有限型開部分
+$\mathfrak U^{\mathrm{blk}}_{2,1}\subset\mathfrak M^{\OO}_{2,1}$ から来る
+実際の $\OO$-標識付き非可換del Pezzo族
+$(\mathcal Q_S,\OO_S)$ と，perfect bimoduleによる相対Morita同値
+\begin{equation}\label{eq:ku-gluing-common-etale-kernel}
+ \Theta_S:a^*\mathscr C_X\xrightarrow{\sim}
+                  \Perf(\mathcal Q_S/S)
+\end{equation}
+が存在する。これは指定した同型 $\Theta_S(e_S)\simeq\OO_S$ を持ち，
+残余圏上では $\mathcal K_S$ との実際の相対同値を与える。
+$s_0$ のファイバーは $\mathcal Q_{s_0}=\operatorname{Qcoh}(X)$ であり，
+特殊ファイバーの残余圏同値は恒等に取れる。
+
+このchartの $s_0$ における完成と $\widehat X_{p_0}$ との比較は，
+定理\ref{thm:ku-point-gluing-formal}の貼合せ対象による比較である。
+特に，共通近傍上の式\eqref{eq:ku-gluing-common-etale-kernel}は
+完備基底上だけの同値ではない。
+\end{theorem}
+
+\begin{proof}
+定理\ref{thm:usual-ku-etale-companion}を $[X]$ に適用する。
+得られるデータを $T\to\mathfrak U^{\mathrm{blk}}_{2,1}$，
+$\rho:T\to V$，$t_0\mapsto v_0$ と書く。
+$\rho$ は相対次元二の滑らかな射であり，
+$V$ 上の古典族の $v_0$-ファイバーは $X$ である。
+実際のファイバー
+\[
+                         S_0=T\times_V\{v_0\}
+\]
+を取る。これは $t_0$ を通る滑らかな曲面であり，
+既存のAbel族を引き戻した $(\mathcal Q_{S_0},\OO_{S_0})$ と，
+実際のperfect核による同値
+\[
+ \Phi:\operatorname{Ku}(\mathcal Q_{S_0}/S_0)
+                              \xrightarrow{\sim}\mathcal K_{S_0}
+\]
+を持つ。特殊ファイバーの $\Phi$ は恒等に同定しておく。
+
+残余圏の包含を $j_{S_0}$ とし，その右随伴を使って
+\[
+            N_{S_0}=\Phi(j_{S_0}^!\OO_{S_0})\in\mathcal K_{S_0}
+\]
+と置く。通常blockとその射影は任意の基底変更と可換する
+（命題\ref{prop:usual-block-full-descent}）ので，これはperfectな相対対象である。
+その $t_0$-ファイバーは $N_{p_0}$ である。
+単純対象の開部分へ $S_0$ を縮め，さらに
+定理\ref{thm:ku-gluing-point-open}の開埋込みの逆像へ縮めると，
+射 $a:S_0\to X$，線束 $H$，および実際の同型
+\begin{equation}\label{eq:ku-gluing-chart-line}
+                N_{S_0}\simeq a^*\mathscr N\otimes H
+\end{equation}
+を得る。特に $a(t_0)=p_0$ である。
+
+射 $a$ の $t_0$ での接写像は，Ku固定Abel変形から貼合せ対象の変形を取る写像である。
+定理\ref{thm:usual-ku-etale-companion}の完成の同定と
+系\ref{cor:ku-point-gluing-fibre}により，これは
+\begin{equation}\label{eq:ku-gluing-chart-tangent}
+ T_{t_0}S_0\xrightarrow{\sim}
+       \operatorname{Ext}^1_{\mathcal K}(N_{p_0},N_{p_0})
+       \xleftarrow{\sim}T_{p_0}X
+\end{equation}
+の比較である。
+ここで残余圏の自明化の変更は，特殊ファイバーで恒等に還元するものに限っている。
+$\HH^1(\mathcal K)=0$ により，その変更は接写像に余分な商を作らない。
+接写像の単射性は直接にも確認できる。
+貼合せ対象の一次変形が自明ならば，固定した二つの部分圏の三角貼合せ全体が自明となる。
+従ってAbel変形に対応するHochschild二次類は零であり，
+本稿のAbel--dg接比較から元の一次変形も零である。
+両辺は二次元なので接写像は同型となる。
+
+$S_0,X$ はともに滑らかな曲面だから，式\eqref{eq:ku-gluing-chart-tangent}により
+$a$ は $t_0$ で\'{e}taleである。
+その\'{e}tale locusへ縮め，さらに $H$ を自明化するZariski開近傍 $S$ を取る。
+特殊ファイバーの標識と両立する自明化を選ぶ。
+$U=a(S)$ と置けば，$U$ は $p_0$ を含むZariski開部分で，$a:S\to U$ は全射\'{e}taleである。
+
+式\eqref{eq:ku-gluing-chart-line}とこの自明化は，
+$\mathcal K_S$ 上の $\Phi^{-1}$ と $e_S\mapsto\OO_S$ を
+二つの三角貼合せの同値へ拡張する。
+具体的には生成元 $G\oplus e$ を
+$\Phi^{-1}(G)\oplus\OO_S$ へ送り，
+対角Homと半直交性を $\Phi$ で，非対角Homを
+式\eqref{eq:ku-gluing-chart-line}で同定する。
+この二つの対象は標的を生成するので，得られる関手はMorita同値である。
+生成元とその実際の相対Homから作るbimoduleはperfectであり，
+これが式\eqref{eq:ku-gluing-common-etale-kernel}の核となる。
+$H$ を自明化する前には自然な対応は $e_S\mapsto\OO_S\otimes H^{-1}$ であるため，
+この最後の自明化を省略して $\OO$-標識付き同値と呼ぶことはできない。
+
+各Artin商で取った貼合せ対象は，構成から定理\ref{thm:ku-point-gluing-formal}の対象である。
+その同型類の一意性により完成の比較も一致する。
+なお実際のAbel族の存在は最初の $S_0$ の構成から来ており，
+この最後の形式比較を代数族の存在根拠に使ってはいない。
+\end{proof}
+
+\begin{corollary}[開近傍の幾何ファイバーの非可換曲面性]
+\label{cor:ku-gluing-open-geometric-fibres}
+定理\ref{thm:ku-gluing-common-etale-chart}の開近傍 $U$ の任意の幾何点 $p$ について，
+$e_p$ を構造対象に送るMorita同値により
+$\mathscr C_p$ を非可換del Pezzo曲面の導来圏として実現できる。
+\end{corollary}
+\begin{proof}
+$a:S\to U$ は全射\'{e}taleなので，幾何点 $p$ を $S$ へ持ち上げ，
+式\eqref{eq:ku-gluing-common-etale-kernel}をその点へ引き戻せばよい。
+\end{proof}
+
+\subsection{構造対象を保つMorita同値によるheartの認識}
+
+次の補題は，既に存在する許容Abel族どうしを比較するものである。
+任意の抽象的なsmooth proper圏に反標準heartが存在するとは仮定しない。
+
+\begin{lemma}[豊富列による標準aisleの生成]
+\label{lem:ku-gluing-ample-aisle}
+$\mathcal A$ をGrothendieck Abel圏とし，対象の集合 $(P_i)_{i\in I}$ が
+次の意味で生成するとする：任意の $M\in\mathcal A$ は，
+$P_i$ の直和からの全射を持つ。
+このとき標準aisle $D(\mathcal A)^{\le0}$ は，
+$P_i$ を含み，任意の直和，拡大，正のshift $[1]$，および
+可算列のhomotopy colimitで閉じた最小の部分圏である。
+\end{lemma}
+\begin{proof}
+記した閉包を $\mathcal V$ とする。
+Grothendieck圏では直和とfiltered colimitが完全なので，
+標準aisleはこれらの操作で閉じており，$\mathcal V\subset D(\mathcal A)^{\le0}$ である。
+任意の $M\in\mathcal A$ を，まず $P_i$ の直和 $C^0$ で全射的に覆い，
+その核を別の直和 $C^{-1}$ で覆う操作を反復する。
+これにより，次数零以下の複体 $C^\bullet$ とquasi-isomorphism $C^\bullet\simeq M$ を得る。
+各項 $C^{-j}$ は $P_i$ の直和である。
+
+下側で切った有限brutal切断を $C_{\ge-m}^\bullet$ と書く。
+自然な複体の包含
+\[
+ C_{\ge-m}^\bullet\longrightarrow C_{\ge-(m+1)}^\bullet
+\]
+の余核は $C^{-m-1}[m+1]$ である。
+従って全ての有限切断は $\mathcal V$ に入り，
+\[
+                  \operatorname*{hocolim}_{m}C_{\ge-m}^\bullet
+                              \simeq C^\bullet\simeq M
+\]
+より $M\in\mathcal V$ となる。
+最後の同型はcohomology上でfiltered colimitを取れば確認できる。
+
+一般の $M\in D(\mathcal A)^{\le0}$ は，次数零以下の実際の複体で代表できる。
+その各項は既に $\mathcal V$ に属するheartの対象である。
+同じ有限brutal切断とhomotopy colimitの議論から $M\in\mathcal V$ を得る。
+ここでは標準truncationの逆向きの射をcolimitに使っていない。
+\end{proof}
+
+\begin{proposition}[$\OO$ を保つ相対Morita同値のAbel認識]
+\label{prop:ku-gluing-morita-heart}
+$T$ を局所Noether基底とし，
+$(\mathcal Q,\OO),(\mathcal Q',\OO')\in\mathfrak M^{\OO}_{n,d}(T)$ を
+既存の許容Abel族とする。
+$T$-線型の相対Morita同値
+\[
+ F:\Perf(\mathcal Q/T)\xrightarrow{\sim}\Perf(\mathcal Q'/T),
+ \qquad\alpha:F(\OO)\xrightarrow{\sim}\OO'
+\]
+を固定する。このとき $F$ の連続な導来圏への延長は標準 $t$-構造に関して完全であり，
+構造対象付きAbel同値 $G:\mathcal Q\simeq\mathcal Q'$ を誘導する。
+さらに，この延長は $D(G)$ と，自然変換と合成に関するcoherenceを含めて同定される。
+この認識は，両族と核の任意の許された基底変更にも適用できる。
+\end{proposition}
+\begin{proof}
+主張は基底上局所的なのでaffine基底で証明する。
+定義\ref{def:nc-dp-stack}により，$D(\mathcal Q)$ と $D(\mathcal Q')$ はcompact生成される。
+従ってperfect部分のMorita同値は，全余極限を保つenhanced同値
+\[
+                    \overline F:D(\mathcal Q)\xrightarrow{\sim}D(\mathcal Q')
+\]
+へ延長する。
+反標準自己同値を $\mathsf H,\mathsf H'$ とする。
+相対Serre双対の表現対象としての一意性により，$F$ は相対Serre関手を結ぶ。
+そのperfect部分での $\mathsf H=\mathsf S^{-1}[n]$ という同定を用いると，
+任意の $m\ge0$ について
+\[
+      \overline F(\mathsf H^{-m}\OO)\simeq(\mathsf H')^{-m}\OO'
+\]
+である。
+
+相対豊富性により，各coherent対象は十分負の反標準軌道の有限和からの全射を持つ。
+局所Noether Grothendieck圏の全ての対象はcoherent部分対象のfiltered colimitなので，
+集合 $\{\mathsf H^{-m}\OO\}_{m\ge0}$ は前補題の意味で全heartを生成する。
+$\overline F$ は前補題の全ての操作を保つため，標準aisleを標準aisleへ送る。
+逆同値にも同じ議論を適用すれば，両aisleは一致する。
+coaisleはaisleの直交から決まるので，$\overline F$ は $t$-exactである。
+従ってそのheartへの制限 $G$ は全余極限を保つ完全Abel同値となり，
+$\alpha$ が構造対象の標識を与える。
+
+最後の導来延長との整合性には，対象ごとの同型だけでは不十分である。
+ここではGrothendieck圏の導来 $\infty$-圏の普遍性
+\cite[Appendix, Proposition~A.2]{MattisWeiss2024}を用いる。
+標的がGrothendieck圏の導来圏の場合，標準 $t$-構造はright complete，left separatedで，
+filtered colimitと両立する。
+同命題はこの条件の下で，余極限を保つ $t$-exactな導来関手の圏から
+heart上の余極限を保つ完全関手の圏への制限が同値であることを述べる。
+従って $\overline F\simeq D(G)$ は，heart上の同定を固定すれば
+自然変換と全ての合成のcoherenceを含めて一意に回収される。
+元の $\OO$ 上の同型もこの比較で保たれる。
+係数環の作用との整合性もheartへの制限で検査できるので，この比較は $T$-線型である。
+
+非正則基底上でcoherent対象を全てperfectと見なす議論は使っていない。
+任意の許された基底変更後にも，compact生成，相対Serre，反標準豊富性の各条件は成立する。
+従って同じ認識を引き戻した核へ適用でき，構成の一意性から基底変更の比較も両立する。
+具体的には反標準軌道上のHomと合成が基底変更と可換し，
+命題\ref{prop:full-moduli-affine-diagonal}の反標準環による全Abel同値の認識により，
+引戻した核のheartへの制限は $G$ の基底変更と一致する。
+\end{proof}
+
+\subsection{開近傍への実際のAbel族の降下}
+
+\begin{theorem}[固定Kuを持つ開曲面上の非可換del Pezzo族]
+\label{thm:ku-gluing-open-nc-family}
+$p_0$ を含むZariski開近傍 $U\subset X$ 上に，
+\[
+   (\mathcal Q_U,\OO_U)\in\mathfrak U^{\mathrm{blk}}_{2,1}(U)
+\]
+と，実際のperfect bimoduleによる相対Morita同値
+\begin{equation}\label{eq:ku-gluing-open-abel-kernel}
+        \mathscr C_X|_U\xrightarrow{\sim}\Perf(\mathcal Q_U/U),
+        \qquad e|_U\longmapsto\OO_U
+\end{equation}
+が存在する。
+その通常残余圏は $\mathcal K_U$ へ相対的に同定され，
+$p_0$-ファイバーは $\operatorname{Qcoh}(X)$ である。
+このfamilyの $p_0$ における形式完成は，特殊ファイバーの標識を固定した
+通常のKu固定Abel変形の形式ファイバーを，通常の同値類関手の意味で表す。
+
+移送されたheartは，$\mathscr C_X|_U$ の相対Serre関手 $\mathsf S_{\mathscr C/U}$ と $e$ によって
+内在的に決まり，定理\ref{thm:ku-gluing-common-etale-chart}でのchartや核の選択に依存しない。
+\end{theorem}
+\begin{proof}
+定理\ref{thm:ku-gluing-common-etale-chart}の全射\'{e}tale被覆 $a:S\to U$ と
+核 $\Theta_S$ を使う。
+$S_2=S\times_U S$ 上で，二つの引戻しを添字 $1,2$ で表す。
+同じ三角族から来るので，
+\[
+               F_{12}=\Theta_2\Theta_1^{-1}
+\]
+は $\OO_1$ を $\OO_2$ へ指定された同型で送る相対Morita同値である。
+三重積上では合成の標準同型
+$F_{23}F_{12}\simeq F_{13}$ があり，その全coherenceは $\Theta_i$ の合成から来る。
+
+命題\ref{prop:ku-gluing-morita-heart}により，$F_{12}$ は実際の構造対象付きAbel同値
+$G_{12}:\mathcal Q_1\simeq\mathcal Q_2$ の導来延長である。
+三重積上の同型をheartへ制限すると
+$G_{23}G_{12}\simeq G_{13}$ を得る。
+従ってこれは $\mathfrak M^{\OO}_{2,1}$ の有効な降下データである。
+構造対象の標識を保つ自然自己同型は自明なので
+（補題\ref{lem:marking-removes-two-aut}），
+同値類の水準へ移った後にも余分な二自己同型は残らない。
+fppf stackとしての降下により $(\mathcal Q_U,\OO_U)$ を得る。
+これは形式的な同値類だけの降下ではない。
+定理\ref{thm:finite-anticanonical-isom}の降下の証明を用いれば，
+coherentなtails対象とその射を一つの十分大きい切断次数で代表し，
+有限表示次数付き加群の忠実平坦降下を行える。
+その後coherent部分圏のInd圏を取ることで，実際のGrothendieck Abel族を得る。
+このfamilyは被覆 $S$ 上で既存の有限型開部分に属するので，
+全問題内でのその開性により $\mathfrak U^{\mathrm{blk}}_{2,1}(U)$ に属する。
+
+式\eqref{eq:ku-gluing-open-abel-kernel}も実際に降下する。
+理由は，前命題の導来普遍性が $D(G_{12})\simeq F_{12}$ を
+三重積以降のcoherenceとともに与えるため，
+$\Theta_S$ の核が $\Perf(\mathcal Q_U/U)$ を標的とする降下データを持つからである。
+perfect bimoduleとその同型のfpqc降下を適用すれば，$U$ 上のperfect核を得る。
+単位と余単位のconeは $S$ 上で零なので，忠実平坦降下により $U$ 上でも零となる。
+従って降下した核はMorita同値であり，$e$ と $\OO_U$ の指定された同型も降下する。
+その残余圏への制限と基点ファイバーの同定は，構成した核から従う。
+
+形式完成については，$S\to U$ が $s_0,p_0$ で同じ剰余体を持つ\'{e}tale射であり，
+定理\ref{thm:ku-gluing-common-etale-chart}の完成の比較を使えばよい。
+
+最後に，$\sigma=\mathsf S_{\mathscr C/U}^{-1}[2]$ と書く。
+相対Ind完備化 $\mathcal D_{\mathscr C}=\operatorname{Ind}(\mathscr C_X|_U)$ において，
+移送した標準aisleは，基底上局所的に
+\begin{equation}\label{eq:ku-gluing-intrinsic-aisle}
+  \mathcal D_{\mathscr C}^{\le0}
+   =\left\langle\sigma^{-m}e\mid m\ge0\right\rangle_
+       {\oplus,\,\mathrm{ext},\,[1],\,\mathrm{hocolim}}
+\end{equation}
+である。右辺は直和，拡大，正のshiftと可算列のhomotopy colimitによる閉包を表し，
+この等式は補題\ref{lem:ku-gluing-ample-aisle}による。
+右辺は三角族と $e$ のみから定まるため，heartもそれらから一意に決まる。
+従って別の共通chartから同じ三角族を実現しても，重なり上のheartは一致する。
+\end{proof}
+
+\begin{corollary}[内在的な反標準環による表示]
+\label{cor:ku-gluing-intrinsic-anticanonical-ring}
+前定理の $U$ 上で $\sigma=\mathsf S_{\mathscr C/U}^{-1}[2]$ とし，
+合成と $\sigma$ による積を使って
+\begin{equation}\label{eq:ku-gluing-intrinsic-anticanonical-ring}
+ \mathscr R_U^{\mathrm{can}}
+  =\bigoplus_{m\ge0}\mathcal H^0
+       \operatorname{RHom}_{\mathscr C/U}(e,\sigma^m e)
+\end{equation}
+と置く。この環の次数 $m$ 部分は階数 $h_{2,1}(m)$ の局所自由加群であり，
+各affine開上で右Noetherかつ有限表示である。
+さらに構造対象と反標準自己同値を保つ同値
+\[
+                \mathcal Q_U\simeq\QGr\mathscr R_U^{\mathrm{can}}
+\]
+がある。これらの主張は任意の許されたNoether基底変更と両立する。
+\end{corollary}
+\begin{proof}
+全射\'{e}tale被覆 $S\to U$ の上では，$\sigma$ は既存Abel族の反標準自己同値である。
+従ってその連続な延長は $t$-exactであり，$U$ 上でも移送されたheartを保つ。
+このheart上の自己同値を $\mathsf H_U$ とすれば，
+式\eqref{eq:ku-gluing-intrinsic-anticanonical-ring}は
+$\bigoplus_{m\ge0}\operatorname{Hom}(\OO_U,\mathsf H_U^m\OO_U)$ と同じ環である。
+補題\ref{lem:arbitrary-anticanonical-finite-presentation}を適用すれば，
+次数部分の局所自由性，Noether性，有限表示性，およびtailsによる復元を得る。
+同補題と相対RHomの基底変更から，最後の主張も従う。
+\end{proof}
+
+\begin{corollary}[Abel実現を持つ最大の開部分]
+\label{cor:ku-gluing-maximal-abel-open}
+$\mathscr C_X$ と $e$ が $\OO$-標識付きの非可換del Pezzo Abel族として実現される
+Zariski開部分の合併を $U_X^{\mathrm{Ab}}\subset X$ と置く。
+これは $p_0$ を含み，その全体に三角族と $e$ から一意に定まる反標準heartがある。
+このheartは非可換del Pezzo族を定め，そのperfect圏は $\mathscr C_X|_{U_X^{\mathrm{Ab}}}$ である。
+\end{corollary}
+\begin{proof}
+前定理により合併は $p_0$ を含む。
+二つの実現の重なりでは，三角族の恒等同値から命題\ref{prop:ku-gluing-morita-heart}により
+構造対象付きAbel同値を得る。
+式\eqref{eq:ku-gluing-intrinsic-aisle}により，移送したheartは実際に同じ部分圏である。
+従ってこれらは合併上へ貼り合い，前定理と同じ有効降下と核の降下を適用できる。
+\end{proof}
+
+\begin{remark}[大域的なdg族とAbel実現の境界]
+smooth properな $\mathscr C_X$ は $X$ 全体に存在するが，
+本節で証明した反標準heartの存在は $U_X^{\mathrm{Ab}}$ 上のものである。
+$U_X^{\mathrm{Ab}}=X$ は主張せず，その補集合の幾何も決定していない。
+また固定圏 $\mathcal K$ の全自己同値による商を取った分類や，
+曲面自体が動く場合の古典companionの大域的降下も，本節の結論には含めない。
+形式模型から直接heartを代数化するのではなく，
+実際の共通\'{e}tale chart，反標準豊富列によるheart認識，
+導来延長のcoherentな一意性という三つの入力によって開近傍のAbel族を得ている。
+\end{remark}

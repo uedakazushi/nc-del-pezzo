@@ -1,6 +1,6 @@
 # 文献・依存関係・新規性の範囲
 
-2026-11-30（JST） / v0.33。完全な書誌は [references.bib](../references.bib)。以下は使用する一次資料の具体的な箇所、現行論文での適用とその限界を示す。外部論文のPDFは収録しない。
+2026-11-30（JST） / v0.34。完全な書誌は [references.bib](../references.bib)。以下は使用する一次資料の具体的な箇所、現行論文での適用とその限界を示す。外部論文のPDFは収録しない。
 
 ## 1. 他研究からの数学的入力
 
@@ -223,6 +223,18 @@ Altman–Kleiman, *Compactifying the Picard scheme*, Advances in Mathematics **3
 本稿の `prop:ku-point-gluing-integral-fibres` は、次数1 del Pezzoの全反標準曲線の整性と基点の滑らかさを確認し、上の対応を `N_p=T(I_p)` と結ぶ。個々の層の証明にはχ(q(−p₀))=−1、H⁰=0とcoherent Serre双対を用いる。[Stacks Tag 0BS2](https://stacks.math.columbia.edu/tag/0BS2), Lemma 53.4.1(5)を同日に確認した。非局所自由な階数1捩れなし層にも適用するため、ベクトル束だけのRiemann–Rochを代用しない。特異点を含むp≠p₀の式と、自明層の右射影が共通のN₀になることを証明する。さらに `kuznetsov_gluing_abel_blowdown.tex` で、固定曲面の点族の開埋込みと、相対Abel族の左右射影の線束差、基点blow-upの収縮、開部分のgerbeを同定する。Abel対応とモジュライの一般表現可能性を本稿の新規結果とはしない。全自己同値商・companionの大域降下は含まない。
 
 点族の開モジュライでは、Toën–Vaquié, *Moduli of objects in dg-categories*, Ann. Sci. ENS **40** (2007), 387–444、[刊行PDF](https://www.numdam.org/article/ASENS_2007_4_40_3_387_0.pdf)のCorollaries **3.15, 3.17, 3.21–3.22**, pp.431–432,436を2026-11-30に確認した。smooth proper dg圏の対象stack、接複体RHom(E,E)[1]、universally negative-Ext-freeかつscalar Endのsimple locus、その代数空間へのétale局所G_m-gerbeが入力となる。本稿では点族のExt²消滅・KS同型・幾何点の一意性を追加して開埋込みを示す。普遍族を選んだ開gerbeの中立化と、全対象モジュライの分離性・全自己同値商は区別する。
+
+### 相対点族・三角gluing・標準heartの認識
+
+古典基底を動かす相対点族では、Toën–Vaquiéの上記Corollaries 3.21–3.22に加え、Corollary 3.29（掲載p.440）のsmooth properスキームの複体モジュライを用いる。基礎環が一般の可換環であることと、Altman–Kleiman Theorem 8.8 / Example 8.9(iii)（pp.108–110）が任意のスキーム基底に適用できることを2026-11-30に一次本文で再確認した。後者の仮定はflat・有限表示・局所射影的・幾何学的に整な種数1ファイバーであり、本稿の相対pencilはこれらを満たす。`kuznetsov_gluing_relative.tex` は `det V≅z*L` と `N^can=N⊗p₂*L⁻¹` を保持し、evaluationから得る随伴射を直接可逆と示す。古典Isomへの自然性と任意非被約基底変更を証明する一方、全nc companionの降下を入力・結論にしない。
+
+| 一次資料と確認箇所 | 本稿での役割と範囲 |
+|---|---|
+| Orlov, *Smooth and proper noncommutative schemes and gluing of DG categories*, Adv. Math. **302** (2016), 59–105, DOI [10.1016/j.aim.2016.07.014](https://doi.org/10.1016/j.aim.2016.07.014)。[arXiv:1402.7364v5](https://arxiv.org/pdf/1402.7364v5) Proposition 3.8、Theorem 3.25 | 半直交分解からの三角gluingとperfect bimoduleによるsmoothnessは既知の一般論。本稿では相対対角bimoduleの三角形を明示して全X上の族と任意基底変更を構成する。2026-11-30に一次本文と刊行書誌を確認 |
+| Bondal–Orlov, *Reconstruction of a variety from the derived category and groups of autoequivalences*, Compos. Math. **125** (2001), 327–344, DOI [10.1023/A:1002470302976](https://doi.org/10.1023/A:1002470302976)。[著者稿](https://homepage.mi-ras.ru/~orlov/papers/rec.pdf) Appendix Definition A.1 / Proposition A.3, pp.14–15 | 豊富列からheartと導来自己同値を認識する先行原理。今回の相対補題はGrothendieck圏の全射的生成系とbrutal切断からaisleを直接回復する。非正則基底上の全coherent対象をperfectとする仮定は置かない。2026-11-30確認 |
+| Mattis–Weiß, *The derived ∞-category of Cartier Modules*, [arXiv:2410.17102v2](https://arxiv.org/pdf/2410.17102v2), 17 February 2026、Appendix Proposition A.2, pp.32–33、Remark A.7 | Grothendieck圏からの余極限を保つt-exact導来関手と、heart上の余極限を保つ完全関手の圏の同値。標的t構造のright completeness、left separatedness、filtered-colimit compatibilityを確認して使用。これによりF=D(F^heart)を自然変換・合成・係数作用のcoherenceを含めて認識し、実Abel族とperfect核をČech降下する。著者稿と最新v2の該当本文を2026-11-30確認 |
+
+`kuznetsov_gluing_nc_chart.tex` の具体的な前進は、既存の実companion chartの固定古典ファイバーからS→Xを作り、点族のKS同型でétaleと示して、基点を含むZariski開上の実Abel族へ降ろすことにある。形式同型だけからheartや核の代数化を推論しない。既知のgluing・豊富列・導来普遍性と、この具体的な比較を区別する。最大Abel実現開の境界と包括的新規性は未確認である。
 
 ### 逆被覆の分岐とモノドロミー
 

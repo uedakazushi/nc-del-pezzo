@@ -1,6 +1,6 @@
 # 研究ノート：次数1・2のnc del Pezzo n-fold
 
-2026-11-30（JST） / v0.33。証明本文は主原稿、一次資料の位置は [文献と依存](literature.md)。この文書は現在有効な知識と障害を整理する。
+2026-11-30（JST） / v0.34。証明本文は主原稿、一次資料の位置は [文献と依存](literature.md)。この文書は現在有効な知識と障害を整理する。
 
 ## 1. 形式局所環と数値
 
@@ -617,7 +617,27 @@ rank証明では12×6の実tensor行列の二つの6次minorから共通因子C�
 
 この構図の先行研究はRains 1907.11301v1 Theorem 4.30とRemarks 1–3、および統合原稿2504.16187v1 Theorem 11.31である。古典companion、反標準曲線上のqによる貼合せ、可換点のCone(tr)[−1]は既知であり、全Artin普遍性はRemark 3の示唆だけから引用しない。内在的点模型と今回の四次計算の包括的新規性は未確認。
 
-特異反標準曲線についても `prop:ku-point-gluing-integral-fibres` が適用できる。L·E=1から全Eは整で、Cartier・adjunctionによりGorenstein種数1、pencilの基点schemeの長さ1からp₀は各Eの滑らかな点となる。p≠p₀では `N_p=i_*(I_(p/E)(p₀))`。次数0の階数1捩れなし層qに対しχ(q(−p₀))=−1とH⁰=0を用い、coherent Serre双対からHom(q,O_E(p₀))を1次元とする。非零射の長さ1のcokernelが一意なpを定める。q=O_Eはp=p₀に対応し、右射影後は全Eについて共通のN₀となる。非局所自由層へベクトル束Riemann–Rochを適用しない。Abel対応はAltman–Kleiman Example 8.9(iii)に既知である。相対族の比較は `kuznetsov_gluing_abel_blowdown.tex` に完全な証明を置く。`p↦N_p` は固定Kの単純対象のrigidificationへ開埋込みで、普遍族Nがその開gerbeを `X×B G_m` へ中立化する。`S=Bl_(p₀)X`、`f:S→P(H⁰L)`、tautological商Qについて `b*L=O(E₀)⊗f*Q`。相対Abel族Aの射影は `j*i_*A=N_S⊗f*Q⁻¹`、`j!i_*A=N_S⊗b*L⁻¹` なので、右射影は `N⊗pr₂*L⁻¹` の引戻しとなる。相対Picardの零断面はN₀へ縮約され、適切な中立化でgerbeの射は `b×id_(B G_m)` となる。左射影のE₀上の線束次数−1を忘れて同じ普遍族とは扱わない。開部分の閉性・全成分性、全自己同値商、全点でのNC Abel heartは未証明である。
+特異反標準曲線についても `prop:ku-point-gluing-integral-fibres` が適用できる。L·E=1から全Eは整で、Cartier・adjunctionによりGorenstein種数1、pencilの基点schemeの長さ1からp₀は各Eの滑らかな点となる。p≠p₀では `N_p=i_*(I_(p/E)(p₀))`。次数0の階数1捩れなし層qに対しχ(q(−p₀))=−1とH⁰=0を用い、coherent Serre双対からHom(q,O_E(p₀))を1次元とする。非零射の長さ1のcokernelが一意なpを定める。q=O_Eはp=p₀に対応し、右射影後は全Eについて共通のN₀となる。非局所自由層へベクトル束Riemann–Rochを適用しない。Abel対応はAltman–Kleiman Example 8.9(iii)に既知である。相対族の比較は `kuznetsov_gluing_abel_blowdown.tex` に完全な証明を置く。`p↦N_p` は固定Kの単純対象のrigidificationへ開埋込みで、普遍族Nがその開gerbeを `X×B G_m` へ中立化する。`S=Bl_(p₀)X`、`f:S→P(H⁰L)`、tautological商Qについて `b*L=O(E₀)⊗f*Q`。相対Abel族Aの射影は `j*i_*A=N_S⊗f*Q⁻¹`、`j!i_*A=N_S⊗b*L⁻¹` なので、右射影は `N⊗pr₂*L⁻¹` の引戻しとなる。相対Picardの零断面はN₀へ縮約され、適切な中立化でgerbeの射は `b×id_(B G_m)` となる。左射影のE₀上の線束次数−1を忘れて同じ普遍族とは扱わない。開部分の閉性・全成分性、全自己同値商、曲面全域でのNC Abel heartは未証明である。
+
+### 古典族が動く場合の正規化とAbel右射影
+
+完全な証明は `kuznetsov_gluing_relative.tex`。任意のC-scheme T上の滑らかな次数1族f:X→Tに対し、L=ω⁻¹、V=f_*Lとする。evaluationの零点は基点断面zとなる。そこでの微分 `V⊗(z*L)⁻¹≅z*Ω¹_(X/T)` の行列式から `det V≅z*L`、Koszul列と左mutationから `N_z≅N₀⊗f*(det V)` を得る。固定曲面で省略できたこの線束は動く族では保持する。パラメータ側のL⁻¹をtensorしたN^canは基点で自然にN₀となる。
+
+自己Homの単位のconeは階数2ベクトル束Eの[−1]シフトである。任意の平方零ideal Jについて障害Ext²は零、持上げ差はE⊗Jであり、点族のKSはベクトル束の同型となる。スカラー自己同型の持上げとgerbeのétale局所中立化を用いて形式的étale性を得る。幾何点での単射性と合わせて、相対点族はrigidified単純対象モジュライへ開埋込みとなる。N^canはその開gerbeを中立化する。
+
+非被約基底上の右射影は、対象の幾何点での一致から推論しない。S=Bl_zX、例外因子E₀、W=b*L、Q=W(−E₀)とし、A'=i_*A⊗Qと置く。グラフidealの完全列から `Rq_*A'=[Q→W]=k_*W_E[−1]`、射影三角から `j!A'→N_S→k_*(N₀,E⊗W_E)` を得る。最後の射の随伴をE₀へ制限すると、各幾何点で回転の逆を施した三角形のH⁰がI_pの非零スカラー自己同型を強制する。perfect coneと導来Nakayamaにより随伴射は任意の非被約E₀上で同型であり、Cartier制限三角から `j!A'=N_S(−E₀)`、従って `j!i_*A=b*N^can` となる。
+
+相対blow-upの任意基底変更との可換性は一般論として仮定せず、基点近傍がA²_Tのétale chartを持つことから証明する。Altman–Kleimanの相対Abel同型と上の右射影により、相対compactified Picardの零断面はzへ縮約され、gerbeの射は適切な中立化でb×idとなる。構成は古典族の全Isomに自然なので、古典モジュライstackへ降下する。全Morita自己同値がこの点開部分を保つことや、全nc companionの大域降下は未証明である。
+
+### 点gluingの代数族と反標準heartの存在範囲
+
+完全な証明は `kuznetsov_gluing_nc_chart.tex`。Kの生成元GとB=REnd(G)、M=RHom(G,N)から相対三角dg代数 `A=[[B,0],[M,O_X]]` を作る。二つの対角冪等元による対角bimoduleの三角形がsmoothnessを与え、全X上にC_X=Perf(A)と例外対象eを得る。残余圏はK_X、基点ではe↦O_Xの標識付き同値がある。このdg族の全域的な存在は、反標準heartの全域的存在を含まない。
+
+実Abel族の存在には既存の実companion chart T→V を使い、古典点v=[X]の実ファイバーS₀=T_vを取る。実残余同値でj!OをKへ移し、単純対象の開埋込みにより `N_(S₀)≅a*N⊗H` を得る。Ku固定接比較によりaは基点でétale。Hを自明化した近傍SとU=a(S)に対し、全射étale S→Uとe↦Oの実Morita同値が得られる。Hを残したままではe↦O⊗H⁻¹なので、構造対象の標識を省略しない。形式同型から実Abel族を代数化しているのではない。
+
+heart認識の核心は、Grothendieck圏を全射的に生成する反標準軌道P_m=H^(-m)Oから標準aisleを回収する補題である。heart対象をP_mの直和で順次覆い、次数≤0の左無限解消の有限brutal下切断とfiltered homotopy colimitを使う。一般のD≤0対象も実際の次数≤0複体を選んで同じ操作で回収する。反標準軌道を保つMorita同値とその逆はInd圏のaisleを保ち、従ってt-exactとなる。非正則基底の全coherent対象をperfectと見なす必要はない。標準cohomology切断の逆向きの射をcolimitに使わない。
+
+Čech積上のMorita同値をheartへ制限し、Mattis–Weiß Proposition A.2の導来普遍性でその標準導来延長と元の同値を自然変換・全coherence込みで同定する。これによりAbel族とperfect核がUへ有効降下する。U上でKuはK_Uへ同定され、基点完成はframed Ku固定Abel変形の同型類を表す。存在するheartは `σ=S_C^(-1)[2]` とeから一意なので、全てのAbel実現開を貼り合わせた最大開U_X^Abが定まる。実heartを得た後に既存の反標準有限表示補題を適用すると、`R^can=⊕H⁰RHom(e,σ^m e)` は次数別局所自由・アフィン局所で右Noetherかつ有限表示となり、QGrからAbel族を復元する。次の課題は最大開の補集合と全自己同値による点模型の同一視であり、存在の一意性を全域存在と取り違えない。
 
 ### 全次元の通常Ku・rotation・古典companion
 
@@ -710,7 +730,7 @@ N=5,6の値は全関係行列の有理数上の行消去で求め、[verify_kuzn
 
 **三重積核の古典Torelliを使う新しい帰結。** d1、n=3の多重巡回族では、étale近傍上の実古典companionとshadowの相対Isomは有限unramifiedである。上の無標識二次不一致から、このIsom空間の閉像は基底曲線全体ではない。従って非空開の全複素点で両古典三様体は非同型となり、固定commitの `nft:thm:triple-kernel` が与える古典次数1三様体の復元を適用すると、元のnc三様体の通常Kuとshadowの通常Kuは無標識でもMorita非同値となる（本稿 `cor:ku-threefold-unmarked-shadow-discrepancy`）。同値に巡回群・特殊ファイバー・例外blockとの貼合せの保存を要求しない。ここでは両辺が実比較核によって古典Kuに同定された後に複素閉点上のTorelliを使い、未知圏の所属認識や任意Artin基底上のTorelliを仮定しない。
 
-曲面の一般全係数二次差・両次数の極消滅・s=0と、両次数全nのFermat厳密環は確定した。短いd1零方向は四次で阻害され、長さ5は二次零incidenceの節点と両代数分枝の原点近傍へ相対化できた。次に価値が高いのは、種数9の明示的正規化上での四次零集合・内在的点模型による一般計算である。古典companionのstack降下、高次元一般係数の二次公式・全次元Torelliは別問題として残る。
+曲面の一般全係数二次差・両次数の極消滅・s=0と、両次数全nのFermat厳密環は確定した。短いd1零方向は四次で阻害され、長さ5は二次零incidenceの節点と両代数分枝の原点近傍へ相対化できた。基点近傍の実Ku固定Abel族と、動く古典族の相対点開部分・Abel縮約の降下まで得た。現在は最大Abel実現開の境界と点開部分を保つ同値の認識を優先し、種数9の明示的正規化上での四次零集合・内在的点模型による一般計算を並行する。古典companionのstack降下、高次元一般係数の二次公式・全次元Torelliは別問題として残る。
 
 ## 5. Veronese持上げの有効範囲
 

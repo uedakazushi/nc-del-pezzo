@@ -1,5 +1,5 @@
 % !TeX root = ../surface-gluing.tex
-% 2026-12-01 / v0.51
+% 2026-12-01 / v0.52
 
 \section{臨界点へ向かう付値弧と三次軌道のtorsion}
 \label{sec:ku-cubic-valuative-boundary}
@@ -9,6 +9,8 @@
 臨界点なら，点貼合せの三次軌道に二つのtorsion因子が現れる。
 さらに幾何化locusの開性を用いると，同じgeneric対象の許容Abel充填が
 存在する場合，その特殊残余圏は幾何的ではあり得ないことを示せる。
+固定曲面上ではblow-up後の有限退化スキームが第二指数を測る。
+さらに，比較関手とSerre可換同型を仮定すると，そのtrace倍率に付値障害がある。
 全許容Abelモジュライのproper性や，その充填の存在は仮定しない。
 
 以下，$R$ は $\C$ 上のDVR，$K$ はその分数体，$k$ は剰余体，
@@ -160,16 +162,91 @@ $a_\gamma=r$ と合わせれば $a_\gamma=b_\gamma=r$ となる。
 最後の方向数は，補題\ref{lem:ku-cubic-boundary-nonscalar}の二つのJordan型から従う。
 \end{proof}
 
-\begin{remark}[第二指数の残る問題]
-第一指数は二次積から復元する臨界ideal $I_Z$ への接触に等しい。
-この等式は最小表示の大きさからではなく，実Serre coneの単元消去と
-非被約な臨界スキーム上の評価射の比較から得た。
-一方，第二指数を全ての弧で決めるには
-$\operatorname{Fitt}_7(B_3)$ の完全な局所表示が必要である。
-$\operatorname{Fitt}_7(B_3)=I_Z^2$，または全ての弧で $a=b$ となることは未証明である。
-前系の判定が除く射影方向は，臨界idealの二生成元の初期係数方向であり，
-尖点における通常の曲面接方向との同定を主張しない。
-\end{remark}
+\subsection{固定曲面上の第二指数と残余退化}
+
+本項では $X_R=X\times\Spec R$ が定数族であるとする。
+定理\ref{thm:ku-cubic-critical-blowup}の記法
+$I=I_Z$，$J=\operatorname{Fitt}_7(B_3)$，
+$Y=\operatorname{Bl}_I X$，$\mathfrak d=J\OO_Y(2E)$，
+$\Delta=V(\mathfrak d)$ を用いる。
+第一指数は臨界idealへの接触であり，第二指数との差は次の有限スキームで測られる。
+
+\begin{corollary}[第二指数は残余退化への接触を測る]
+\label{cor:ku-cubic-residual-arc}
+$\gamma:\Spec R\to X$ を，一般点が非臨界，特殊点が臨界であるDVR弧とする。
+$r=v_\gamma(I)>0$ と置くと，$\gamma$ は一意に
+$\widetilde\gamma:\Spec R\to Y$ へ持ち上がる。
+二つのSmith指数 $a_\gamma\le b_\gamma$ は
+\begin{equation}\label{eq:ku-cubic-residual-arc}
+ a_\gamma=r,\qquad
+ b_\gamma=r+v_{\widetilde\gamma}(\mathfrak d)
+\end{equation}
+を満たす。特に二指数が一致するための必要十分条件は
+$\widetilde\gamma$ の特殊点が $\Delta$ の外にあることである。
+\end{corollary}
+\begin{proof}
+$\gamma^*I$ は非零の主idealなのでblow-upの普遍性
+\cite[Tag 0806]{StacksProject}が一意の持上げを与える。
+その上で $D=eD^\sharp$，$v_R(e)=r$ である。
+$D^\sharp$ の成分は単位idealを生成するので，そのSmith指数は
+$(0,c)$，$c=v_{\widetilde\gamma}(\mathfrak d)$ となる。
+$e$ を掛けると $(r,r+c)$ を得る。
+有限スキーム $\Delta$ へのgeneric非包含から $c$ は有限であり，
+$c=0$ は特殊点が $\Delta$ の外にあることに等しい。
+\end{proof}
+
+\begin{corollary}[節点へ向かう全付値弧の二指数]
+\label{cor:ku-cubic-node-all-smith-indices}
+定理\ref{thm:ku-cubic-node-two-index-normal-form}と
+命題\ref{prop:ku-cubic-node-bertini-symmetry}の座標と共通整数 $r$ を用いる。
+節点へ向かう一般非臨界なDVR弧について $m=v_\gamma(s)$，$n=v_\gamma(t)$ と置く。
+零となる座標の付値は $+\infty$ と解釈する。
+二指数は
+\[
+ a_\gamma=\min\{m,n\},\qquad
+ b_\gamma=\min\{m+n,rm,rn\}-\min\{m,n\}
+\]
+である。従って $m<n$ なら $b_\gamma=\min\{n,(r-1)m\}$，
+$n<m$ なら $b_\gamma=\min\{m,(r-1)n\}$，
+$m=n$ なら $a_\gamma=b_\gamma=m$ である。
+とくに二つの形式座標軸に沿う弧では，二指数の比はともに $1:(r-1)$ である。
+\end{corollary}
+\begin{proof}
+Fitting idealへの接触次数の公式に
+$\operatorname{Fitt}_8=(s,t)$ と
+$\operatorname{Fitt}_7=(st,s^r,t^r)$ を代入する。
+完備局所座標は弧を完備化して評価でき，DVRの付値は変わらない。
+\end{proof}
+
+\begin{proposition}[完全な二指数一致と最小の厚み]
+\label{prop:ku-cubic-equivalent-balanced-conditions}
+固定した $X$ に対して次の四条件は同値である。
+\begin{enumerate}
+ \item $J=I^2$。
+ \item 第一blow-up上の $\Delta$ が空である。
+ \item 全ての臨界DVR弧で $a_\gamma=b_\gamma$ となる。
+ \item $\operatorname{length}(\OO_X/J)=36$。
+\end{enumerate}
+これはいずれかの条件が実際に成立するという主張ではない。
+\end{proposition}
+\begin{proof}
+第一条件から第二条件は式\eqref{eq:ku-cubic-residual-fitting}より従う。
+逆に $\Delta$ が空なら，各 $p\in|Z|$ 上の例外曲線に沿って
+共通因子を除いた行列は全点で階数二である。
+これは命題\ref{prop:ku-cubic-second-fitting-linear-criterion}の一次行列に等しい。
+従って同命題により $J_p=I_p^2$ となり，第一条件が従う。
+
+第二条件なら系\ref{cor:ku-cubic-residual-arc}から第三条件を得る。
+逆に $q\in\Delta$ があれば，$q$ を通り $E$ に含まれない整曲線を選び，
+その正規化の $q$ 上の点で局所化する。
+これが $\widetilde\gamma$ の特殊点を $q$ とするDVR弧を与え，
+$v_{\widetilde\gamma}(\mathfrak d)>0$ だから二指数は一致しない。
+当該曲線は $q$ を通る一般の超平面切断の成分として選べる。
+
+最後に $J\subseteq I^2$ であり，
+$\operatorname{length}(\OO_X/I^2)=3\operatorname{length}(\OO_X/I)=36$ である。
+従って商の長さが三十六に等しいことは $I^2/J=0$ と同値である。
+\end{proof}
 
 \subsection{許容Abel充填の幾何的特殊ファイバーの排除}
 
@@ -266,4 +343,169 @@ generic companionが良い還元を持つこと，および臨界特殊化に対
 generic標識付き延長の一意性は区別する。
 後者では基底線束のgeneric自明化に $K^*/R^*\simeq\mathbb Z$ の差が残り得る。
 本節の一意性は点付き古典群oidへ認識した問題についての主張である。
+\end{remark}
+
+\subsection{比較関手におけるSerre traceの付値障害}
+
+次の命題では，点貼合せ族から未知の充填への比較関手そのものを仮定する。
+この関手の存在はgeneric同値からは従わず，命題は任意充填の不存在を意味しない。
+一方，比較関手に全忠実性やMorita同値であることは要求しない。
+
+\begin{proposition}[Serre traceの付値と三次torsion]
+\label{prop:ku-critical-serre-trace-order}
+命題\ref{prop:ku-cubic-dvr-smith}の仮定の下で，
+点貼合せ族を $(\mathscr C,e)$ とし，
+同じgeneric対象の許容Abel充填の相対perfect圏を $(\mathscr D,f)$ とする。
+さらに，$R$-線型完全dg関手と実際の自然同型
+\[
+ F:\mathscr C\longrightarrow\mathscr D,\qquad
+ \alpha:F(e)\xrightarrow{\sim}f,\qquad
+ \theta:F\mathbb S_{\mathscr C/R}
+                 \xrightarrow{\sim}\mathbb S_{\mathscr D/R}F
+\]
+があり，$F_K$ は指定されたgeneric構造対象付き同値であると仮定する。
+
+相対例外性とSerre双対による同型
+\[
+ \operatorname{RHom}_{\mathscr C}(e,\mathbb S_{\mathscr C/R}e)
+       \xrightarrow{\operatorname{tr}_{\mathscr C,e}}R,
+ \qquad
+ \operatorname{RHom}_{\mathscr D}(f,\mathbb S_{\mathscr D/R}f)
+       \xrightarrow{\operatorname{tr}_{\mathscr D,f}}R
+\]
+を使い，$u\mapsto
+\mathbb S_{\mathscr D/R}(\alpha)\theta_eF(u)\alpha^{-1}$
+のtrace座標での倍率を $\lambda\in R$ と書く。
+このとき $\lambda\ne0$ であり，
+\begin{equation}\label{eq:ku-critical-serre-trace-order}
+                          v_R(\lambda)\ge b\ge a
+\end{equation}
+となる。$a\le b$ は実三次軌道の二つのSmith指数である。
+
+$\alpha$ の変更は $\lambda$ を変えず，$\theta$ の変更は
+$\lambda$ を $R^*$ の元倍するだけなので，$v_R(\lambda)$ はこれらの選択によらない。
+特に，$\theta_K$ がgeneric同値のtraceを保つ標準Serre比較である場合，
+上の $F,\alpha,\theta$ は存在しない。
+\end{proposition}
+\begin{proof}
+$\sigma=\mathbb S_{\mathscr C/R}^{-1}[2]$，
+$\tau=\mathbb S_{\mathscr D/R}^{-1}[2]$ とし，
+\[
+ P=\operatorname{RHom}_{\mathscr C}(e,\sigma^3e),\qquad
+ Q=\operatorname{RHom}_{\mathscr D}(f,\tau^3f)
+\]
+と置く。前掲命題と許容充填の有向ACM条件により
+\[
+ P\simeq M[0],\qquad
+ M\simeq R^7\oplus R/(\pi^a)\oplus R/(\pi^b),
+ \qquad Q\simeq R^7[0]
+\]
+である。いずれも $R$ 上perfectである。
+
+$\theta$ を逆Serre関手へ移して反復し，$\alpha$ を適用することにより
+$\zeta:F(\sigma^3e)\xrightarrow{\sim}\tau^3f$ を得る。
+Serre双対による同型
+\[
+ P^\vee\simeq
+ \operatorname{RHom}_{\mathscr C}(\sigma^3e,\mathbb S_{\mathscr C/R}e),
+ \qquad
+ Q^\vee\simeq
+ \operatorname{RHom}_{\mathscr D}(\tau^3f,\mathbb S_{\mathscr D/R}f)
+\]
+の下で，$F$ はperfect複体の次数零の写像
+\[
+ \phi:P\longrightarrow Q,
+ \qquad \psi:P^\vee\longrightarrow Q^\vee
+\]
+を与える。具体的には
+\[
+ \phi(x)=\zeta F(x)\alpha^{-1},\qquad
+ \psi(y)=\mathbb S_{\mathscr D/R}(\alpha)\theta_eF(y)\zeta^{-1}
+\]
+である。
+関手が合成を保つので
+\[
+ \psi(y)\phi(x)
+   =\mathbb S_{\mathscr D/R}(\alpha)\theta_eF(yx)\alpha^{-1}.
+\]
+従って $P^\vee\otimes_R^{\mathbf L}P$ 上で
+\begin{equation}\label{eq:ku-critical-serre-pairing-multiplier}
+       \operatorname{ev}_Q\circ(\psi\otimes\phi)
+             =\lambda\operatorname{ev}_P
+\end{equation}
+となる。ここでは順に $y,x$ を合成してtraceを取っており，
+因子の交換やtraceの巡回を用いない。
+従って追加のKoszul符号は生じない。
+
+$\psi$ のperfect双対は $Q^{\vee\vee}\to P^{\vee\vee}$ である。
+標準bidual同型の下でこれを $\psi^\vee:Q\to P$ とみなす。
+式\eqref{eq:ku-critical-serre-pairing-multiplier}をtensor--Hom随伴で転置すると
+\begin{equation}\label{eq:ku-critical-serre-free-factorization}
+                   \psi^\vee\phi=\lambda\operatorname{id}_P
+                      \qquad\text{in }D(R)
+\end{equation}
+を得る。
+
+次数を確認するため，$T=M_{\mathrm{tors}}$，
+$T^D=\operatorname{Ext}^1_R(T,R)$ と書くと
+\[
+                   P^\vee\simeq R^7[0]\oplus T^D[-1]
+\]
+であり，torsionの双対はcohomological degree $+1$ にある。
+従って上の転置はtorsionを通常の線型双対で捨てる操作ではない。
+一方，$P,Q$ 自体は次数零に集中するので，
+式\eqref{eq:ku-critical-serre-free-factorization}の $H^0$ は通常の加群写像
+\[
+                         M\longrightarrow R^7\longrightarrow M
+\]
+による $\lambda\operatorname{id}_M$ の因子化である。
+最初の写像は $T$ を零へ送るため $\lambda T=0$ であり，
+$\lambda\in(\pi^b)$ となる。
+genericファイバーでは $F_K$ が同値なので $\phi_K,\psi_K$ はともに同型であり，
+式\eqref{eq:ku-critical-serre-free-factorization}から $\lambda\ne0$ である。
+これで式\eqref{eq:ku-critical-serre-trace-order}を得た。
+
+別の標識は $u\alpha$，$u\in R^*$ と書ける。
+traceの定義式では両端の $u$ と $u^{-1}$ が消えるので，$\lambda$ は変わらない。
+二つの $\theta$ の差を $e$ で評価すると，
+相対例外対象 $\mathbb S_{\mathscr D/R}F(e)$ の自己同型であるから $R^*$ の元である。
+従って $\theta$ の変更に対して $\lambda$ は単元倍だけ変わる。
+
+最後に，$\theta_K$ が標準のtrace保存比較なら $\lambda_K=1$ である。
+$R\hookrightarrow K$ より $\lambda=1$ となり，$b\ge1$ に反する。
+\end{proof}
+
+\begin{corollary}[全正次数に共通するtorsionの消去]
+\label{cor:ku-critical-all-orbit-trace-bound}
+前命題と同じ $F,\alpha,\theta$ を仮定し，
+$P_m=\operatorname{RHom}_{\mathscr C}(e,\sigma^m e)$ と置く。
+各 $m\ge1$ に対し，$\lambda$ は
+\[
+ H^0(P_m)_{\mathrm{tors}}\oplus\bigoplus_{i\ne0}H^i(P_m)
+\]
+を消す。この有限torsion加群の最大 $\pi$ 指数を $c_m$ と書けば
+\[
+                         v_R(\lambda)\ge\sup_{m\ge1}c_m.
+\]
+特に $c_m$ が非有界なら，上のSerre可換比較関手は存在しない。
+\end{corollary}
+\begin{proof}
+許容充填の $Q_m=\operatorname{RHom}_{\mathscr D}(f,\tau^m f)$ は
+自由加群の次数零複体である。
+前証明をそのまま用いると，同じtrace倍率 $\lambda$ に対して
+$\lambda\operatorname{id}_{P_m}$ が $Q_m$ を経由する。
+cohomologyを取れば結論が従う。
+generic点は非臨界なので，表示した加群は全てtorsionである。
+その指数が非有界なら非零な $\lambda\in R$ による共通消去は不可能である。
+\end{proof}
+
+\begin{remark}[命題の射程と残る充填問題]
+この障害は，実比較関手とSerre可換同型を仮定した上での結論である。
+未知の充填が存在することから，この二つの追加構造の存在は従わない。
+また，複体だけを考えれば $M\to R^7$ をtorsion除去とし，
+$R^7\to M$ を自由因子への $\pi^b$ 倍の包含とすることで，
+合成を $\pi^b\operatorname{id}_M$ とできる。
+従って $v_R(\lambda)\ge b$ だけで任意の $\theta$ を排除したわけではなく，
+これらの加群写像を実dg関手へ実現したわけでもない。
+全正次数の指数 $c_m$ の非有界性も未証明である。
 \end{remark}

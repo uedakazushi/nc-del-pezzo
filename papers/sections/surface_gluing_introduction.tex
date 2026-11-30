@@ -1,5 +1,5 @@
 % !TeX root = ../surface-gluing.tex
-% 2026-12-01 / v0.51
+% 2026-12-01 / v0.52
 \section{Introduction}
 \label{intro:gluing}
 
@@ -86,6 +86,34 @@ $V=H^0(X,L)$ とすると完全列
 曲面も動く族と任意の局所Noether基底変更へ拡張する。
 この相対版では三次複体の次数零cohomologyを扱い，
 一般基底やその断面への引戻しで負cohomologyが消えるとは仮定しない。
+
+\begin{theorem}[節点の三次層の完全な局所型]
+\label{intro:gluing-cubic-node-types}
+$p\in Z$ が節点なら，$R=\widehat{\OO}_{X,p}=\C[[s,t]]$ となる形式座標と
+整数 $r\ge2$ が存在して
+\[
+ \operatorname{Fitt}_7(B_3)_pR=(st,s^r,t^r)
+\]
+となる。さらに $(B_3)_p\otimes R$ は，次の互いに非同型な二種のいずれか一方である：
+\[
+ R^6\oplus(st,s^r,t^r),\qquad
+ R^5\oplus(s,t^{r-1})\oplus(s^{r-1},t).
+\]
+非局所自由スキームの局所長は $2r-1$，
+二重双対との商の長さはそれぞれ $2r-1$ と $2r-2$ である。
+\end{theorem}
+
+証明は定理\ref{thm:ku-cubic-node-two-index-normal-form}と
+命題\ref{prop:ku-cubic-node-bertini-symmetry}に置く。
+可視blockの二つの固有値によって残りの行を二つの一変数部分へ分け，
+Bertini対合による初期方向の交換から二指数の対称性を得る。
+整数 $r$ の値と実際に現れる二型の選択は未決定である。
+一方，節点・尖点の双方で $\operatorname{Fitt}_7(B_3)_p=I_{Z,p}^2$ の成否は，
+実最小行列の成分を $I_{Z,p}/\mathfrak m_pI_{Z,p}$ で取った一次係数だけで判定できる。
+可視blockの行列式が消える係数方向，すなわち節点で二方向，尖点で一方向において，
+全行列の階数が二かを調べればよい
+（命題\ref{prop:ku-cubic-second-fitting-linear-criterion}）。
+この係数方向を，尖点の通常の接方向とは同一視しない。
 
 \begin{theorem}[非臨界点の軌道環と生成]
 \label{intro:gluing-section-ring}
@@ -623,11 +651,52 @@ $a=\min\{2v_\gamma(x),v_\gamma(y)\}$ となる
 （系\ref{cor:ku-cubic-arc-fitting-orders}）。
 固定曲面上で可視な二行の先頭行列式が非零なら $a=b$ である
 （系\ref{cor:ku-cubic-balanced-smith-criterion}）。
+この十分条件を，臨界idealのblow-up上の残余退化による必要十分条件へ精密化する。
+
+\begin{theorem}[臨界blow-upと第二指数]
+\label{intro:gluing-critical-blowup}
+$X$ を固定し，$I=I_Z$，$J=\operatorname{Fitt}_7(B_3)$，
+$\pi:Y=\operatorname{Bl}_I X\to X$，$I\OO_Y=\OO_Y(-E)$ と置く。
+三次層のstrict transformの非局所自由idealは
+\[
+                \mathfrak d=J\OO_Y\otimes\OO_Y(2E)
+\]
+である。$\Delta=V(\mathfrak d)$ は有限スキームで，
+各節点上で高々二点，各尖点上で高々一点に支持する。
+節点では長さ $r-2$ の二つのcurvilinearスキームとなり，$r=2$ なら空である。
+一般非臨界な臨界DVR弧の一意な持上げ $\widetilde\gamma$ に対して
+\[
+                  b-a=v_{\widetilde\gamma}(\mathfrak d)
+\]
+となる。従って二指数の一致は，持上げの特殊点が $\Delta$ の外にあることと同値である。
+$\operatorname{Bl}_{\mathfrak d}Y$ 上では三次層のstrict transformが局所自由階数七となり，
+三次層のNash変換 $\operatorname{Bl}_J X$ を支配する。
+\end{theorem}
+
+証明は定理\ref{thm:ku-cubic-critical-blowup}，
+系\ref{cor:ku-cubic-residual-arc}，
+命題\ref{prop:ku-cubic-node-two-chains}と
+命題\ref{prop:ku-cubic-residual-flattening}による。
+この結果と有限一次判定を合わせると，$J=I^2$，$\Delta=\varnothing$，
+全臨界DVR弧での $a=b$，非局所自由スキームの全長が36であることは同値になる
+（命題\ref{prop:ku-cubic-equivalent-balanced-conditions}）。
+これらの成立自体は未決定であり，三次層の局所自由化からAbel充填を結論しない。
+
 定理\ref{thm:ku-valuative-critical-geometric-exclusion}によれば，
 同じ一般対象の許容Abel充填が存在するなら，その特殊残余圏は非幾何的である。
 幾何化開部分の閉点判定と，古典Isomの有限性がこの排除を与える。
-非幾何的充填の存在そのもの，第二Fitting idealの正確な局所式と
-上の非消去条件で決まらない第二指数は未解決である。
+さらに点貼合せ族から充填への $R$-線型完全dg関手があり，
+genericでは指定同値となり，構造対象を保ち，Serre関手と可換する実際の自然同型を
+持つと仮定する。その例外対象上のSerre traceの倍率を $\lambda\in R$ とすると
+\[
+                         v_R(\lambda)\ge b
+\]
+が必要である（命題\ref{prop:ku-critical-serre-trace-order}）。
+特にgenericで標準のtrace保存Serre比較に一致する延長は存在しない。
+この比較関手と自然同型の存在は未知の充填の存在からは従わないため，
+任意の非幾何的充填を排除する主張ではない。
+節点の整数 $r$ と局所型の選択，尖点の残余ideal，
+全正次数に共通するtrace障害の強さ，および充填の存在そのものが残る問題である。
 
 \subsection{先行研究と他稿からの入力}
 
@@ -732,6 +801,16 @@ To\"en--Vaqui\'eの既知の入力である。
 相対アフィン化には平坦局所準同型の深さ公式とHartogs判定，
 幾何学的に連結なproper族の関数の基底変更
 \cite[Tags 0337, 0E9I, 0E0L]{StacksProject}を用いる。
+Fitting idealのblow-upによるstrict transformの局所自由化は
+\cite[Tag 0ESN]{StacksProject}，Nash変換のdeterminantによる記述は
+Oneto--Zatini\cite[Theorem~3.1]{OnetoZatini1991}の既知の一般論である。
+本稿では実三次層の可視blockから残余退化を有限な例外方向へ絞り，
+節点の二局所型，Bertini対称性，弧の第二指数との関係を導く。
+Serre traceの障害にはperfect複体の双対と評価対を用い，
+追加の比較関手が存在する場合に限った結論とする。
+Behrend--Noohi\cite[\S4.4.1, \S4.5]{BehrendNoohi2018}の安定graded代数の
+モジュライは別の比較対象である。その安定性と次数一生成の仮定を
+本稿の充填問題で確認してはいないため，分離性や充填の存在をそこから輸入しない。
 Smith標準形，Fitting ideal，Hartogs延長，proper曲線からaffine空間への射の一般論を
 新しい定理として扱わない。これらの入力は既存Abel族の比較に用い，
 任意のsmooth proper圏に豊富heartが存在することを仮定しない。

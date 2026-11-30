@@ -1,6 +1,6 @@
 # 再現手順と検証範囲
 
-2026-12-01（JST） / v0.51
+2026-12-01（JST） / v0.52
 
 ## 組版
 
@@ -252,15 +252,15 @@ python3 computations/verify_kuznetsov_orbit_shadow.py --r 7 --configuration lega
 
 ### 本版で実施した確認
 
-III `kuznetsov_gluing_cubic.tex` に実Serre coneによるFitt₈=I_Z・Fitt₇⊆I_Z²と、任意局所Noether基底への相対化を統合した。固定曲面の三次非局所自由スキームの長さ≥36、`kuznetsov_gluing_valuative.tex` の動くDVR族の第一Smith指数、固定曲面上の二指数一致の十分条件が従う。III `kuznetsov_gluing_geometric_boundary.tex` には相対Hartogs、companionの普遍的相対アフィン化、粗アフィン化と極による粗比較射の最大正則域を統合した。IV `kuznetsov_shadow_global_obstruction.tex` はこれを粗shadowに適用し、Fermatを含む稠密開の全曲面で、極の台が全滑らか反標準memberと交わることを記す。
+III `kuznetsov_gluing_cubic.tex` に、節点の完全局所型の二分類、Bertini対称性によるFitt₇=(st,s^r,t^r)、第二idealの有限一次判定、臨界blow-up上の有限残余ΔとNash局所自由化を統合した。`kuznetsov_gluing_valuative.tex` にはb−a=残余idealへの接触、節点の全弧公式、J=I_Z²・Δ空・全弧a=b・全長36の同値と、追加の比較関手・Serre可換同型を仮定するtrace付値障害を収めた。
 
-**独立の証明点検。** 三次Fittingの原稿は執筆担当以外の二担当者とrootが点検した。reverse Yoneda合成のSerre双対、局所Extへの同型、正規化の導手上の非scalar作用、実perfect A²の最小化、二回の単元消去、非被約R/I_Z上の実evaluation恒等式を確認した。相対版は有限型普遍曲面上の相対対角Jacobian、局所環の次元に依存しない消去、H⁰=余核の非平坦基底変更を確認した。第一指数と第二指数・相対H⁻¹と特殊fiberのTorは区別する。相対Hartogsは深さ公式、粗アフィン化は粗空間の普遍性、極は正規性の高さ一判定を用い、複数担当とrootが独立点検した。IVの稠密開全曲面への適用は全方向二次差、実接比較、有限群不変式による非定数弧を確認した。これは限定したAI点検であり、上流全証明の再監査、人間の査読、形式証明ではない。
+**独立の証明点検。** 節点の行空間の先頭部分V⊂C²による全module型、Bertiniによる導手二点交換と一次微分の同変性、商環での冪零指数比較、有限一次判定を、執筆者以外の複数AI担当とrootが点検した。blow-upでは尖点のA₁ chart、CM深さによるtorsion-free性、残余idealと二つの等長な無限近点列、Grassmann graphの普遍性を確認した。trace障害ではperfect双対の次数、λ idの自由加群経由の因子化、同じλによる全正次数の消去、比較標識の単元による変更を独立点検した。これは限定したAI点検であり、上流全証明の再監査、人間の査読、形式証明ではない。
 
-**一次資料。** Stacks 0337・0E9I・0E0L・0AVB・0A39・0952の本文を直接確認した。Hartogs、深さ加法、相対Spec、正規性、Fitting base change自体は既知の原理であり、本研究への適用と区別する。Elagin–Shinderの最近の講演情報を再検索したが、次数1・2の全群定理の正確な一次本文はなお未確認である。包括的新規性は確定していない。
+**一次資料。** Stacks 0806・080E・0ESN、Oneto–ZatiniのDefinition 1.1・Proposition 1.6・Theorem 3.1、Behrend–Noohi §4.4.1・§4.5を一次本文で確認した。Fitting blow-up・Nashの一般論は既知であり、実三次層の具体的な残余構造への適用と区別する。安定graded代数のmoduliを、未確認の安定性・次数1生成の仮定を省いて許容Abel充填へ適用しない。包括的新規性は未確定である。
 
-**今回の有限計算。** 研究ノートの二つの抽象9×2局所模型について、非零3×2部分の二次小行列式とGröbner基底・標準単項式をSymPyで厳密に照合した。節点型のidealは(xy,x³,y³)・colength 5、尖点型は(y⁴,x²y²,x³)・colength 10である。これはFitt₈と可視blockだけでは第二idealを決められないことを示す補助例であり、実B₃の未計算成分の計算ではない。実orbit、大規模QQ消去、既存数学checker一式は再実行していない。主結果は本文の一般証明による。
+**有限計算。** 本版の新結果は一般証明による。実orbitの未計算行列、節点のrと型、尖点Δは新たに計算していない。大規模QQ消去と既存数学checker一式も再実行していない。保持する抽象9×2局所模型の厳密計算は、節点型ideal (xy,x³,y³)・colength 5、尖点型ideal (y⁴,x²y²,x³)・colength 10であり、可視blockとFitt₈だけでは第二idealを決定できないことを示す補助例である。これらは実B₃の出力ではない。
 
-**原稿検査。** 四稿・112節ソース・1,637ラベル・244ローカルMarkdownリンクの所属、root、参照、引用と文献キーを検査し成功した。`git diff --check` も成功した。現行ソースのLuaLaTeX組版と表示点検は、下記の組版欄に実行状態を分けて記す。
+**原稿検査。** 現行ソースの所属・参照・引用検査と組版は、本版への統合後に実行して下記の状態欄へ記す。
 
 ### 既存結果に対する点検の保持範囲
 
@@ -365,9 +365,7 @@ orbitの有限体計算を標数零の二次乗法係数の出力へ読み替え
 
 orbit checkerは `verify_kuznetsov_gluing_normal_form.py`、点配置の `verify_surface_kuznetsov.py` などの既存helpersをimportする。配置の一般位置、普遍行列式・slice階数・tail jetの関連証明書もこの実行で再検算される。shadow抽出CLIは、三つのN×(N+1)行列をキー `matrices`、z²列の0始まり番号を `z2_column` とするJSONを受け取り、z²係数1/2の核の三つの係数列を返す。一般の入力行列を自動で生成する機能とは区別する。
 
-**組版の確認状態（2026-12-01、v0.51）：** 現行四稿のLuaLaTeX・latexmk組版は成功した。I・II・III・IVはそれぞれ231・44・232・145頁（計652頁）で、各PDFとSyncTeXを生成した。四稿とも未解決参照・未解決引用、重複ラベル、Overfull、欠落文字、fatal errorはない。非致命的なフォント・LuaTeX-ja等の通知は下記に区別する。
-
-変更箇所とその周辺の計52頁をPNGへ描画し、各画像を実際に目視した。対象はIの1・229–231頁、IIの1・42–44頁、IIIの1–8・13–16・62–66・215–222・226–232頁、IVの1–6・19–20・142–145頁である。概要・導入、三次Fittingと相対化、相対アフィン化と極境界、DVR指数、課題と文献について、欠字・はみ出し・数式の破綻・読解を妨げる分断は見つからなかった。これは全652頁の画像通読ではない。PDFと組版中間物はGitで追跡しない。
+**組版の確認状態（2026-12-01、v0.52）：** 原稿統合後のLuaLaTeX・latexmk組版と変更頁の表示点検は未実施。完了後に現行PDFの頁数、ログ検査、実際に画像確認した範囲へ置き換える。PDFと組版中間物はGitで追跡しない。
 
 VS Code UI・SyncTeXクリック・形式証明器・人間の通読・外部査読・包括的新規性調査は今回実施していない。
 

@@ -1,4 +1,5 @@
 % !TeX root = ../surface-gluing.tex
+% 2026-12-01 / v0.52
 \section{三次軌道の完全計算と相対反標準層}
 \label{sec:ku-gluing-cubic}
 
@@ -610,12 +611,436 @@ $V(I_Z^2)$ を含む。その局所長は節点で少なくとも三，尖点で
 $n_{\mathrm{node}}+2n_{\mathrm{cusp}}=12$ から総長の下界を得る。
 \end{proof}
 
-\begin{remark}[第二Fitting idealの未決定部分]
-上の証明は，実Serre coneの中に残る行列
-$b1_W-aM$ と，臨界スキームへの導来制限を用いる。
-最小表示のBetti数だけからidealを推測してはいない。
-一方，$\operatorname{Fitt}_7(B_3)=I_Z^2$，
-非局所自由スキームの総長が三十六に等しいこと，および全DVR弧で
-$a_\gamma=b_\gamma$ となることは，この議論からは従わない。
-これらには残りの行，特に $(A^{(2)})^0\to B_2\otimes W$ の実鎖写像が必要である。
+\subsection{節点における第二Fitting idealと三次層の局所型}
+
+節点では，可視な二行の固有値が異なることを利用し，
+残りの鎖写像を全て計算する前に第二Fitting idealと層の局所型を分類できる。
+以下は完備局所環上の主張である。
+
+\begin{theorem}[節点の二指数正規形]
+\label{thm:ku-cubic-node-two-index-normal-form}
+$p\in Z$ が反標準pencilの節点であり，$R=\widehat{\OO}_{X,p}$ とする。
+形式的な正則パラメータ $s,t$ と二つの有限な整数 $r,q\ge2$ が存在して
+\begin{equation}\label{eq:ku-cubic-node-fitting-normal-form}
+ \operatorname{Fitt}_7((B_3)_p\otimes R)=(st,s^r,t^q)
+\end{equation}
+となる。従って第二Fittingスキームの局所長は $r+q-1$ である。
+さらに，$R$ 加群 $(B_3)_p\otimes R$ は次の二種のいずれか一方に同型である：
+\begin{align}
+ &R^{\oplus6}\oplus(st,s^r,t^q),
+       \label{eq:ku-cubic-node-type-one}\\
+ &R^{\oplus5}\oplus(s,t^{q-1})\oplus(s^{r-1},t).
+       \label{eq:ku-cubic-node-type-two}
+\end{align}
+二重双対との商の長さは，それぞれ $r+q-1$ と $r+q-2$ である。
+このため二つの型は互いに非同型である。
+$r=q=2$ は $\operatorname{Fitt}_7=\mathfrak m_p^2$ と同値であり，
+その場合の二型は $R^6\oplus\mathfrak m_p^2$ と
+$R^5\oplus\mathfrak m_p\oplus\mathfrak m_p$ になる。
+\end{theorem}
+\begin{proof}
+定理\ref{thm:ku-cubic-first-fitting-critical}の実cone消去により，
+最小表示行列 $D:R^2\to R^9$ は二行からなるblock $b1_W-aM$ を含み，
+$(a,b)=\mathfrak m_p$ である。
+補題\ref{lem:ku-cubic-boundary-nonscalar}により，$M$ の剰余体上の固有値は異なる。
+従って完備局所環上でその特性多項式の二つの根 $\lambda_1,\lambda_2$ を持ち上げられ，
+$\lambda_1-\lambda_2$ は単元である。
+射影 $ (M-\lambda_2)/ (\lambda_1-\lambda_2)$ とその補射影は
+自由な階数一の直和因子を与えるので，$M$ を $R$ 上で対角化できる。
+ここで
+\[
+                       s=b-a\lambda_1,\qquad t=b-a\lambda_2
+\]
+と置くと，$(s,t)=(a,b)=\mathfrak m_p$ である。
+したがって $R=\C[[s,t]]$ と書け，可視blockは正確に
+$\operatorname{diag}(s,t)$ となる。
+
+残る七行を $(u_i,v_i)$ と書く。
+第一行の倍数を引いて $u_i$ を $u_i(t)\in t\C[[t]]$ とし，
+第二行の倍数を引いて $v_i$ を $v_i(s)\in s\C[[s]]$ とできる。
+これは $R$ 上の可逆な行操作である。
+二つの追加行の小行列式は常に $st$ の倍数であり，
+可視二行と追加行の小行列式は $s v_i(s)$ と $-t u_i(t)$ である。
+従って
+\[
+ \operatorname{Fitt}_7(B_3)_pR
+   =(st,\ s v_i(s),\ t u_i(t):1\le i\le7).
+\]
+$B_3$ の非局所自由locusは節点の近傍で $p$ だけなので，
+$u_i$ の全てまたは $v_i$ の全てが零であることはない。
+\[
+ q-1=\min_i\operatorname{ord}_t u_i(t),\qquad
+ r-1=\min_i\operatorname{ord}_s v_i(s)
+\]
+と定めると，これらは一以上の有限整数であり，
+式\eqref{eq:ku-cubic-node-fitting-normal-form}を得る。
+商環の基底は
+\[
+             1,s,\ldots,s^{r-1},t,\ldots,t^{q-1}
+\]
+なので長さは $r+q-1$ である。
+
+次に層そのものを認識する。
+$D$ の行空間を $P_D\subset R^2$ とし，可視二行の張る
+$P_0=R(s,0)+R(0,t)$ で割る。
+すると $P_D/P_0$ は
+\[
+ N=t^{q-1}\C[[t]]\oplus s^{r-1}\C[[s]]
+       \subset R^2/P_0
+\]
+の部分加群であり，両成分への射影は全射である。
+第一成分で最小位数を持つ生成元を $t$ で掛けると第二成分は零となるため，
+この部分加群は $t^q\C[[t]]\oplus0$ を含む。
+同様に $0\oplus s^r\C[[s]]$ も含む。
+従ってその同型型は
+\[
+ V=(P_D/P_0)/(t^q\C[[t]]\oplus s^r\C[[s]])\subset\C^2
+\]
+で決まり，$V$ の両座標への射影は非零である。
+よって $\dim V$ は一または二である。
+
+$\dim V=1$ なら，非零な定数 $\lambda$ によって
+$P_D$ は
+\[
+          (s,0),\quad(0,t),\quad(t^{q-1},\lambda s^{r-1})
+\]
+で生成される。
+実際，この第三元はその一次元の初期値を持ち，その $s,t$ 倍によって
+両枝の高次項を全て生成する。
+この三つの元が残るように自由被覆の基底を選ぶと，残り六行は零となる。
+三行二列の行列の最大minorは $(st,s^r,t^q)$ を生成する。
+この場合のHilbert--Burch列の完全性は直接確認できる。
+写像 $R^3\to(st,s^r,t^q)$ を
+$(x,y,z)\mapsto-t^qx-\lambda s^ry+stz$ とする。
+kernelの元は，式を $s$ および $t$ で割った環で読むと
+$x=su$，$y=tv$ と書ける。
+その後 $st$ を消去して $z=t^{q-1}u+\lambda s^{r-1}v$ となるので，
+kernelは表示行列の二列の像である。
+従ってcokernelはこのidealに同型であり，式\eqref{eq:ku-cubic-node-type-one}を得る。
+
+$\dim V=2$ なら $P_D/P_0=N$ であり，$P_D$ は
+\[
+          (s,0),\quad(0,t),\quad(t^{q-1},0),\quad(0,s^{r-1})
+\]
+で生成される。
+この四生成の自由被覆と余分な零行に表示を移すと，二つのKoszul列のcokernelから
+式\eqref{eq:ku-cubic-node-type-two}を得る。
+ここで $r=q=2$ の場合も四生成が最小であり，行空間は $\mathfrak m_pR^2$ である。
+
+両場合の表示変更は行空間の自由被覆の変更である。
+局所環上では最小自由被覆が同型を除いて一意であり，余分な生成元を零列へ移せるので，
+これは $D$ の可逆な行操作として実現される。
+各有限colength idealの二重双対は $R$ である。
+第一型の欠損長は $r+q-1$，第二型では
+$\ell(R/(s,t^{q-1}))+\ell(R/(s^{r-1},t))=q-1+r-1$ である。
+最後に $(st,s^r,t^q)=\mathfrak m_p^2$ は $r=q=2$ と同値である。
+\end{proof}
+
+\begin{proposition}[Bertini対合による節点の指数対称性]
+\label{prop:ku-cubic-node-bertini-symmetry}
+定理\ref{thm:ku-cubic-node-two-index-normal-form}の二整数は等しい。
+従ってある整数 $r\ge2$ に対して
+\[
+             \operatorname{Fitt}_7(B_3)_pR=(st,s^r,t^r)
+\]
+となり，第二Fittingスキームの節点での長さは奇数 $2r-1$ である。
+\end{proposition}
+\begin{proof}
+Bertini対合を $\beta$ とする。
+対角ideal，canonical束，mutationの評価射は古典同型に自然なので，
+点貼合せ族はパラメータ側の $\beta$ の引戻しと同値である。
+この同値は構造対象とSerre関手を保つため，$B_3$ とそのFitting idealは
+$\beta$ に関して不変である。
+これは補題\ref{lem:ku-normalized-point-bertini}の最初の自然比較と同じ構成であり，
+三回転の周期比較の選択には依存しない。
+
+可視二行から得た二つの初期方向を $\beta$ が交換することを示す。
+節点の正規化の二つの導手点はBertini対合により交換される。
+実際，通常のWeierstrass表示において $\beta$ は $z\mapsto-z$ であり，
+節点の二つの接線枝を交換する。
+$\operatorname{Hom}(I_p,N)$ の基底 $s_0,s_1$ を，$s_0=a_t$ と，
+導手上の比 $s_1/s_0$ が二点で $(c,-c)$，$c\ne0$ という値を取るものとして選ぶ。
+実際，$\beta$ は反標準pencilに自明に作用するので $s_0$ は固有元であり，
+導手二点での評価 $H^0(\mathbb P^1,\OO(1))\to\C^2$ は同型である。
+従ってこの選び方による二元の $\beta$ 固有指標は互いに逆符号である。
+
+式\eqref{eq:ku-cubic-reverse-composition}の $T^2$ による移送と
+$T^3I_p\simeq I_p[1]$ により，$H^1A_p$ は
+$\operatorname{Hom}(I_p,N)^\vee$ と共通の一次元係数線を除いて同定される。
+この係数線の指標は両成分に共通なので，二つの指標が逆符号であることを変えない。
+境界写像を $\delta(v)=(v,M_pv)$ とする。
+$W$ 上の $\beta$ の作用を $B$，$\operatorname{Ext}^1(N,I_p)$ 上の作用を $C$，
+$s_i$ の固有指標を $\chi_i$ と書けば，実Serre評価の自然性から
+\[
+ B V_{s_i}=\chi_i V_{s_i}C,\qquad
+ M_p=V_{s_1}V_{s_0}^{-1},\qquad \chi_1=-\chi_0
+\]
+である。従って $BM_p=-M_pB$ となり，
+$M_p$ の二つの固有値は $\lambda,-\lambda$，$\lambda\ne0$ である。
+
+$A$ の最小複体の一次微分は内在的な写像
+\[
+ H^0A_p\longrightarrow H^1A_p\otimes\mathfrak m_p/\mathfrak m_p^2
+\]
+であり，$\beta$ に関して同変である。
+この写像は $\mathcal H^0A$ の生成元 $e_0$ の直線上で零であり，
+その商の一次元表現から $\binom{a}{b}$ を与える。
+従って，ある符号 $\varepsilon$ に対して
+\[
+ \beta(a)\equiv\varepsilon a,\qquad
+ \beta(b)\equiv-\varepsilon b\pmod{\mathfrak m_p^2}.
+\]
+よって $s=b-\lambda a$，$t=b+\lambda a$ の初期形は $\beta$ により交換される。
+前定理で用いた固有値の形式的持上げはこの初期形を変えない。
+
+最後に $F=(st,s^r,t^q)$ が $\beta$ 不変であり，$s,t$ が一次に交換されることを使う。
+もし $q>r$ なら，商環 $R/F$ において
+$\beta(t)=c s+O(\mathfrak m_p^2)$，$c\ne0$ である。
+$st=0$ なので高次項は純 $s$ 級数と純 $t$ 級数の和に書ける。
+従って $(\beta(t))^{q-1}=0$ となる。
+実際，$s^{q-1}=0$ は $q-1\ge r$ により，
+$t$ の高次項の $(q-1)$ 乗は $2(q-1)\ge q$ により零である。
+一方，$t^{q-1}\ne0$ であり，自己同型によるその像が零となることは不可能である。
+$r>q$ も同様に排除されるので $r=q$ となる。
+\end{proof}
+
+\begin{proposition}[第二Fitting等式の有限一次判定]
+\label{prop:ku-cubic-second-fitting-linear-criterion}
+$p$ を節点または尖点，$R=\widehat{\OO}_{X,p}$，$I=I_{Z,p}R=(a,b)$ とする。
+実最小行列 $D$ の成分を $I/\mathfrak m_pI$ で取った行列を $D_{\mathrm{lin}}$ とする。
+次の条件は同値である：
+\begin{enumerate}
+ \item $\operatorname{Fitt}_7(B_3)_pR=I^2$。
+ \item 可視block $b1_W-aM_p$ の行列式が零となる全ての射影係数方向で，
+       $D_{\mathrm{lin}}$ の階数が二である。
+\end{enumerate}
+検査する方向は節点で二つ，尖点で一つである。
+これは臨界idealの生成元に関する一次係数の検査であり，
+尖点の通常の接方向の検査とは区別する。
+\end{proposition}
+\begin{proof}
+$I$ は二元の正則列で生成されるため，$I^2/\mathfrak m_pI^2$ は
+$a^2,ab,b^2$ を基底とする。
+既に $\operatorname{Fitt}_7\subseteq I^2$ なので，Nakayamaの補題により
+第一条件は $D_{\mathrm{lin}}$ の二次minorがこの三次元空間を張ることと同値である。
+
+節点では可視blockを $\operatorname{diag}(s,t)$ とする。
+可視二行の定数倍を除くと追加行の一次部分は $(\beta_i t,\gamma_i s)$ と書ける。
+二次minorの張る空間は，$st$ と，全ての $\gamma_i s^2,\beta_i t^2$ で張られる。
+従って $s,t$ の各軸で階数二となることが必要十分である。
+
+尖点では可視blockの一次部分を
+$\left(\begin{smallmatrix}b&a\\0&b\end{smallmatrix}\right)$ とできる。
+追加行を $(\alpha_i a+\beta_i b,\gamma_i a+\delta_i b)$ と書く。
+もしどれかの $\alpha_i\ne0$ なら，第二の可視行とのminorから $ab$，
+第一の可視行とのminorから $a^2$ を，既存の $b^2$ とともに回収できる。
+全て $\alpha_i=0$ なら，任意のminorの $a^2$ 係数は零である。
+従って必要十分条件は $[a:b]=[1:0]$ での階数二である。
+\end{proof}
+
+\subsection{臨界idealのblow-upと三次層の残余退化}
+\label{subsec:ku-cubic-critical-blowup}
+
+本節では $X$ を固定した滑らかな複素次数一del Pezzo曲面とし，
+$F=B_3$，$I=I_Z$，$J=\operatorname{Fitt}_7(F)$ と書く。
+定理\ref{thm:ku-cubic-first-fitting-critical}から
+$\operatorname{Fitt}_8(F)=I$，$J\subseteq I^2$ であり，
+臨界点での実最小表示 $D:R^2\to R^9$ には
+$b1_W-aM$，$(a,b)=I$ という二行が残る。
+以下はこの実際の行列を使う帰結であり，未計算の残りの行を置き換えない。
+また，ここでのblow-upは三次cohomology層を局所自由化するためのものであり，
+Poisson比較の極因子や許容Abel充填の存在とは別である。
+
+\begin{theorem}[第一blow-up後の有限な退化スキーム]
+\label{thm:ku-cubic-critical-blowup}
+\[
+ \pi:Y=\operatorname{Bl}_I X\longrightarrow X,
+ \qquad I\OO_Y=\OO_Y(-E)
+\]
+と置く。$Y$ は正規なCohen--Macaulay曲面であり，節点上では滑らか，
+尖点上では高々一つの $A_1$ 特異点を持つ。
+$F$ のstrict transform
+\[
+                     F^\sharp=\pi^*F/(\pi^*F)_{\mathrm{tors}}
+\]
+は階数七のtorsion-free層で，
+\begin{equation}\label{eq:ku-cubic-residual-fitting}
+ \operatorname{Fitt}_8(F^\sharp)=\OO_Y,
+ \qquad
+ \operatorname{Fitt}_7(F^\sharp)
+       =J\OO_Y\otimes\OO_Y(2E)=:\mathfrak d\subseteq\OO_Y
+\end{equation}
+を満たす。
+
+$\Delta=V(\mathfrak d)$ は有限スキームであり，$F^\sharp$ の非局所自由locusを
+schemeとして表す。各 $p\in|Z|$ について
+$C_p=\pi^{-1}(p)\simeq\mathbb P^1_{\C}$ と置くと，
+$\Delta\cap C_p$ は長さ高々二である。
+その台は，臨界点での行列 $M_p$ を用いた二次式
+\begin{equation}\label{eq:ku-cubic-exceptional-eigenquadratic}
+                   \det(t1_W-sM_p)=0
+                   \quad ([s:t]\in C_p)
+\end{equation}
+の零点に含まれる。
+従って各節点の上では高々二点，各尖点の上では高々一点に支持する。
+これは $\operatorname{length}\Delta\le2|Z|$ という主張ではない。
+
+局所的に $E=(e)$ とし，$\pi^*D=eD^\sharp$ と書けば
+\[
+ 0\longrightarrow\OO_Y(E)^{\oplus2}
+       \xrightarrow{D^\sharp}\OO_Y^{\oplus9}
+       \longrightarrow F^\sharp\longrightarrow0
+\]
+である。$D^\sharp$ には単位成分があるので，さらに単位一つを消去して
+$F^\sharp$ を一関係・八生成の表示にできる。
+\end{theorem}
+\begin{proof}
+節点では完成局所環で $I=(x,y)$，尖点では $I=(x^2,y)$ である。
+前者のblow-upは通常の点blow-upである。
+後者の二つのchartの完成局所式は
+\[
+ y=x^2u,\qquad x^2=yv
+\]
+であり，第一chartは滑らか，第二chartは原点でのみ $A_1$ 特異点を持つ。
+従って $Y$ は正規かつCohen--Macaulayである。
+また，$I$ は二生成の完全交叉idealなので，各閉点上の例外ファイバーは
+$\mathbb P^1$ である。尖点でのCartier因子 $E$ と，その被約台 $C_p$ は区別する。
+
+局所表示 $0\to R^2\xrightarrow{D}R^9\to F\to0$ を引き戻す。
+$I_1(D)=I$ だから，$D$ の全成分は $e$ で割ることができ，
+$D^\sharp=D/e$ の全成分は単位idealを生成する。
+整な $Y$ 上で $D^\sharp$ はgenericに単射なので単射である。
+$N=\operatorname{coker}D^\sharp$ と置くと
+\[
+ I_1(D^\sharp)=\OO_Y,\qquad
+ I_2(D^\sharp)=e^{-2}I_2(D)\OO_Y=\mathfrak d.
+\]
+これらは局所表示を変えても一致するidealである。
+
+$a=es,b=et$ と書くと，可視blockは $t1_W-sM$ となる。
+$C_p$ 上でその行列式は式\eqref{eq:ku-cubic-exceptional-eigenquadratic}である。
+これは $t^2$ の係数が一である非零二次式であり，
+補題\ref{lem:ku-cubic-boundary-nonscalar}により節点では相異なる二根，
+尖点では一つの二重根を持つ。
+$I_2(D^\sharp)$ はこの行列式を含み，$E$ の外では単位idealである。
+従って $V(\mathfrak d)$ は有限集合を台に持ち，
+その $C_p$ とのscheme論的交叉は当該二次零スキームの閉部分である。
+
+$N$ はこの有限集合の外で局所自由である。
+各閉点では，上の長さ一の局所自由解消と $\operatorname{depth}\OO_Y=2$ により
+$\operatorname{depth}N\ge1$ である。
+従って $N$ には有限長部分加群がなく，余次元一では局所自由なのでtorsion-freeである。
+自然な全射 $\pi^*F\to N$ のkernelは局所的に
+\[
+         \OO_Y(E)^{\oplus2}/\OO_Y^{\oplus2}
+                  \simeq\OO_E(E)^{\oplus2}
+\]
+となる。このkernelは $E$ に台を持つtorsionであるから，$N=F^\sharp$ である。
+最後に $I_1(D^\sharp)=\OO_Y$ により一つの単位成分を消去でき，
+残る一列の全成分idealが $\mathfrak d$ となる。
+\end{proof}
+
+\subsubsection{節点における二つの無限近点列}
+
+\begin{proposition}[節点の第一blow-up後の局所型]
+\label{prop:ku-cubic-node-two-chains}
+節点 $p$ で，定理\ref{thm:ku-cubic-node-two-index-normal-form}と
+命題\ref{prop:ku-cubic-node-bertini-symmetry}の座標を取る。
+ある整数 $r\ge2$ に対して
+\begin{equation}\label{eq:ku-cubic-node-monomial-fitting}
+                J\widehat\OO_{X,p}=(st,s^r,t^r)
+\end{equation}
+であり，第一blow-upの $s$-chart $t=s\tau$ と $t$-chart $s=t\sigma$ では，
+残余退化idealはそれぞれ
+\begin{equation}\label{eq:ku-cubic-node-residual-curvilinear}
+          \mathfrak d=(\tau,s^{r-2}),\qquad
+          \mathfrak d=(\sigma,t^{r-2})
+\end{equation}
+となる。指数零の式は単位idealと読む。
+従って節点上の残余スキームは長さ $r-2$ の二つのcurvilinearスキームの和であり，
+総長は $2r-4$ となる。$r=2$ なら両方とも空である。
+局所非自由スキームの長さ $2r-1$ のうち，最小値三を超える部分がこの総長に等しい。
+
+各chartで $r-2$ 回の，互いに別の点に始まる通常の点blow-up列によって
+$\mathfrak d$ を可逆にできる。これらの列の上で $F$ のstrict transformは局所自由となる。
+\end{proposition}
+\begin{proof}
+式\eqref{eq:ku-cubic-node-monomial-fitting}は既に証明した正規形と対称性である。
+二つのchartに代入して共通因子 $s^2$ または $t^2$ を除くと
+式\eqref{eq:ku-cubic-node-residual-curvilinear}を得る。
+一般に正則曲面上のideal $(\tau,e^m)$ は，原点のblow-upのうち
+$\tau=e\tau_1$ のchartで $e(\tau_1,e^{m-1})$ となり，
+もう一つのchartでは既に可逆である。
+これを $m$ 回繰り返せば可逆となる。
+後の命題\ref{prop:ku-cubic-residual-flattening}により局所自由性が従う。
+\end{proof}
+
+\subsubsection{Grassmann graphと三次層の局所自由化}
+
+\begin{proposition}[有限な残余スキームのblow-up]
+\label{prop:ku-cubic-residual-flattening}
+\[
+        h:\widehat Y=\operatorname{Bl}_{\mathfrak d}Y\longrightarrow Y
+\]
+とすると，$h^*F^\sharp/(h^*F^\sharp)_{\mathrm{tors}}$，従って
+$(\pi h)^*F/((\pi h)^*F)_{\mathrm{tors}}$ は局所自由階数七である。
+$h$ は $Y\setminus\Delta$ 上で同型である。
+
+一方，$F$ の階数七商を表すGrassmannスキームにおける
+$X\setminus Z$ のgraph閉包は $\operatorname{Bl}_J X$ に同型である。
+これは $F$ のNash transform，すなわち整な双有理変更に関する
+strict transformの普遍的な局所自由化である。
+$\widehat Y$ から $\operatorname{Bl}_J X$ への自然な射がある。
+ここから逆向きの射や二つのblow-upの同型を結論してはならない。
+\end{proposition}
+\begin{proof}
+Fitting idealのblow-upによるstrict transformの局所自由性は
+\cite[Tag 0ESN]{StacksProject}の一般結果である。
+ここでは一関係表示からも直接分かる。
+単位消去後の表示を $\OO_Y\xrightarrow{c}\OO_Y^8$ とすると，
+$c$ の全成分が $\mathfrak d$ を生成する。
+$\mathfrak d\OO_{\widehat Y}=(d)$ のchartで $c=dc'$ と書けば，
+$c'$ の成分は単位idealを生成する。
+従って $\operatorname{coker}c'$ は局所自由階数七であり，
+$\operatorname{coker}c\to\operatorname{coker}c'$ のkernelは $d$ で殺されるtorsionである。
+二段階でtorsionを除く操作は，合成引戻しのtorsionを一度に除く操作と一致する。
+実際，両者は同じgenericベクトル空間への像である。
+
+局所表示 $D:R^2\to R^9$ を用いると，generic点での二次元列空間が
+$\operatorname{Gr}(2,9)$ への有理写像を定める。
+そのPl\"ucker座標は $D$ の全二次小行列式である。
+従ってprojective空間内のgraph閉包は $\operatorname{Bl}_{I_2(D)}\Spec R$ であり，
+Grassmannスキームは閉なのでこの閉包もそこに入る。
+普遍商は階数七の束で，$F$ の引戻しから全射を持ち，kernelはtorsionである。
+任意の整な双有理 $T\to X$ で $F$ のtorsion-free引戻しが局所自由なら，
+その商はGrassmann射を与える。
+稠密開上での一致と $T$ の被約性によりgraph閉包を一意に経由する。
+これで局所記述が貼り合わさり，普遍性も従う。
+Nash transformのdeterminantによる一般記述は
+Oneto--Zatiniの定理3.1 \cite{OnetoZatini1991}である。
+
+最後に
+\[
+ J\OO_{\widehat Y}
+   =\OO_{\widehat Y}(-2h^*E)\,
+      \mathfrak d\OO_{\widehat Y}
+\]
+は可逆idealなので，blow-upの普遍性から所望の射を得る。
+\end{proof}
+
+\begin{remark}[何が未決定か]
+節点の共通整数 $r$ と二つの加群型の選択，尖点上の残余スキーム $\Delta$ の全局所idealと厚みは，
+実Serre coneの未計算成分をなお必要とする。
+可視二行だけでは $\Delta$ が空とは決まらない。
+例えば
+\[
+ D_N=\begin{pmatrix}x&0\\0&y\\y^N&x^N\end{pmatrix},\qquad N\ge2,
+\]
+に零行を六つ加えた抽象模型は $I_1(D_N)=(x,y)$ と非scalarな可視blockを持ち，
+$I_2(D_N)=(xy,x^{N+1},y^{N+1})$ となる。
+残余退化の総長は $2N-2$ であり，この部分的な入力だけから一様な長さ上界は得られない。
+この模型を実 $B_3$ の計算と扱わない。
+また，局所自由化は次数三のcohomology層に対する操作であり，
+graded積の延長，Morita同値，許容Abel充填を与えるとは主張しない。
+任意の非平坦基底変更とblow-upまたはtorsion除去の可換性も主張しない。
 \end{remark}

@@ -1,6 +1,6 @@
 # 文献・依存関係・新規性の範囲
 
-2026-12-01（JST） / v0.51。完全な書誌は [references.bib](../references.bib)。以下は使用する一次資料の具体的な箇所、現行論文での適用とその限界を示す。外部論文のPDFは収録しない。
+2026-12-01（JST） / v0.52。完全な書誌は [references.bib](../references.bib)。以下は使用する一次資料の具体的な箇所、現行論文での適用とその限界を示す。外部論文のPDFは収録しない。
 
 ## 1. 他研究からの数学的入力
 
@@ -382,7 +382,21 @@ S. A. Kuleshov and D. O. Orlov, *Exceptional sheaves on del Pezzo surfaces*, **R
 
 全臨界点をAbel問題から排除する `thm:ku-boundary-critical-exclusion` と、(−1)曲線からの最初の貼合せHomが全点で一定である `prop:ku-boundary-exceptional-curve` も本稿で証明している。後者はそのHomの跳びによる境界検出の限界を示す。これらをRainsの既存の境界定理からの引用とは扱わない。複数のAI担当が本文を独立に点検したが、形式証明器による検証・包括的新規性の確認は未了である。
 
-三次Fittingの新しい同定では、境界のreverse Yoneda合成をSerre双対で局所Extへ送り、正規化の導手上の長さ二の値／jetの非scalar作用を使う。補助perfect複体A²の最小化と二つの単元消去で可視ブロックbI−aMを残し、非被約R/I_Z上の実evaluation恒等式によって残りの成分もI_Zに入ることを示す。Betti数から局所行列を推測する論証ではない。相対版 `cor:ku-cubic-relative-first-fitting` では普遍曲面の相対対角Koszul解消を再計算し、H⁰の余核表示と [07ZA(3)](https://stacks.math.columbia.edu/tag/07ZA) のFitting基底変更を使う。従って動くsmooth companionのDVR第一指数も相対臨界idealへの接触次数に一致する。第二idealの完全式・総長の等号・全弧での二指数一致は未決である。Smith標準形・Fittingの一般原理自体を本研究の新規結果とは扱わない。
+三次Fittingの新しい同定では、境界のreverse Yoneda合成をSerre双対で局所Extへ送り、正規化の導手上の長さ二の値／jetの非scalar作用を使う。補助perfect複体A²の最小化と二つの単元消去で可視ブロックbI−aMを残し、非被約R/I_Z上の実evaluation恒等式によって残りの成分もI_Zに入ることを示す。Betti数から局所行列を推測する論証ではない。相対版 `cor:ku-cubic-relative-first-fitting` では普遍曲面の相対対角Koszul解消を再計算し、H⁰の余核表示と [07ZA(3)](https://stacks.math.columbia.edu/tag/07ZA) のFitting基底変更を使う。従って動くsmooth companionのDVR第一指数も相対臨界idealへの接触次数に一致する。節点では第二idealを共通整数r≥2を持つ(st,s^r,t^r)へ分類し、rの値・二つのmodule型の選択と尖点の残余idealが未決である。総長の等号と全弧での二指数一致は、J=I_Z²・残余Δの消滅と同値だが、いずれも成立は未決である。Smith標準形・Fittingの一般原理自体を本研究の新規結果とは扱わない。
+
+### 三次層のNash変換と充填問題の文献上の範囲
+
+2026-12-01に以下の一次本文を確認した。
+
+| 一次資料・参照箇所 | 使用内容と限定 |
+|---|---|
+| Oneto–Zatini, *Remarks on Nash blowing-up*, Rend. Sem. Mat. Univ. Politec. Torino **49** (1991), no.1, 71–82；[一次PDF](https://seminariomatematico.polito.it/rendiconti/cartaceo/49-1/71.pdf)、Definition 1.1 p.73、Proposition 1.6 p.74、Theorem 3.1 pp.76–77 | coherent moduleのGrassmann graph、Fitting blow-upとの比較、determinant fractional idealによるNash変換。本文では整な双有理Noether変更に限定して普遍性を直接証明する。一般のFitting blow-upとNash変換を無条件に同一視しない。実B₃は長さ一の9×2表示を持つため、その2-minor ideal Jのblow-upがNash変換となる |
+| [Stacks 0ESN](https://stacks.math.columbia.edu/tag/0ESN), Lemma 31.36.3；[0806](https://stacks.math.columbia.edu/tag/0806), Lemma 31.33.5；[080E](https://stacks.math.columbia.edu/tag/080E), Lemma 31.34.2 | 階数rの有限表示層のFitt_r blow-up上でstrict transformが局所自由となる一般原理、blow-upの普遍性、strict transformとbase changeの正しい関係。第一blow-up上のΔが有限であること・その二次固有式・節点の二つの等長curvilinear構造は実可視blockから別に証明する。任意非平坦基底変更との単純な可換性やAbel heartの生成は入力に含まれない |
+| Behrend–Noohi, *Moduli of non-commutative polarized schemes*, Math. Ann. **371** (2018), 1375–1408, DOI [10.1007/s00208-017-1624-1](https://doi.org/10.1007/s00208-017-1624-1)；[出版本文](https://link.springer.com/article/10.1007/s00208-017-1624-1)、§4.4.1・§4.5.1–4.5.3 | 安定な有限次数graded代数の分離DMモジュライとquasi-projective粗空間。§4.5では次数1生成を仮定し、無限次数の安定locusの開性・有限切断での一様記述は別の課題を含む。本研究のO標識Abel充填にはこの安定性・生成仮定を確認しておらず、proper性・充填存在・一意性の定理として適用しない |
+
+節点の全module分類は、既知のHensel分解、局所自由被覆、二変数Koszul／Hilbert–Burch型表示の具体的な応用である。Bertini作用による共通整数rへの制約と、臨界blow-up上の残余接触によるSmith第二指数の記述を本文に証明したが、その包括的新規性は未確認である。I/𝔪Iの有限一次判定は節点二方向・尖点一方向へ残る実cone計算を絞る。
+
+`prop:ku-critical-serre-trace-order` は、比較dg関手Fと実Serre可換同型θを仮定する条件付き障害である。相対例外対象のtrace座標とperfect双対からλ idの自由orbit経由の因子化を証明し、v(λ)≥bを得る。これはSerre双対・DVR加群論の一般原理を使う本稿の直接証明であり、任意充填に比較関手が存在するという先行定理を仮定していない。全正次数のtorsion最大指数が非有界ならFを排除できるが、その非有界性は未証明である。
 
 ### 非臨界点の全次数消滅・強Noether性と七対象生成
 

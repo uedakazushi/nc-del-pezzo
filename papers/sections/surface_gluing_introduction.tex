@@ -1,5 +1,5 @@
 % !TeX root = ../surface-gluing.tex
-% 2026-11-30 / v0.46
+% 2026-11-30 / v0.47
 \section{Introduction}
 \label{intro:gluing}
 
@@ -376,7 +376,19 @@ $a=0$ の下で，$\chi(N_i\otimes L^k)=kd+r k(k+1)/2$ とdeterminantの重み�
 \]
 を得る（定理\ref{thm:ku-global-object-gerbe-bound}）。
 特に正規基底で $g(N)=1$ なら，実際のdeterminant線で核を大域化できる。
-構造対象付き族では $N=j^!e$ に適用できるが，その原始性を無条件には仮定しない。
+同じく $a=0$ の下で，次数一の基点断面 $z:S\to X$ で
+$\det N_i$ を $\det\mathbf Lz^*N_i$ により正規化すると，
+スカラー重み零の線束が $X$ 上へ降下する。
+これで再度Riemann--Rochを用いると
+\[
+ \gcd\bigl(r,d,\chi(N,N)\bigr)\,b=0
+\]
+へ強められる（定理\ref{thm:ku-global-object-euler-gerbe-bound}）。
+許容Abel族の一次反標準軌道は階数二・次数零であり，
+一般のSerre coneからその貼合せ対象 $N=j^!e$ は自己Euler数 $-1$ を持つ。
+従って実際の核で局所幾何化された許容Abel族では，大域比較核の存在は $a=0$ と同値で，
+正規基底なら常に存在する（系\ref{cor:ku-normal-admissible-gluing-kernel}）。
+ここでは対象の数値対の原始性や点型を仮定しない。
 非正規基底でも，同じ非零数値対を持つ平坦層の局所定数shiftとして局所像を取れる場合には，
 幾何ファイバーの $T^6=[2]$ から整数遷移がcoboundaryとなる
 （命題\ref{prop:ku-sheaf-normalized-kernel-obstruction}）。
@@ -399,10 +411,47 @@ $F_E=L\pi^*I_q$，$N_E=\mathsf T F_E$ と置くと，
 従って $e$ と $\sigma^2e$ を同じheartへ入れることはできない。
 Kuleshov--Orlovの例外対象分類を併用すると，標識を忘れても
 この圏はいかなる滑らかな古典del Pezzo曲面の導来圏とも同値でない。
-また，点chartにこれらの縮約chartを全て加えた開部分に限れば，
-許容Abel locusはちょうど元の非臨界点開である
-（系\ref{cor:ku-contraction-open-abel-locus}）。
-単純対象モジュライ全体について同じ認識を得たという主張ではない。
+この例外を含めると，階数一の層については完全な分類を得る。
+その前提となる数値点型については，層表示を仮定せずに認識できる。
+貼合せ対象の自己Extが $(1,2,0)$ であり，その数値類を
+第\ref{sec:ku-gluing-numerical-actions}節の正定値 $E_8$ 格子で
+$[N]=(\alpha,r,d)$ と書くと，一般二次Serre coneから
+\[
+ \chi\bigl(\mathbf B_2(N)\bigr)=4-\|\alpha\|^2
+\]
+となる。実際の許容Abel族では左辺は $h_{2,1}(2)=4$ なので $\alpha=0$，
+さらに自己Euler数 $-1$ から $r^2+rd+d^2=1$ が従う。
+従って $[N]$ は点対象の六つの数値回転類のいずれかであり，
+$\gcd(r,d)=1$ でもある（定理\ref{thm:ku-abel-numerical-point-orbit}）。
+この結論は数値型の認識であり，対象自体が層であることを意味しない。
+
+\begin{theorem}[階数一の層の分類と有限軌道による点認識]
+\label{intro:gluing-rankone-recognition}
+$F$ を $X$ 上のcoherent層とし，
+\[
+ \operatorname{rk}F=1,\quad c_1(F)=0,\quad
+ R\Gamma(X,F)=0,\quad \End(F)=\C
+\]
+を仮定する。このとき $F$ は，一意な点 $p$ の $I_p$，
+または一意な $(-1)$-曲線 $E$ の縮約型 $F_E$ である。
+$N=\mathsf T F$ の三角貼合せについて，二次反標準軌道の負Extが消えることと
+$F\simeq I_p$ は同値である。
+この条件に三次反標準軌道の負Ext消滅を加えると，
+$p\in U_0$，従って構造対象を保つ許容Abel実現の存在と同値になる。
+\end{theorem}
+
+分類の証明は定理\ref{thm:ku-simple-acyclic-rankone-classification}，
+軌道による判定は系\ref{cor:ku-rankone-second-orbit-recognition}に置く。
+分類の核心は，torsion部分 $\mathcal T$ の支持因子 $D$ に対し，
+非輪状性から $F/\mathcal T=\OO_X(-D)$，
+単純性と非分裂性から $1\le L\cdot D\le1$ が従うことである。
+これにより $D$ は $(-1)$-曲線となる。
+点chartと全縮約chartの和は，この逆回転後の層条件を満たす範囲全体を捉える。
+相対的な認識には，相対点開部分への因子化とそのgerbeの中立化を用い，
+幾何点の集合だけから非被約基底上の族の同型を推論しない。
+一般の許容Abel貼合せでは数値型は上の議論で正規化できる。
+残る問題は，適切な整数回転を選ぶと実際にcoherent層になるか，
+すなわち正規化対象のcohomological amplitudeの制御である。
 
 \subsection{先行研究と他稿からの入力}
 
@@ -440,7 +489,14 @@ Elagin--Shinderの小次数del Pezzo部分圏の自己同値群に関する講�
 Lieblich\cite[Lemma~3.1.1.8, Theorem~A.3]{LieblichPeriodIndex2007}の
 weightを持つ可逆層とperfect複体のdeterminantを用いる。
 この一般原理に対し，本稿では次数一残余圏のRiemann--Roch多項式と回転作用から
-最大公約数の制約，実比較核の降下，層のshiftによる整数障害消滅を導く。
+最大公約数の制約，基点正規化determinantによる自己Euler数の制約，
+実際の許容Abel族への核の降下，層のshiftによる整数障害消滅を導く。
+階数一層の分類にはtorsion除去，二重双対，曲面のRiemann--Rochを用い，
+有限軌道による点認識には本稿の縮約型の二次障害と点型の三次障害を組み合わせる。
+階数一層をtorsion部分と点idealを捻った商に分ける一般記述は既知である
+\cite[Section~2.1, Lemmas~2.1--2.2]{GollerLin2022}。
+本稿では単純性と非輪状性を加えてtorsionの台を一つの $(-1)$-曲線へ絞り，
+その唯一の非分裂拡大を認識する。
 これらの個別の帰結についても，包括的な新規性は未確認である。
 
 本稿で加えるのは，全Artin変形を扱う有限行列表示，構造対象を保つ点模型，

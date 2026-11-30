@@ -1,6 +1,6 @@
 # 研究ノート：次数1・2のnc del Pezzo n-fold
 
-2026-11-30（JST） / v0.46。証明本文は [四稿の依存表](paper_dependencies.md) が指定する担当原稿、一次資料の位置は [文献と依存](literature.md)。この文書は現在有効な知識と障害を整理する。以下の定理ラベルは維持し、モジュライをI、通常KuをII、貼合せをIII、shadowの高次比較をIVの正本で参照する。
+2026-11-30（JST） / v0.47。証明本文は [四稿の依存表](paper_dependencies.md) が指定する担当原稿、一次資料の位置は [文献と依存](literature.md)。この文書は現在有効な知識と障害を整理する。以下の定理ラベルは維持し、モジュライをI、通常KuをII、貼合せをIII、shadowの高次比較をIVの正本で参照する。
 
 ## 1. 形式局所環と数値
 
@@ -692,15 +692,17 @@ heart認識の核心は、Grothendieck圏を全射的に生成する反標準軌
 
 **gerbeと生成元の区別。** bをH²(G_m)のtorsion部分へ制限しない。Toënのderived Azumaya理論では非torsion類もあり、一般の圏の効果的降下と、単一dg代数で表す大域compact生成元は異なる。後者の既知定理にはqcqs仮定がある。本件の整数因子はrotation Tであり、derived Azumayaのshift整数と同一視しない。与えられたAへの障害判定から、任意の(a,b)の許容Abel実現は結論しない。
 
-**大域対象のdeterminantによる制約。** 同じ比較核の節の `thm:ku-global-object-gerbe-bound` を参照する。大域perfect対象Nの局所像N_iの数値対(r,d)に対し、g(N)=gcd(r,d)はTの整数可逆作用で不変であり、aを消す前から内在的に定まる。a=0後の遷移はN_j=N_i⊗H_ijであり、`det Rf_*(N_i⊗L^k)` のweightは `q(k)=kd+r k(k+1)/2`。q(1)=r+dとq(2)=3r+2dのgcdがgなのでg b=0、体上はindex(b)|gを得る。g=1ならBézoutのtensor線で実核cocycleを正規化できる。正規基底ではa=0だからg=1だけで大域核が存在する。点数値型(0,1)にはk=1一本で足り、rank一ならcanonical基点断面zに沿う `det Lz*N_i` もweight一となる。これは点開への所属を用いない。
+**大域対象のdeterminantによる制約。** `thm:ku-global-object-gerbe-bound` はa=0後にgcd(r,d)b=0を与える。`thm:ku-global-object-euler-gerbe-bound` は、基点断面zで正規化した `D_i=det N_i⊗f*(det Lz*N_i)⁻¹` がweight零となりX上の線束Dへ降下することを用いる。c=c₁(N_i)、ε=χ(N,N)と置くと、χ(N_i⊗D)=c²+r(c²+d)/2、ε=−r²−rd−c²。既存rb=db=0と合わせてεb=0、従ってgcd(r,d,ε)b=0を得る。ε=−1ならweight一の線を明示できる。実Abel族ではB₁が階数二・次数零で、一般Serre coneから自己Ext(1,2,0)とε=−1が従う（`lem:ku-admissible-gluing-self-ext`）。よって既に局所幾何化されたAbel族の比較核存在はa=0と同値、normal基底では存在する。点型や数値原始性はこの結論の仮定ではない。証明の正本は同節であり、ここには再掲しない。
 
-**非正規基底で整数障害を消す条件と失敗する短絡。** `prop:ku-sheaf-normalized-kernel-obstruction` は、同じ非零数値対の局所像を非零flat coherent層F_iの局所定数shift s_iとして表せる場合を扱う。数値作用からm_ij=6n_ij、幾何ファイバーのT⁶=[2]からs_j−s_i=2n_ijなのでm_ij=3(s_j−s_i)は整数coboundaryである。相対T⁶のcoherent同型は不要。一方、数値周期だけではa∈6H¹(S,Z)が分かるに過ぎず、6a=0やa=0は出ない。またRHom(N,N)のスカラーweightは零なので、そのdeterminantと自己Euler−1はgerbeの中立化に使えない。格子上でも、norm2のE₈ root α₀に対し(α,r,d)=(2α₀,3,0)はχ(v,v)=8−9=−1だがg=3である。このclassのsimple対象の存在は未主張であり、Abel族のN=j^!eの原始性を否定する実例でもない。
+**非正規基底の整数障害と、数値原始性の限界。** `prop:ku-sheaf-normalized-kernel-obstruction` は共通非零数値型の局所像が非零flat層F_iの局所定数shift s_iである場合を扱う。数値作用でm_ij=6n_ij、幾何ファイバーのT⁶=[2]でs_j−s_i=2n_ij、従ってm_ij=3(s_j−s_i)はcoboundaryである。相対T⁶のcoherent同型は不要。周期六だけではaの消滅は出ない。またRHom(N,N)自身はscalar weight零なので、そのdeterminantから直接weight一の線は得られないが、上の基点正規化determinant Dを介すれば自己Euler数を障害消滅に使える。数値原始性への短絡は依然誤りであり、norm2のE₈ root α₀について(α,r,d)=(2α₀,3,0)はχ(v,v)=8−9=−1だがg=3である。このclassのsimple対象や実Abel実現の存在は主張しない。この例は原始性を経由せずにgerbeを消す意義を示す。
 
 **直接の点対象認識を妨げる縮約模型。** [非点対象の節](../papers/sections/kuznetsov_gluing_nonpoint_models.tex) の `prop:ku-nonpoint-contraction-model` を参照する。(−1)曲線Eをπ:X→Yでqへ縮約し、F_E=Lπ*I_qと置くと、これはKの層であり、非分裂列 `0→O_E(−1)→F_E→O_X(−E)→0` を持つ。class(F_E)=class(I_p)、selfExt次元(1,2,0)だが、非零torsionがあるためI_pではない。普遍Y族Lπ*I_Δから対象moduliのY開を得て、X開との交叉はX\E≅Y\{q}。横断DVRの二つの特殊化により、剛性化したsimple対象moduliは非分離である（`cor:ku-point-moduli-nonseparated`）。Tを施してNの点数値類にも同じ障害を移せる。全自己同値は例外生成系全体と積を保つため、この非点対象の存在は全群分類と矛盾しない。
 
 **縮約対象の二次Abel障害。** 同節の `lem:ku-simple-gluing-second-cone` は、自己ExtがCとW[-1]だけの一般Nに `A_N→W⊗W→B₂(N)` を与える。A_N=RHom(S_K N[−2],N)であり、第二射は実軌道積である。二次集中はA_Nの次数0,1への集中とH⁰u_Nの単射性に同値。N_E=T F_EではG=O_X(−E)、M=L(−E)に対しRΓM=0、評価coneからH⁻¹N_E=G、H⁰N_E=Mとなる。従って `H⁻¹A_E=Hom(F_E,G)=Hom(I_q,I_q)=C`、`H⁻²B₂(N_E)=C`。B₀,B₁は次数零なので最小内部次数は二である。A_Eの全次元やH⁰u_Eの階数を決める必要はない。
 
-**排除の射程と制御した開の認識。** この負Extはeとσ²eを同じheartへ入れることを妨げ、Iの定義(2)だけで全O標識許容Abel実現を排除する。KO Prop.2.10により、標識を忘れてもsmooth classical del Pezzo曲面の導来圏とは同値でない。一般heart・weak del Pezzo・別標識のnc実現は未排除。各(−1)曲線Eは臨界スキームZと交わらない（整反標準memberとの交点数が1）。従ってV=ν(X)∪⋃μ_E(Y_E)のAbel locusはν(U₀)で、Y_E内ではY_E\({q_E}∪π_EZ)。任意locally Noetherian係数について、負Extの幾何点検出→開部分への因子化→既存の相対section復元の順で証明する。Vの外のsimple対象の認識は未解決。
+**一次・二次軌道による数値認識。** `thm:ku-abel-numerical-point-orbit` を参照する。Nの自己Ext形(1,2,0)は実Abel一次軌道から従う。Euler格子で[N]=(α,r,d)、F=T⁻¹N=(α,r+d,−r)とすると、Z²部分の `(r+d,−r)Q(r,d)^t=0` によりχ(F,N)=||α||²。一般二次coneはχ(B₂)=4−||α||²を与え、Abelのχ(B₂)=4からα=0となる。自己Euler数−1を合わせてr²+rd+d²=1、従って六つの点数値回転類と原始性を得る。この結論にcoherent層表示は使わない。先のg=3・自己Euler−1の数値例はχ(B₂)=−4なのでAbel二次条件を満たせない。残る対象認識は、六周期ごとのshiftを含めて選んだ回転後のcohomological amplitudeを零へ集中させる問題である。
+
+**階数一の全層locusの認識。** `thm:ku-simple-acyclic-rankone-classification` により、単純・非輪状・rank1・c₁=0のcoherent層FはI_pまたはF_Eに尽きる。非零torsion Tを持つ場合、非輪状性で商の点状欠損が消えてO(−D)となる。単純性でHom(O(−D),T)=0、非分裂性とRRで1≤L·D≤1、従ってDは(−1)曲線、T=O_E(−1)となる。これは全次数のsmooth del Pezzoで成立する。次数一では `cor:ku-rankone-second-orbit-recognition` がH⁻²B₂=0を点型の必要十分条件にし、H⁻¹B₃=0を加えて非臨界Abel型を得る。Vは逆回転がこの層条件を満たす全開部分であり、任意locally Noetherian基底の導来幾何ファイバーで検査できる。開因子化とgerbe中立化による普遍族・基底線束の回収は `cor:ku-rankone-relative-finite-orbit-test` に置く。一般対象の層正規化、別標識のnc実現は未解決である。
 
 **先行研究と族の射程。** KO原典のsmooth complex del Pezzoという仮定、次数1の基点の扱い、Propositions 2.9–2.10を確認した。Bertini公式と例外対象分類は既知入力であり、今回の全群分類の新規性は確定しない。Elaginの[2026-11-12講演告知](https://www.mathnet.ru/php/seminars.phtml?option_lang=rus&presentid=52682)にはShinderとの共同研究によるsmall-degree部分圏の自己同値群計算があるが、正確な次数・群・定理・証明は未確認である。固定Xの複素関手の自然同型類と、任意Noether基底の全関手・線束・2射のgroupoidを区別する。固定Xの後者に加え、Xも動く族の全核比較と、実核で局所幾何化された次数1の古典companionの降下も上記で得た。動く族のparity核の大域比較・基底線束とμ₂のcoherence、全nc族の局所幾何化と、実際のAbel族が持つ大域障害の範囲は残る。本文の主要論証と入力格子を独立AIが点検したが、形式証明器・人間の包括的査読・優先権確認とは区別する。
 
@@ -919,7 +921,7 @@ N=5,6の値は全関係行列の有理数上の行消去で求め、[verify_kuzn
 
 **三重積核の古典Torelliを使う新しい帰結。** d1、n=3の多重巡回族では、étale近傍上の実古典companionとshadowの相対Isomは有限unramifiedである。上の無標識二次不一致から、このIsom空間の閉像は基底曲線全体ではない。従って非空開の全複素点で両古典三様体は非同型となり、固定commitの `nft:thm:triple-kernel` が与える古典次数1三様体の復元を適用すると、元のnc三様体の通常Kuとshadowの通常Kuは無標識でもMorita非同値となる（本稿 `cor:ku-threefold-unmarked-shadow-discrepancy`）。同値に巡回群・特殊ファイバー・例外blockとの貼合せの保存を要求しない。ここでは両辺が実比較核によって古典Kuに同定された後に複素閉点上のTorelliを使い、未知圏の所属認識や任意Artin基底上のTorelliを仮定しない。
 
-曲面の一般全係数二次差・両次数の極消滅・s=0と、両次数全nのFermat厳密環は確定した。短いd1零方向は四次で阻害され、長さ5は二次零incidenceの節点と両代数分枝の原点近傍へ相対化できた。基点近傍の実Ku固定Abel族、動く古典族の相対点開部分・Abel縮約の降下、全点の通常Morita変形、点開部分保存同値の認識を得た。点貼合せ族の二次積は長さ12の臨界スキームZを復元し、三次は臨界点で正確にh⁻¹=2・h⁰=9となる。相対三次層はtorsion-freeで、その非局所自由スキームはZより真に厚い。非臨界点では全正次数ACM、三次による全次数集中判定、各fiber環の左右強Noether性、七対象のcompact・classical・strong生成、生成≤3・関係≤8の任意基底変更に両立する有限表示を得た。指定Rains heartが非豊富となる実例と両立して、固定複素点p∈U₀(C)では `C_p≃Dᵇ(qgr_r(B(p)^op))` と別のNoetherな豊富heart・homological dimension 2を得た。固定点の全Noether係数拡大と全通常Artin変形のAbel実現に加え、固定Xの任意Noether基底 `Spec A→U₀` で普遍Noether性、相対χ・有限cd、実πΓ同値とperfect核・非平坦導来基底変更・Abel降下を証明し、`U_X^Ab=U₀` を得た。残余Euler等長群W(E₈)×C₆と全自己同値の点数値軌道六種を求め、rotation・shiftの実chart交叉、係数線とcocycle、全自己同値群Aut(X)×Zと点貼合せのO保存同値類まで記述した。さらに動く曲面族の全核をIsom×underline Z×B G_mへ認識し、局所点模型のstackを古典普遍曲面に同定した。実核で局所幾何化された次数1の古典companionは大域降下する。動く非臨界族の相対section復元と、大域比較核の二障害判定も得た。縮約対象を二次負Extで排除し、大域対象の数値原始性によるgerbe消滅条件も得た。次はVの外の点認識、実Abel族の数値・層条件を調べ、Elagin–Shinderの告知された計算とも比較する。種数9正規化上の四次零因子と三次Fitting厚みの正確な局所型は並行課題である。parity核の大域比較、全nc族の局所幾何化と全モジュライの被覆・成分数、高次元一般係数の二次公式・全次元Torelliは未解決である。
+曲面の一般全係数二次差・両次数の極消滅・s=0と、両次数全nのFermat厳密環は確定した。短いd1零方向は四次で阻害され、長さ5は二次零incidenceの節点と両代数分枝の原点近傍へ相対化できた。基点近傍の実Ku固定Abel族、動く古典族の相対点開部分・Abel縮約の降下、全点の通常Morita変形、点開部分保存同値の認識を得た。点貼合せ族の二次積は長さ12の臨界スキームZを復元し、三次は臨界点で正確にh⁻¹=2・h⁰=9となる。相対三次層はtorsion-freeで、その非局所自由スキームはZより真に厚い。非臨界点では全正次数ACM、三次による全次数集中判定、各fiber環の左右強Noether性、七対象のcompact・classical・strong生成、生成≤3・関係≤8の任意基底変更に両立する有限表示を得た。指定Rains heartが非豊富となる実例と両立して、固定複素点p∈U₀(C)では `C_p≃Dᵇ(qgr_r(B(p)^op))` と別のNoetherな豊富heart・homological dimension 2を得た。固定点の全Noether係数拡大と全通常Artin変形のAbel実現に加え、固定Xの任意Noether基底 `Spec A→U₀` で普遍Noether性、相対χ・有限cd、実πΓ同値とperfect核・非平坦導来基底変更・Abel降下を証明し、`U_X^Ab=U₀` を得た。残余Euler等長群W(E₈)×C₆と全自己同値の点数値軌道六種を求め、rotation・shiftの実chart交叉、係数線とcocycle、全自己同値群Aut(X)×Zと点貼合せのO保存同値類まで記述した。さらに動く曲面族の全核をIsom×underline Z×B G_mへ認識し、局所点模型のstackを古典普遍曲面に同定した。実核で局所幾何化された次数1の古典companionは大域降下する。動く非臨界族の相対section復元と、大域比較核の二障害判定も得た。単純非輪状rank一層を点idealと縮約型に分類し、Vがその全層locusであることと二次・三次の有限判定を得た。自己Euler数によるgerbe消滅から、局所幾何化済みAbel族の正規基底上の大域比較核も構成した。一次・二次軌道で数値点型まで決定したので、次は正規化対象のcohomological amplitudeと、非正規基底の整数障害を調べ、Elagin–Shinderの正確な本文とも比較する。種数9正規化上の四次零因子と三次Fitting厚みの正確な局所型は並行課題である。parity核の大域比較、全nc族の局所幾何化と全モジュライの被覆・成分数、高次元一般係数の二次公式・全次元Torelliは未解決である。
 
 ## 5. Veronese持上げの有効範囲
 
@@ -1272,7 +1274,7 @@ smooth properな有限窓dg代数Cでは、`HH=RHom_(C^e)(C,C)` が係数perfect
 
 ## 19. 優先する未解決点
 
-0. **制御した開の外の点模型認識とAbel族の数値条件。** 縮約非点対象の二次負Extと、点chart・縮約chartの和VのAbel locus=ν(U₀)を得た。次は一般二次coneを入口として、二次集中を満たすV外の対象と高次軌道・豊富性を調べる。大域核ではa=0後のg(N)b=0、normal+g=1の存在、共通数値型flat層shiftによるa=0を得た。実Abel族のN=j^!eにこれらの条件が成立する範囲、条件外の非自明障害を調べる。Elagin–Shinderの正確な全群定理と証明の比較を優先し、moving parity核・基底線束・μ₂のcoherence、全nc族の局所幾何化・被覆・成分数、三次Fitting厚みの局所型を未解決として保持する。
+0. **Abel条件からの層正規化と非正規基底の整数障害。** 逆回転がrank一・c₁=0のcoherent層なら全候補をI_pとF_Eに分類でき、二次・三次軌道で非臨界点型を認識できる。一次・二次軌道から数値型は点の六回転類へ限定できた。次は反標準豊富性と高次軌道から正規化対象のcohomological amplitudeを制御する。大域核は、局所幾何化済み許容Abel族ではa=0と同値、normalなら存在する。非正規基底で層shift表示またはa≠0の実例を調べる。Lin–Zhangの核変形の一般原理を確認済み入力として区別し、Elagin–Shinderの全群定理の本文、新規性、moving parity核、全ncの局所幾何化・被覆・成分数、三次Fitting厚みは未解決として保持する。
 
 1. **種数9曲線上の四次零集合。** 大域整性・明示的正規化・種数9/40・二次階数低下の不存在は解決した。次に13点境界を除いた正規化上で同変格子を保ち、四次障害の二次像全体による商への像を計算する。長さ5を外れ得る同型類は有限だが、その個数と所在は未決定。trace零の5軌道とr=0の2軌道は実計算の着手点である。点模型の8×8 MFは内部シフト(2)でN_pと同定済み。残るのはPoisson尺度と実dg合成・orbit積の照合である。全点四次非消滅や零点での高次固定曲線の不存在は未証明。
 

@@ -1,6 +1,6 @@
 # 研究作業指示 — 次数1・2の非可換del Pezzo多様体
 
-2026-11-30（JST） / v0.46
+2026-11-30（JST） / v0.47
 
 ## 入口と対象
 
@@ -8,7 +8,7 @@
 
 中心目標は、次数1・2の非可換del Pezzo n-foldを一般の n≥2 で扱い、構造対象Oだけを標識したモジュライ、Poissonモジュライとの比較、既約成分の構造を研究することである。基本偏極・豊富列・通常の次数付き表示は存在条件と選択データを区別し、射には全てのO保存完全Abel同値を入れる。
 
-最優先目標は研究全体の価値の最大化である。数学的重要性、新規性、理解の深化、応用可能性、正確性、実現可能性に基づき、個別課題の順序を柔軟に選ぶ。古典companion・貼合せ・Poisson shadowを結ぶ構造定理を優先し、個別計算は一般構造の判別や未確認仮定の検証に結び付ける。次数1の点貼合せでは全点のMorita変形、臨界点のAbel非実現、非臨界点の全正次数ACM、各ファイバー環の強Noether性、生成次数3・関係次数8の相対表示、七軌道対象のstrong生成を得た。各固定複素点p∈U₀(C)では右section環R=B(p)^opからC_p≃Dᵇ(qgr_r R)とNoetherな豊富heartを復元した。Rainsの指定heartの非豊富性とこの別heartは両立する。固定点の任意Noether係数拡大と全通常Artin Morita変形の許容Abel実現、動くU₀族の普遍左右・積Noether性も得た。固定Xの動くU₀全体では、任意Noether基底の相対χ、有限コホモロジー次元、実section同値、heartとperfect核の降下を証明し、最大Abel実現開U_X^Ab=U₀を決定した。残余Euler格子の等長群W(E₈)×C₆、任意自己同値の点数値類の六軌道、回転とshiftによるchartの交叉とgerbe比較、標準部分群Γ_X≅Aut(X)×Zを証明した。Kuleshov–Orlovの例外対象分類とtilting代数の評価積により、固定した複素次数1曲面の全enhanced残余自己同値を一意なf_*T^mへ認識した。数値作用のkernelは偶数shift、O標識付き点貼合せの同値類はAut(X)の点軌道となる。任意の局所Noether基底上の全自己同値核も、TVの代数性とHH¹剛性により局所定数な(f,m)と基底線束Hへ認識した。群stackはunderline(Aut(X)×Z)×B G_m、O標識付き点模型のstackは[X/Aut(X)]、Abel部分は[U₀/Aut(X)]。曲面自体も動くsmooth properな次数一族の全核は、古典Isom・相対回転の局所定数な整数冪・基底線束と全自然同型に認識した。O標識付き局所点模型のstackは普遍点付き曲面stackとなり、実際の相対核で局所幾何化された残余圏の古典companionも大域降下する。特に次数一の幾何化済み開から古典stackへの射 `U^geom_{2,1}→D_{2,1}` を得た。動く非臨界族の相対section復元と最大Abel部分の決定、companion降下後の比較核の二障害による存在判定も得た。次は実際のnc族の点模型への所属認識と、許容Abel族に現れる障害類を調べる。全自己同値群に関するElagin–Shinderの最近の講演告知に対応する一次定理の確認も優先する。原稿の量や計算例の数を進展の基準にせず、証明の独立点検と一次文献の確認を公表可能性の条件とする。
+最優先目標は研究全体の価値の最大化である。数学的重要性、新規性、理解の深化、応用可能性、正確性、実現可能性に基づき、個別課題の順序を柔軟に選ぶ。古典companion・貼合せ・Poisson shadowを結ぶ構造定理を優先し、個別計算は一般構造の判別や未確認仮定の検証に結び付ける。次数1の点貼合せでは全点のMorita変形、臨界点のAbel非実現、非臨界点の全正次数ACM、各ファイバー環の強Noether性、生成次数3・関係次数8の相対表示、七軌道対象のstrong生成を得た。各固定複素点p∈U₀(C)では右section環R=B(p)^opからC_p≃Dᵇ(qgr_r R)とNoetherな豊富heartを復元した。Rainsの指定heartの非豊富性とこの別heartは両立する。固定点の任意Noether係数拡大と全通常Artin Morita変形の許容Abel実現、動くU₀族の普遍左右・積Noether性も得た。固定Xの動くU₀全体では、任意Noether基底の相対χ、有限コホモロジー次元、実section同値、heartとperfect核の降下を証明し、最大Abel実現開U_X^Ab=U₀を決定した。残余Euler格子の等長群W(E₈)×C₆、任意自己同値の点数値類の六軌道、回転とshiftによるchartの交叉とgerbe比較、標準部分群Γ_X≅Aut(X)×Zを証明した。Kuleshov–Orlovの例外対象分類とtilting代数の評価積により、固定した複素次数1曲面の全enhanced残余自己同値を一意なf_*T^mへ認識した。数値作用のkernelは偶数shift、O標識付き点貼合せの同値類はAut(X)の点軌道となる。任意の局所Noether基底上の全自己同値核も、TVの代数性とHH¹剛性により局所定数な(f,m)と基底線束Hへ認識した。群stackはunderline(Aut(X)×Z)×B G_m、O標識付き点模型のstackは[X/Aut(X)]、Abel部分は[U₀/Aut(X)]。曲面自体も動くsmooth properな次数一族の全核は、古典Isom・相対回転の局所定数な整数冪・基底線束と全自然同型に認識した。O標識付き局所点模型のstackは普遍点付き曲面stackとなり、実際の相対核で局所幾何化された残余圏の古典companionも大域降下する。特に次数一の幾何化済み開から古典stackへの射 `U^geom_{2,1}→D_{2,1}` を得た。動く非臨界族の相対section復元と最大Abel部分の決定、companion降下後の比較核の二障害による存在判定も得た。単純非輪状rank一層の全分類と二次・三次の有限認識、局所幾何化済みAbel族の正規基底上の大域核を得た。一次・二次軌道から実Abel対象の数値点型と原始性も得た。次は回転後のcohomological amplitudeと非正規基底の整数障害を調べる。全自己同値群に関するElagin–Shinderの最近の講演告知に対応する一次定理の確認も優先する。原稿の量や計算例の数を進展の基準にせず、証明の独立点検と一次文献の確認を公表可能性の条件とする。
 
 `poisson-del-pezzo` の相対Jacobi錐と `nc-cubic-threefold` のO-marked Abel圏の枠組みを具体的な入力とする。輸入する結果は定理番号・ラベル・仮定・確認したcommitを記載する。関連repoの本文をここへ重複して移さず、必要な結果・証明・障害を本研究の論理に統合する。
 
@@ -55,7 +55,9 @@
 
 25. `kuznetsov_gluing_moving_abel_geometry.tex` と `kuznetsov_gluing_moving_abel.tex` は、曲面も動く非臨界族の任意局所Noether基底での実section復元・perfect核・heart降下を扱う。正規化Abel線束とHodge係数線を保持し、中央性はsmooth有限型普遍基底で証明してから一般非被約基底へ引き戻す。基点近傍はIIの実Abel atlasを使い、全Artin実現だけからheartの開性を推論しない。臨界点の負Extは第三軌道複体の導来ファイバーのH⁻¹であり、相対cohomology層と区別する。最大Abel部分は局所点模型内の普遍非臨界開であり、全ncの被覆を含まない。
 
-26. `kuznetsov_gluing_kernel_obstruction.tex` は、既存の局所幾何的残余圏の大域比較核存在をa∈H¹_et(S,Z)とb∈H²_et(S,G_m)の消滅で判定する。全2射・三重比較・四重coherenceを保持し、正規locally Noetherian基底ではa=0である。大域perfect対象Nがあればg(N)=gcd(r,d)は内在的で、a=0ならg(N)b=0。正規基底かつg=1なら実determinant線で大域核を得る。非正規基底でも、共通非零数値対のflat層shift表示があればa=0となる。任意Abel族のN=j^!eの原始性・層表示は未証明。任意障害対のAbel実現、一般Aのbのtorsion性、非qc基底の単一大域生成元を結論しない。周期六の数値作用からaのtorsion性を推論せず、自己Euler−1から数値対の原始性も推論しない。
+26. `kuznetsov_gluing_kernel_obstruction.tex` は局所幾何的残余圏の大域比較核をa∈H¹_et(S,Z)とb∈H²_et(S,G_m)で判定する。全2射・coherenceを保持し、normal基底ではa=0。大域perfect対象Nの数値対と自己Euler数εについてa=0ならgcd(r,d,ε)b=0。基点正規化determinantの重みを使い、ε=−1でweight一の線を構成する。実Abel族のN=j^!eの自己Ext(1,2,0)は定義(4)の一次軌道と一般Serre coneから従う。従って局所幾何化済み許容Abel族の大域核存在はa=0と同値、normalなら存在する。非正規基底も共通非零数値型のflat層shift表示ならa=0。このdeterminant論証は原始性を前提としない。実Abelの原始性は次項の二次軌道で別に証明する。全族の層表示・局所幾何化は未証明。任意障害対のAbel実現、一般Aのbのtorsion性、非qc基底の単一生成元も未主張。RHom(N,N)の直接determinantはweight零であるが、正規化determinantを介す自己Euler数の論証と区別する。
+
+27. `kuznetsov_gluing_nonpoint_models.tex` の層分類は、End F=C、RΓF=0、rank F=1、c₁(F)=0からF=I_pまたはF_Eを示し、自己Ext形は仮定しない。分類自体は全次数のsmooth complex del Pezzoで成立する。次数一ではN=T FについてH⁻²B₂=0で点型、さらにH⁻¹B₃=0で非臨界Abel型を認識する。Vは逆回転がこの層条件を満たす全開部分であり、相対判定は導来幾何ファイバーを用いる。非被約基底の族の回収には開因子化とgerbe中立化を使う。さらに `thm:ku-abel-numerical-point-orbit` は層表示を仮定せず、一次・二次軌道からE₈成分零、r²+rd+d²=1、点の六数値回転類を導く。残る一般認識は、数値的に正規化した対象のcohomological amplitudeを零へ集中させる問題である。
 
 ## 共同研究の運用
 

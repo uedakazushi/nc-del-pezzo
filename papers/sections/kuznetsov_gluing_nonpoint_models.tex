@@ -1,14 +1,18 @@
 % !TeX root = ../surface-gluing.tex
-% 2026-11-30 / v0.46
+% 2026-11-30 / v0.47
 
-\section{縮約非点対象のAbel障害とモジュライの非分離性}
+\section{階数一の層の点認識と縮約非点対象}
 \label{sec:ku-gluing-nonpoint-models}
 
 点対象の数値類と自己Extだけでは，点開部分を認識できない。
-本節では，一本の $(-1)$-曲線の縮約から，
-点ideal層と同じ数値類・自己Extを持つ単純な層を構成する。
-その回転像による三角貼合せでは，反標準軌道の次数二に負のExtが現れ，
-構造対象を保つ許容Abel実現が存在しないことを示す。
+本節ではまず，二次反標準軌道のEuler標数によって，
+許容Abel貼合せ対象の数値類が点対象のrotation軌道に入ることを示す。
+次に，単純で非輪状な階数一のcoherent層で第一Chern類が零のものを，
+点ideal層と $(-1)$-曲線の縮約から生じる層に分類する。
+後者の回転像による三角貼合せでは，反標準軌道の次数二に負のExtが現れ，
+構造対象を保つ許容Abel実現が存在しない。
+従って逆回転がこの階数一の層となる範囲では，
+二次と三次の二つの負Extの消滅だけで許容Abel locusを認識できる。
 さらに縮約先の曲面も単純対象モジュライの開部分となり，
 元の点開部分と真の開集合で交わることを示す。
 これは定理\ref{thm:ku-full-autoequivalence-group}で扱う
@@ -237,6 +241,86 @@ $\operatorname{RHom}(-,e)[2]$ を施し，
 となる。これが式\eqref{eq:ku-simple-gluing-second-criterion}を与える。
 \end{proof}
 
+\begin{theorem}[許容Abel貼合せ対象の数値的な点軌道]
+\label{thm:ku-abel-numerical-point-orbit}
+$N\in\mathcal K$ が
+\[
+ \End(N)=\C,\qquad \dim\Ext^1(N,N)=2,
+ \qquad \Ext^i(N,N)=0\quad(i\ne0,1)
+\]
+を満たすとする。命題\ref{prop:ku-numerical-euler-lattice}の整数座標を用いて
+\[
+ [N]=(\alpha;r,d),\qquad
+ R=\langle\alpha,\alpha\rangle=-\alpha^2\ge0,
+ \qquad q(r,d)=r^2+rd+d^2
+\]
+と書く。このとき
+\begin{equation}\label{eq:ku-second-orbit-euler-root-norm}
+ \chi\bigl(\mathbf B_2(N)\bigr)=4-R,
+ \qquad R-q(r,d)=-1
+\end{equation}
+である。従って $\chi(\mathbf B_2(N))=4$ なら
+\begin{equation}\label{eq:ku-abel-numerical-point-classes}
+ \alpha=0,\qquad q(r,d)=1,
+ \qquad
+ (r,d)\in\{(1,0),(0,1),(-1,1),(-1,0),(0,-1),(1,-1)\}.
+\end{equation}
+
+特に $(\mathscr C_N,e)$ が構造対象を保つ次数一の許容Abel実現を持つなら，
+これらの条件は全て自動的に成立する。
+ある整数 $m$ による実際の残余自己同値で
+\begin{equation}\label{eq:ku-abel-numerical-normalization}
+ [\mathsf T^mN]=[N_p],\qquad
+ [\mathsf T^{-1}(\mathsf T^mN)]=[I_p]
+       \quad\text{in }K_0(\mathcal K)
+\end{equation}
+と正規化できる。数値類を正規化する $m$ は $6$ を法として一意である。
+この結論にはcoherent層への正規化を仮定しない。
+\end{theorem}
+\begin{proof}
+$F=\mathsf T^{-1}N$ と置く。
+命題\ref{prop:ku-numerical-actual-rotation}により
+\[
+                         [F]=(\alpha;r+d,-r)
+\]
+である。Euler形式\eqref{eq:ku-numerical-euler-form}を直接代入すると
+\begin{equation}\label{eq:ku-rotation-euler-root-norm}
+ \begin{split}
+ \chi(F,N)
+   &=R-(r+d)r-r(-r)-(-r)d\\
+   &=R.
+ \end{split}
+\end{equation}
+補題\ref{lem:ku-simple-gluing-second-cone}の実際の完全三角形
+$A_N\to W\otimes W\to\mathbf B_2(N)$ にEuler標数を取れば，
+$\dim W=2$ と $A_N=\operatorname{RHom}(F,N)$ により
+$\chi(\mathbf B_2(N))=4-R$ を得る。
+一方，同じEuler形式と自己Extの仮定から
+\[
+                    R-q(r,d)=\chi(N,N)=1-2=-1
+\]
+である。
+
+$\chi(\mathbf B_2(N))=4$ なら $R=0$ である。
+$E_8$ 形式は正定値なので $\alpha=0$ となり，$q(r,d)=1$ が従う。
+その整数解は式\eqref{eq:ku-numerical-short-rank-two-vectors}の六つに限られ，
+実rotationの行列 $M$ がこれらを巡回する。
+式\eqref{eq:ku-numerical-point-class}によって
+式\eqref{eq:ku-abel-numerical-normalization}を得る。
+これは数値商だけの等式ではなく，
+式\eqref{eq:ku-numerical-euler-decomposition}により整数 $K_0$ の等式である。
+
+許容Abel実現の場合，
+補題\ref{lem:ku-admissible-gluing-self-ext}が必要な自己Extを与える。
+定義\paperref{NCDPModuli}{I-def:nc-dp-stack}(4)の豊富列について
+$E_0=e$，$\sigma E_i\simeq E_{i-1}$ であり，
+\[
+ \mathbf B_2(N)=\operatorname{RHom}(E_0,E_{-2})
+\]
+は次数零に集中する次元 $h_{2,1}(2)=4$ の複体である。
+従って上の数値判定を適用できる。
+\end{proof}
+
 \begin{proposition}[縮約非点対象の最小の反標準障害]
 \label{prop:ku-nonpoint-quadratic-obstruction}
 元の曲面上で $N_E=\mathsf T F_E$ と置き，
@@ -363,6 +447,186 @@ Serre関手は同値により保たれるので
 ここでは $Z'$ の反標準束が豊富であるという例外対象分類の仮定を用いる。
 weak del Pezzo曲面，一般のAbel heart，または別の構造対象を持つ
 非可換del Pezzo実現にはこの議論を拡張しない。
+\end{proof}
+
+\subsection{単純非輪状層の分類と二次軌道による点認識}
+
+縮約例は，数値的に点idealに等しい非輪状な階数一の層のうち，
+単純な非点対象を全て尽くす。以下で $c_1=0$ は
+$\operatorname{Pic}(X)$ における等式，従ってdeterminantが自明であることを表す。
+補題\ref{lem:ku-numerical-integral-kzero}により，
+$F\in\mathcal K$ についてこれは $\operatorname{rk}F=1$ と合わせて
+$[F]=[I_p]$ と同値である。
+
+\begin{theorem}[単純な階数一非輪状層の分類]
+\label{thm:ku-simple-acyclic-rankone-classification}
+$F$ を $X$ 上のcoherent層とし，
+\begin{equation}\label{eq:ku-simple-acyclic-rankone-hypotheses}
+ \End_X(F)=\C,\qquad R\Gamma(X,F)=0,\qquad
+ \operatorname{rk}F=1,\qquad c_1(F)=0
+\end{equation}
+を仮定する。このとき，次のいずれか一方だけが成立する。
+\begin{enumerate}
+ \item 一意な点 $p\in X$ があって $F\simeq I_p$ である。
+ \item 一意な $(-1)$-曲線 $E\subset X$ があって
+ $F\simeq F_E=L\pi_E^*I_{q_E}$ である。
+\end{enumerate}
+第二の場合のtorsion部分層は $\OO_E(-1)$，torsion-free商は
+$\OO_X(-E)$ であり，拡大は非分裂である。
+自己Extの次数一の次元や次数二の消滅は仮定しない。
+それらは分類の帰結として，どちらの場合も
+\[
+ \dim\Ext^1_X(F,F)=2,\qquad
+ \Ext^i_X(F,F)=0\quad(i\ne0,1)
+\]
+を満たす。
+\end{theorem}
+
+\begin{proof}
+まず $F$ は零次元の非零部分層を持たない。
+実際，そのような層は非零の大域切断を持ち，$H^0(X,F)=0$ に矛盾する。
+
+$F$ がtorsion-freeなら，滑らかな曲面上の階数一反射層は線束なので，
+$F^{\vee\vee}\simeq\OO_X$ である。
+自然な包含の余核は零次元であり，ある有限部分スキーム $W$ によって
+$F\simeq I_W$ と書ける。
+$\chi(F)=0$ と $\chi(\OO_X)=1$ から $\operatorname{length}W=1$ となり，
+$F\simeq I_p$ を得る。二重双対への包含の余核が $p$ を一意に決める。
+
+以下，最大torsion部分層 $\mathscr T\subset F$ が零でないとする。
+先の議論により $\mathscr T$ は純一次元である。
+その第一Chern類を，零でない有効因子 $D=c_1(\mathscr T)$ で表す。
+$G=F/\mathscr T$ は階数一のtorsion-free層で
+$G^{\vee\vee}\simeq\OO_X(-D)$ だから，ある有限部分スキーム $W$ について
+\begin{equation}\label{eq:ku-rankone-torsion-quotient}
+ 0\longrightarrow\mathscr T\longrightarrow F\longrightarrow G\longrightarrow0,
+ \qquad G\simeq I_W\otimes\OO_X(-D)
+\end{equation}
+である。$D>0$ より $H^0(X,G)=0$ であり，
+$\dim\operatorname{Supp}(\mathscr T)=1$ より $H^2(X,\mathscr T)=0$ である。
+式\eqref{eq:ku-rankone-torsion-quotient}の長完全列と $R\Gamma(X,F)=0$ から
+\[
+ H^0(X,\mathscr T)=0,\qquad
+ H^1(X,\mathscr T)\simeq H^0(X,G)=0,\qquad
+ H^1(X,G)=H^2(X,G)=0
+\]
+となる。従って $\mathscr T$ と $G$ はともに非輪状である。
+さらに完全列
+\[
+ 0\longrightarrow G\longrightarrow\OO_X(-D)
+   \longrightarrow\OO_W(-D)\longrightarrow0
+\]
+において $H^0(X,\OO_X(-D))=H^1(X,G)=0$ なので，
+$H^0(W,\OO_W(-D))=0$ となる。よって $W=\varnothing$ であり，
+\begin{equation}\label{eq:ku-rankone-acyclic-divisor}
+ G=\OO_X(-D),\qquad R\Gamma(X,\OO_X(-D))=0,
+ \qquad D^2=L\cdot D-2.
+\end{equation}
+最後の式はRiemann--Rochから従う。
+
+商 $F\twoheadrightarrow G$ と包含 $\mathscr T\hookrightarrow F$ を合成すると，
+$\Hom_X(G,\mathscr T)$ は $\End_X(F)$ のうち一般点で零になる射の空間に単射で入る。
+単純性からこの空間は零である。従って
+\[
+ H^0(X,\mathscr T(D))=0.
+\]
+純一次元層のRiemann--Rochと $\chi(\mathscr T)=0$ により
+\[
+ \chi(\mathscr T(D))=D^2,
+ \qquad
+ \dim\Ext^1_X(\OO_X(-D),\mathscr T)
+    =h^1(X,\mathscr T(D))=-D^2=2-L\cdot D.
+\]
+式\eqref{eq:ku-rankone-torsion-quotient}が分裂すると，
+$\mathscr T$ への射影が単純性に矛盾する。
+従ってこのExt空間は零でなく，$2-L\cdot D\ge1$ である。
+$L$ は豊富で $D>0$ なので $L\cdot D$ は正の整数であり，結局
+\begin{equation}\label{eq:ku-rankone-exceptional-divisor}
+                      L\cdot D=1,\qquad D^2=-1
+\end{equation}
+を得る。
+
+各既約成分の $L$-次数は正の整数だから，$D$ は既約かつ被約である。
+随伴公式は $p_a(D)=1+(D^2-L\cdot D)/2=0$ を与えるので，
+$D=E$ は滑らかな有理 $(-1)$-曲線である。
+$c_1(\mathscr T)=E$ は，$E$ の一般点における離散付値環上の
+$\mathscr T$ の長さが一であることを意味する。
+従って $I_E\mathscr T$ は一般点で零であり，零次元の台を持つ。
+これは純一次元層 $\mathscr T$ の部分層なので零である。
+よって $\mathscr T$ は滑らかな曲線 $E\simeq\PP^1$ 上の
+階数一torsion-free層，従って線束であり，
+$\chi(\mathscr T)=0$ から $\mathscr T\simeq\OO_E(-1)$ となる。
+拡大空間は一次元であるため，その全ての非零拡大の中間層は同型である。
+命題\ref{prop:ku-nonpoint-contraction-model}によりこれは $F_E$ に一致する。
+$E$ はtorsionの台として一意に決まる。
+
+最後の自己Extの主張は，点idealについての
+命題\ref{prop:ku-intrinsic-point-gluing}の計算と，
+$F_E$ についての命題\ref{prop:ku-nonpoint-contraction-model}による。
+証明の各段階は任意の代数閉拡大体上でも成立する。
+\end{proof}
+
+\begin{remark}[分類そのものの次数に関する範囲]
+\label{rem:ku-rankone-classification-any-degree}
+定理\ref{thm:ku-simple-acyclic-rankone-classification}の層の分類は，
+任意の次数の滑らかな複素del Pezzo曲面で成立する。
+実際，証明で用いたのは $L=-K_X$ の豊富性，$\chi(\OO_X)=1$，
+滑らかな曲面上の階数一反射層が線束であることとRiemann--Rochであり，
+$L^2=1$ は使っていない。
+最後の非分裂拡大を $L\pi_E^*I_{q_E}$ と同定する
+命題\ref{prop:ku-nonpoint-contraction-model}の局所計算も，
+任意の滑らかな点のblow-upで同じである。
+一方，以下の二次・三次反標準軌道による有限判定は，
+本論文の次数一の計算を用いる主張である。
+\end{remark}
+
+\begin{corollary}[層に正規化できる貼合せ対象の有限軌道判定]
+\label{cor:ku-rankone-second-orbit-recognition}
+$N\in\mathcal K$ に対して $\End_{\mathcal K}(N)=\C$ と仮定し，
+\[
+ F=\mathsf T^{-1}N=S_{\mathcal K}N[-2]
+\]
+が階数一かつ $c_1(F)=0$ のcoherent層であるとする。
+このとき次は同値である。
+\begin{enumerate}
+ \item $F$ はtorsion-freeである。
+ \item 一意な $p\in X$ に対して $N\simeq N_p$ である。
+ \item $H^{-2}\mathbf B_2(N)=0$ である。
+ \item $\mathbf B_2(N)$ は次数零に集中する。
+\end{enumerate}
+これらが成り立たない場合，$N\simeq\mathsf T F_E$ となる一意な
+$(-1)$-曲線 $E$ があり，$\dim H^{-2}\mathbf B_2(N)=1$ である。
+さらに $Z$ を反標準pencilの臨界零スキーム，$U_0=X\setminus Z$ とすると，
+\begin{equation}\label{eq:ku-rankone-finite-orbit-abel-test}
+ \begin{split}
+  (\mathscr C_N,e)\text{ が許容Abel実現を持つ}
+  \quad\Longleftrightarrow\quad& N\simeq N_p\quad(p\in U_0)\\
+  \quad\Longleftrightarrow\quad&
+  H^{-2}\mathbf B_2(N)=H^{-1}\mathbf B_3(N)=0.
+ \end{split}
+\end{equation}
+いずれのAbel実現も構造対象 $e$ の保存を要求する。
+\end{corollary}
+
+\begin{proof}
+$F\in\mathcal K$ だから $R\Gamma(X,F)=0$ であり，
+$\mathsf T$ は自己同値なので $\End_X(F)=\C$ である。
+前定理が $F$ を $I_p$ または $F_E$ に分類する。
+従って $N$ の自己Extも次数零，一にだけあり，次元は一，二である。
+これは補題\ref{lem:ku-simple-gluing-second-cone}を用いるための条件であり，
+前定理の分類の仮定ではない。
+点の場合は定理\ref{thm:ku-boundary-quadratic-product}が
+$\mathbf B_2(N)$ の次数零への集中を与える。
+縮約の場合は命題\ref{prop:ku-nonpoint-quadratic-obstruction}が
+$\dim H^{-2}\mathbf B_2(N)=1$ を与える。
+これで四条件の同値を得る。
+
+縮約の場合の許容Abel実現は
+系\ref{cor:ku-nonpoint-no-admissible-abel}により存在しない。
+点の場合は，定理\ref{thm:ku-cubic-exact-fibers}により
+$H^{-1}\mathbf B_3(N_p)=0$ と $p\in U_0$ が同値であり，
+定理\ref{thm:ku-maximal-abel-noncritical}がこの部分を正確な許容Abel locusと同定する。
+よって式\eqref{eq:ku-rankone-finite-orbit-abel-test}が従う。
 \end{proof}
 
 \subsection{縮約曲面の開埋込みと許容Abel部分}
@@ -505,6 +769,122 @@ gerbeの持上げを係数線束で替えても局所的な実現可能性は変
 非quasi-compactな局所Noether基底にも適用できる。
 \end{proof}
 
+\begin{corollary}[階数一の層となる全開部分と相対的な有限判定]
+\label{cor:ku-rankone-relative-finite-orbit-test}
+$M_{\mathcal K}^{\mathrm{coh},1}$ を，
+$M_{\mathcal K}^{\mathrm{simp}}$ のうち，各幾何学的ファイバー $N$ について
+\[
+ \mathsf T^{-1}N\in\operatorname{coh}X,
+ \qquad \operatorname{rk}(\mathsf T^{-1}N)=1,
+ \qquad c_1(\mathsf T^{-1}N)=0
+\]
+となる部分問題とする。この部分問題は前系の開部分そのものである：
+\begin{equation}\label{eq:ku-rankone-coherent-open}
+                  M_{\mathcal K}^{\mathrm{coh},1}=\mathcal V.
+\end{equation}
+任意の局所Noether $\C$-スキーム $B$ と
+$b:B\to M_{\mathcal K}^{\mathrm{coh},1}$ について，次の三条件は同値である。
+\begin{enumerate}
+ \item 全ての幾何点 $\bar b\to B$ において
+ \[
+  H^{-2}\mathbf B_2(N_{\bar b})=0,
+  \qquad H^{-1}\mathbf B_3(N_{\bar b})=0
+ \]
+ である。ここで $N_{\bar b}$ はスカラーgerbeの任意の持上げである。
+ \item 一意な射 $a:B\to U_0$ があり，$b=\nu\circ a$ と因子化する。
+ \item スカラーgerbeの局所持上げによる三角貼合せ族が，
+ $B$ 上局所的に構造対象を保つ許容Abel実現を持つ。
+\end{enumerate}
+さらに $b$ が大域的なperfect族 $N_B$ により与えられ，これらの条件が成立すれば，
+ある基底線束 $H_B$ によって
+\begin{equation}\label{eq:ku-rankone-relative-point-family}
+ N_B\simeq
+ L(\mathrm{id}_X\times a)^*\mathscr N\otimes p_B^*H_B
+\end{equation}
+と書ける。ここで $p_B:X\times B\to B$ は射影であり，
+$\mathscr N$ は命題\ref{prop:ku-intrinsic-point-gluing}の普遍点族である。
+第一条件は\emph{導来ファイバーのcohomology}についての条件であり，
+相対cohomology層だけの消滅に置き換えてはいない。
+\end{corollary}
+
+\begin{proof}
+定理\ref{thm:ku-simple-acyclic-rankone-classification}と
+式\eqref{eq:ku-nonpoint-away-contraction}から，
+$M_{\mathcal K}^{\mathrm{coh},1}$ の幾何点は
+$\nu(X)$ と各 $\mu_E(q_E)$ の和集合に正確に一致する。
+逆に $\mathcal V$ の全ての幾何点はこのcoherent層の条件を満たす。
+$\mathcal V$ は既に開部分なので，任意の基底からの射の全幾何点が
+$\mathcal V$ に入ることは，その射自体が $\mathcal V$ を経由することと同値である。
+これで式\eqref{eq:ku-rankone-coherent-open}を部分問題として得る。
+相対二重双対の基底変更を仮定する必要はない。
+
+系\ref{cor:ku-rankone-second-orbit-recognition}を各幾何点に適用すると，
+第一条件は全幾何点が $\nu(U_0)$ に入ることと同値である。
+$\nu(U_0)$ も開部分だから，これは冪零構造を含む $B$ 自体について
+第二条件と同値である。$\nu$ は開埋込みなので因子化は一意である。
+第二条件と第三条件の同値は
+系\ref{cor:ku-contraction-open-abel-locus}による。
+特に必要性は $e,\sigma^2e,\sigma^3e$ が同じheartに入ることからも従い，
+十分性には $U_0$ 上の相対section復元を用いる。
+
+大域族 $N_B$ が与えられている場合，
+定理\ref{thm:ku-gluing-point-open}のgerbeの中立化を $a$ で引き戻せば
+式\eqref{eq:ku-rankone-relative-point-family}を得る。
+この議論は非被約な基底でも成立し，ファイバーでの同型を
+根拠なく族の同型に置き換えるものではない。
+\end{proof}
+
+\begin{corollary}[動く古典曲面族での同じ有限判定]
+\label{cor:ku-rankone-moving-finite-orbit-test}
+$B$ を局所Noetherな複素スキーム，$f:X\to B$ を滑らかで固有な
+次数一del Pezzo曲面族とし，$N\in\mathcal K_B$ をperfect対象とする。
+各幾何点 $\bar b\to B$ について
+\[
+ F_{\bar b}=\mathsf T_{\bar b}^{-1}N_{\bar b}
+\]
+が単純なcoherent層で，階数一かつ $c_1(F_{\bar b})=0$ であると仮定する。
+全ての幾何点で
+\begin{equation}\label{eq:ku-rankone-moving-fibre-test}
+ H^{-2}\mathbf B_2(N_{\bar b})=
+ H^{-1}\mathbf B_3(N_{\bar b})=0
+\end{equation}
+となることは，三角貼合せ族 $(\mathscr C_N,e)$ が局所的に
+構造対象を保つ許容Abel実現を持つことと同値である。
+この場合，相対反標準pencilの非臨界開 $U(X/B)\subset X$ に値を持つ
+一意な断面 $p:B\to X$ と，基底線束 $H$ があって
+\begin{equation}\label{eq:ku-rankone-moving-point-family}
+ N\simeq
+ L(\mathrm{id}_X\times_B p)^*\mathscr N^{\mathrm{can}}
+       \otimes f^*H
+\end{equation}
+となる。ここで $\mathscr N^{\mathrm{can}}$ は
+式\eqref{eq:ku-relative-universal-point}の正規化相対点族である。
+\end{corollary}
+\begin{proof}
+各幾何ファイバーに前定理の分類を適用すると，
+$N_{\bar b}$ の自己Extは次数零，一にだけあり，次元は一，二である。
+相対自己Homの単位のconeはperfectで，各導来ファイバーが
+階数二の空間の $[-1]$ シフトとなるため，基底上でもベクトル束の
+$[-1]$ シフトである。従って $N$ は
+$M_{\mathcal K/B}^{\mathrm{simp}}$ への実際の射を定める。
+式\eqref{eq:ku-rankone-moving-fibre-test}があれば，
+系\ref{cor:ku-rankone-second-orbit-recognition}によりその全幾何点は
+非臨界な点開部分に入る。
+定理\ref{thm:ku-relative-point-open}の相対開埋込みを用いると，
+この射は一意に $U(X/B)$ を経由し，その因子化は断面 $p$ である。
+同定理のgerbeの中立化が式\eqref{eq:ku-rankone-moving-point-family}を与える。
+
+残余圏上の関手 $(-)\otimes f^*H^{-1}$ は，
+$\operatorname{RHom}(K,N)\simeq
+\operatorname{RHom}(K\otimes f^*H^{-1},
+ L(\mathrm{id}_X\times_Bp)^*\mathscr N^{\mathrm{can}})$
+によって，$e$ を保つ正規化点貼合せへの同値を誘導する。
+定理\ref{thm:ku-moving-maximal-abel-stack}を適用すれば許容Abel実現を得る。
+逆に許容Abel実現があれば，$e,\sigma^2e,\sigma^3e$ は同じheartに属するので，
+全幾何ファイバーで式\eqref{eq:ku-rankone-moving-fibre-test}が成り立つ。
+全て開部分への因子化と相対perfect族の議論であり，$B$ の被約性は仮定していない。
+\end{proof}
+
 \begin{corollary}[同じ一般ファイバーの二つの極限]
 \label{cor:ku-point-moduli-nonseparated}
 $M_{\mathcal K}^{\mathrm{simp}}$ は分離的でない。
@@ -544,7 +924,17 @@ $\mu_E(Y)$ は $\nu(X)$ のどの自己同値像とも一致しない。
 ということである。
 定理\ref{thm:ku-full-autoequivalence-group}の証明は例外生成系全体とその実際の積を用い，
 同じ数値類を持つ全単純対象が点対象であることを必要としない。
-系\ref{cor:ku-contraction-open-abel-locus}は，上で構成した開部分 $\mathcal V$ の
-Abel実現可能性を決めるものであり，
+系\ref{cor:ku-rankone-relative-finite-orbit-test}は，
+逆回転が点idealの類を持つcoherent層となる\emph{全て}の対象の開部分
+$\mathcal V$ についてAbel実現可能性を決める。
+定理\ref{thm:ku-abel-numerical-point-orbit}により，
+残余圏が $\mathcal K$ と幾何化された許容Abel模型では，
+点軌道への数値的な正規化は既に従う。
+一般の許容Abel実現からcoherent層への正規化が従うことは証明しておらず，
 単純対象モジュライ全体のAbel locusの点認識を主張するものではない。
+残る問題は，許容Abel条件から，数値的に正規化した対象の逆回転が
+coherent層になることを導くことである。
+その階数一と $c_1=0$ は数値的な正規化から自動的に従う。
+縮約対象 $\mathsf T F_E$ は点数値類を持つため，
+数値判定だけでは点認識は完了しない。
 \end{remark}

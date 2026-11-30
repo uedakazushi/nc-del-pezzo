@@ -149,7 +149,10 @@ perfect bimoduleによる相対同値
 曲面では，古典的カテゴリーTorelliを追加の入力として，
 局所companionから古典粗モジュライへの射を得る
 （系\ref{cor:surface-ku-coarse-companion}）。
-全次元の古典スタックへの大域的な射や，同値核の大域的貼合せは未解決である。
+次数一曲面の局所幾何化済み開におけるcompanionの大域降下は，
+後続の貼合せ稿\cite{NCDPGluing}で証明される。
+他の次数・次元での古典スタックへの大域的な射は未解決であり，
+同値核自体の大域的貼合せもcompanionの降下と区別する。
 
 \subsection{証明の構造と先行研究}
 \label{intro:ku-method}
@@ -190,6 +193,21 @@ $\HH^3$ の全消滅には依存しない。
 単純な同値核のスカラーgerbeを局所的に中立化し，
 第二段階の障害消去を指定された核に適用して，実際の\'{e}tale局所族を得る。
 ここで形式変形の存在と代数的な相対同値核の存在を区別する。
+
+同値核の障害を幾何パラメータの変更で消す原理には，
+Lin--Zhang\cite[Theorem~2.2, Remark~2.3]{LinZhang2026Deformations}の直接の先行結果がある。
+同論文は滑らかな基底上のsmooth projective族と，
+基底変更と両立するperfectな射影核を持つ相対admissible成分を扱い，
+幾何的Kodaira--Spencer写像が $\HH^2$ 全体へ全射であるとき，
+一方の幾何変形を指定した同値核の持上げを証明する。
+負のHochschild群の消滅を加えた代数的な実同値核族は
+同論文Proposition~2.4で構成される。
+本稿では実際の非可換smooth proper圏も変形のsourceとし，
+$\HH^1$ 剛性と自己同値の持上げにより，障害をrotation固定部分へ制限する。
+特に三次元では幾何的写像は全 $\HH^2$ へ全射でないため，
+固定部分を用いる本稿の復元は上記定理の直接適用ではない。
+framedな古典companionの一意性，全ambient Abel変形への適用と
+形式ファイバーの決定を，この既知の持上げ原理から区別する。
 
 非可換曲面の古典残余圏と貼合せについては，
 Rains\cite[Theorem~4.30]{RainsBirational2019}に先行する記述がある。

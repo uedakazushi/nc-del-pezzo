@@ -1,5 +1,5 @@
 % !TeX root = ../surface-gluing.tex
-% 2026-11-30 / v0.46
+% 2026-11-30 / v0.47
 
 \subsection{比較Morita核の大域化障害}
 \label{subsec:ku-gluing-kernel-obstruction}
@@ -246,6 +246,14 @@ $(r_i,d_i)=(0,0)$ のときは $g(N)=0$ とする。
 行列 $M$ は整数可逆であり，古典同型は $L$ と階数を保ち，
 基底線束はファイバーの数値類を変えないからである。
 従って $g(N)$ は整数障害を消す前から内在的に定まる。
+同様に，幾何ファイバー上の自己Euler標数
+\[
+ \varepsilon(N)=\chi_{\mathcal A_s}(N_s,N_s),\qquad
+ \delta(N)=\gcd\bigl(g(N),|\varepsilon(N)|\bigr)
+\]
+も比較核に依存しない局所定数である。
+相対自己HomがperfectであることからEuler標数は局所定数であり，
+同値はその値を保つ。以下では $\gcd(0,0)=0$ と約束する。
 
 \begin{lemma}[twisted perfect対象のdeterminantの重み]
 \label{lem:ku-twisted-perfect-determinant}
@@ -355,6 +363,97 @@ proper pushforward，determinantとtensorの比較は基底変更と可換する
 $k=1,2$ を合わせると指数が $g(N)|_t$ を割る。
 \end{proof}
 
+\begin{theorem}[正規化determinantと自己Eulerによるスカラー障害の制約]
+\label{thm:ku-global-object-euler-gerbe-bound}
+$a(\mathcal A/X)=0$ とする。このとき
+\begin{equation}\label{eq:ku-global-object-euler-gerbe-bound}
+       \varepsilon(N)b(\mathcal A/X)=0,
+       \qquad \delta(N)b(\mathcal A/X)=0.
+\end{equation}
+特に $\delta(N)=1$ なら大域perfect比較核が存在する。
+これは $\varepsilon(N)=-1$ の場合を含み，
+その場合には階数・反標準次数の原始性を仮定する必要がない。
+核は局所比較核からweight一のdeterminant線によって実際に降下する。
+
+$\delta(N)>0$ の場合，任意の体に値を持つ点 $t:\Spec K\to S$ について，
+Brauer類 $b_t$ の指数は $\delta(N)|_t$ を割る。
+\end{theorem}
+\begin{proof}
+整数障害を自明化して，式\eqref{eq:ku-gluing-object-twisted-transition}を用いる。
+局所定数 $r,d,\varepsilon=\varepsilon(N)$ ごとに議論すればよい。
+命題\ref{prop:ku-relative-basepoint-normalization}の自然な基点断面を
+$z:S\to X$ とする。各局所像について
+\begin{equation}\label{eq:ku-normalized-object-determinant}
+ A_i=\det\mathbf Lz^*N_i,\qquad
+ \mathcal D_i=\det N_i\otimes f^*A_i^{-1}
+\end{equation}
+と置く。$\mathbf Lz^*N_i$ はperfectで仮想階数 $r$ なので，
+determinantのtensor比較から
+\[
+ A_j\simeq A_i\otimes H_{ij}^{\otimes r},\qquad
+ \det N_j\simeq\det N_i\otimes f^*H_{ij}^{\otimes r}
+\]
+を得る。両方の比較は同じ $\mu_{ijk}$ を $r$ 乗した作用を持つため，
+$\mathcal D_j\simeq\mathcal D_i$ の三重比較ではその作用が相殺される。
+従って $\mathcal D_i$ は，$z^*\mathcal D\simeq\OO_S$ と正規化された
+通常の大域線束 $\mathcal D\in\operatorname{Pic}(X)$ へ降下する。
+比較核gerbe上では，これはweight $r$ の二つのdeterminantを相殺して
+weight零の線束を得る構成である。
+$N_i$ の局所自由性やcohomologyの平坦性は用いない。
+
+幾何ファイバー上で $c=c_1(N_i)=c_1(\mathcal D)$ と置く。
+線束に対するRiemann--Rochから
+\[
+ t=\frac{c^2+d}{2}=\chi(\mathcal D)-1\in\mathbb Z
+\]
+である。$\chi(N_i)=0$ を使って，
+\begin{equation}\label{eq:ku-normalized-determinant-euler-weights}
+ \begin{split}
+ q_{\mathcal D}
+   &=\chi(N_i\otimes\mathcal D)=c^2+rt,\\
+ \varepsilon
+   &=\chi(N_i,N_i)=-r^2-rd-c^2
+ \end{split}
+\end{equation}
+を得る。第一式は $\operatorname{ch}(N_i)$ に $\exp(c)$ を掛けて計算する。
+第二式は $\operatorname{ch}_2(N_i)=-r-d/2$ と
+$\chi(N_i,N_i)=r^2+2r\operatorname{ch}_2(N_i)-c^2$ から従う。
+従って $t$ と $q_{\mathcal D}$ も局所定数である。
+
+$B_i=\det Rf_*(N_i\otimes\mathcal D)$ と置くと，
+$B_i$ は比較核gerbe上のweight $q_{\mathcal D}$ の線を与える。
+そこで
+\begin{equation}\label{eq:ku-self-euler-determinant-line}
+             \Lambda_i=B_i\otimes A_i^{\otimes(r+d-t)}
+\end{equation}
+と置けば，そのweightは
+\[
+        q_{\mathcal D}+r(r+d-t)=c^2+r^2+rd=-\varepsilon
+\]
+となる。補題\ref{lem:ku-twisted-perfect-determinant}と
+定理\ref{thm:ku-global-object-gerbe-bound}を合わせると
+式\eqref{eq:ku-global-object-euler-gerbe-bound}を得る。
+
+特に $\varepsilon=-1$ のときは $\Lambda_i$ 自身がweight一であり，
+$P_i\otimes\Lambda_i^{-1}$ が実際の大域核へ降下する。
+一般の $\delta(N)=1$ でも，weightがそれぞれ
+$r+d,3r+2d,-\varepsilon$ である $D_{1,i},D_{2,i},\Lambda_i$ の
+整数tensor冪をB\'ezout等式で組み合わせればweight一の線を得る。
+全ての線と同型はdeterminantの関手性から構成したので，
+三重比較のcoherenceと任意の基底変更を保つ。
+核，逆核，unitとcounitの降下は前定理と同じである。
+
+体に値を持つ点では，既存の $V_1,V_2$ に加えて
+$Rf_*(N_i\otimes\mathcal D)$ のcohomologyもweight-one twisted vector spaceである。
+従って指数は $r+d,3r+2d,q_{\mathcal D}$ の全てを割る。
+式\eqref{eq:ku-normalized-determinant-euler-weights}から
+\[
+ \gcd(r+d,3r+2d,q_{\mathcal D})
+   =\gcd(r,d,c^2)=\gcd(r,d,\varepsilon)=\delta(N)
+\]
+であり，指数に関する主張を得る。
+\end{proof}
+
 \begin{corollary}[正規基底での原始的貼合せ対象]
 \label{cor:ku-normal-primitive-gluing-kernel}
 $S$ がnormalでlocally Noetherianであり，大域perfect対象 $N\in\mathcal A(S)$ が
@@ -369,6 +468,97 @@ $N$ が幾何学的な点対象であることは必要ない。
 整数障害を消すための比較核の変更によって原始性は失われない。
 \end{proof}
 
+\begin{lemma}[許容Abel貼合せ対象の自己Ext]
+\label{lem:ku-admissible-gluing-self-ext}
+$\mathscr C=\langle\mathcal A,e\rangle$ をsmooth properな $S$-線型三角族とし，
+$e$ は相対例外対象，$j:\mathcal A\hookrightarrow\mathscr C$ を包含，
+$N=j^!e$ とする。相対Serre関手を $S_{\mathscr C/S}$，
+$\sigma=S_{\mathscr C/S}^{-1}[2]$ と書くと，自然な同型
+\begin{equation}\label{eq:ku-general-first-orbit-self-ext}
+ \operatorname{RHom}_{\mathscr C/S}(e,\sigma e)
+ \simeq
+ \operatorname{Cone}\bigl(
+  \OO_S\xrightarrow{\operatorname{id}_N}
+  \operatorname{RHom}_{\mathcal A/S}(N,N)\bigr)[1]
+\end{equation}
+がある。
+
+特に $(\mathscr C,e)$ が
+定義\paperref{NCDPModuli}{I-def:nc-dp-stack}の次数一曲面の許容Abel族から得られるなら，
+任意の幾何点 $s$ で
+\[
+ \operatorname{Ext}^i_{\mathcal A_s}(N_s,N_s)
+  =0\quad(i\ne0,1),\qquad
+ \dim\operatorname{End}(N_s)=1,\qquad
+ \dim\operatorname{Ext}^1(N_s,N_s)=2.
+\]
+従って $\varepsilon(N)=-1$ である。
+この結論には $N$ が点対象であることや，階数・次数の原始性を用いない。
+\end{lemma}
+\begin{proof}
+評価射 $jN\to e$ のconeを $C_e$ とする。
+命題\ref{prop:ku-point-serre-cone}の第一式の証明は，
+半直交性と $j\dashv j^!$ だけを用いている。
+実際，任意の $F\in\mathcal A$ に対して
+\[
+ \operatorname{RHom}(jF,C_e)=0,
+ \qquad \operatorname{RHom}(e,C_e)=\OO_S
+\]
+であり，これは $\operatorname{RHom}(e,-)^\vee$ の
+生成部分 $j\mathcal A$ と $e$ 上での値である。
+評価射とSerre pairingの自然性によって両部分の貼合せにも両立するため，
+$C_e\simeq S_{\mathscr C/S}e$ となる。
+$jN\to e\to C_e$ に $\operatorname{RHom}_{\mathscr C/S}(-,e)$ を施すと，
+随伴が第一の写像を $\operatorname{id}_N$ に同定するので
+\[
+ \operatorname{RHom}_{\mathscr C/S}(C_e,e)
+ \simeq\operatorname{Cone}\bigl(
+    \OO_S\to\operatorname{RHom}_{\mathcal A/S}(N,N)\bigr)[-1]
+\]
+を得る。一方，Serre関手を両変数に作用させると
+$\operatorname{RHom}(e,\sigma e)=\operatorname{RHom}(C_e,e)[2]$ である。
+これが式\eqref{eq:ku-general-first-orbit-self-ext}を与え，
+その構成は相対perfect性と基底変更に両立する。
+
+許容Abel族では，Serre周期と有向ACM条件を持つ豊富列をfppf局所で選び，
+$E_0=e$，$\sigma E_i\simeq E_{i-1}$ と書ける。
+従って
+\[
+ \operatorname{RHom}(e,\sigma e)
+   =\operatorname{RHom}(E_0,E_{-1})
+\]
+は次数零に集中する階数 $h_{2,1}(1)=2$ の局所自由複体である。
+この性質はfppf降下し，任意の基底変更後にも成り立つ。
+式\eqref{eq:ku-general-first-orbit-self-ext}の幾何ファイバーの長完全列から，
+主張した自己Extと $\varepsilon(N)=1-2=-1$ を得る。
+\end{proof}
+
+\begin{corollary}[幾何化された許容Abel族の大域比較核]
+\label{cor:ku-normal-admissible-gluing-kernel}
+$S$ を局所Noetherな複素スキームとし，
+$(\mathcal Q,e)\in\mathfrak M^{\OO}_{2,1}(S)$ を許容Abel族とする。
+その相対perfect圏の半直交分解を
+$\mathscr C=\langle\mathcal A,e\rangle$ と書く。
+$\mathcal A$ が実際の相対perfect核によって\'{e}tale局所的に幾何化され，
+$X/S$ がその降下した滑らかな次数一companionであると仮定する。
+このとき，固定したcompanionの同一視を誘導する
+大域perfect Morita核 $\mathcal A\simeq\mathcal K_X$ が存在することと
+\[
+                         a(\mathcal A/X)=0
+\]
+は同値である。特に $S$ がnormalなら，そのような大域比較核が存在する。
+\end{corollary}
+\begin{proof}
+右射影による $N=j^!e$ は大域perfect対象であり，
+前補題により $\varepsilon(N)=-1$ である。
+$a=0$ なら定理\ref{thm:ku-global-object-euler-gerbe-bound}から $b=0$ となり，
+定理\ref{thm:ku-global-kernel-obstruction}を適用できる。
+逆向きは同定理の必要条件である。
+normalの場合は系\ref{cor:ku-normal-kernel-obstruction}が $a=0$ を与える。
+ここでは局所幾何化を仮定しており，全許容Abel族の局所幾何化や
+貼合せ対象の点開部分への所属を結論してはいない。
+\end{proof}
+
 \begin{proposition}[shiftされた層による整数障害の消滅]
 \label{prop:ku-sheaf-normalized-kernel-obstruction}
 $S$ の正規性は仮定しない。
@@ -380,7 +570,8 @@ $S$ の正規性は仮定しない。
       $s_i$ は $U_i$ 上局所定数の整数である。
 \end{enumerate}
 このとき $a(\mathcal A/X)=0$ である。
-さらに $g(N)=1$ なら $b=0$ でもあり，大域perfect比較核が存在する。
+さらに $\delta(N)=1$ なら $b=0$ でもあり，大域perfect比較核が存在する。
+これは $g(N)=1$ または $\varepsilon(N)=-1$ の場合を含む。
 \end{proposition}
 \begin{proof}
 重なり上の遷移を $T_X^{m_{ij}}\otimes H_{ij}$ と書く。
@@ -405,7 +596,7 @@ $m_{ij}=6n_{ij}$ と書ける。
 は実際の整数coboundaryである。
 $P_i$ を $T_X^{-3s_i}P_i$ に替えれば全整数遷移が零となる。
 この証明では，相対核としての $T_X^6\simeq[2]$ の大域的な選択を必要としない。
-最後の主張は定理\ref{thm:ku-global-object-gerbe-bound}による。
+最後の主張は定理\ref{thm:ku-global-object-euler-gerbe-bound}による。
 \end{proof}
 
 \begin{remark}[点数値型と非点対象への適用]
@@ -429,6 +620,15 @@ $F_E=L\pi^*I_q$ は $(r,d)=(1,0)$ のcoherent層で，点idealではない。
 本小節の拘束には大域perfect対象 $N$ と明示した数値・層条件を用いた。
 一般の $\mathcal A$ 全体についての
 注意\ref{rem:ku-kernel-obstruction-scope}の非torsionの留保を変更するものではない。
-また，許容Abel族の $N=j^!e$ が常に $g(N)=1$ を満たすことや，
-常に前命題の層表示を持つことは，ここでは証明していない。
+一方，局所幾何化された許容Abel族では，
+補題\ref{lem:ku-admissible-gluing-self-ext}の $\varepsilon(N)=-1$ と
+正規化determinantによって，$a=0$ 後のスカラー障害は常に消える。
+後の定理\ref{thm:ku-abel-numerical-point-orbit}は，さらに二次反標準軌道を使い，
+実際の許容Abel族について点数値型と $g(N)=1$ を証明する。
+従ってその場合には既存の $g(N)$ の制約だけからもスカラー障害を消せる。
+本小節の自己Euler数による証明はその数値認識に依存せず，
+許容Abel条件を仮定しない大域対象にも適用できる。
+いずれも前命題の層表示や，非正規基底上の整数障害の消滅を自動的には与えない。
+さらに縮約非点対象の例が示すように，大域比較核の存在と
+点対象の認識や許容Abel実現は別の問題である。
 \end{remark}

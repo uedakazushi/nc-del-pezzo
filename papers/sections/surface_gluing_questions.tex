@@ -1,5 +1,5 @@
 % !TeX root = ../surface-gluing.tex
-% 2026-11-30 / v0.46
+% 2026-11-30 / v0.47
 \section{動く古典族と大域的な貼合せの課題}
 
 定理\ref{thm:ku-moving-section-reconstruction}と
@@ -24,6 +24,10 @@ Rainsの指定heartの非豊富性は，この内在的な別heartによるAbel�
 この非点対象では二次軌道に $H^{-2}\simeq\C$ が現れ，許容Abel実現を持たない。
 従って点chartと全縮約chartの和である開部分 $\mathcal V$ のAbel locusは
 元の非臨界点開に一致する。
+定理\ref{thm:ku-simple-acyclic-rankone-classification}により，
+逆回転が階数一・第一Chern類零のcoherent層である単純対象は，この範囲に尽きる。
+系\ref{cor:ku-rankone-second-orbit-recognition}は，この層条件の下で
+二次・三次の負Ext消滅を点模型と許容Abel実現の必要十分条件にする。
 
 固定 $X$ の全相対核は，定理\ref{thm:ku-relative-full-autoequivalences}により
 局所定数な $(f,m)$ と基底線束へ認識される。
@@ -58,6 +62,11 @@ $H^2_{\text{ét}}(S,\mathbb G_m)$ の二つの障害を与える。
 大域perfect貼合せ対象が存在すれば，整数障害を消した後に
 $g(N)b=0$，$g(N)=\gcd(\operatorname{rk}N_i,c_1(N_i)\cdot L)$ を得る。
 正規基底で $g(N)=1$ なら大域比較核が存在する。
+整数障害を消した同じ状況では，基点で正規化したdeterminantを用いる
+定理\ref{thm:ku-global-object-euler-gerbe-bound}により，$\chi(N,N)b=0$ でもある。
+実際の許容Abel族では一次Serre coneから $\chi(N,N)=-1$ となるので，
+既に局所幾何化されたその残余圏の大域核は $a=0$ のとき，かつそのときに限り存在する。
+正規基底ではこの条件が自動的に成立する。
 同じ非零数値対を持つ平坦層の局所定数shiftとして局所像を選べる場合も整数障害は消える。
 これらを，任意の障害対の非可換del Pezzo族による実現とは区別する。
 
@@ -65,13 +74,19 @@ $g(N)b=0$，$g(N)=\gcd(\operatorname{rk}N_i,c_1(N_i)\cdot L)$ を得る。
 どの条件で上の点開部分に属するかを認識することである。
 古典的な残余圏を持つことだけでは，点idealと同じ数値類・自己Extを持つ
 非点対象を排除できない。
-縮約模型は二次の負Extで排除できたため，次は $\mathcal V$ の外で同じ問題を調べる。
+階数一・第一Chern類零の層への正規化があれば，縮約模型を二次の負Extで排除し，
+点模型の臨界点を三次で排除できる。
+数値類については定理\ref{thm:ku-abel-numerical-point-orbit}により，
+一次・二次軌道のHilbert条件だけで点の六回転類に限られることが分かった。
+従って次の核心は，数値的に正規化した対象のcohomological amplitudeを制御し，
+適切な回転後にcoherent層となることを導くことである。
 一般補題\ref{lem:ku-simple-gluing-second-cone}の複体
 $\operatorname{RHom}(S_{\mathcal K}N[-2],N)$ と二次積は，その有限な検査の入口である。
-二次の集中だけで点開への所属や全Abel実現を結論してはいない。
-また，実際の許容Abel族の $N=j^!e$ に原始性や層のshift表示がある条件，
-それらを満たさないときの整数・gerbe障害の範囲も未決定である。
+この層仮定を外した一般の対象では，二次の集中だけで点開への所属や全Abel実現は結論していない。
+非正規基底の整数障害と，それを消す層のshift表示が実際に得られる範囲も未決定である。
 自己Euler数だけから原始性は導けず，数値回転の周期六だけから整数torsorは消えない。
+実際の許容Abel対象の原始性は，二次軌道の条件を追加する上記定理から従う。
+ただしスカラー障害の消滅には，上記の正規化determinantによる別の論証がある。
 parity核そのものの相対比較には，基底線束と$\mu_2$のcoherenceを別途確認する。
 全ncモジュライ上の局所幾何化，その被覆・成分数はなお未解決である。
 局所点模型のstackや幾何的開上のcompanion射は，この全体を被覆するという主張を含まない。

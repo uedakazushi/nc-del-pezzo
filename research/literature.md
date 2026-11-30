@@ -1,6 +1,6 @@
 # 文献・依存関係・新規性の範囲
 
-2026-11-30（JST） / v0.46。完全な書誌は [references.bib](../references.bib)。以下は使用する一次資料の具体的な箇所、現行論文での適用とその限界を示す。外部論文のPDFは収録しない。
+2026-11-30（JST） / v0.47。完全な書誌は [references.bib](../references.bib)。以下は使用する一次資料の具体的な箇所、現行論文での適用とその限界を示す。外部論文のPDFは収録しない。
 
 ## 1. 他研究からの数学的入力
 
@@ -98,7 +98,11 @@ Plücker座標環の正規性・Cohen–Macaulay性にはSvanes (1973) とDe Con
 
 **原典の表示上の注意。** BFK出版版83頁の孤立特異点の場合の簡略表示に残る奇数項は、84頁のKoszulコホモロジーの次数零集中と整合しない。本稿は82頁の一般式と証明から偶奇を追う。Kuznetsov 0904.4330 Theorem 8.8(i)の和の添字も定義α_E^iと証明に合わせて読む。これらの表示を未検証のまま数値だけ移してはいない。
 
-**近接するTorelli研究。** [Lin–Rennemo–Zhang, arXiv:2408.08266v1](https://arxiv.org/abs/2408.08266v1) のIntroductionとTheorem 1.4 (=4.12)では、Hochschild–Serre代数・IVHSおよびVeronese二重錐の古典Torelliを確認した。これは本稿のambient Abel変形の全Artin復元やKu固定Plücker錐と異なる問題である。最新の [Lin–Zhang, arXiv:2611.05915v1](https://arxiv.org/abs/2611.05915v1), *Categorical Torelli and Fourier-Mukai partners of hypersurfaces* は、検索で得た一次abstractに幾何KS全射性から同値を変形させる定理を掲げている。本文の直接取得が利用不可だったため、その正確な仮定・一般性との比較は未確認であり、本稿の証明の入力にはしない。公表前にこの比較と包括的な優先権調査を完了する。
+**近接するTorelli研究。** [Lin–Rennemo–Zhang, arXiv:2408.08266v1](https://arxiv.org/abs/2408.08266v1) のIntroductionとTheorem 1.4 (=4.12)では、Hochschild–Serre代数・IVHSおよびVeronese二重錐の古典Torelliを確認した。これは本稿のambient Abel変形の全Artin復元やKu固定Plücker錐と異なる問題である。
+
+**同値核の変形に関する直接の先行結果。** Xun Lin–Shizhuo Zhang, *Categorical Torelli and Fourier-Mukai partners of hypersurfaces*, [arXiv:2611.05915v1](https://arxiv.org/abs/2611.05915v1), 2026-11-04、[一次PDF](https://arxiv.org/pdf/2611.05915)。2026-11-30に§2（印刷頁7–11）の仮定・主張と持上げ証明を確認した。§2.1は、滑らかな複素基底上のsmooth projective族と、基底変更と両立するperfectな左右射影核を持つ相対admissible成分を仮定する。Theorem 2.2は幾何KSがHH²全体へ全射なら、一方の幾何変形を指定した同値核を任意の小拡大へ持ち上げる。式(2.8)はtargetの幾何liftの変更によるExt²障害の変化を記述し、Remark 2.3はこの片側の問題にはtarget側のKS全射性だけで足りることと、核のliftのExt¹-torsorを明示する。Proposition 2.4はHH<0=0を加えて、両基底へ滑らかに写る代数的な実同値核族を構成する。
+
+本稿IIの `lem:autoequivalence-fixed-formal-reconstruction` における「実核のExt²障害を幾何パラメータで消す」という一般原理は、この先行結果と重なる。本稿ではsourceに実際の非可換smooth proper dg変形を許し、HH¹剛性と持ち上がった自己同値によって障害を固定部分へ入れる。特にn=3では幾何KSは全HH²へ全射せず、rotation固定部分への同型を用いるため、上記定理の直接適用ではない。framed companionの一意性、全ambient Abel変形への適用と形式ファイバーの決定を含めて寄与を区別する。この一次資料の確認は、Lin–Zhangの全結果の独立検証や本稿の包括的新規性の確定を意味しない。
 
 ### Kuznetsov成分：曲面の変形、局所幾何化、古典Torelli
 
@@ -108,6 +112,7 @@ Plücker座標環の正規性・Cohen–Macaulay性にはSvanes (1973) とDe Con
 |---|---|
 | Kuznetsov, *Hochschild homology and semiorthogonal decompositions*, [arXiv:0904.4330v1](https://arxiv.org/abs/0904.4330), Proposition 8.1・Theorem 8.5、PDF p.23 | Oの右直交のHHは最高polyvectorを除く。証明のAt(O)=0から制限写像そのものを同定する。未確認の刊行先を付けない。Theorem 8.9の三様体の数値と曲面の計算は分ける |
 | Orlov, *Projective bundles, monoidal transformations, and derived categories of coherent sheaves*, Izv. Math. 41 (1993), 133–141, DOI 10.1070/IM1993v041n01ABEH002182、[著者掲載PDF](https://homepage.mi-ras.ru/~orlov/papers/1992_Izv_Math.pdf)、Lemma 4.1, p.138；Theorem 4.3, p.139 | smooth projective複素多様体のsmooth中心のblow-up。導来引戻しの完全忠実性・実随伴比較と、例外成分を加えたSODを2026-11-30に原典で再確認した。点縮約の非点模型にも同じ入力を使う。J_i[−1]とO(−2L),O(−L)のHom・積は本稿で直接計算。ここでLは平面の直線で、基本偏極Hと区別する |
+| Goller–Lin, *Rank-one sheaves and stable pairs on surfaces*, Adv. Math. 401 (2022), 108322, DOI [10.1016/j.aim.2022.108322](https://doi.org/10.1016/j.aim.2022.108322)、[著者掲載accepted稿](https://yinbang-lin.github.io/goller-lin-rank-one-accepted.pdf)、§2.1、Lemmas 2.1–2.2（印刷頁4）；`GollerLin2022` | 2026-11-30に一次本文を確認。滑らかな複素射影曲面上の自明determinant・c₂≥0の階数一層を、点ideal、零次元torsionを持つ拡大、一次元torsionと商I_W(−D)を持つ拡大に分ける一般記述は既知であり、Lemma 2.1自身はBertram–Goller–Johnson Lemma 4.11を引用する。純階数一層が点idealとなることもLemma 2.2の既知結果。本稿の `thm:ku-simple-acyclic-rankone-classification` は単純性・非輪状性・反標準豊富性からW=∅、Dが(−1)曲線、torsionがO_D(−1)、非分裂拡大の一意性を導く。これらは同補題自体の結論ではないが、包括的新規性は未確認である |
 | Auroux–Katzarkov–Orlov, *Mirror symmetry for Del Pezzo surfaces: Vanishing cycles and coherent sheaves*, Invent. Math. 166(3) (2006), 537–582, DOI 10.1007/s00222-006-0003-4、[arXiv:math/0506166v1](https://arxiv.org/abs/math/0506166v1)・[著者PDF](https://homepage.mi-ras.ru/~orlov/papers/hmsratl.pdf)、Theorem 2.5、§§2.1・2.3、Construction 2.9、Remark 2.10 | 40頁の著者稿のp.7、pp.11–14を確認。Theorem 2.5のfull strong例外列は任意の相異なるk点を許し、三点共線の弱del Pezzoにも適用できる。三頂点の積とrank 2条件を持つtailによる有限代数模型を使う。pp.13–14の反標準heartの存在は条件付きであり、任意の有限代数からの無条件のAbel復元として引用しない |
 | Dolgachev, *Classical Algebraic Geometry: a modern view*、[著者オンライン稿 CAG.21.pdf](https://sites.lsa.umich.edu/idolga/wp-content/uploads/sites/1334/2024/08/CAG.21.pdf)、§8.3、Lemma 8.3.1・式(8.13)（印刷頁419）、§8.3.2（印刷頁425）、確認日2026-11-29、BibTeX key `DolgachevCAGOnline` | 716頁の確認したオンライン稿を参照する。弱del PezzoのH^{>0}(−mK)=0、反標準次元、(−2)曲線の収縮と次数1・2の標準反標準環を使う。2012年刊行本と同じ頁番号であるとは推定しない。AKO変形のorbit格子の自由性、δ₂の正則性やHessian公式は本稿で証明する |
 | Toën–Vaquié, *Moduli of objects in dg-categories*, Ann. Sci. ENS 40 (2007), 387–444, [著者稿](https://www.math.univ-toulouse.fr/~btoen/ttt.pdf), Theorem 3.6、Corollaries 3.15・3.17・3.21–3.24、Lemma 3.25 | smooth proper dg圏のperfect対象のモジュライ、接複体RHom(E,E)[1]、simple対象のGm-gerbeと同型類の代数空間。同値が開条件であることは二圏の単位・余単位coneを使って記述する。全dg圏のモジュライの代数性の定理ではない |
@@ -487,7 +492,7 @@ Polishchuk, *Constant families of t-structures on derived categories of coherent
 ### 全非可換点のAbel比較・開埋込み・有限対角
 
 - Lowen–Van den Bergh (2005) の [arXiv原本](https://arxiv.org/pdf/math/0405227)、Theorem 4.1.3、Theorem 6.1、Corollary 6.8はB∞同値としてのMorita・有界導来・Ind比較を与える。各構成ファイバーのcoherent圏の有限ホモロジー次元とcompact窓を使って適用する。Theorem 3.1とRemark 3.5の全Abel障害理論からHH²-torsorと二次Maurer–Cartan障害を使う。全Abel変形が最初からdg窓を持つと仮定しない。
-- Lowen, *Hochschild cohomology, the characteristic morphism and derived deformations*, Compositio Math. **144** (2008), 1557–1580、DOI [10.1112/S0010437X08003655](https://doi.org/10.1112/S0010437X08003655)、[arXiv:0707.2602](https://arxiv.org/abs/0707.2602)。出版版と原本のTheorems 3.22・4.18、Remark 4.20を確認。実際に持ち上がる有限窓上でAbel変形類とdg変形類を合わせ、Hochschild複体の一次Bocksteinを[π,−]と同定する。任意の導来対象の無条件の持上げには使用しない。
+- Lowen, *Hochschild cohomology, the characteristic morphism and derived deformations*, Compositio Math. **144** (2008), 1557–1580、DOI [10.1112/S0010437X08003655](https://doi.org/10.1112/S0010437X08003655)、[arXiv:0707.2602](https://arxiv.org/abs/0707.2602)。出版版と原本のTheorems 3.22・4.18、Remark 4.20を確認。実際に持ち上がる有限窓上でAbel変形類とdg変形類を合わせ、Hochschild複体の一次Bocksteinを[π,−]と同定する。任意の導来対象の無条件の持上げには使用しない。IIの実核障害の比較に引用するTheorem 4.8は別の結果であり、characteristic morphismによる対象持上げ障害の記述を与える。2026-11-30に出版版印刷頁1574のTheorem 4.8・Corollary 4.9を直接確認した。
 - 次数2の二次障害の成分がPlücker関係I₂をちょうど張ることを、任意の `Sym²(V*)/L` を核とする試験拡大で証明する。これにより `rank[π,−]=binom(n−1,2)` を得る。方向解消上で `d²=τA` と書く有限行列とproperな悪条件像の除去が、全係数・全方向の一様性を与える。HH³の一定次元性やHKRの括弧両立は仮定しない。
 - Yekutieli Theorem 11.1の体は実数体を含む任意Kを許すことを原文で確認した。[Stacks 0321](https://stacks.math.columbia.edu/tag/0321)、Lemma 10.158.8で係数体K/CをArtin環へ持ち上げ、有限分離拡大による有限étale降下で任意の剰余体を扱う。無限代数閉包をfppf被覆としない。
 - 任意M族の反標準環にはDDL §3.3・Corollary 3.16の豊富列復元を使う。NoetherなZ-代数から環のNoether性と有限表示を本文で導く。負の軌道Homは相対Serreと有向ACMから消滅させる。

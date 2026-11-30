@@ -1,6 +1,6 @@
 # 再現手順と検証範囲
 
-2026-11-30（JST） / v0.46
+2026-11-30（JST） / v0.47
 
 ## 組版
 
@@ -252,13 +252,15 @@ python3 computations/verify_kuznetsov_orbit_shadow.py --r 7 --configuration lega
 
 ### 本版で実施した確認
 
-第III稿の `kuznetsov_gluing_nonpoint_models.tex` に、自己ExtがC[0]⊕W[−1]である単純対象の二次Serre cone、縮約対象のH⁻²B₂=C、全O標識許容Abel実現と未標識smooth classical del Pezzo曲面の排除、点chartと全縮約chartの和VのAbel locus=ν(U₀)を記載した。`kuznetsov_gluing_kernel_obstruction.tex` には、大域perfect対象のg(N)の内在性、a=0後のg(N)b=0、正規基底で原始的な対象による大域核、同数値型flat層shiftからのa=0を記載した。
+第III稿の `kuznetsov_gluing_nonpoint_models.tex` に、単純・非輪状・rank一・c₁=0のcoherent層をI_pまたは縮約型F_Eへ分類する証明を記載した。分類自体は全次数のsmooth complex del Pezzoで成立する。次数一ではH⁻²B₂の消滅で点型、さらにH⁻¹B₃の消滅で非臨界Abel型を認識し、Vを全正規化層locusと同定した。固定Xと動く曲面族の相対系では導来幾何ファイバー、開因子化、gerbe中立化を用いる。`kuznetsov_gluing_kernel_obstruction.tex` には、整数障害a=0の下で基点正規化determinantからgcd(r,d,χ(N,N))b=0、実Abel族の自己Ext(1,2,0)、局所幾何化済みAbel族の大域核存在 iff a=0、normal基底での存在を記載した。既存のgcd(r,d)制約・層shiftによるa消滅と縮約型の負Ext計算は保持する。
 
-**独立の証明点検。** 執筆者以外のAIとrootが両追加部を読合せた。一般二次coneのshiftと軌道積、RΓ(L−E)=0からの評価cone、Hom(F_E,O(−E))=C、Iの定義(2)との照合、KOによる未標識排除、幾何点からの開部分への因子化を点検した。gerbeではdeterminantの実関手とweight、Riemann–Roch、二つのEuler重みのBézout線、核・逆核・随伴射の降下、体上indexの割切り、数値周期と層shiftからの整数coboundaryを確認した。相対T⁶の未確認coherent同型を入力にしない。具体的なgapはこの点検範囲で見つからなかったが、人間の査読や形式証明器の確認とは異なる。
+**独立の証明点検。** 執筆者以外のAIとrootが主要新証明を読合せた。層分類ではtorsionの純性、商の点状欠損の消滅、単純性からのHom消滅、RRと非分裂性、(−1)曲線上の線束と拡大の一意性を追った。固定・動く相対系では開因子化、導来ファイバーと相対cohomologyの区別、gerbeによる係数線、構造対象を保つ貼合せ同値を確認した。gerbeでは基点正規化determinantの三重cocycleの相殺、二つのRR式、weight−χ(N,N)の明示線、体上指数のgcd、一般Serre coneのshift、Iの定義(4)のE₀=e・h₂₁(1)=2と自己Extの対応を点検した。IIでは実核の剛性と固定障害によるArtin持上げ、幾何KS固定部分との接続を読み、Iの必要入力との接続を確認した。今回の点検範囲に具体的なgapは見つからなかったが、全上流証明の再監査、人間の査読、形式証明器の確認とは異なる。
 
-**一次資料。** Orlovのblow-up論文Lemma 4.1（p.138）・Theorem 4.3（p.139）、Kuleshov–Orlov Proposition 2.10（p.487）、Lieblich arXiv v4のLemma 3.1.1.8（p.7）・Theorem A.3（pp.28–29）・Proposition 3.1.2.1(ii)（p.8）を確認した。Lieblichのjournal書誌はCompositio Mathematica 144 (2008), 1–31、DOI 10.1112/S0010437X07003144。Lieblich–Olssonのperfect determinantの説明も補助的に確認した。既知のdeterminant/weight原理と本稿の数値・貼合せへの適用を区別し、包括的新規性・優先権は未確認とする。
+**一次資料。** Lin–Zhang arXiv:2611.05915v1 §2.1・Theorem 2.2・Remark 2.3・Proposition 2.4を本文で確認し、全HH²への幾何KS全射による既知の核持上げ原理と、IIのrotation固定障害・非可換source・framed一意性を比較した。Lowenの出版版Theorem 4.8（p.1574）が正しい引用であることも確認した。Goller–Linの著者掲載accepted manuscript §2.1 Lemmas 2.1–2.2は、rank一層の一般torsion分解の既知入力として比較した。Lieblichの出版版でLemma 3.1.1.8・Theorem A.3・Proposition 3.1.2.1(ii)を照合した。Orlov・KOによる縮約と例外対象の既存入力は保持し、今回全て再検証したとは扱わない。書誌・参照箇所・新規性の未確認範囲は [文献ノート](../research/literature.md) に整理した。
 
-今回、新たな数値計算、大規模orbit計算、QQ行列消去、数学checker一式は実行していない。形式証明器、人間の通読・査読、全上流証明の再検証も未実施である。組版・静的検査・画像確認の実測は下記で別に扱う。
+**数値型の認識。** `thm:ku-abel-numerical-point-orbit` の証明を追加し、複数担当がEuler格子と二次Serre coneの符号を独立点検した。R=||α||²、q=r²+rd+d²とすると、χ(T⁻¹N,N)=R、χ(B₂)=4−Rであり、許容Abel条件のχ(B₂)=4とχ(N,N)=R−q=−1がR=0、q=1を強制する。層表示は入力にしていない。補助的にSymPyの記号行列で三角貼合せのEuler行列EとE⁻ᵗEを計算し、自己Euler数−1の下でχ(B₁)=2、χ(B₂)=5−qを照合した。これは一般証明の代用ではなく、本文の二次coneと2×2のEuler式が証明の正本である。再取得が容易な展開出力は収録しない。
+
+今回、大規模orbit計算、既存のQQ行列消去、数学checker一式は再実行していない。形式証明器、人間の通読・査読、全上流証明の再検証も未実施である。組版・静的検査・画像確認の実測は下記で別に扱う。
 
 ### 既存結果に対する点検の保持範囲
 
@@ -361,9 +363,9 @@ orbitの有限体計算を標数零の二次乗法係数の出力へ読み替え
 
 orbit checkerは `verify_kuznetsov_gluing_normal_form.py`、点配置の `verify_surface_kuznetsov.py` などの既存helpersをimportする。配置の一般位置、普遍行列式・slice階数・tail jetの関連証明書もこの実行で再検算される。shadow抽出CLIは、三つのN×(N+1)行列をキー `matrices`、z²列の0始まり番号を `z2_column` とするJSONを受け取り、z²係数1/2の核の三つの係数列を返す。一般の入力行列を自動で生成する機能とは区別する。
 
-**組版の確認状態（2026-11-30、v0.46）：** 四稿全てのLuaLaTeX・latexmk組版が終了コード0で完了した。PDFはI 231頁、II 38頁、III 184頁、IV 142頁で、各稿と同名のSyncTeXを同じbuild出力先へ生成した。`scripts/check_papers.py` は四稿・105節ソース・1,493ラベル・204ローカルMarkdownリンクを検査し、inputの所属・root・参照・引用・文献キーの欠落や重複はない。証明依存はI→II、I・II→III、I・II・III→IVを保つ。最終四ログのoverfull、未解決参照・引用、ラベル重複、欠落文字は零であり、`git diff --check` も成功した。既存の非致命的な和文倍率・フォント・旧式記法の警告は残る。和文イタリックのFont Infoに含まれる代替通知は未解決参照とは区別する。PDF・組版中間物はGitで追跡しない。
+**組版の確認状態（2026-11-30、v0.47）：** 四稿全てのLuaLaTeX・latexmk組版が終了コード0で完了した。PDFはI 231頁、II 38頁、III 193頁、IV 142頁で、各稿と同名のSyncTeXを同じbuild出力先へ生成した。`scripts/check_papers.py` は四稿・105節ソース・1,521ラベル・206ローカルMarkdownリンクを検査し、inputの所属・root・参照・引用・文献キーの欠落や重複はない。証明依存はI→II、I・II→III、I・II・III→IVを保つ。最終四ログのoverfull、未解決参照・引用、ラベル重複、欠落文字は零であり、`git diff --check` も成功した。非致命的な和文倍率・フォント・旧式記法の警告と、LuaTeX-jaのarray追加patchの失敗通知は残る。和文イタリックのFont Infoに含まれる代替通知は未解決参照とは区別する。PDF・組版中間物はGitで追跡しない。
 
-画像による表示確認は、最終PDFのIII 1–5・10–13・166–177・180–184頁の計26頁で行った。大域perfect対象と二障害を扱う第26.9節、一般二次cone・縮約非点対象の負Ext・二つの非実現・開VのAbel locusを扱う第27節の全頁、概要・Introductionの変更部、目次、残る課題、参考文献を含む。別担当3名が166–169頁、169–177頁、2–5・182–184頁をそれぞれ実表示し、rootが1・10–13・180–181頁を確認した。数式と日本語の欠落、はみ出し、重なり、未解決参照、見出しの孤立は見つからなかった。これは指定26頁の画像確認であり、四稿全595頁の目視や数学的再監査を意味しない。
+画像による表示確認は、最終PDFのII 1–5頁、III 1–2・10–12・167–184頁の計28頁で行った。新しい自己Eulerのgerbe制約、Abel対象の数値認識、階数一層の分類、固定・動く族の有限軌道判定、概要・Introductionと一次文献比較の変更部を含む。別担当3名がそれぞれ核障害部分、点認識部分、概要と文献比較部分を実表示した。数式と日本語の欠落、はみ出し、重なり、未解決参照、見出しの孤立は見つからなかった。これは指定28頁の画像確認であり、四稿全604頁の目視や数学的再監査を意味しない。
 
 VS Code UI・SyncTeXクリック・形式証明器・人間の通読・外部査読・包括的新規性調査は今回実施していない。
 
@@ -391,7 +393,7 @@ VS Code UI・SyncTeXクリック・形式証明器・人間の通読・外部査
 - 基礎的なPython計算資産について2026-11-20の成功確認を保持する。分離型族の計算では167種類の単語簡約を使用した。Sklyanin中心元は全係数の自由代数恒等式、次数1の中心jetは明示したmod h⁶の全係数恒等式として検証した。全top曲線の二つの計算では、尖点・非被約ribbonを含む普遍恒等式を確認し、shiftの非自明性を検出する項目だけ有限jetと区別した。
 - 次数1の有限開・相対CY・普遍PBW・23未知数の中心構成を独立に点検し、変数変換の全係数恒等式の計算を実行した。相対曲線の両chart、次数1線束、有限被覆の全逆像での縮小、全次数生成、中心の零像、忠実平坦降下、偶数Veroneseによる積Noether性、全nのtailsと有限窓も独立に点検した。
 - 両次数の同時ambient表示を独立に点検した。次数1のΔを除くAS開と明示的主開、次数2のMori–Ueyama条件と明示行列式g₂、全体ファイバーの一定Hilbert関数からの普遍平坦性、全一次中心商を確認した。行列式のtensor縮約・Hessian係数・活性3×3行列への帰着も照合した。続く同時中心の構成では、両次数の全可換係数・全方向について有限中心元と普遍正則性を証明した。有限基底上の相対tailsには、以下の独立したNoether性・相対対角の証明を用いる。
-- 使用したエンジンはLuaHBTeX 1.18.0。必要なluatexjaと和文フォントを備える環境で再生成できる。和文倍率とaddjfontfeatureに関する既存の設定警告、既存の分数記法・旧式フォント命令の警告、数式フォントのサイズ代替は残るが、欠落文字や確認頁の組版の破綻はない。和文イタリックのFont Infoは既存書体の維持を示し、未解決参照ではない。VS Code設定の検査とrecipe相当CLIは確認済みだが、VS Code UIのビルド操作とSyncTeXのクリック動作は実行していない。
+- 本版の組版にはTinyTeX v2026.11のLuaHBTeX 1.24.0・latexmk 4.88、LuaTeX-jaと原ノ味フォントを用いた。必要なパッケージと和文フォントを備える環境で再生成できる。和文倍率・addjfontfeature・分数記法・旧式フォント命令・数式フォントのサイズ代替に関する非致命的通知に加え、最新arrayに対するLuaTeX-jaの追加patchで `lltjp-array: patch FAILED (\@tabular 2)` が表示される。先行する必須patchと組版は成功し、欠落文字や確認頁の組版の破綻はない。VS Code設定の検査とrecipe相当CLIは確認済みだが、VS Code UIのビルド操作とSyncTeXのクリック動作は実行していない。
 - 相対中心持上げの同じambientへのgauge同定、中央差Koszulによる絶対CY、Dolgushevの絶対定理と体積の重み射影、有限余核の局所化を独立に点検した。次数2は普遍係数上の層の単射性・中心部分束・方向空間上のH¹消滅とproper降下を点検した。次数1は23未知数局所中心・普遍jet・高次H¹消滅・Artin–Reesによる有限代数化を点検した。普遍係数上の中心の計算と、特殊ファイバーの中心が増えることを区別している。
 - 同じ有限中心商族からの全Artin比較は、DDL Proposition 4.4の仮定、flatな構造対象、初交換子、同じ全形式環の自己写像という順で点検した。有限基底上のtailsのsmooth proper性は、このArtin比較に仮定していない。
 - 全top曲線の二つの節を独立に点検した。次数2の有限平坦二重被覆・trace分解・ribbonのO(−2)・任意基底変更、次数1の階数2被覆・尖点を含む曲線・無限遠Cartier因子と次数1線束を確認した。全次数生成と中心の零像、Keelerのample filter・訂正込みFujita消滅から、全top・全lower・全nの強・積Noether性へ移る論理を点検した。

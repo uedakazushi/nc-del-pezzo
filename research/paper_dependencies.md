@@ -1,6 +1,6 @@
 # 公表用四稿の分担と証明依存
 
-2026-11-30（JST） / v0.43
+2026-11-30（JST） / v0.44
 
 本研究は一つのリポジトリで管理し、公表用原稿を中心結果ごとに四稿へ分ける。研究の入口は [研究方針](../00_research_plan.md)、数学的内容の正本は本repoのmainである。各証明を一稿だけに置き、他稿では必要な仮定・結論・出典を明示して使う。本書は現行の分担と依存を記し、作業履歴・主張台帳の複製は置かない。
 
@@ -9,8 +9,8 @@
 | 稿 | 本文を持つ主原稿 | 中心となる問い | 入力と残る限界 |
 | --- | --- | --- | --- |
 | I | [nc-del-pezzo.tex](../papers/nc-del-pezzo.tex) | 全O保存Abel同値による有限型モジュライとPoisson比較 | 形式変形、全方向有限族、Noether性、認識、DM開、次数5・4、モノドロミー、有限正規化。全モジュライの被覆・代数性・成分数は未決定 |
-| II | [kuznetsov-components.tex](../papers/kuznetsov-components.tex) | 通常Kuznetsov成分からの古典companionの復元 | Iの全Artin表示と有限型族を入力とする。全次元のrotationと実比較核、曲面のtilting復元、étale局所幾何化。古典stack・比較核の大域降下は別問題 |
-| III | [surface-gluing.tex](../papers/surface-gluing.tex) | 固定残余圏との点貼合せ、Abel実現、全自己同値とO保存同値類を記述する | IのAbel族・同値認識、IIの曲面復元・相対Ku・tilting代数を入力。固定Xの任意Noether点族でU_X^Ab=U₀、複素関手の全群Γ=Aut(X)×Z、任意局所Noether係数基底の全自己同値核stack Γ×BG_mを記述する。O標識付き局所点模型の商は[X/Aut(X)]、Abel版は[U₀/Aut(X)]。全nc降下とX自身も動く一般族の全核比較は未解決 |
+| II | [kuznetsov-components.tex](../papers/kuznetsov-components.tex) | 通常Kuznetsov成分からの古典companionの復元 | Iの全Artin表示と有限型族を入力とする。全次元のrotationと実比較核、曲面のtilting復元、étale局所幾何化。次数一の古典stackへの大域降下はIIIの後続の帰結であり、IIの証明入力ではない。比較核の大域化は別問題 |
+| III | [surface-gluing.tex](../papers/surface-gluing.tex) | 点貼合せ、Abel実現、動く曲面族の全残余同値と古典companionの降下 | IのAbel族・同値認識、IIの相対Ku・tilting代数・局所幾何化を入力。固定XでU_X^Ab=U₀、全自己同値核stack Γ×BG_mを得る。動く次数一曲面族の全核はIsom・局所定数整数・基底線束で記述し、O標識付き局所点模型は普遍点付き曲面stackへ同定する。実étale局所幾何化のある次数一残余圏の古典companionは降下する。動くXのAbel存在・section復元、全ncの被覆、比較核の大域化は残る |
 | IV | [poisson-shadows.tex](../papers/poisson-shadows.tex) | 古典companionとPoisson shadowの差を計算し、同時固定変形を判定する | Iの比較射・被覆、IIのcompanion、IIIの有限行列模型・Poisson尺度・軌道複体を入力とする。全曲面二次式、Fermat環、四次障害、二次零曲線。一般四次の多項式延長と残る零因子は未決定 |
 
 四稿は公表準備中の研究草稿である。分割・参照検査・組版と、数学的証明監査・包括的新規性確認・人間による確認・公表は別の状態として記録する。
@@ -36,6 +36,10 @@
 | III（全自己同値） | KO Propositions 2.9–2.10；II：`prop:surface-ku-tilting`；III：`thm:ku-numerical-point-orbit`、`cor:ku-rotation-standard-subgroup` | `thm:ku-full-autoequivalence-group` は例外対象の像、8曲線の縮約、Ext次数同期、評価積の核、inner代数作用と双加群truncationで証明。固定した複素Xの群Γの同定を、次の相対核stackの入力とする |
 | III（相対自己同値） | Toën–Vaquié Corollaries 3.17・3.22・3.24、Lemma 3.25；II：`thm:surface-ku-hochschild`・`rem:surface-ku-relative-bar`；III：`thm:ku-full-autoequivalence-group` | `lem:ku-autoequivalence-rigidity` は既知の対象・自己同値モジュライとHH¹消滅から、通常の同型類層の離散性とBG_m-gerbeを得る。`lem:ku-standard-kernel-coherence` の標準核のAut(X)線型化を加え、`thm:ku-relative-full-autoequivalences` で固定X・任意局所Noether複素基底のmonoidal stack Γ×BG_mを記述する。非被約基底と基底線束・2射を保持し、導来自己同値stackのétale性は主張しない |
 | III（相対点貼合せ商） | `thm:ku-relative-full-autoequivalences`、`cor:ku-relative-auto-point-charts`、`prop:ku-gluing-global-dg-family`、`thm:ku-relative-point-open`；Abel版は `cor:ku-relative-admissible-abel`・`prop:ku-gluing-morita-heart` | `thm:ku-relative-point-gluing-groupoid` は実O標識付き同値を(Φ,b)へ回収し、m=0、相対monomorphism、係数線の自明化を順に使ってq=f(p)の離散群oidへ同定する。`cor:ku-fixed-point-gluing-stack` は局所点模型のétale/fppf stackificationだけを[X/Aut(X)]・[U₀/Aut(X)]とする。残余圏の大域標識を追加せず、全nc圏の被覆は主張しない |
+| III（二曲面間の核） | KO Propositions 2.9–2.10；II：`prop:surface-ku-tilting`；III：整数Euler格子・実rotation・標準部分群の単射性 | `lem:ku-cross-surface-normal-form` は複素次数一曲面X,Y間の全同値を唯一のf_*T_X^mへ認識する。例外対象の像から実縮約と平面配置を回収し、tilting積と双加群まで比較する。LRZの古典Torelliを追加の証明入力にしない |
+| III（動く族の全核） | TV §1の一般可換基礎環・Corollary 2.13・Theorem 3.6・Corollary 3.22・Lemma 3.25；II：相対smooth proper模型・HH計算；III：`lem:ku-cross-surface-normal-form`、`thm:ku-point-open-equivalence-recognition` | `thm:ku-moving-full-equivalences` は二つのproperな点開の一致locusを開として構成し、有限型複素普遍核空間の閉点分類で全てを覆う。Hilbert chartへのétale局所持上げから任意局所Noether複素基底へ移す。相対flat性をHH¹消滅だけから仮定せず、全2射・線束・非被約基底変更を保持する |
+| III（動く点模型） | `thm:ku-moving-full-equivalences`、`cor:ku-moving-point-charts`；三角gluing・相対点開のmonomorphism | `thm:ku-moving-point-gluing-groupoid` はO標識付き核を点付き古典Isomへ認識する。`cor:ku-moving-pointed-gluing-stack` は局所点模型のstackをD_{2,1}上の普遍曲面Xへ同定する。固定Xのresidual gerbe上の[X/Aut(X)]と、指定した古典点への2-fiber Xを区別する。動くXのAbel存在は入力・結論にしない |
+| III（古典companion降下） | `thm:ku-moving-full-equivalences`；II：`thm:relative-structure-orthogonal`、`thm:surface-ku-etale-companion`、`cor:surface-ku-geometric-open`；Stacks Tag 0D40, Lemma 99.14.3 | `thm:ku-degree-one-companion-descent` は遷移核の古典Isom成分と反標準偏極を有効降下し、次数一U^{geom}からD_{2,1}へのstack射を得る。実相対核による局所幾何化を必要とし、整数・線束遷移の自明化や全ncの幾何化を結論しない |
 | III（帰結と障害） | 全自己同値定理；点chart交叉；三角gluing；`prop:ku-gluing-morita-heart`；Orlov blow-up fully faithfulness | `cor:ku-full-point-gluing-orbits` のO標識付き同値類とU₀のsection heart同値。縮約模型 `prop:ku-nonpoint-contraction-model` と実普遍族による非分離性は、同数値類の全simple対象認識を否定する |
 | IV | II：`thm:surface-ku-formal`、`prop:surface-ku-parity`、`thm:usual-ku-formal-companion`、`thm:usual-ku-etale-companion` | companion、二次差、偶性、全次元の形式・étale局所復元。一般高次元Torelliは仮定しない |
 | IV | III：`thm:ku-gluing-formal-universality`、`prop:ku-gluing-poisson-six`、`prop:ku-orbit-koszul`、`prop:ku-orbit-finite-products` | Ku固定Abel変形の有限行列模型、幾何Poisson方向の係数6、有限perfect軌道複体と積。点貼合せの全非臨界点のAbel実現は二次差の証明に使わない |
@@ -53,13 +57,21 @@
 
 [相対section復元](../papers/sections/kuznetsov_gluing_relative_section.tex) の `thm:ku-relative-section-reconstruction` は、固定した滑らかな複素次数一曲面Xと任意の `Spec A→U₀` について、右環 `R_A=B_A^op` から `Ind(C_A)≃D(QGr_r R_A)` とcompact部分の同値を構成する。全剰余体による検出、Hodge線を保持したCartier三角、実局所化unitのtrace比較、sourceのSerre pairingを用い、任意Noether基底変更と実perfect Morita核を得る。`cor:ku-relative-admissible-abel` と既存のaisle認識・coherentな導来延長によりheartと核を降下し、`thm:ku-maximal-abel-noncritical` で `U_X^Ab=U₀=X\|Z|` を証明する。一般の非正則Aではcompact部分を `D^b(qgr_r R_A)` と同一視せず、その同定は幾何学的体ファイバーで述べる。
 
-相対二節の主要論証は複数のAI担当が独立に点検し、使用する一次資料の適用範囲を確認した。既存入力全体の再証明、形式証明器による検証、新たな数値計算、包括的新規性の確認とは区別する。全Artin実現の有限filtrationだけでは開族の存在を導けないという注意は引き続き有効であり、上の相対証明が固定Xの点族でその不足を補う。一般基底でX自身が動く族と全nc companionの大域降下は、この相対復元の外にある。固定した複素Xの全自己同値によるchart同一視は、下記の独立した例外生成系の証明で決定する。
+相対二節の主要論証は複数のAI担当が独立に点検し、使用する一次資料の適用範囲を確認した。既存入力全体の再証明、形式証明器による検証、新たな数値計算、包括的新規性の確認とは区別する。全Artin実現の有限filtrationだけでは開族の存在を導けないという注意は引き続き有効であり、上の相対証明が固定Xの点族でその不足を補う。X自身が動く族のAbel存在・section復元はこの証明の外にある。動く次数一曲面族の全核と、実局所幾何化のある古典companionの降下は、下記の独立した同値認識を用いる。
 
 [数値作用](../papers/sections/kuznetsov_gluing_numerical_actions.tex) は `K_num(K)≃E₈⊕Z²` と非対称Euler形式から全整数等長群 `W(E₈)×C₆` を計算する。全自己同値が点数値類を六種へ送ることと、W(E₈)の全元が実自己同値として存在することを区別する。[回転chart](../papers/sections/kuznetsov_gluing_rotation_charts.tex) は既知のBertini恒等式と点ideal層のcohomological次数を使い、`T^a[b]` による点開部分の交差が `a=3r,b=−r` のときだけ全体一致し、他は空であると証明する。実chartは整数 `a+3b` で区別され、数値類が同じ偶数shiftも保持する。固定Xの任意Noether係数変更、正規化した普遍族とスカラーgerbeの比較を含む。
 
 [全自己同値](../papers/sections/kuznetsov_gluing_full_autoequivalences.tex) は、Kuleshov–Orlovの例外対象分類とIIの実tilting代数を追加して、全Aut=Aut(X)×Zと唯一のnormal formを証明する。対象の像だけで関手を決定せず、積の評価核から曲面同型を回収し、残るinner作用を除いた双加群の同型まで示す。独立AI点検は数値格子、KOの適用、生成系とshift、代数・核の認識、点貼合せへの帰結を対象とした。[相対自己同値](../papers/sections/kuznetsov_gluing_relative_autoequivalences.tex) は、固定したこの複素圏の通常自己同値層をToën–Vaquiéの一般定理で先に構成し、HH¹=0と体上のflat性からétaleと示してΓへ同定する。各標準核がBG_m-gerbeを中立化し、明示的なrotation核の線型化がmonoidal coherenceを与える。従って任意局所Noether基底Sの核は、局所定数な(f,m)と線束Hで記述される。非準コンパクトなSでは大域的に有限個のmへ制限せず、非被約基底でも同じstackに評価する。[非点対象](../papers/sections/kuznetsov_gluing_nonpoint_models.tex) は同数値類・自己Extの一致から点idealを認識できない反例であり、全Aut証明の仮定には用いない。一次入力と優先権の留保は [文献](literature.md)、実施確認は [再現手順](../docs/reproduction.md) に置く。
 
 同じ相対節の `thm:ku-relative-point-gluing-groupoid` は、構造対象上の実際の同型を持つ相対同値の全群oidを記述する。局所定数な回転を先に除いた後に相対点開のmonomorphismを用いるため、幾何点だけの一致から非被約な射の一致を推論しない。残る線束とその自明化の群oidはcontractibleとなる。`cor:ku-fixed-point-gluing-stack` は、この局所模型問題をstack化した商である。有限étaleなAut(X)-torsorによるisotrivial twistを含めるが、固定残余圏を持つ全nc圏の分類や全成分の被覆とは同一視しない。相対核とO標識付き点貼合せの本文は独立に点検し、使用するToën–VaquiéとStacksの仮定・参照番号を一次資料で確認した。形式証明・人間の査読・包括的新規性確認とは区別する。
+
+[動く曲面族の全同値](../papers/sections/kuznetsov_gluing_moving_equivalences.tex) は、まず複素二曲面間の核をKOと実tilting模型から認識する。相対化の `lem:ku-proper-point-opens` では、同値による点開の像とrotationされた標準点開の共通部分を取り、両proper曲面内の閉補集合のproper像を基底から除く。これで二つの開がschemeとして一致するlocusを、任意基底変更と両立する開として得る。`lem:ku-moving-finite-type-presentation`・`lem:ku-moving-kernel-space` はTVの一般可換基礎環の対象moduli・simple rigidification・可逆核の開性を有限型複素普遍族へ適用する。この開が全複素閉点を覆うことから `prop:ku-moving-equivalence-rigidification` で全核空間を認識し、Hilbert代数空間の有限型étale chartを経て任意局所Noether基底へ引き戻す。最終基底にJacobson性・被約性・正則性は仮定しない。形式Artin同型類の比較を実核の族分類へ読み替える論証ではない。
+
+同節の点貼合せ群oidは、残余核のnormal formからO標識によって整数と係数線を除き、点付き古典Isomを回収する。対応するstackは古典モジュライD_{2,1}上の普遍曲面である。固定曲面Xのresidual gerbe BAut(X)上の制限は[X/Aut(X)]であり、指定したSpec C→D_{2,1}への2-fiberはXとなる。これはétale局所で点模型を持つO標識付きMorita問題の記述であり、全nc圏や動く曲面族のAbel実現を覆うという主張ではない。
+
+古典companionの降下は、IIの実相対核によるétale局所幾何化へ上の全核分類を適用する。遷移核の古典Isom成分は実際のcocycleを満たし、canonical束が反標準偏極を与えるので、偏極properスキームの既知のfppf降下を使える。次数一のU^{geom}からD_{2,1}へのstack射は、IIの粗companion射を持ち上げるIIIの帰結である。曲面を降下した後の整数・線束遷移は残り得るため、大域比較Morita核の存在は結論しない。既知の一般表現可能性・降下と、本稿の具体的な核認識を区別する。
+
+動く族の本文は、cross-XのKO適用と実tilting核、proper像と任意基底変更、相対HH単位のcone、一般基礎環上のTV、有限型普遍空間での閉点検出、回転核の合成coherence、O標識による線束消去、偏極降下を複数のAI担当が独立に点検した。一次資料の確認とこの数学的点検を、形式証明・人間の査読・包括的新規性の確定から区別する。今回の主張に新たな数値計算を入力せず、組版と機械的参照検査の実測は [再現手順](../docs/reproduction.md) を参照する。
 
 ## 3. 分割ソースの所属
 
@@ -69,7 +81,7 @@
 
 **II（4ソース）。** `kuznetsov_surface`、`kuznetsov_rotation_deformations`、`kuznetsov_relative`、`kuznetsov_standard_relative`。
 
-**III（27ソース）。** `kuznetsov_gluing_normal_form`、`kuznetsov_gluing_poisson_scale`、`kuznetsov_intrinsic_point_gluing`、`kuznetsov_point_calibration`、`kuznetsov_gluing_abel_blowdown`、`kuznetsov_gluing_relative`、`kuznetsov_gluing_nc_chart`、`kuznetsov_gluing_boundary`、`kuznetsov_gluing_cubic`、`kuznetsov_gluing_noncritical`、`kuznetsov_gluing_presentation`、`kuznetsov_gluing_generation`、`kuznetsov_gluing_root_hearts`、`kuznetsov_gluing_section_reconstruction`、`kuznetsov_gluing_base_change`、`kuznetsov_gluing_deformations`、`kuznetsov_gluing_artin_section`、`kuznetsov_gluing_relative_noether`、`kuznetsov_gluing_relative_cohomology`、`kuznetsov_gluing_relative_section`、`kuznetsov_gluing_point_equivalences`、`kuznetsov_gluing_numerical_actions`、`kuznetsov_gluing_rotation_charts`、`kuznetsov_gluing_full_autoequivalences`、`kuznetsov_gluing_relative_autoequivalences`、`kuznetsov_gluing_nonpoint_models`、`kuznetsov_orbit_compute`。`kuznetsov_point_calibration` は `kuznetsov_intrinsic_point_gluing` から読む。
+**III（28ソース）。** `kuznetsov_gluing_normal_form`、`kuznetsov_gluing_poisson_scale`、`kuznetsov_intrinsic_point_gluing`、`kuznetsov_point_calibration`、`kuznetsov_gluing_abel_blowdown`、`kuznetsov_gluing_relative`、`kuznetsov_gluing_nc_chart`、`kuznetsov_gluing_boundary`、`kuznetsov_gluing_cubic`、`kuznetsov_gluing_noncritical`、`kuznetsov_gluing_presentation`、`kuznetsov_gluing_generation`、`kuznetsov_gluing_root_hearts`、`kuznetsov_gluing_section_reconstruction`、`kuznetsov_gluing_base_change`、`kuznetsov_gluing_deformations`、`kuznetsov_gluing_artin_section`、`kuznetsov_gluing_relative_noether`、`kuznetsov_gluing_relative_cohomology`、`kuznetsov_gluing_relative_section`、`kuznetsov_gluing_point_equivalences`、`kuznetsov_gluing_numerical_actions`、`kuznetsov_gluing_rotation_charts`、`kuznetsov_gluing_full_autoequivalences`、`kuznetsov_gluing_relative_autoequivalences`、`kuznetsov_gluing_moving_equivalences`、`kuznetsov_gluing_nonpoint_models`、`kuznetsov_orbit_compute`。`kuznetsov_point_calibration` は `kuznetsov_intrinsic_point_gluing` から読む。
 
 **IV（23ソース）。** `kuznetsov_shadow_obstruction`、`kuznetsov_multicyclic`、`kuznetsov_fermat_plucker`、`kuznetsov_plucker_hilbert`、`kuznetsov_cyclic_fibres`、`kuznetsov_intrinsic_period`、`kuznetsov_hessian_rigidity`、`kuznetsov_nodal_extension`、`kuznetsov_hessian_counterexample`、`kuznetsov_degree_one_candidate_geometry`、`kuznetsov_degree_one_nodal_extension`、`kuznetsov_poisson_symmetry_obstruction`、`kuznetsov_shadow_extraction`、`kuznetsov_orbit_reduction`、`kuznetsov_shadow_polynomial_extension`、`kuznetsov_null_higher`、`kuznetsov_short_blowdown`、`kuznetsov_short_fourth`、`kuznetsov_mu4_blowdown`、`kuznetsov_mu4_fourth`、`kuznetsov_null_incidence`、`kuznetsov_null_global`、`kuznetsov_null_curve`。
 
@@ -78,9 +90,11 @@
 ## 4. 循環と誤読を避ける箇所
 
 - **IIからIVへの案内。** `kuznetsov_surface` と `kuznetsov_relative` の二次差・一般Poissonファイバーへの参照は、形式復元やétale幾何化の証明には用いない。IVでの非一致・非同値という後続の帰結として引用する。
+- **次数一companionのstack降下。** IIIはIIのétale局所幾何化を入力として使い、その後に全核の古典Isom成分を降下する。IIの粗射との一致は後続の帰結であり、IIのTorelli・形式復元・局所幾何化の証明をIIIへ依存させない。
 - **IIIからIVへの案内。** `kuznetsov_intrinsic_point_gluing` の短い例の四次非消滅、`kuznetsov_orbit_compute` の反復縮約・較正への参照は後続計算の案内である。点MF、Serre cone、一般軌道複体の証明入力ではない。
 - **Bertini恒等式の所在。** IIIのrotation chartは既知のenhanced恒等式を原典から直接使う。IVに同じ恒等式が現れても、IIIからIVへの証明依存を作らない。固定Xの核同型の係数拡大と、X自身が動く族の大域的な線型化は区別する。
-- **数値類、実chart、全関手。** Euler格子のC₆は実rotationの位数ではなく、T⁶≃[2]の数値像である。全自己同値群の決定には、標準chartの交叉定理だけでなくKO分類と実tilting代数の積を使う。数値類とselfExtが一致する非点対象は実在する。任意基底の核分類には、全群の複素点分類に加えてToën–Vaquiéの表現可能性、HH¹剛性、BG_m-gerbeと実標準核のcoherenceを使う。固定X上の係数変更を、X自身も動く族の全核比較や全nc降下と同一視しない。
+- **数値類、実chart、全関手。** Euler格子のC₆は実rotationの位数ではなく、T⁶≃[2]の数値像である。全自己同値群の決定には、標準chartの交叉定理だけでなくKO分類と実tilting代数の積を使う。数値類とselfExtが一致する非点対象は実在する。固定Xの相対核にはToën–Vaquiéの表現可能性、HH¹剛性、BG_m-gerbeと標準核のcoherenceを使う。X自身も動く族ではさらに二つのproperな点開の一致locusと有限型普遍核空間を使い、相対flat性を仮定しない。全nc範囲の局所模型の存在は別問題である。
+- **局所幾何化と大域核。** 古典companionの降下にはétale局所の実相対Morita核を要する。幾何点ごとの古典模型の存在だけでは足りず、古典Isomのcocycleを有効化しても整数・線束の遷移が自動で自明になるわけではない。動くXの全核分類は、相対Abel存在・section復元・Bertini核比較を代行しない。
 - **Hessian公式の二つの入力。** 多項式共変式の分類と有理較正は、延長が存在すれば係数が `s=0` になることを示す。一般判別式上の弱del Pezzo格子・Jacobian像の飽和性は別に多項式延長を示す。この二経路を合流させて `thm:ku-surface-hessian-formula` を得る。較正計算へ一般Hessian公式を入力しない。
 - **抽出と反復縮約。** `kuznetsov_shadow_extraction` の冒頭にある反復縮約への参照は適用先の案内である。抽出命題は既に与えられた乗法表からの線型代数として証明し、一般の単元消去・反復縮約はIIIの軌道複体から証明する。この二つを有理較正で使うので、ファイル間の相互参照は証明の循環を意味しない。
 - **有限計算と普遍定理。** QQの核・Jacobian証明書、有限体の全鎖検査、良い還元からの持上げ、全係数への延長は別の推論である。証明書の独立検算だけを普遍定理の検証と呼ばない。

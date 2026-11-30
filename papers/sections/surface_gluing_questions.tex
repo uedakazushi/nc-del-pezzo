@@ -1,5 +1,5 @@
 % !TeX root = ../surface-gluing.tex
-% 2026-11-30 / v0.43
+% 2026-11-30 / v0.44
 \section{動く古典族と大域的な貼合せの課題}
 
 定理\ref{thm:ku-maximal-abel-noncritical}により，固定した滑らかな次数一曲面では
@@ -29,19 +29,27 @@ Rainsの指定heartの非豊富性は，この内在的な別heartによるAbel�
 これらは非被約な局所Noether基底と2射を含む結果であり，
 核モジュライの代数性・剛性と実標準核のcoherenceを使う。
 
-次の構造課題は，滑らかな次数一曲面族 $X\to S$，$Y\to S$ の
-全Morita同値核を古典Isom層，整数冪 $\mathsf T$，基底線束から認識することである。
-固定 $\mathbb C$ 上では体上のflatnessを使えたが，
-動く基底では相対 $\HH^1=0$ だけから自己同値層のflatnessや\'{e}tale性は従わない。
-特殊ファイバーの自己同型が延びるための障害を保持し，
-別稿\cite{NCDPKuznetsov}の全Artin古典復元と比較核の剛性により，
-古典Isom層から核の同値層への射を小拡大ごとに比較する必要がある。
-点開部分保存を課した場合の認識は第\ref{sec:ku-point-equivalences}節が与える。
+曲面自体が動く場合も，定理\ref{thm:ku-moving-full-equivalences}により
+全Morita同値核を古典Isom，局所定数な整数冪，基底線束から認識した。
+二つのproper点開部分の一致条件が開であることを使い，
+相対同値層のflatnessや\'{e}tale性を仮定せずに証明する。
+この認識から，局所点模型のstackを普遍点付き曲面へ同定し，
+次数一の幾何的開部分 $\mathfrak U^{\mathrm{geom}}_{2,1}$ では
+古典companionをstackの射として大域降下した
+（系\ref{cor:ku-moving-pointed-gluing-stack}，定理\ref{thm:ku-degree-one-companion-descent}）。
 
-曲面 $X$ 自体が動く一般の族では，parity核の比較，
-基底線束と $\mu_2$ に関するcoherence，相対section復元を別途確認する。
-全nc companionの大域降下と，全モジュライの被覆・成分数はなお未解決である。
-固定 $X$ の点模型の商stackは，この全体を被覆するという主張を含まない。
+次の構造課題は，曲面も動く非臨界点族に相対section復元を拡張することである。
+相対中央曲線商の実restriction，普遍Noether性，相対$\chi$，標的Homのperfect性と
+実unitによる比較を，古典族の係数も含めて確認する必要がある。
+これにより，普遍点付き曲面内の全許容Abel実現部分の決定を目指す。
+点模型のMorita分類だけからheartの存在を推論しない。
+
+別の課題は，古典companionの降下後に残る比較核の遷移
+$\mathsf T^{m_{ij}}\otimes H_{ij}$ を自明化する条件の決定である。
+曲面の有効降下と，大域的なMorita比較核の存在は区別する。
+parity核そのものの相対比較には，基底線束と$\mu_2$のcoherenceを別途確認する。
+全ncモジュライ上の局所幾何化，その被覆・成分数はなお未解決である。
+局所点模型のstackや幾何的開上のcompanion射は，この全体を被覆するという主張を含まない。
 全自己同値群に関する先行研究の正確な定理・仮定との比較も公表前に必要である。
 
 三次層のFittingイデアルが与える臨界スキームの厚みも，

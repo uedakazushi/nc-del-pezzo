@@ -1,5 +1,5 @@
 % !TeX root = ../surface-gluing.tex
-% 2026-11-30 / v0.43
+% 2026-11-30 / v0.44
 \section{Introduction}
 \label{intro:gluing}
 
@@ -285,46 +285,63 @@ Extの次数がshiftを揃え，tilting代数の積の核が平面内の八点�
 この定理は固定した複素曲面上の関手の自然同型類を扱う。
 相対核とその自然同型は，次の形で認識される。
 
-\begin{theorem}[全相対自己同値の核]
+\begin{theorem}[動く曲面族の全Morita核と点貼合せ]
 \label{intro:gluing-relative-autoequivalences}
-$X$ を固定した滑らかな複素次数一del Pezzo曲面，
-$\Gamma_X=\operatorname{Aut}(X)\times\mathbb Z$ とする。
-任意の局所Noetherな $\mathbb C$-スキーム $S$ について，
-$\mathcal K_S$ の $S$-線型perfect Morita自己同値核とその自然同型の群oidは
+$S$ を局所Noetherな $\mathbb C$-スキーム，
+$X\to S$，$Y\to S$ を滑らかな次数一del Pezzo曲面族とする。
+相対残余圏の間の全 $S$-線型perfect Morita核と自然同型の群oidは
 \[
- \underline{\Gamma_X}(S)\times\operatorname{Pic}(S),
- \qquad ((f,m),H)\longmapsto
-       f_*\mathsf T_S^m(-)\otimes H
+ \operatorname{Isom}_S(X,Y)\times
+ \underline{\mathbb Z}(S)\times\operatorname{Pic}(S),
+ \qquad(f,m,H)\longmapsto f_*\mathsf T_X^m(-)\otimes H
 \]
-と同値である。ここで $(f,m)$ は局所定数，
+と同値である。ここで $m$ は局所定数，
 $\operatorname{Pic}(S)$ は線束とその同型の群oidである。
-この同値は合成と任意の基底変更に両立し，群stackとして
+この同値は合成と任意の許された基底変更に両立する。
+基底の被約性・正則性・有限型性，Isom層のflatnessは仮定しない。
+固定した複素曲面の場合には，群stackとして
 \[
  \mathfrak{Aut}_{\mathrm{Mor}}(\mathcal K)
- \simeq\underline{\Gamma_X}\times B\mathbb G_m
+ \simeq\underline{\operatorname{Aut}(X)\times\mathbb Z}\times B\mathbb G_m
 \]
-を与える。基底の被約性・正則性・有限型性は仮定しない。
-さらに $p,q:S\to X$ に対し，構造対象の比較を標識した点貼合せ同値の群oidは
+となる。
+
+さらに $p:S\to X$，$q:S\to Y$ に対し，
+構造対象の比較を標識した点貼合せ同値の群oidは
 \[
- \operatorname{Eq}^{\OO}_S((\mathscr C_p,e_p),(\mathscr C_q,e_q))
+ \operatorname{Eq}^{\OO}_S((\mathscr C_{X,p},e_p),(\mathscr C_{Y,q},e_q))
  \simeq
- \{f\in\underline{\operatorname{Aut}(X)}(S)\mid q=f\circ p\}_{\mathrm{disc}}
+ \operatorname{Isom}_S((X,p),(Y,q))_{\mathrm{disc}}
 \]
-である。この点模型に\'{e}tale局所的に同値な構造対象付き族のstackは
-$[X/\operatorname{Aut}(X)]$ であり，許容Abel族の部分は
+である。この局所点模型からなるstackは，古典モジュライ
+$\mathcal D_{2,1}$ 上の普遍点付き曲面 $\mathcal X$ と同値である。
+固定した $X$ の残余gerbe $B\operatorname{Aut}(X)$ への制限は
+$[X/\operatorname{Aut}(X)]$ であり，その許容Abel部分は
 $[U_0/\operatorname{Aut}(X)]$ となる。
 \end{theorem}
 
-第\ref{sec:ku-gluing-relative-autoequivalences}節で証明する。
-To\"en--Vaqui\'eの自己同値群の代数性
-\cite[Corollary~3.24, Lemma~3.25]{ToenVaquie2007}と
-$\HH^1(\mathcal K)=0$ により，スカラー剛性化は $\mathbb C$ 上\'{e}taleとなる。
-その複素点を前定理で同定し，実際の $f_*\mathsf T^m$ の核を使って
-スカラーgerbeを中立化する。
-反標準束とmutationの自然性が積の比較を与えるため，
-関手の同型類だけでなく合成・基底線束・2射まで保持する。
-この一般的な剛性原理は既知の対象モジュライ理論の適用である。
-$\HH^2(\mathcal K)\ne0$ であり，導来自己同値stackそのものの\'{e}tale性を主張しない。
+固定圏の一般剛性は第\ref{sec:ku-gluing-relative-autoequivalences}節，
+動く曲面族の認識は第\ref{sec:ku-gluing-moving-equivalences}節で証明する。
+後者では，二つのproperな点開部分の交叉補集合を基底へ押し出して，
+それらの一致条件が任意基底変更に両立する開集合になることを示す。
+相対核のスカラー剛性化は，To\"en--Vaqui\'e
+\cite[Corollary~2.13, Theorem~3.6, Corollary~3.22]{ToenVaquie2007}
+の一般基礎環上の代数性により局所有限表示となる。
+有限型の普遍族で複素閉点の分類を使い，その後に任意基底へ引き戻す。
+基底自体のJacobson性や，同値層の相対flatnessを仮定する議論ではない。
+反標準束とmutationの自然性が合成のcoherenceを与える。
+導来基底上のモジュライ全体の離散性は主張しない。
+
+この認識には大域的な帰結もある。
+実核による局所幾何化が存在すれば，重なりの同値から得る古典同型は厳密なcocycleを満たし，
+古典companionが有効降下する（定理\ref{thm:ku-degree-one-companion-descent}）。
+特にIIで構成した次数一の幾何化開上で
+\[
+ \boldsymbol\rho_{\mathrm{Ku}}:
+ \mathfrak U^{\mathrm{geom}}_{2,1}\longrightarrow\mathcal D_{2,1}
+\]
+を得る。局所比較核には整数回転と基底線束の遷移が残り得るため，
+曲面の降下と比較核の大域化を区別する。
 
 同じ数値類と自己Extを持つ単純対象の全てを点ideal層として認識する方法は成立しない。
 第\ref{sec:ku-gluing-nonpoint-models}節では，$(-1)$-曲線を縮約する
